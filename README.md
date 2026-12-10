@@ -14,6 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/HTML_%C2%B7_JavaScript-0b1220?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="HTML and JavaScript">
   <img src="https://img.shields.io/badge/KaTeX-0b1220?style=for-the-badge&logo=latex&logoColor=4FBECE" alt="KaTeX">
+  <img src="https://img.shields.io/badge/Pyodide-0b1220?style=for-the-badge&logo=python&logoColor=3776AB" alt="Pyodide">
   <img src="https://img.shields.io/badge/NumPy_%C2%B7_SciPy_%C2%B7_SymPy-0b1220?style=for-the-badge&logo=numpy&logoColor=4DABCF" alt="NumPy, SciPy and SymPy">
   <img src="https://img.shields.io/badge/Playwright-0b1220?style=for-the-badge&logo=playwright&logoColor=45BA4B" alt="Playwright">
   <a href="https://quantum-computing.huguryildiz.com"><img src="https://img.shields.io/badge/quantum--computing.huguryildiz.com-0b1220?style=for-the-badge&logo=vercel&logoColor=white" alt="Live"></a>
@@ -52,6 +53,7 @@ Alongside the scenes, the artifact contains:
 
 - **Laboratories.** Each has controls for a state, a gate or a circuit; moving one updates the figure and every number beside it, such as a probability, a Bloch vector or a count of shots.
 - **Practice questions.** Open-ended questions for each module, each with a worked solution that shows every step.
+- **Code pages.** Short programs that reproduce a result from the lecture, each written in Qiskit and in NumPy. A reader can run the NumPy version in the browser from the course site; the Qiskit version is copied to a machine where Qiskit is installed. Modules 1 to 6 have them.
 - **Laser pointer and whiteboard.** The Laser button steps the pointer through three states — off, a red dot, and a dot that leaves ink behind it; holding the mouse button or pressing a pen draws strokes that fade after a pause or stay until cleared. Pressing `W` opens a whiteboard over the page, with four inks, three line widths and blank, squared or ruled paper. It takes a mouse, a finger or a pen such as the Apple Pencil, and its laser tool brings the pointer over the board. The board has no edge: a finger drags the paper in any direction, as does the wheel or a trackpad.
 
 The same content also produces a set of printable PDF editions: the lecture notes, a student workbook
@@ -116,6 +118,26 @@ The numerical checks use a local Python environment:
 ```bash
 /opt/homebrew/bin/python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
+
+## Python on the site
+
+The site is hosted on Vercel as static files. Vercel runs no Python: the code pages run Python in the
+reader's browser through [Pyodide](https://pyodide.org), a build of CPython compiled to WebAssembly.
+
+1. On Vercel, the build command runs `web/build-site.js`, which calls `web/pyodide.js`. That script
+   downloads Pyodide 0.29.3 from jsDelivr, together with NumPy, Matplotlib and their dependencies, and
+   checks every file against a pinned SHA-256. A mismatch stops the build. This is the one step that
+   uses the network; the artifact and the notes still build offline.
+2. The files are published under `pyodide/v0.29.3/` on the course site itself, so a reader's browser
+   never contacts a third-party server.
+3. Nothing is loaded when the page opens. The first press of **Run** loads the runtime and the two
+   packages, which takes a few seconds; later runs reuse it.
+4. Each program runs in a fresh namespace. Printed output appears under the code, and Matplotlib
+   figures are drawn to PNG and shown in place of a window.
+
+The code sent to Python never leaves the reader's browser. A copy of the artifact opened as a local
+file (`file://`) makes no request and offers Copy only. For an offline local build, set
+`SKIP_PYODIDE=1`; the site then has no runtime, and Run reports that Python could not be loaded.
 
 ## Checks
 
