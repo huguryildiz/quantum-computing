@@ -118,39 +118,31 @@ function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ const t=a%b; a=b; b=t
 /* ---------------------------------------------------------------- figures --
    Each is a function, so the palette is the one in force when it is drawn. */
 
-/* The chapter as one mechanism with four uses. */
-function figOpen(){
-  /* In projector mode the captions under the boxes and the long sentence are
-     wider than their columns and the frame, so each breaks over two lines at
-     a phrase boundary and everything below moves down by the extra lines. */
-  const s = P.labelScale(), big = s > 1, L = 18*s;
-  const cap = (x,a,b) => big
-    ? [{t:'text',x,y:116,label:a,fs:12},{t:'text',x,y:116+L,label:b,fs:12}]
-    : [{t:'text',x,y:116,label:a+' '+b,fs:12}];
-  const d1 = big ? L : 0, d2 = big ? 2*L : 0;
-  return P.blocks({w:760,h:250+d2,items:[
-    {t:'box',x:26,y:36,w:150,h:58,label:'a superposition',fs:13,color:C.in},
-    {t:'arrow',x1:176,y1:65,x2:218,y2:65},
-    {t:'box',x:218,y:36,w:150,h:58,label:'one query',fs:13,color:C.h},
-    {t:'arrow',x1:368,y1:65,x2:410,y2:65},
-    {t:'box',x:410,y:36,w:150,h:58,label:'interference',fs:13,color:C.mid},
-    {t:'arrow',x1:560,y1:65,x2:602,y2:65},
-    {t:'box',x:602,y:36,w:132,h:58,label:'n bits',fs:13,color:C.out},
-    ...cap(101,'free, and worth','nothing on its own'),
-    ...cap(293,'writes a phase,','not a bit'),
-    ...cap(485,'this step is','the algorithm'),
-    ...cap(668,'all anyone','ever sees'),
-    {t:'line',d:`M26,${146+d1} H734`,color:C.rule},
-    /* One centred line, not four names spaced under the four boxes: names
-       laid under the boxes would read as labels for them, and they are not.
-       That pairing is the mistake chapter 4's Pauli figure shipped. */
-    {t:'text',x:380,y:180+d1,label:'the four algorithms: Deutsch-Jozsa, phase estimation, order finding, Grover',fs:13,color:C.h},
-    ...(big
-      ? [{t:'text',x:380,y:216+d1,label:'Four algorithms and one move.',fs:12.5},
-         {t:'text',x:380,y:216+d1+L,label:'Each writes a different question into the phases and then makes the wrong answers cancel.',fs:12.5}]
-      : [{t:'text',x:380,y:216,label:'Four algorithms and one move. Each writes a different question into the phases and then makes the wrong answers cancel.',fs:12.5}]),
-    {t:'text',x:380,y:240+d2,label:'A superposition that is never made to interfere has bought nothing at all.',fs:12.5,color:C.err}
-  ]});
+/* ---- the navy opening ----------------------------------------------------
+   The page under these figures is navy, so the axes take that page's ink and
+   the stems the dark-page tints. Four counting qubits, sixteen outcomes. Read
+   straight after the Hadamards, every outcome has probability 1/16; read
+   after phase estimation of phi = 0.3, the probability gathers at y = 5,
+   the outcome nearest 16 phi = 4.8. */
+const NAVY = {axis:'rgba(239,231,216,.34)', tick:'#9EACB9', name:'#E6E2D9'};
+function openAxes(label){
+  return P.Axes({w:520, h:200, xr:[-0.8,15.8], yr:[0,1.05], grid:false, chrome:NAVY,
+    xlabel:label, xticksOverride:[0,5,10,15], yticksOverride:[0,1], pad:{l:44,r:26,t:16,b:40}});
+}
+function figOpeningBefore(){
+  const a = openAxes('y');
+  a.stem([...Array(16)].map((_,y)=>[y,1/16]), {color:'#82C27B', anim:{delay:0, step:.05}});
+  a.note(7.5, 0.6, '\\text{superposition only: } p(y)=\\tfrac{1}{16}', {fs:15, color:'#82C27B', anchor:'middle', tex:true});
+  return a.svg();
+}
+function figOpeningAfter(){
+  const phi = 0.3, t = 4, Q = 1<<t;
+  // P(y) = |(1/Q) sum_k e^{2 pi i k (phi - y/Q)}|^2
+  const P_y = y => { let re=0, im=0; for(let k=0;k<Q;k++){ const g=2*Math.PI*k*(phi-y/Q); re+=Math.cos(g); im+=Math.sin(g); } return (re*re+im*im)/(Q*Q); };
+  const a = openAxes('y');
+  a.stem([...Array(Q)].map((_,y)=>[y,P_y(y)]), {color:'#82C27B', anim:{delay:.9, step:.05, tip:true}});
+  a.note(10.5, 0.6, '\\text{after } F_{16}^{\\dagger},\\ \\varphi = 0.3', {fs:15, color:'#82C27B', anchor:'middle', tex:true});
+  return a.svg();
 }
 
 /* What a query counts, and what it hides: the same box, opened once, and the
@@ -917,24 +909,23 @@ const M6_REAL_DATACENTRE = realGallery({ id:'m6-real-datacentre', nav:'Factoring
 const SC = [
 
 /* ---------------------------------------------------------------- 6.0.1 -- */
-{ id:'m6-open', module:'M6', nav:'Quantum Algorithms', title:'Quantum Algorithms',
+{ id:'m6-open', module:'M6', nav:'Module 6 opening', title:'Quantum Algorithms',
   objective:'State the one mechanism this chapter is built on and the sentence every algorithm in it has to answer.',
   keywords:'quantum algorithms overview module 6 phase kickback interference cancellation deutsch jozsa fourier phase estimation shor introduction',
-  src:'L10 · computational models: what is being counted?', steps:2, blocks:[
+  src:'L10 · computational models: what is being counted?', dark:true, steps:0, blocks:[
   {t:'eyebrow', text:'Module 6 · Quantum algorithms'},
-  {t:'title', text:'Quantum Algorithms'},
+  {t:'title', level:1, text:'Quantum Algorithms'},
   {t:'lede', text:'A quantum computer does not try every answer at once. It holds many amplitudes, and a measurement returns one string of bits. An algorithm earns something only if it can arrange for the amplitudes of the answers it does not want to cancel before that measurement happens. This chapter is four ways of arranging exactly that, and they are all the same arrangement.'},
-  {t:'cols', ratio:'c-6-6', vcenter:true, left:[
-    {t:'body', html:'<p>The mechanism is called <b>phase kickback</b>. An operation is written to change one register; it is pointed instead at a register already prepared in a state that operation cannot move; and so the only thing it can do is write a phase onto the register that controlled it.</p>'},
-    {t:'body', html:'<p>That is the whole of Deutsch, of Deutsch–Jozsa, of phase estimation and of the order finding inside Shor\u2019s algorithm. What differs between them is which question was written into the phase and which transform was used to make the wrong answers cancel afterwards.</p>'},
-    {t:'reveal', at:1, items:[
-      {t:'note', kind:'warn', head:'The sentence every scene here answers', html:'Preparing a superposition of $2^{n}$ inputs is one layer of Hadamards, it is free, and on its own it is worth <b>nothing</b>: a measurement of that state returns a uniformly random string, which is what a coin does. Every gain in this chapter comes from the interference after the query, never from the superposition before it.'}
-    ]}
+  {t:'cols', ratio:'c-6-6', left:[
+    {t:'raw', html:`<div style="margin-top:16px">
+      <div style="font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--slate);margin-bottom:10px">THE ENTIRE MODULE, IN TWO LINES</div></div>`},
+    {t:'eq', tex:'U_{f}\\,|x\\rangle|{-}\\rangle = (-1)^{f(x)}\\,|x\\rangle|{-}\\rangle', label:'Kickback'},
+    {t:'eq', tex:'F_{Q}\\,|x\\rangle = \\frac{1}{\\sqrt{Q}}\\sum_{k=0}^{Q-1} e^{2\\pi i\\,xk/Q}\\,|k\\rangle', label:'The transform'},
+    {t:'note', kind:'ok', head:'Purpose of the interference', html:'<span style="color:var(--graphite)">Kickback writes the question into a phase, and a transform makes most of the wrong answers cancel. An equal superposition of $2^{n}$ inputs takes one layer of Hadamards, and on its own it is worth nothing: measured, it returns a uniformly random string. Every gain comes from the interference after the query.</span>'}
   ], right:[
-    {t:'fig', frame:true, svg:()=>figOpen(),
-      caption:'Four steps and four algorithms. The first step is free and the last step is small; the middle two are where the work is, and they are the same two in every column.'},
-    {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'What the chapter refuses to say', html:'The quantum Fourier transform does not return a spectrum: it produces amplitudes that still have to be measured, and a measurement returns one index. And Shor\u2019s algorithm is not a quantum algorithm for factoring: its only quantum step is order finding, and the arithmetic, the continued fractions and the repetition around it are classical. Chapter 5\u2019s five-part resource claim is applied to both.'}
+    {t:'grid', cols:1, gap:'24px', items:[
+      [{t:'fig', svg:()=>figOpeningBefore()}],
+      [{t:'fig', svg:()=>figOpeningAfter()}]
     ]}
   ]}
 ]},

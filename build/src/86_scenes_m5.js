@@ -94,39 +94,28 @@ function growBlocks(spec){
    of a slide. Sentences live in the captions and the cards; a figure keeps
    names and short labels. */
 
-/* The chapter as three objects that are often confused: the program, the run,
-   and the numbers that come back. */
-function figOpen(){
-  /* In the lecture view the three names under the boxes are too wide to sit
-     side by side on one line, so each is set on two, and the closing pair
-     moves down to make room. */
-  if(P.labelScale()>1) return P.blocks({w:760,h:258,items:[
-    {t:'box',x:30,y:52,w:170,h:64,label:'a circuit',fs:14,color:C.in},
-    {t:'arrow',x1:200,y1:84,x2:262,y2:84},
-    {t:'box',x:262,y:52,w:170,h:64,label:'a run of N shots',fs:14,color:C.h},
-    {t:'arrow',x1:432,y1:84,x2:494,y2:84},
-    {t:'box',x:494,y:52,w:200,h:64,label:'counts of bit strings',fs:14,color:C.out},
-    {t:'text',x:115,y:142,label:'a program:',fs:12},
-    {t:'text',x:115,y:164,label:'gates, wires, order',fs:12},
-    {t:'text',x:347,y:142,label:'a physical experiment,',fs:12},
-    {t:'text',x:347,y:164,label:'repeated',fs:12},
-    {t:'text',x:594,y:142,label:'n\\text{ bits each time,}',tex:true,fs:12},
-    {t:'text',x:594,y:164,label:'\\text{never }2^{n}\\text{ numbers}',tex:true,fs:12},
-    {t:'text',x:380,y:210,label:'The state in the middle is never handed to anyone.',fs:12.5},
-    {t:'text',x:380,y:236,label:'Everything this chapter does has to survive that.',fs:12.5}
-  ]});
-  return P.blocks({w:760,h:236,items:[
-    {t:'box',x:30,y:52,w:170,h:64,label:'a circuit',fs:14,color:C.in},
-    {t:'arrow',x1:200,y1:84,x2:262,y2:84},
-    {t:'box',x:262,y:52,w:170,h:64,label:'a run of N shots',fs:14,color:C.h},
-    {t:'arrow',x1:432,y1:84,x2:494,y2:84},
-    {t:'box',x:494,y:52,w:200,h:64,label:'counts of bit strings',fs:14,color:C.out},
-    {t:'text',x:115,y:140,label:'a program: gates, wires, order',fs:12},
-    {t:'text',x:347,y:140,label:'a physical experiment, repeated',fs:12},
-    {t:'text',x:594,y:140,label:'n\\text{ bits each time, never }2^{n}\\text{ numbers}',tex:true,fs:12},
-    {t:'text',x:380,y:190,label:'The state in the middle is never handed to anyone.',fs:12.5},
-    {t:'text',x:380,y:214,label:'Everything this chapter does has to survive that.',fs:12.5}
-  ]});
+/* ---- the navy opening ----------------------------------------------------
+   The page under this figure is navy, so the axes take that page's ink and
+   the traces the dark-page tints. One fixed sequence of shots of an outcome
+   with probability p = 0.3: the running fraction p-hat = K/N wanders inside
+   p +/- two standard errors, which narrows as 1/sqrt(N). */
+const NAVY = {axis:'rgba(239,231,216,.34)', tick:'#9EACB9', name:'#E6E2D9'};
+function figOpening(){
+  const p = 0.3, NMAX = 400;
+  // a fixed pseudo-random sequence, so the figure is the same on every load
+  let s = 20261210; const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  const run = [0]; let K = 0; for(let n=1; n<=NMAX; n++){ if(rnd() < p) K++; run.push(K/n); }
+  const se = n => Math.sqrt(p*(1-p)/n);
+  const a = P.Axes({w:520, h:330, xr:[0,NMAX], yr:[0,0.72], grid:false, chrome:NAVY,
+    xlabel:'N', xticksOverride:[100,200,300,400], yticksOverride:[0,0.3,0.6], pad:{l:48,r:26,t:24,b:40}});
+  // the band p +/- two standard errors, in the page's ink; both start at N = 10
+  a.curve(n=>n<10 ? NaN : p+2*se(n), {color:'rgba(230,226,217,.45)', width:1.4, n:400, anim:{delay:0}});
+  a.curve(n=>n<10 ? NaN : p-2*se(n), {color:'rgba(230,226,217,.45)', width:1.4, n:400, anim:{delay:0}});
+  // the fraction of shots that came out 1, after N shots
+  a.curve(n=>n<10 ? NaN : run[Math.round(n)], {color:'#82C27B', width:2.2, n:400, anim:{delay:.4, sweep:'#E4F4E1'}});
+  a.note(330, 0.5, 'p \\pm 2\\,\\mathrm{SE}', {fs:15, color:'#E6E2D9', anchor:'middle', tex:true});
+  a.note(330, 0.14, '\\hat{p} = K/N', {fs:15, color:'#82C27B', anchor:'middle', tex:true});
+  return a.svg();
 }
 
 /* A circuit as wires and layers: three qubits, four gates, and the layers
@@ -799,25 +788,21 @@ function figRealQueries(){
 const SC = [
 
 /* ---------------------------------------------------------------- 5.0.1 -- */
-{ id:'m5-open', module:'M5', nav:'Circuits and Protocols', title:'Circuits and Protocols',
+{ id:'m5-open', module:'M5', nav:'Module 5 opening', title:'Circuits and Protocols',
   objective:'Say what this chapter adds to the gates of chapter 4, and name the three objects it keeps apart.',
   keywords:'circuit model overview module 5 program run shots protocol teleportation grover resource claim introduction',
-  src:'L8 · a circuit is an abstract program', steps:2, blocks:[
+  src:'L8 · a circuit is an abstract program', dark:true, steps:0, blocks:[
   {t:'eyebrow', text:'Module 5 · Circuits and protocols'},
-  {t:'title', text:'Circuits and Protocols'},
+  {t:'title', level:1, text:'Circuits and Protocols'},
   {t:'lede', text:'Chapter 4 finished the gates. Nothing new about quantum mechanics is needed after that. What is still missing is everything about running the gates: what a circuit is as an object, what a machine gives back when it runs one, what a compiler does to it first, and how to say honestly what any of it cost.'},
-  {t:'cols', ratio:'c-6-6', vcenter:true, left:[
-    {t:'body', html:'<p>Three objects get confused with each other, and keeping them apart is most of this chapter. A <b>circuit</b> is a program: wires, gates, and the order they run in. A <b>run</b> is a physical experiment repeated many times. The <b>result</b> is a table of bit strings and how often each came up.</p>'},
-    {t:'reveal', at:1, items:[
-      {t:'body', html:'<p>The state in the middle is never handed to anyone. A simulator can print it and a machine cannot, and every claim made in this chapter has to survive that. This is the first sentence of the course, arriving as an engineering constraint rather than as a slogan.</p>'},
-      {t:'note', kind:'def', head:'The two halves', html:'The first half is the machine: circuits, shots, measurement inside a circuit, and what a compiler does. The second half runs two protocols on it end to end — teleportation, which needs a classical channel before it finishes anything, and Grover, which is where a resource claim finally has to be written out in full.'}
-    ]}
+  {t:'cols', ratio:'c-6-6', left:[
+    {t:'raw', html:`<div style="margin-top:16px">
+      <div style="font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--slate);margin-bottom:10px">THE ENTIRE MODULE, IN TWO LINES</div></div>`},
+    {t:'eq', tex:'|0\\rangle^{\\otimes n} \\;\\xrightarrow{\\;U_{d}\\cdots U_{2}U_{1}\\;}\\; |\\psi\\rangle \\;\\xrightarrow{\\;\\text{measure}\\;}\\; x \\in \\{0,1\\}^{n}', label:'One shot'},
+    {t:'eq', tex:'\\hat{p}=\\frac{K}{N}, \\qquad \\mathrm{SE}(\\hat{p}) = \\sqrt{\\frac{p(1-p)}{N}}', label:'A run of N shots'},
+    {t:'note', kind:'ok', head:'Purpose of the circuit model', html:'<span style="color:var(--graphite)">A circuit is a program, a run is an experiment repeated many times, and the result is a table of counts. The state in the middle is never handed to anyone: a simulator can print it and a machine cannot.</span>'}
   ], right:[
-    {t:'fig', frame:true, svg:()=>figOpen(),
-      caption:'The three objects, in the order they occur. Each arrow loses something: the second loses the amplitudes and the third loses everything but the counts. An algorithm has to be designed against those losses, not in spite of them.'},
-    {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'Nothing here needs new physics', html:'Every gate used in this chapter was written down in chapter 4, and the measurement rule is the one from chapter 2. What is new is bookkeeping: which gates a particular machine has, how long a circuit is, how many times it is run, and what a saving in one of those is worth. Bookkeeping is where the errors of this chapter live.'}
-    ]}
+    {t:'fig', svg:()=>figOpening()}
   ]}
 ]},
 

@@ -43,19 +43,22 @@ function growBlocks(spec){
   return P.blocks({w:spec.w, h:h1, items:items});
 }
 
-/* Why a vector is not enough: one pure state of a pair, and the part of it
-   that has no vector of its own. */
-function figWhy(){
-  return P.blocks({w:740,h:210,items:[
-    {t:'box',x:40,y:44,w:300,h:110,label:''},
-    {t:'box',x:70,y:70,w:110,h:58,label:'A',tex:true,fs:16,color:C.in},
-    {t:'box',x:200,y:70,w:110,h:58,label:'B',tex:true,fs:16,color:C.mid},
-    {t:'text',x:190,y:32,label:'one pure state of the pair',fs:12},
-    {t:'arrow',x1:340,y1:99,x2:440,y2:99,label:'ignore B'},
-    {t:'box',x:440,y:70,w:170,h:58,label:'\\rho_{A}',tex:true,fs:18,color:C.out},
-    {t:'text',x:525,y:180,label:'a matrix, because no vector describes it',fs:12},
-    {t:'text',x:190,y:180,label:'a vector describes this',fs:12}
-  ]});
+/* ---- the navy opening ----------------------------------------------------
+   The page under this figure is navy, so the axes take that page's ink and
+   the traces the dark-page tints. Along cos(theta)|00> + sin(theta)|11> the
+   pair stays pure while the purity of one qubit falls to one half at the
+   maximally entangled point. */
+const NAVY = {axis:'rgba(239,231,216,.34)', tick:'#9EACB9', name:'#E6E2D9'};
+function figOpening(){
+  const a = P.Axes({w:520, h:330, xr:[0,Math.PI/2], yr:[0,1.25], grid:false, chrome:NAVY,
+    xlabel:'\\theta', xpi:Math.PI/4, yticksOverride:[0,0.5,1], pad:{l:44,r:26,t:24,b:40}});
+  // the pair: one pure state all the way along
+  a.curve(()=>1, {color:'#4FBECE', width:2.4, n:300, anim:{delay:0, sweep:'#D9F3F7'}});
+  // one qubit of it: mixed everywhere except at the ends
+  a.curve(t=>Math.cos(t)**4+Math.sin(t)**4, {color:'#82C27B', width:2.2, n:600, anim:{delay:.4, sweep:'#E4F4E1'}});
+  a.note(Math.PI/4, 1.12, '\\operatorname{Tr}\\rho_{AB}^{2}', {fs:15, color:'#4FBECE', anchor:'middle', tex:true});
+  a.note(Math.PI/4, 0.36, '\\operatorname{Tr}\\rho_{A}^{2}', {fs:15, color:'#82C27B', anchor:'middle', tex:true});
+  return a.svg();
 }
 
 /* The one-qubit density matrix, with its four entries named. The diagonal is
@@ -621,25 +624,21 @@ const G = (()=>{
 const SC = [
 
 /* ---------------------------------------------------------------- 3.0.1 -- */
-{ id:'m3-open', module:'M3', nav:'Mixed States and Entanglement', title:'Mixed States and Entanglement',
+{ id:'m3-open', module:'M3', nav:'Module 3 opening', title:'Mixed States and Entanglement',
   objective:'Name the two situations in which a pure state vector cannot be written, and say what replaces it.',
   keywords:'mixed state density operator open system subsystem ignorance entanglement module 3 overview',
-  src:'L6 · density operators: pure states, mixtures, and reduced states', steps:2, blocks:[
+  src:'L6 · density operators: pure states, mixtures, and reduced states', dark:true, steps:0, blocks:[
   {t:'eyebrow', text:'Module 3 · Mixed states and entanglement'},
-  {t:'title', text:'Mixed States and Entanglement'},
+  {t:'title', level:1, text:'Mixed States and Entanglement'},
   {t:'lede', text:'Every state so far has been one normalised vector. That is enough only while the system is alone and the preparation is known exactly. Two ordinary situations break it, and both are the normal case rather than the exception.'},
-  {t:'cols', ratio:'c-6-6', vcenter:true, left:[
-    {t:'body', html:'<p><b>The preparation is not known.</b> A device emits $|0\\rangle$ half the time and $|1\\rangle$ the other half, and nobody records which. That is not the superposition $\\left(|0\\rangle+|1\\rangle\\right)/\\sqrt2$: the superposition gives a certain answer in the $X$ basis and this device gives a coin there. The two are different physics and no single vector tells them apart.</p>'},
-    {t:'reveal', at:1, items:[
-      {t:'body', html:'<p><b>The system is part of something larger.</b> Two qubits can be in a pure state of the pair while neither one has a vector of its own. Chapter 2 ended on a version of this: a measurement whose result was thrown away leaves a system that no vector describes.</p>'},
-      {t:'note', kind:'def', head:'What replaces the vector', html:'One matrix, the <b>density operator</b> $\\rho$. It is built out of the same objects chapter 1 already has — outer products of states — and it covers the pure case as well, so nothing is lost by using it everywhere.'}
-    ]}
+  {t:'cols', ratio:'c-6-6', left:[
+    {t:'raw', html:`<div style="margin-top:16px">
+      <div style="font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--slate);margin-bottom:10px">THE ENTIRE MODULE, IN TWO LINES</div></div>`},
+    {t:'eq', tex:'\\rho = \\sum_{i} p_{i}\\,|\\psi_{i}\\rangle\\langle\\psi_{i}|', label:'An unknown preparation'},
+    {t:'eq', tex:'\\rho_{A} = \\operatorname{Tr}_{B}\\,\\rho_{AB}', label:'One part of a pair'},
+    {t:'note', kind:'ok', head:'Purpose of the density operator', html:'<span style="color:var(--graphite)">Both situations give one matrix, the density operator $\\rho$, and it covers the pure case as well. A pair can be in a pure state while neither qubit has a vector of its own. What can be predicted about a part is exactly what its matrix carries.</span>'}
   ], right:[
-    {t:'fig', frame:true, svg:()=>figWhy(),
-      caption:'A pure state of a pair, and the half of it that has no vector. This is not a failure of the mathematics and not an approximation: no vector exists that gives the right answer to every measurement on $A$ alone, and a matrix does.'},
-    {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'The two cases feel different and are not', html:'The first is ignorance about a classical fact and the second is not — the pair is completely known. Yet the two produce the same matrix for the part, and every prediction about that part agrees. This chapter shows why that is a feature: what can be predicted is exactly what the matrix carries, and nothing more.'}
-    ]}
+    {t:'fig', svg:()=>figOpening()}
   ]}
 ]},
 

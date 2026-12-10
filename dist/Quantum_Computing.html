@@ -16362,22 +16362,27 @@ function boxLabelsCentred(items){
   return out;
 }
 
-/* The three translations this chapter installs. Drawn as a table of arrows
-   rather than written as a list, because the point is that the left column and
-   the right column are the same objects and not two subjects. */
-function figLanguage(){
-  return P.blocks({w:720,h:236,items:[
-    {t:'text',x:360,y:24,label:'once a basis is chosen',fs:13},
-    {t:'box',x:40,y:44,w:210,h:48,label:'a state',fs:15},
-    {t:'arrow',x1:250,y1:68,x2:400,y2:68},
-    {t:'box',x:400,y:44,w:280,h:48,label:'a column of complex numbers',fs:14},
-    {t:'box',x:40,y:114,w:210,h:48,label:'an operation',fs:15},
-    {t:'arrow',x1:250,y1:138,x2:400,y2:138},
-    {t:'box',x:400,y:114,w:280,h:48,label:'a matrix',fs:15},
-    {t:'box',x:40,y:184,w:210,h:48,label:'a question',fs:15},
-    {t:'arrow',x1:250,y1:208,x2:400,y2:208},
-    {t:'box',x:400,y:184,w:280,h:48,label:'\\langle \\phi | \\psi \\rangle,\\; \\text{one number}',tex:true,fs:15}
-  ]});
+/* ---- the navy opening ----------------------------------------------------
+   The page under this figure is navy, so the traces take the dark-page tints.
+   A plucked shape and its expansion in the string's normal modes, kept to 1,
+   3 and 12 terms: each coefficient is one inner product, and the sum closes
+   on the shape as more of the basis is kept. */
+const NAVY_INK = '#E6E2D9';
+function figOpening(){
+  const pluck = x => x<=0.3 ? x/0.3 : (1-x)/0.7;
+  const coef = n => 2*Math.sin(n*Math.PI*0.3)/(Math.pow(n,2)*Math.PI*Math.PI*0.3*0.7);
+  const partial = (x,N) => { let s=0; for(let n=1;n<=N;n++) s+=coef(n)*Math.sin(n*Math.PI*x); return s; };
+  const a = P.Axes({w:520, h:330, xr:[0,1], yr:[-0.12,4.95], grid:false, zeroAxes:false, arrows:false,
+    pad:{l:14,r:14,t:14,b:14}, xticksOverride:[], yticksOverride:[]});
+  // the shape itself, then three truncations of its expansion, one row each
+  a.curve(x=>pluck(x)+3.75, {color:'#4FBECE', width:2.4, n:600, anim:{delay:0, sweep:'#D9F3F7'}});
+  a.curve(x=>partial(x,1)+2.5, {color:'#AC99DC', width:2.2, n:600, anim:{delay:.4}});
+  a.curve(x=>partial(x,3)+1.25, {color:'#AC99DC', width:2.2, n:600, anim:{delay:.8}});
+  a.curve(x=>partial(x,12), {color:'#82C27B', width:2.2, n:600, anim:{delay:1.2, sweep:'#E4F4E1'}});
+  // a name for each row, in the empty corner to the right of the peak
+  [['the shape',3.75,'#4FBECE'],['1 mode',2.5,'#AC99DC'],['3 modes',1.25,'#AC99DC'],['12 modes',0,'#82C27B']]
+    .forEach(([t,y,c]) => a.note(0.97, y+0.72, t, {fs:15, color:c, anchor:'end'}));
+  return a.svg();
 }
 
 /* A superposition drawn in a real slice of the state space. The slice is the
@@ -16963,26 +16968,21 @@ function figPluckSum(){
 const SC = [
 
 /* ---------------------------------------------------------------- 1.0.1 -- */
-{ id:'m1-open', module:'M1', nav:'The Mathematics of Quantum States', title:'The Mathematics of Quantum States',
+{ id:'m1-open', module:'M1', nav:'Module 1 opening', title:'The Mathematics of Quantum States',
   objective:'Say what the chapter is for: the notation every later chapter is written in.',
   keywords:'linear algebra language complex vector space basis matrix inner product overview module 1',
-  src:'L2 · why linear algebra is the language', steps:2, blocks:[
+  src:'L2 · why linear algebra is the language', dark:true, steps:0, blocks:[
   {t:'eyebrow', text:'Module 1 · The mathematics of quantum states'},
-  {t:'title', text:'The Mathematics of Quantum States'},
+  {t:'title', level:1, text:'The Mathematics of Quantum States'},
   {t:'lede', text:'Nothing in this chapter is quantum mechanics. It is the language that the quantum mechanics of the next five chapters is written in, and it is worth learning on its own terms first, because a reader who is decoding the notation cannot also be following the physics.'},
-  {t:'cols', ratio:'c-6-6', vcenter:true, left:[
-    {t:'body', html:'<p>Fix a basis — a list of the outcomes the system can be found in. Three things become concrete at once. A <b>state</b> becomes a column of complex numbers, one for each outcome. An <b>operation</b> becomes a matrix acting on that column. A <b>question</b> becomes a single number, formed from two columns by an inner product.</p>'},
-    {t:'body', html:'<p>For $n$ qubits the column has $2^{n}$ entries, so the objects are large. They are not, however, complicated: everything done to them in this course is built from four constructions, and all four are in this chapter.</p>'},
-    {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'The four constructions', html:'<b>The inner product</b> $\\langle\\phi|\\psi\\rangle$, which turns two states into a number and is where every probability comes from. <b>The outer product</b> $|\\phi\\rangle\\langle\\psi|$, which turns two states into an operator. <b>The tensor product</b> $\\otimes$, which turns two systems into one. <b>The spectral decomposition</b>, which turns an operator into its eigenvalues and the projectors that belong to them.'}
-    ]},
-    {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'The one habit to change', html:'Over the real numbers the inner product is symmetric and you may take the two arguments in either order. Over the complex numbers it is not. $\\langle u|v\\rangle$ conjugates $u$ and leaves $v$ alone, so $\\langle v|u\\rangle=\\langle u|v\\rangle^{*}$. Nearly every wrong answer in this chapter is a missing conjugate.'}
-    ]}
+  {t:'cols', ratio:'c-6-6', left:[
+    {t:'raw', html:`<div style="margin-top:16px">
+      <div style="font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--slate);margin-bottom:10px">THE ENTIRE MODULE, IN TWO LINES</div></div>`},
+    {t:'eq', tex:'|v\\rangle = \\sum_{k} \\langle e_{k}|v\\rangle\\,|e_{k}\\rangle', label:'A state in an orthonormal basis'},
+    {t:'eq', tex:'A = \\sum_{k} \\lambda_{k}\\,|v_{k}\\rangle\\langle v_{k}|', label:'A Hermitian operator in its eigenbasis'},
+    {t:'note', kind:'ok', head:'Purpose of the notation', html:'<span style="color:var(--graphite)">Fix a basis, and a state becomes a column of complex numbers and an operation becomes a matrix. The inner product conjugates its first argument, so $\\langle v|u\\rangle=\\langle u|v\\rangle^{*}$. Nearly every wrong answer in this chapter is a missing conjugate.</span>'}
   ], right:[
-    {t:'fig', frame:true, svg:()=>figLanguage(),
-      caption:'The translation this chapter installs. The left column is what a physicist says and the right column is what a program computes. They are the same objects, and the arrow between them is a choice of basis.'},
-    {t:'small', html:'A basis is a choice, not a fact about the system. The state does not change when the basis does; only its column of numbers does. That distinction is the subject of the last scene of this chapter.'}
+    {t:'fig', svg:()=>figOpening()}
   ]}
 ]},
 
@@ -17985,23 +17985,22 @@ function growBlocks(spec){
   return P.blocks({w:spec.w, h:h1, items:items});
 }
 
-/* The four postulates, in the order they are used. The chapter is the middle
-   two; the first was chapter 1 and the last is chapter 3. */
-function figPostulates(){
-  return P.blocks({w:740,h:180,items:[
-    {t:'box',x:20,y:40,w:150,h:56,label:'a state',fs:14},
-    {t:'arrow',x1:170,y1:68,x2:210,y2:68},
-    {t:'box',x:210,y:40,w:150,h:56,label:'evolution',fs:14},
-    {t:'arrow',x1:360,y1:68,x2:400,y2:68},
-    {t:'box',x:400,y:40,w:150,h:56,label:'measurement',fs:14},
-    {t:'arrow',x1:550,y1:68,x2:590,y2:68},
-    {t:'box',x:590,y:40,w:150,h:56,label:'composition',fs:14},
-    {t:'text',x:95,y:124,label:'chapter 1',fs:12},
-    {t:'text',x:285,y:124,label:'this chapter',fs:12},
-    {t:'text',x:475,y:124,label:'this chapter',fs:12},
-    {t:'text',x:665,y:124,label:'chapter 3',fs:12},
-    {t:'text',x:370,y:158,label:'each one says what is allowed, and nothing about how to build it',fs:12}
-  ]});
+/* ---- the navy opening ----------------------------------------------------
+   The page under this figure is navy, so the axes take that page's ink and
+   the traces the dark-page tints. A qubit driven on resonance from |0>,
+   H = (Omega/2) X: evolution moves the probabilities smoothly, and each one
+   is what a reading at that moment would return. */
+const NAVY = {axis:'rgba(239,231,216,.34)', tick:'#9EACB9', name:'#E6E2D9'};
+function figOpening(){
+  const a = P.Axes({w:520, h:330, xr:[0,4*Math.PI], yr:[0,1.22], grid:false, chrome:NAVY,
+    xlabel:'\\Omega t', xpi:Math.PI, yticksOverride:[0,0.5,1], pad:{l:44,r:26,t:24,b:40}});
+  // the |0> population: what a reading returns as 0
+  a.curve(t=>Math.cos(t/2)**2, {color:'#4FBECE', width:2.4, n:900, anim:{delay:0, sweep:'#D9F3F7'}});
+  // the |1> population: what a reading returns as 1
+  a.curve(t=>Math.sin(t/2)**2, {color:'#82C27B', width:2.2, n:900, anim:{delay:.4, sweep:'#E4F4E1'}});
+  a.note(2*Math.PI, 1.1, 'p(0)', {fs:15, color:'#4FBECE', anchor:'middle', tex:true});
+  a.note(Math.PI, 1.1, 'p(1)', {fs:15, color:'#82C27B', anchor:'middle', tex:true});
+  return a.svg();
 }
 
 /* What one shot is. The circuit returns one string, and the amplitudes decide
@@ -18489,25 +18488,21 @@ const GM2 = (()=>{
 const SC = [
 
 /* ---------------------------------------------------------------- 2.0.1 -- */
-{ id:'m2-open', module:'M2', nav:'States, Measurement and Dynamics', title:'States, Measurement and Dynamics',
+{ id:'m2-open', module:'M2', nav:'Module 2 opening', title:'States, Measurement and Dynamics',
   objective:'Name the four postulates and say which parts of the course each one licenses.',
   keywords:'postulates state evolution measurement composition overview module 2 quantum mechanics',
-  src:'L4 · quantum-mechanical state and measurement principles', steps:2, blocks:[
+  src:'L4 · quantum-mechanical state and measurement principles', dark:true, steps:0, blocks:[
   {t:'eyebrow', text:'Module 2 · States, measurement and dynamics'},
-  {t:'title', text:'States, Measurement and Dynamics'},
+  {t:'title', level:1, text:'States, Measurement and Dynamics'},
   {t:'lede', text:'Chapter 1 was mathematics and nothing else could have been argued with. This chapter adds the four statements that connect that mathematics to a laboratory. They are postulates: they are not derived from anything, they are what experiment has found to hold, and everything else in the course follows from them.'},
-  {t:'cols', ratio:'c-6-6', vcenter:true, left:[
-    {t:'body', html:'<p>The first says what a state is: a normalised vector in a complex space, with two vectors differing by a global phase describing the same physical state. That was chapter 1, and this chapter uses it without restating it.</p>'},
-    {t:'body', html:'<p>The fourth says how two systems combine: by the tensor product. That was chapter 1 too, and chapter 3 takes it further.</p>'},
-    {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'The two in between', html:'<b>Evolution.</b> A closed system evolves by a unitary operator, and that operator is the exponential of a Hermitian one: $|\\psi(t)\\rangle=e^{-iHt}|\\psi(0)\\rangle$. <b>Measurement.</b> A measurement is described by a set of operators; it returns one outcome, with a probability given by the state, and it leaves the state changed. Everything in this chapter is one of those two.'}
-    ]}
+  {t:'cols', ratio:'c-6-6', left:[
+    {t:'raw', html:`<div style="margin-top:16px">
+      <div style="font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--slate);margin-bottom:10px">THE ENTIRE MODULE, IN TWO LINES</div></div>`},
+    {t:'eq', tex:'|\\psi(t)\\rangle = e^{-iHt}\\,|\\psi(0)\\rangle', label:'Evolution'},
+    {t:'eq', tex:'p(n) = \\left|\\langle n|\\psi\\rangle\\right|^{2}', label:'Measurement'},
+    {t:'note', kind:'ok', head:'Purpose of the postulates', html:'<span style="color:var(--graphite)">A closed system evolves by a unitary operator. A measurement returns one outcome, with a probability given by the state, and it can leave the state changed. Everything in this chapter is one of those two statements.</span>'}
   ], right:[
-    {t:'fig', frame:true, svg:()=>figPostulates(),
-      caption:'The four statements, in the order a run of a quantum computer uses them. Each says what is allowed and none says how to build it; the hardware chapters of a fuller course are about the second question and this one is about the first.'},
-    {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'What a postulate is not', html:'It is not an interpretation. The word <b>collapse</b> in the measurement postulate is shorthand for "condition the state on the result that was recorded", and every number in this chapter follows from the rule without anyone choosing what the collapse <i>means</i>. Where that choice matters this course says so; it does not matter anywhere in it.'}
-    ]}
+    {t:'fig', svg:()=>figOpening()}
   ]}
 ]},
 
@@ -19360,19 +19355,22 @@ function growBlocks(spec){
   return P.blocks({w:spec.w, h:h1, items:items});
 }
 
-/* Why a vector is not enough: one pure state of a pair, and the part of it
-   that has no vector of its own. */
-function figWhy(){
-  return P.blocks({w:740,h:210,items:[
-    {t:'box',x:40,y:44,w:300,h:110,label:''},
-    {t:'box',x:70,y:70,w:110,h:58,label:'A',tex:true,fs:16,color:C.in},
-    {t:'box',x:200,y:70,w:110,h:58,label:'B',tex:true,fs:16,color:C.mid},
-    {t:'text',x:190,y:32,label:'one pure state of the pair',fs:12},
-    {t:'arrow',x1:340,y1:99,x2:440,y2:99,label:'ignore B'},
-    {t:'box',x:440,y:70,w:170,h:58,label:'\\rho_{A}',tex:true,fs:18,color:C.out},
-    {t:'text',x:525,y:180,label:'a matrix, because no vector describes it',fs:12},
-    {t:'text',x:190,y:180,label:'a vector describes this',fs:12}
-  ]});
+/* ---- the navy opening ----------------------------------------------------
+   The page under this figure is navy, so the axes take that page's ink and
+   the traces the dark-page tints. Along cos(theta)|00> + sin(theta)|11> the
+   pair stays pure while the purity of one qubit falls to one half at the
+   maximally entangled point. */
+const NAVY = {axis:'rgba(239,231,216,.34)', tick:'#9EACB9', name:'#E6E2D9'};
+function figOpening(){
+  const a = P.Axes({w:520, h:330, xr:[0,Math.PI/2], yr:[0,1.25], grid:false, chrome:NAVY,
+    xlabel:'\\theta', xpi:Math.PI/4, yticksOverride:[0,0.5,1], pad:{l:44,r:26,t:24,b:40}});
+  // the pair: one pure state all the way along
+  a.curve(()=>1, {color:'#4FBECE', width:2.4, n:300, anim:{delay:0, sweep:'#D9F3F7'}});
+  // one qubit of it: mixed everywhere except at the ends
+  a.curve(t=>Math.cos(t)**4+Math.sin(t)**4, {color:'#82C27B', width:2.2, n:600, anim:{delay:.4, sweep:'#E4F4E1'}});
+  a.note(Math.PI/4, 1.12, '\\operatorname{Tr}\\rho_{AB}^{2}', {fs:15, color:'#4FBECE', anchor:'middle', tex:true});
+  a.note(Math.PI/4, 0.36, '\\operatorname{Tr}\\rho_{A}^{2}', {fs:15, color:'#82C27B', anchor:'middle', tex:true});
+  return a.svg();
 }
 
 /* The one-qubit density matrix, with its four entries named. The diagonal is
@@ -19938,25 +19936,21 @@ const G = (()=>{
 const SC = [
 
 /* ---------------------------------------------------------------- 3.0.1 -- */
-{ id:'m3-open', module:'M3', nav:'Mixed States and Entanglement', title:'Mixed States and Entanglement',
+{ id:'m3-open', module:'M3', nav:'Module 3 opening', title:'Mixed States and Entanglement',
   objective:'Name the two situations in which a pure state vector cannot be written, and say what replaces it.',
   keywords:'mixed state density operator open system subsystem ignorance entanglement module 3 overview',
-  src:'L6 · density operators: pure states, mixtures, and reduced states', steps:2, blocks:[
+  src:'L6 · density operators: pure states, mixtures, and reduced states', dark:true, steps:0, blocks:[
   {t:'eyebrow', text:'Module 3 · Mixed states and entanglement'},
-  {t:'title', text:'Mixed States and Entanglement'},
+  {t:'title', level:1, text:'Mixed States and Entanglement'},
   {t:'lede', text:'Every state so far has been one normalised vector. That is enough only while the system is alone and the preparation is known exactly. Two ordinary situations break it, and both are the normal case rather than the exception.'},
-  {t:'cols', ratio:'c-6-6', vcenter:true, left:[
-    {t:'body', html:'<p><b>The preparation is not known.</b> A device emits $|0\\rangle$ half the time and $|1\\rangle$ the other half, and nobody records which. That is not the superposition $\\left(|0\\rangle+|1\\rangle\\right)/\\sqrt2$: the superposition gives a certain answer in the $X$ basis and this device gives a coin there. The two are different physics and no single vector tells them apart.</p>'},
-    {t:'reveal', at:1, items:[
-      {t:'body', html:'<p><b>The system is part of something larger.</b> Two qubits can be in a pure state of the pair while neither one has a vector of its own. Chapter 2 ended on a version of this: a measurement whose result was thrown away leaves a system that no vector describes.</p>'},
-      {t:'note', kind:'def', head:'What replaces the vector', html:'One matrix, the <b>density operator</b> $\\rho$. It is built out of the same objects chapter 1 already has — outer products of states — and it covers the pure case as well, so nothing is lost by using it everywhere.'}
-    ]}
+  {t:'cols', ratio:'c-6-6', left:[
+    {t:'raw', html:`<div style="margin-top:16px">
+      <div style="font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--slate);margin-bottom:10px">THE ENTIRE MODULE, IN TWO LINES</div></div>`},
+    {t:'eq', tex:'\\rho = \\sum_{i} p_{i}\\,|\\psi_{i}\\rangle\\langle\\psi_{i}|', label:'An unknown preparation'},
+    {t:'eq', tex:'\\rho_{A} = \\operatorname{Tr}_{B}\\,\\rho_{AB}', label:'One part of a pair'},
+    {t:'note', kind:'ok', head:'Purpose of the density operator', html:'<span style="color:var(--graphite)">Both situations give one matrix, the density operator $\\rho$, and it covers the pure case as well. A pair can be in a pure state while neither qubit has a vector of its own. What can be predicted about a part is exactly what its matrix carries.</span>'}
   ], right:[
-    {t:'fig', frame:true, svg:()=>figWhy(),
-      caption:'A pure state of a pair, and the half of it that has no vector. This is not a failure of the mathematics and not an approximation: no vector exists that gives the right answer to every measurement on $A$ alone, and a matrix does.'},
-    {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'The two cases feel different and are not', html:'The first is ignorance about a classical fact and the second is not — the pair is completely known. Yet the two produce the same matrix for the part, and every prediction about that part agrees. This chapter shows why that is a feature: what can be predicted is exactly what the matrix carries, and nothing more.'}
-    ]}
+    {t:'fig', svg:()=>figOpening()}
   ]}
 ]},
 
@@ -20914,21 +20908,22 @@ function arm(a, v, col, w){
 /* ---------------------------------------------------------------- figures --
    Each is a function, so the palette is the one in force when it is drawn. */
 
-/* The chapter as a change of description: an algebraic object on the left, the
-   same object as a motion on the right. */
-function figOpen(){
-  return P.blocks({w:760,h:236,items:[
-    {t:'box',x:40,y:40,w:190,h:60,label:'\\alpha|0\\rangle+\\beta|1\\rangle',tex:true,fs:16,color:C.in},
-    {t:'arrow',x1:230,y1:70,x2:320,y2:70},
-    {t:'box',x:320,y:40,w:190,h:60,label:'\\text{a point of a sphere}',tex:true,fs:14,color:C.out},
-    {t:'box',x:40,y:140,w:190,h:60,label:'U,\\quad U^{\\dagger}U=I',tex:true,fs:16,color:C.h},
-    {t:'arrow',x1:230,y1:170,x2:320,y2:170},
-    {t:'box',x:320,y:140,w:190,h:60,label:'\\text{a rotation of it}',tex:true,fs:14,color:C.out},
-    {t:'text',x:640,y:76,label:'nothing new is assumed here',fs:12},
-    {t:'text',x:640,y:100,label:'both lines are chapter 2 again',fs:12},
-    {t:'text',x:640,y:176,label:'and the drawing is exact,',fs:12},
-    {t:'text',x:640,y:200,label:'not a picture of the algebra',fs:12}
-  ]});
+/* ---- the navy opening ----------------------------------------------------
+   The page under this figure is navy, so the axes take that page's ink and
+   the traces the dark-page tints. One qubit turned by R_y(alpha) from |0>:
+   the |0> amplitude cos(alpha/2) needs two full turns to come back, while the
+   point on the sphere, r_z = cos(alpha), is back after one. */
+const NAVY = {axis:'rgba(239,231,216,.34)', tick:'#9EACB9', name:'#E6E2D9'};
+function figOpening(){
+  const a = P.Axes({w:520, h:330, xr:[0,4*Math.PI], yr:[-1.25,1.25], grid:false, chrome:NAVY,
+    xlabel:'\\alpha', xpi:Math.PI, yticksOverride:[-1,0,1], pad:{l:40,r:26,t:24,b:40}});
+  // the point on the sphere: back after one full turn
+  a.curve(t=>Math.cos(t), {color:'#82C27B', width:2.2, n:900, anim:{delay:.4}});
+  // the |0> amplitude: back only after two full turns
+  a.curve(t=>Math.cos(t/2), {color:'#4FBECE', width:2.4, n:900, anim:{delay:0, sweep:'#D9F3F7'}});
+  a.note(2*Math.PI, -1.15, '\\langle 0|\\psi\\rangle=\\cos\\tfrac{\\alpha}{2}', {fs:15, color:'#4FBECE', anchor:'middle', tex:true});
+  a.note(2*Math.PI, 1.12, 'r_{z}=\\cos\\alpha', {fs:15, color:'#82C27B', anchor:'middle', tex:true});
+  return a.svg();
 }
 
 /* ---- the frame every sphere and every disc in this chapter is drawn in ----
@@ -21597,25 +21592,21 @@ const REAL_CHIP = realGallery({ id:'m4-real-chip', nav:'Entangling Gates Around 
 const SC = [
 
 /* ---------------------------------------------------------------- 4.0.1 -- */
-{ id:'m4-open', module:'M4', nav:'The Bloch Sphere and Quantum Gates', title:'The Bloch Sphere and Quantum Gates',
+{ id:'m4-open', module:'M4', nav:'Module 4 opening', title:'The Bloch Sphere and Quantum Gates',
   objective:'Say what the chapter turns into a picture, and what that picture is exact about.',
   keywords:'bloch sphere overview module 4 rotation gate picture geometry one qubit introduction',
-  src:'L7 · pure qubit states and the Bloch sphere', steps:2, blocks:[
+  src:'L7 · pure qubit states and the Bloch sphere', dark:true, steps:0, blocks:[
   {t:'eyebrow', text:'Module 4 · The Bloch sphere and quantum gates'},
-  {t:'title', text:'The Bloch Sphere and Quantum Gates'},
+  {t:'title', level:1, text:'The Bloch Sphere and Quantum Gates'},
   {t:'lede', text:'Three chapters of algebra have said what a qubit state is and what may be done to it. This chapter says the same things again as a drawing, and the drawing loses nothing: every pure state of one qubit is a point of a sphere, every mixed state a point inside it, and every gate a rotation.'},
-  {t:'cols', ratio:'c-6-6', vcenter:true, left:[
-    {t:'body', html:'<p>Two amplitudes with two complex numbers in them look like four real parameters. Normalisation removes one, and the fact that a global phase is not physical removes another. Two are left, and two angles are exactly what it takes to name a point on a sphere.</p>'},
-    {t:'reveal', at:1, items:[
-      {t:'body', html:'<p>The same counting works for the gates. A two-by-two unitary has four real parameters; one of them is a global phase nobody can see, and the three that remain are exactly the three that name a rotation of a sphere — an axis, which takes two, and an angle.</p>'},
-      {t:'note', kind:'def', head:'What the picture is for', html:'It is not a memory aid. Chapter 5 chooses gate sequences and chapter 6 makes amplitudes cancel, and both are much easier to reason about when a gate is a motion you can see. The exercise of this chapter is to stop translating and start reading the picture directly.'}
-    ]}
+  {t:'cols', ratio:'c-6-6', left:[
+    {t:'raw', html:`<div style="margin-top:16px">
+      <div style="font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--slate);margin-bottom:10px">THE ENTIRE MODULE, IN TWO LINES</div></div>`},
+    {t:'eq', tex:'|\\psi\\rangle = \\cos\\tfrac{\\theta}{2}\\,|0\\rangle + e^{i\\varphi}\\sin\\tfrac{\\theta}{2}\\,|1\\rangle', label:'A state is a point'},
+    {t:'eq', tex:'R_{\\mathbf{n}}(\\alpha) = e^{-i\\alpha\\,\\mathbf{n}\\cdot\\boldsymbol\\sigma/2}', label:'A gate is a rotation'},
+    {t:'note', kind:'ok', head:'Purpose of the picture', html:'<span style="color:var(--graphite)">Chapter 5 chooses gate sequences and chapter 6 makes amplitudes cancel. Both are easier when a gate is a motion you can see. The sphere is for one qubit only: two qubits need six real numbers for a pure state, and no drawing carries that.</span>'}
   ], right:[
-    {t:'fig', frame:true, svg:()=>figOpen(),
-      caption:'The two translations this chapter installs. The left column is chapter 2 written out; the right column is the same statement as geometry. Nothing is approximated in either arrow.'},
-    {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'The sphere is for one qubit and stops there', html:'There is no picture like this for two qubits. Two qubits need six real parameters for a pure state and fifteen for a mixed one, and no drawing carries that. Everything in the second half of this chapter — the entangling gates — is therefore done in algebra, and the sphere is used only for what each qubit does alone.'}
-    ]}
+    {t:'fig', svg:()=>figOpening()}
   ]}
 ]},
 
@@ -22518,39 +22509,28 @@ function growBlocks(spec){
    of a slide. Sentences live in the captions and the cards; a figure keeps
    names and short labels. */
 
-/* The chapter as three objects that are often confused: the program, the run,
-   and the numbers that come back. */
-function figOpen(){
-  /* In the lecture view the three names under the boxes are too wide to sit
-     side by side on one line, so each is set on two, and the closing pair
-     moves down to make room. */
-  if(P.labelScale()>1) return P.blocks({w:760,h:258,items:[
-    {t:'box',x:30,y:52,w:170,h:64,label:'a circuit',fs:14,color:C.in},
-    {t:'arrow',x1:200,y1:84,x2:262,y2:84},
-    {t:'box',x:262,y:52,w:170,h:64,label:'a run of N shots',fs:14,color:C.h},
-    {t:'arrow',x1:432,y1:84,x2:494,y2:84},
-    {t:'box',x:494,y:52,w:200,h:64,label:'counts of bit strings',fs:14,color:C.out},
-    {t:'text',x:115,y:142,label:'a program:',fs:12},
-    {t:'text',x:115,y:164,label:'gates, wires, order',fs:12},
-    {t:'text',x:347,y:142,label:'a physical experiment,',fs:12},
-    {t:'text',x:347,y:164,label:'repeated',fs:12},
-    {t:'text',x:594,y:142,label:'n\\text{ bits each time,}',tex:true,fs:12},
-    {t:'text',x:594,y:164,label:'\\text{never }2^{n}\\text{ numbers}',tex:true,fs:12},
-    {t:'text',x:380,y:210,label:'The state in the middle is never handed to anyone.',fs:12.5},
-    {t:'text',x:380,y:236,label:'Everything this chapter does has to survive that.',fs:12.5}
-  ]});
-  return P.blocks({w:760,h:236,items:[
-    {t:'box',x:30,y:52,w:170,h:64,label:'a circuit',fs:14,color:C.in},
-    {t:'arrow',x1:200,y1:84,x2:262,y2:84},
-    {t:'box',x:262,y:52,w:170,h:64,label:'a run of N shots',fs:14,color:C.h},
-    {t:'arrow',x1:432,y1:84,x2:494,y2:84},
-    {t:'box',x:494,y:52,w:200,h:64,label:'counts of bit strings',fs:14,color:C.out},
-    {t:'text',x:115,y:140,label:'a program: gates, wires, order',fs:12},
-    {t:'text',x:347,y:140,label:'a physical experiment, repeated',fs:12},
-    {t:'text',x:594,y:140,label:'n\\text{ bits each time, never }2^{n}\\text{ numbers}',tex:true,fs:12},
-    {t:'text',x:380,y:190,label:'The state in the middle is never handed to anyone.',fs:12.5},
-    {t:'text',x:380,y:214,label:'Everything this chapter does has to survive that.',fs:12.5}
-  ]});
+/* ---- the navy opening ----------------------------------------------------
+   The page under this figure is navy, so the axes take that page's ink and
+   the traces the dark-page tints. One fixed sequence of shots of an outcome
+   with probability p = 0.3: the running fraction p-hat = K/N wanders inside
+   p +/- two standard errors, which narrows as 1/sqrt(N). */
+const NAVY = {axis:'rgba(239,231,216,.34)', tick:'#9EACB9', name:'#E6E2D9'};
+function figOpening(){
+  const p = 0.3, NMAX = 400;
+  // a fixed pseudo-random sequence, so the figure is the same on every load
+  let s = 20261210; const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  const run = [0]; let K = 0; for(let n=1; n<=NMAX; n++){ if(rnd() < p) K++; run.push(K/n); }
+  const se = n => Math.sqrt(p*(1-p)/n);
+  const a = P.Axes({w:520, h:330, xr:[0,NMAX], yr:[0,0.72], grid:false, chrome:NAVY,
+    xlabel:'N', xticksOverride:[100,200,300,400], yticksOverride:[0,0.3,0.6], pad:{l:48,r:26,t:24,b:40}});
+  // the band p +/- two standard errors, in the page's ink; both start at N = 10
+  a.curve(n=>n<10 ? NaN : p+2*se(n), {color:'rgba(230,226,217,.45)', width:1.4, n:400, anim:{delay:0}});
+  a.curve(n=>n<10 ? NaN : p-2*se(n), {color:'rgba(230,226,217,.45)', width:1.4, n:400, anim:{delay:0}});
+  // the fraction of shots that came out 1, after N shots
+  a.curve(n=>n<10 ? NaN : run[Math.round(n)], {color:'#82C27B', width:2.2, n:400, anim:{delay:.4, sweep:'#E4F4E1'}});
+  a.note(330, 0.5, 'p \\pm 2\\,\\mathrm{SE}', {fs:15, color:'#E6E2D9', anchor:'middle', tex:true});
+  a.note(330, 0.14, '\\hat{p} = K/N', {fs:15, color:'#82C27B', anchor:'middle', tex:true});
+  return a.svg();
 }
 
 /* A circuit as wires and layers: three qubits, four gates, and the layers
@@ -23223,25 +23203,21 @@ function figRealQueries(){
 const SC = [
 
 /* ---------------------------------------------------------------- 5.0.1 -- */
-{ id:'m5-open', module:'M5', nav:'Circuits and Protocols', title:'Circuits and Protocols',
+{ id:'m5-open', module:'M5', nav:'Module 5 opening', title:'Circuits and Protocols',
   objective:'Say what this chapter adds to the gates of chapter 4, and name the three objects it keeps apart.',
   keywords:'circuit model overview module 5 program run shots protocol teleportation grover resource claim introduction',
-  src:'L8 · a circuit is an abstract program', steps:2, blocks:[
+  src:'L8 · a circuit is an abstract program', dark:true, steps:0, blocks:[
   {t:'eyebrow', text:'Module 5 · Circuits and protocols'},
-  {t:'title', text:'Circuits and Protocols'},
+  {t:'title', level:1, text:'Circuits and Protocols'},
   {t:'lede', text:'Chapter 4 finished the gates. Nothing new about quantum mechanics is needed after that. What is still missing is everything about running the gates: what a circuit is as an object, what a machine gives back when it runs one, what a compiler does to it first, and how to say honestly what any of it cost.'},
-  {t:'cols', ratio:'c-6-6', vcenter:true, left:[
-    {t:'body', html:'<p>Three objects get confused with each other, and keeping them apart is most of this chapter. A <b>circuit</b> is a program: wires, gates, and the order they run in. A <b>run</b> is a physical experiment repeated many times. The <b>result</b> is a table of bit strings and how often each came up.</p>'},
-    {t:'reveal', at:1, items:[
-      {t:'body', html:'<p>The state in the middle is never handed to anyone. A simulator can print it and a machine cannot, and every claim made in this chapter has to survive that. This is the first sentence of the course, arriving as an engineering constraint rather than as a slogan.</p>'},
-      {t:'note', kind:'def', head:'The two halves', html:'The first half is the machine: circuits, shots, measurement inside a circuit, and what a compiler does. The second half runs two protocols on it end to end — teleportation, which needs a classical channel before it finishes anything, and Grover, which is where a resource claim finally has to be written out in full.'}
-    ]}
+  {t:'cols', ratio:'c-6-6', left:[
+    {t:'raw', html:`<div style="margin-top:16px">
+      <div style="font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--slate);margin-bottom:10px">THE ENTIRE MODULE, IN TWO LINES</div></div>`},
+    {t:'eq', tex:'|0\\rangle^{\\otimes n} \\;\\xrightarrow{\\;U_{d}\\cdots U_{2}U_{1}\\;}\\; |\\psi\\rangle \\;\\xrightarrow{\\;\\text{measure}\\;}\\; x \\in \\{0,1\\}^{n}', label:'One shot'},
+    {t:'eq', tex:'\\hat{p}=\\frac{K}{N}, \\qquad \\mathrm{SE}(\\hat{p}) = \\sqrt{\\frac{p(1-p)}{N}}', label:'A run of N shots'},
+    {t:'note', kind:'ok', head:'Purpose of the circuit model', html:'<span style="color:var(--graphite)">A circuit is a program, a run is an experiment repeated many times, and the result is a table of counts. The state in the middle is never handed to anyone: a simulator can print it and a machine cannot.</span>'}
   ], right:[
-    {t:'fig', frame:true, svg:()=>figOpen(),
-      caption:'The three objects, in the order they occur. Each arrow loses something: the second loses the amplitudes and the third loses everything but the counts. An algorithm has to be designed against those losses, not in spite of them.'},
-    {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'Nothing here needs new physics', html:'Every gate used in this chapter was written down in chapter 4, and the measurement rule is the one from chapter 2. What is new is bookkeeping: which gates a particular machine has, how long a circuit is, how many times it is run, and what a saving in one of those is worth. Bookkeeping is where the errors of this chapter live.'}
-    ]}
+    {t:'fig', svg:()=>figOpening()}
   ]}
 ]},
 
@@ -24305,39 +24281,31 @@ function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ const t=a%b; a=b; b=t
 /* ---------------------------------------------------------------- figures --
    Each is a function, so the palette is the one in force when it is drawn. */
 
-/* The chapter as one mechanism with four uses. */
-function figOpen(){
-  /* In projector mode the captions under the boxes and the long sentence are
-     wider than their columns and the frame, so each breaks over two lines at
-     a phrase boundary and everything below moves down by the extra lines. */
-  const s = P.labelScale(), big = s > 1, L = 18*s;
-  const cap = (x,a,b) => big
-    ? [{t:'text',x,y:116,label:a,fs:12},{t:'text',x,y:116+L,label:b,fs:12}]
-    : [{t:'text',x,y:116,label:a+' '+b,fs:12}];
-  const d1 = big ? L : 0, d2 = big ? 2*L : 0;
-  return P.blocks({w:760,h:250+d2,items:[
-    {t:'box',x:26,y:36,w:150,h:58,label:'a superposition',fs:13,color:C.in},
-    {t:'arrow',x1:176,y1:65,x2:218,y2:65},
-    {t:'box',x:218,y:36,w:150,h:58,label:'one query',fs:13,color:C.h},
-    {t:'arrow',x1:368,y1:65,x2:410,y2:65},
-    {t:'box',x:410,y:36,w:150,h:58,label:'interference',fs:13,color:C.mid},
-    {t:'arrow',x1:560,y1:65,x2:602,y2:65},
-    {t:'box',x:602,y:36,w:132,h:58,label:'n bits',fs:13,color:C.out},
-    ...cap(101,'free, and worth','nothing on its own'),
-    ...cap(293,'writes a phase,','not a bit'),
-    ...cap(485,'this step is','the algorithm'),
-    ...cap(668,'all anyone','ever sees'),
-    {t:'line',d:`M26,${146+d1} H734`,color:C.rule},
-    /* One centred line, not four names spaced under the four boxes: names
-       laid under the boxes would read as labels for them, and they are not.
-       That pairing is the mistake chapter 4's Pauli figure shipped. */
-    {t:'text',x:380,y:180+d1,label:'the four algorithms: Deutsch-Jozsa, phase estimation, order finding, Grover',fs:13,color:C.h},
-    ...(big
-      ? [{t:'text',x:380,y:216+d1,label:'Four algorithms and one move.',fs:12.5},
-         {t:'text',x:380,y:216+d1+L,label:'Each writes a different question into the phases and then makes the wrong answers cancel.',fs:12.5}]
-      : [{t:'text',x:380,y:216,label:'Four algorithms and one move. Each writes a different question into the phases and then makes the wrong answers cancel.',fs:12.5}]),
-    {t:'text',x:380,y:240+d2,label:'A superposition that is never made to interfere has bought nothing at all.',fs:12.5,color:C.err}
-  ]});
+/* ---- the navy opening ----------------------------------------------------
+   The page under these figures is navy, so the axes take that page's ink and
+   the stems the dark-page tints. Four counting qubits, sixteen outcomes. Read
+   straight after the Hadamards, every outcome has probability 1/16; read
+   after phase estimation of phi = 0.3, the probability gathers at y = 5,
+   the outcome nearest 16 phi = 4.8. */
+const NAVY = {axis:'rgba(239,231,216,.34)', tick:'#9EACB9', name:'#E6E2D9'};
+function openAxes(label){
+  return P.Axes({w:520, h:200, xr:[-0.8,15.8], yr:[0,1.05], grid:false, chrome:NAVY,
+    xlabel:label, xticksOverride:[0,5,10,15], yticksOverride:[0,1], pad:{l:44,r:26,t:16,b:40}});
+}
+function figOpeningBefore(){
+  const a = openAxes('y');
+  a.stem([...Array(16)].map((_,y)=>[y,1/16]), {color:'#82C27B', anim:{delay:0, step:.05}});
+  a.note(7.5, 0.6, '\\text{superposition only: } p(y)=\\tfrac{1}{16}', {fs:15, color:'#82C27B', anchor:'middle', tex:true});
+  return a.svg();
+}
+function figOpeningAfter(){
+  const phi = 0.3, t = 4, Q = 1<<t;
+  // P(y) = |(1/Q) sum_k e^{2 pi i k (phi - y/Q)}|^2
+  const P_y = y => { let re=0, im=0; for(let k=0;k<Q;k++){ const g=2*Math.PI*k*(phi-y/Q); re+=Math.cos(g); im+=Math.sin(g); } return (re*re+im*im)/(Q*Q); };
+  const a = openAxes('y');
+  a.stem([...Array(Q)].map((_,y)=>[y,P_y(y)]), {color:'#82C27B', anim:{delay:.9, step:.05, tip:true}});
+  a.note(10.5, 0.6, '\\text{after } F_{16}^{\\dagger},\\ \\varphi = 0.3', {fs:15, color:'#82C27B', anchor:'middle', tex:true});
+  return a.svg();
 }
 
 /* What a query counts, and what it hides: the same box, opened once, and the
@@ -25104,24 +25072,23 @@ const M6_REAL_DATACENTRE = realGallery({ id:'m6-real-datacentre', nav:'Factoring
 const SC = [
 
 /* ---------------------------------------------------------------- 6.0.1 -- */
-{ id:'m6-open', module:'M6', nav:'Quantum Algorithms', title:'Quantum Algorithms',
+{ id:'m6-open', module:'M6', nav:'Module 6 opening', title:'Quantum Algorithms',
   objective:'State the one mechanism this chapter is built on and the sentence every algorithm in it has to answer.',
   keywords:'quantum algorithms overview module 6 phase kickback interference cancellation deutsch jozsa fourier phase estimation shor introduction',
-  src:'L10 · computational models: what is being counted?', steps:2, blocks:[
+  src:'L10 · computational models: what is being counted?', dark:true, steps:0, blocks:[
   {t:'eyebrow', text:'Module 6 · Quantum algorithms'},
-  {t:'title', text:'Quantum Algorithms'},
+  {t:'title', level:1, text:'Quantum Algorithms'},
   {t:'lede', text:'A quantum computer does not try every answer at once. It holds many amplitudes, and a measurement returns one string of bits. An algorithm earns something only if it can arrange for the amplitudes of the answers it does not want to cancel before that measurement happens. This chapter is four ways of arranging exactly that, and they are all the same arrangement.'},
-  {t:'cols', ratio:'c-6-6', vcenter:true, left:[
-    {t:'body', html:'<p>The mechanism is called <b>phase kickback</b>. An operation is written to change one register; it is pointed instead at a register already prepared in a state that operation cannot move; and so the only thing it can do is write a phase onto the register that controlled it.</p>'},
-    {t:'body', html:'<p>That is the whole of Deutsch, of Deutsch–Jozsa, of phase estimation and of the order finding inside Shor\u2019s algorithm. What differs between them is which question was written into the phase and which transform was used to make the wrong answers cancel afterwards.</p>'},
-    {t:'reveal', at:1, items:[
-      {t:'note', kind:'warn', head:'The sentence every scene here answers', html:'Preparing a superposition of $2^{n}$ inputs is one layer of Hadamards, it is free, and on its own it is worth <b>nothing</b>: a measurement of that state returns a uniformly random string, which is what a coin does. Every gain in this chapter comes from the interference after the query, never from the superposition before it.'}
-    ]}
+  {t:'cols', ratio:'c-6-6', left:[
+    {t:'raw', html:`<div style="margin-top:16px">
+      <div style="font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--slate);margin-bottom:10px">THE ENTIRE MODULE, IN TWO LINES</div></div>`},
+    {t:'eq', tex:'U_{f}\\,|x\\rangle|{-}\\rangle = (-1)^{f(x)}\\,|x\\rangle|{-}\\rangle', label:'Kickback'},
+    {t:'eq', tex:'F_{Q}\\,|x\\rangle = \\frac{1}{\\sqrt{Q}}\\sum_{k=0}^{Q-1} e^{2\\pi i\\,xk/Q}\\,|k\\rangle', label:'The transform'},
+    {t:'note', kind:'ok', head:'Purpose of the interference', html:'<span style="color:var(--graphite)">Kickback writes the question into a phase, and a transform makes most of the wrong answers cancel. An equal superposition of $2^{n}$ inputs takes one layer of Hadamards, and on its own it is worth nothing: measured, it returns a uniformly random string. Every gain comes from the interference after the query.</span>'}
   ], right:[
-    {t:'fig', frame:true, svg:()=>figOpen(),
-      caption:'Four steps and four algorithms. The first step is free and the last step is small; the middle two are where the work is, and they are the same two in every column.'},
-    {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'What the chapter refuses to say', html:'The quantum Fourier transform does not return a spectrum: it produces amplitudes that still have to be measured, and a measurement returns one index. And Shor\u2019s algorithm is not a quantum algorithm for factoring: its only quantum step is order finding, and the arithmetic, the continued fractions and the repetition around it are classical. Chapter 5\u2019s five-part resource claim is applied to both.'}
+    {t:'grid', cols:1, gap:'24px', items:[
+      [{t:'fig', svg:()=>figOpeningBefore()}],
+      [{t:'fig', svg:()=>figOpeningAfter()}]
     ]}
   ]}
 ]},

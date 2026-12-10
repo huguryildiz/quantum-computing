@@ -54,22 +54,27 @@ function boxLabelsCentred(items){
   return out;
 }
 
-/* The three translations this chapter installs. Drawn as a table of arrows
-   rather than written as a list, because the point is that the left column and
-   the right column are the same objects and not two subjects. */
-function figLanguage(){
-  return P.blocks({w:720,h:236,items:[
-    {t:'text',x:360,y:24,label:'once a basis is chosen',fs:13},
-    {t:'box',x:40,y:44,w:210,h:48,label:'a state',fs:15},
-    {t:'arrow',x1:250,y1:68,x2:400,y2:68},
-    {t:'box',x:400,y:44,w:280,h:48,label:'a column of complex numbers',fs:14},
-    {t:'box',x:40,y:114,w:210,h:48,label:'an operation',fs:15},
-    {t:'arrow',x1:250,y1:138,x2:400,y2:138},
-    {t:'box',x:400,y:114,w:280,h:48,label:'a matrix',fs:15},
-    {t:'box',x:40,y:184,w:210,h:48,label:'a question',fs:15},
-    {t:'arrow',x1:250,y1:208,x2:400,y2:208},
-    {t:'box',x:400,y:184,w:280,h:48,label:'\\langle \\phi | \\psi \\rangle,\\; \\text{one number}',tex:true,fs:15}
-  ]});
+/* ---- the navy opening ----------------------------------------------------
+   The page under this figure is navy, so the traces take the dark-page tints.
+   A plucked shape and its expansion in the string's normal modes, kept to 1,
+   3 and 12 terms: each coefficient is one inner product, and the sum closes
+   on the shape as more of the basis is kept. */
+const NAVY_INK = '#E6E2D9';
+function figOpening(){
+  const pluck = x => x<=0.3 ? x/0.3 : (1-x)/0.7;
+  const coef = n => 2*Math.sin(n*Math.PI*0.3)/(Math.pow(n,2)*Math.PI*Math.PI*0.3*0.7);
+  const partial = (x,N) => { let s=0; for(let n=1;n<=N;n++) s+=coef(n)*Math.sin(n*Math.PI*x); return s; };
+  const a = P.Axes({w:520, h:330, xr:[0,1], yr:[-0.12,4.95], grid:false, zeroAxes:false, arrows:false,
+    pad:{l:14,r:14,t:14,b:14}, xticksOverride:[], yticksOverride:[]});
+  // the shape itself, then three truncations of its expansion, one row each
+  a.curve(x=>pluck(x)+3.75, {color:'#4FBECE', width:2.4, n:600, anim:{delay:0, sweep:'#D9F3F7'}});
+  a.curve(x=>partial(x,1)+2.5, {color:'#AC99DC', width:2.2, n:600, anim:{delay:.4}});
+  a.curve(x=>partial(x,3)+1.25, {color:'#AC99DC', width:2.2, n:600, anim:{delay:.8}});
+  a.curve(x=>partial(x,12), {color:'#82C27B', width:2.2, n:600, anim:{delay:1.2, sweep:'#E4F4E1'}});
+  // a name for each row, in the empty corner to the right of the peak
+  [['the shape',3.75,'#4FBECE'],['1 mode',2.5,'#AC99DC'],['3 modes',1.25,'#AC99DC'],['12 modes',0,'#82C27B']]
+    .forEach(([t,y,c]) => a.note(0.97, y+0.72, t, {fs:15, color:c, anchor:'end'}));
+  return a.svg();
 }
 
 /* A superposition drawn in a real slice of the state space. The slice is the
@@ -655,26 +660,21 @@ function figPluckSum(){
 const SC = [
 
 /* ---------------------------------------------------------------- 1.0.1 -- */
-{ id:'m1-open', module:'M1', nav:'The Mathematics of Quantum States', title:'The Mathematics of Quantum States',
+{ id:'m1-open', module:'M1', nav:'Module 1 opening', title:'The Mathematics of Quantum States',
   objective:'Say what the chapter is for: the notation every later chapter is written in.',
   keywords:'linear algebra language complex vector space basis matrix inner product overview module 1',
-  src:'L2 · why linear algebra is the language', steps:2, blocks:[
+  src:'L2 · why linear algebra is the language', dark:true, steps:0, blocks:[
   {t:'eyebrow', text:'Module 1 · The mathematics of quantum states'},
-  {t:'title', text:'The Mathematics of Quantum States'},
+  {t:'title', level:1, text:'The Mathematics of Quantum States'},
   {t:'lede', text:'Nothing in this chapter is quantum mechanics. It is the language that the quantum mechanics of the next five chapters is written in, and it is worth learning on its own terms first, because a reader who is decoding the notation cannot also be following the physics.'},
-  {t:'cols', ratio:'c-6-6', vcenter:true, left:[
-    {t:'body', html:'<p>Fix a basis — a list of the outcomes the system can be found in. Three things become concrete at once. A <b>state</b> becomes a column of complex numbers, one for each outcome. An <b>operation</b> becomes a matrix acting on that column. A <b>question</b> becomes a single number, formed from two columns by an inner product.</p>'},
-    {t:'body', html:'<p>For $n$ qubits the column has $2^{n}$ entries, so the objects are large. They are not, however, complicated: everything done to them in this course is built from four constructions, and all four are in this chapter.</p>'},
-    {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'The four constructions', html:'<b>The inner product</b> $\\langle\\phi|\\psi\\rangle$, which turns two states into a number and is where every probability comes from. <b>The outer product</b> $|\\phi\\rangle\\langle\\psi|$, which turns two states into an operator. <b>The tensor product</b> $\\otimes$, which turns two systems into one. <b>The spectral decomposition</b>, which turns an operator into its eigenvalues and the projectors that belong to them.'}
-    ]},
-    {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'The one habit to change', html:'Over the real numbers the inner product is symmetric and you may take the two arguments in either order. Over the complex numbers it is not. $\\langle u|v\\rangle$ conjugates $u$ and leaves $v$ alone, so $\\langle v|u\\rangle=\\langle u|v\\rangle^{*}$. Nearly every wrong answer in this chapter is a missing conjugate.'}
-    ]}
+  {t:'cols', ratio:'c-6-6', left:[
+    {t:'raw', html:`<div style="margin-top:16px">
+      <div style="font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--slate);margin-bottom:10px">THE ENTIRE MODULE, IN TWO LINES</div></div>`},
+    {t:'eq', tex:'|v\\rangle = \\sum_{k} \\langle e_{k}|v\\rangle\\,|e_{k}\\rangle', label:'A state in an orthonormal basis'},
+    {t:'eq', tex:'A = \\sum_{k} \\lambda_{k}\\,|v_{k}\\rangle\\langle v_{k}|', label:'A Hermitian operator in its eigenbasis'},
+    {t:'note', kind:'ok', head:'Purpose of the notation', html:'<span style="color:var(--graphite)">Fix a basis, and a state becomes a column of complex numbers and an operation becomes a matrix. The inner product conjugates its first argument, so $\\langle v|u\\rangle=\\langle u|v\\rangle^{*}$. Nearly every wrong answer in this chapter is a missing conjugate.</span>'}
   ], right:[
-    {t:'fig', frame:true, svg:()=>figLanguage(),
-      caption:'The translation this chapter installs. The left column is what a physicist says and the right column is what a program computes. They are the same objects, and the arrow between them is a choice of basis.'},
-    {t:'small', html:'A basis is a choice, not a fact about the system. The state does not change when the basis does; only its column of numbers does. That distinction is the subject of the last scene of this chapter.'}
+    {t:'fig', svg:()=>figOpening()}
   ]}
 ]},
 

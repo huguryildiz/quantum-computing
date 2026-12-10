@@ -41,23 +41,22 @@ function growBlocks(spec){
   return P.blocks({w:spec.w, h:h1, items:items});
 }
 
-/* The four postulates, in the order they are used. The chapter is the middle
-   two; the first was chapter 1 and the last is chapter 3. */
-function figPostulates(){
-  return P.blocks({w:740,h:180,items:[
-    {t:'box',x:20,y:40,w:150,h:56,label:'a state',fs:14},
-    {t:'arrow',x1:170,y1:68,x2:210,y2:68},
-    {t:'box',x:210,y:40,w:150,h:56,label:'evolution',fs:14},
-    {t:'arrow',x1:360,y1:68,x2:400,y2:68},
-    {t:'box',x:400,y:40,w:150,h:56,label:'measurement',fs:14},
-    {t:'arrow',x1:550,y1:68,x2:590,y2:68},
-    {t:'box',x:590,y:40,w:150,h:56,label:'composition',fs:14},
-    {t:'text',x:95,y:124,label:'chapter 1',fs:12},
-    {t:'text',x:285,y:124,label:'this chapter',fs:12},
-    {t:'text',x:475,y:124,label:'this chapter',fs:12},
-    {t:'text',x:665,y:124,label:'chapter 3',fs:12},
-    {t:'text',x:370,y:158,label:'each one says what is allowed, and nothing about how to build it',fs:12}
-  ]});
+/* ---- the navy opening ----------------------------------------------------
+   The page under this figure is navy, so the axes take that page's ink and
+   the traces the dark-page tints. A qubit driven on resonance from |0>,
+   H = (Omega/2) X: evolution moves the probabilities smoothly, and each one
+   is what a reading at that moment would return. */
+const NAVY = {axis:'rgba(239,231,216,.34)', tick:'#9EACB9', name:'#E6E2D9'};
+function figOpening(){
+  const a = P.Axes({w:520, h:330, xr:[0,4*Math.PI], yr:[0,1.22], grid:false, chrome:NAVY,
+    xlabel:'\\Omega t', xpi:Math.PI, yticksOverride:[0,0.5,1], pad:{l:44,r:26,t:24,b:40}});
+  // the |0> population: what a reading returns as 0
+  a.curve(t=>Math.cos(t/2)**2, {color:'#4FBECE', width:2.4, n:900, anim:{delay:0, sweep:'#D9F3F7'}});
+  // the |1> population: what a reading returns as 1
+  a.curve(t=>Math.sin(t/2)**2, {color:'#82C27B', width:2.2, n:900, anim:{delay:.4, sweep:'#E4F4E1'}});
+  a.note(2*Math.PI, 1.1, 'p(0)', {fs:15, color:'#4FBECE', anchor:'middle', tex:true});
+  a.note(Math.PI, 1.1, 'p(1)', {fs:15, color:'#82C27B', anchor:'middle', tex:true});
+  return a.svg();
 }
 
 /* What one shot is. The circuit returns one string, and the amplitudes decide
@@ -545,25 +544,21 @@ const GM2 = (()=>{
 const SC = [
 
 /* ---------------------------------------------------------------- 2.0.1 -- */
-{ id:'m2-open', module:'M2', nav:'States, Measurement and Dynamics', title:'States, Measurement and Dynamics',
+{ id:'m2-open', module:'M2', nav:'Module 2 opening', title:'States, Measurement and Dynamics',
   objective:'Name the four postulates and say which parts of the course each one licenses.',
   keywords:'postulates state evolution measurement composition overview module 2 quantum mechanics',
-  src:'L4 · quantum-mechanical state and measurement principles', steps:2, blocks:[
+  src:'L4 · quantum-mechanical state and measurement principles', dark:true, steps:0, blocks:[
   {t:'eyebrow', text:'Module 2 · States, measurement and dynamics'},
-  {t:'title', text:'States, Measurement and Dynamics'},
+  {t:'title', level:1, text:'States, Measurement and Dynamics'},
   {t:'lede', text:'Chapter 1 was mathematics and nothing else could have been argued with. This chapter adds the four statements that connect that mathematics to a laboratory. They are postulates: they are not derived from anything, they are what experiment has found to hold, and everything else in the course follows from them.'},
-  {t:'cols', ratio:'c-6-6', vcenter:true, left:[
-    {t:'body', html:'<p>The first says what a state is: a normalised vector in a complex space, with two vectors differing by a global phase describing the same physical state. That was chapter 1, and this chapter uses it without restating it.</p>'},
-    {t:'body', html:'<p>The fourth says how two systems combine: by the tensor product. That was chapter 1 too, and chapter 3 takes it further.</p>'},
-    {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'The two in between', html:'<b>Evolution.</b> A closed system evolves by a unitary operator, and that operator is the exponential of a Hermitian one: $|\\psi(t)\\rangle=e^{-iHt}|\\psi(0)\\rangle$. <b>Measurement.</b> A measurement is described by a set of operators; it returns one outcome, with a probability given by the state, and it leaves the state changed. Everything in this chapter is one of those two.'}
-    ]}
+  {t:'cols', ratio:'c-6-6', left:[
+    {t:'raw', html:`<div style="margin-top:16px">
+      <div style="font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--slate);margin-bottom:10px">THE ENTIRE MODULE, IN TWO LINES</div></div>`},
+    {t:'eq', tex:'|\\psi(t)\\rangle = e^{-iHt}\\,|\\psi(0)\\rangle', label:'Evolution'},
+    {t:'eq', tex:'p(n) = \\left|\\langle n|\\psi\\rangle\\right|^{2}', label:'Measurement'},
+    {t:'note', kind:'ok', head:'Purpose of the postulates', html:'<span style="color:var(--graphite)">A closed system evolves by a unitary operator. A measurement returns one outcome, with a probability given by the state, and it can leave the state changed. Everything in this chapter is one of those two statements.</span>'}
   ], right:[
-    {t:'fig', frame:true, svg:()=>figPostulates(),
-      caption:'The four statements, in the order a run of a quantum computer uses them. Each says what is allowed and none says how to build it; the hardware chapters of a fuller course are about the second question and this one is about the first.'},
-    {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'What a postulate is not', html:'It is not an interpretation. The word <b>collapse</b> in the measurement postulate is shorthand for "condition the state on the result that was recorded", and every number in this chapter follows from the rule without anyone choosing what the collapse <i>means</i>. Where that choice matters this course says so; it does not matter anywhere in it.'}
-    ]}
+    {t:'fig', svg:()=>figOpening()}
   ]}
 ]},
 

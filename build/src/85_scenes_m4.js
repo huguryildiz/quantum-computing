@@ -75,21 +75,22 @@ function arm(a, v, col, w){
 /* ---------------------------------------------------------------- figures --
    Each is a function, so the palette is the one in force when it is drawn. */
 
-/* The chapter as a change of description: an algebraic object on the left, the
-   same object as a motion on the right. */
-function figOpen(){
-  return P.blocks({w:760,h:236,items:[
-    {t:'box',x:40,y:40,w:190,h:60,label:'\\alpha|0\\rangle+\\beta|1\\rangle',tex:true,fs:16,color:C.in},
-    {t:'arrow',x1:230,y1:70,x2:320,y2:70},
-    {t:'box',x:320,y:40,w:190,h:60,label:'\\text{a point of a sphere}',tex:true,fs:14,color:C.out},
-    {t:'box',x:40,y:140,w:190,h:60,label:'U,\\quad U^{\\dagger}U=I',tex:true,fs:16,color:C.h},
-    {t:'arrow',x1:230,y1:170,x2:320,y2:170},
-    {t:'box',x:320,y:140,w:190,h:60,label:'\\text{a rotation of it}',tex:true,fs:14,color:C.out},
-    {t:'text',x:640,y:76,label:'nothing new is assumed here',fs:12},
-    {t:'text',x:640,y:100,label:'both lines are chapter 2 again',fs:12},
-    {t:'text',x:640,y:176,label:'and the drawing is exact,',fs:12},
-    {t:'text',x:640,y:200,label:'not a picture of the algebra',fs:12}
-  ]});
+/* ---- the navy opening ----------------------------------------------------
+   The page under this figure is navy, so the axes take that page's ink and
+   the traces the dark-page tints. One qubit turned by R_y(alpha) from |0>:
+   the |0> amplitude cos(alpha/2) needs two full turns to come back, while the
+   point on the sphere, r_z = cos(alpha), is back after one. */
+const NAVY = {axis:'rgba(239,231,216,.34)', tick:'#9EACB9', name:'#E6E2D9'};
+function figOpening(){
+  const a = P.Axes({w:520, h:330, xr:[0,4*Math.PI], yr:[-1.25,1.25], grid:false, chrome:NAVY,
+    xlabel:'\\alpha', xpi:Math.PI, yticksOverride:[-1,0,1], pad:{l:40,r:26,t:24,b:40}});
+  // the point on the sphere: back after one full turn
+  a.curve(t=>Math.cos(t), {color:'#82C27B', width:2.2, n:900, anim:{delay:.4}});
+  // the |0> amplitude: back only after two full turns
+  a.curve(t=>Math.cos(t/2), {color:'#4FBECE', width:2.4, n:900, anim:{delay:0, sweep:'#D9F3F7'}});
+  a.note(2*Math.PI, -1.15, '\\langle 0|\\psi\\rangle=\\cos\\tfrac{\\alpha}{2}', {fs:15, color:'#4FBECE', anchor:'middle', tex:true});
+  a.note(2*Math.PI, 1.12, 'r_{z}=\\cos\\alpha', {fs:15, color:'#82C27B', anchor:'middle', tex:true});
+  return a.svg();
 }
 
 /* ---- the frame every sphere and every disc in this chapter is drawn in ----
@@ -758,25 +759,21 @@ const REAL_CHIP = realGallery({ id:'m4-real-chip', nav:'Entangling Gates Around 
 const SC = [
 
 /* ---------------------------------------------------------------- 4.0.1 -- */
-{ id:'m4-open', module:'M4', nav:'The Bloch Sphere and Quantum Gates', title:'The Bloch Sphere and Quantum Gates',
+{ id:'m4-open', module:'M4', nav:'Module 4 opening', title:'The Bloch Sphere and Quantum Gates',
   objective:'Say what the chapter turns into a picture, and what that picture is exact about.',
   keywords:'bloch sphere overview module 4 rotation gate picture geometry one qubit introduction',
-  src:'L7 · pure qubit states and the Bloch sphere', steps:2, blocks:[
+  src:'L7 · pure qubit states and the Bloch sphere', dark:true, steps:0, blocks:[
   {t:'eyebrow', text:'Module 4 · The Bloch sphere and quantum gates'},
-  {t:'title', text:'The Bloch Sphere and Quantum Gates'},
+  {t:'title', level:1, text:'The Bloch Sphere and Quantum Gates'},
   {t:'lede', text:'Three chapters of algebra have said what a qubit state is and what may be done to it. This chapter says the same things again as a drawing, and the drawing loses nothing: every pure state of one qubit is a point of a sphere, every mixed state a point inside it, and every gate a rotation.'},
-  {t:'cols', ratio:'c-6-6', vcenter:true, left:[
-    {t:'body', html:'<p>Two amplitudes with two complex numbers in them look like four real parameters. Normalisation removes one, and the fact that a global phase is not physical removes another. Two are left, and two angles are exactly what it takes to name a point on a sphere.</p>'},
-    {t:'reveal', at:1, items:[
-      {t:'body', html:'<p>The same counting works for the gates. A two-by-two unitary has four real parameters; one of them is a global phase nobody can see, and the three that remain are exactly the three that name a rotation of a sphere — an axis, which takes two, and an angle.</p>'},
-      {t:'note', kind:'def', head:'What the picture is for', html:'It is not a memory aid. Chapter 5 chooses gate sequences and chapter 6 makes amplitudes cancel, and both are much easier to reason about when a gate is a motion you can see. The exercise of this chapter is to stop translating and start reading the picture directly.'}
-    ]}
+  {t:'cols', ratio:'c-6-6', left:[
+    {t:'raw', html:`<div style="margin-top:16px">
+      <div style="font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--slate);margin-bottom:10px">THE ENTIRE MODULE, IN TWO LINES</div></div>`},
+    {t:'eq', tex:'|\\psi\\rangle = \\cos\\tfrac{\\theta}{2}\\,|0\\rangle + e^{i\\varphi}\\sin\\tfrac{\\theta}{2}\\,|1\\rangle', label:'A state is a point'},
+    {t:'eq', tex:'R_{\\mathbf{n}}(\\alpha) = e^{-i\\alpha\\,\\mathbf{n}\\cdot\\boldsymbol\\sigma/2}', label:'A gate is a rotation'},
+    {t:'note', kind:'ok', head:'Purpose of the picture', html:'<span style="color:var(--graphite)">Chapter 5 chooses gate sequences and chapter 6 makes amplitudes cancel. Both are easier when a gate is a motion you can see. The sphere is for one qubit only: two qubits need six real numbers for a pure state, and no drawing carries that.</span>'}
   ], right:[
-    {t:'fig', frame:true, svg:()=>figOpen(),
-      caption:'The two translations this chapter installs. The left column is chapter 2 written out; the right column is the same statement as geometry. Nothing is approximated in either arrow.'},
-    {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'The sphere is for one qubit and stops there', html:'There is no picture like this for two qubits. Two qubits need six real parameters for a pure state and fifteen for a mixed one, and no drawing carries that. Everything in the second half of this chapter — the entangling gates — is therefore done in algebra, and the sphere is used only for what each qubit does alone.'}
-    ]}
+    {t:'fig', svg:()=>figOpening()}
   ]}
 ]},
 
