@@ -1029,6 +1029,18 @@ body[data-theme=dark] :is(.scene.slide, .dr-sol){ --tab-ink:var(--paper); --tab-
 /* the highlight is the one purely visual motion here: it stops entirely when
    motion is reduced, and never appears on paper */
 @media (prefers-reduced-motion:reduce){ .mtf-sparkwrap{ display:none; } }
+/* module opening: playOpener() in 90_app.js tags the figure's pieces with a
+   delay that follows their left edge; strokes draw, marks pop, labels fade,
+   then the cards fade in. Each ends on the printed state. */
+.op-draw{ stroke-dasharray:1 1; animation:op-draw .7s var(--ease) var(--op-d,0s) both; }
+@keyframes op-draw{ from{ stroke-dashoffset:1 } to{ stroke-dashoffset:0 } }
+.op-pop{ transform-box:fill-box; transform-origin:center;
+  animation:op-pop .45s var(--ease) var(--op-d,0s) both; }
+@keyframes op-pop{ from{ opacity:0; transform:scale(.4) } to{ opacity:1; transform:scale(1) } }
+.op-fade{ animation:mtf-fade .5s var(--ease) var(--op-d,0s) both; }
+.op-rise{ animation:op-rise .6s var(--ease) var(--op-d,0s) both; }
+@keyframes op-rise{ from{ opacity:0 } to{ opacity:1 } }
+@media (prefers-reduced-motion:reduce){ .op-draw,.op-pop,.op-fade,.op-rise{ animation:none; } }
 /* difference of steps: each pair u[n], -u[n-1] collapses onto the axis, the
    sample at n=0 is left and marked. Start and end equal the still figure. */
 .dc-pair{ transform-box:view-box; animation:dc-cancel 9s var(--ease) 1s infinite; }
@@ -1730,7 +1742,7 @@ body[data-layout=phone] #counter{ font-size:10px; white-space:nowrap; }
   .reveal{ opacity:1 !important; transform:none !important; }
   .mtf-sparkwrap{ display:none !important; }
   .mtf-trace,.mtf-fade,.mtf-stem,.mtf-box,.mtf-stem-dot,.mtf-tip,
-  .mtf-wire-in,.mtf-wire-out{ animation:none !important; opacity:1 !important; }
+  .mtf-wire-in,.mtf-wire-out,.op-draw,.op-pop,.op-fade,.op-rise{ animation:none !important; opacity:1 !important; }
 }
 
 /* ==========================================================================
