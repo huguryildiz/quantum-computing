@@ -7,8 +7,10 @@
   "git": {
     "deploymentEnabled": { "main": true, "**": false }
   },
+  "redirects": [
+    { "source": "/artifact", "destination": "/Quantum_Computing.html", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/artifact", "destination": "/Quantum_Computing.html" },
     { "source": "/notes", "destination": "/Lecture_Notes.pdf" },
     { "source": "/workbook", "destination": "/Student_Workbook.pdf" },
     { "source": "/reference", "destination": "/Formula_Reference.pdf" },
