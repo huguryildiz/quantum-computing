@@ -667,6 +667,28 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: the matrix of a pure state, entry by entry, then checked. */
+{ id:'m3-rho-b', module:'M3', nav:'The Density Operator (Derivation)', title:'The Density Operator (Derivation)',
+  objective:'Build the density matrix of a pure qubit state from the outer product, entry by entry, and check that it is a pure state.',
+  keywords:'derivation density matrix outer product column times row entries coherence check trace rho squared',
+  src:'L6 · density operators: pure states, mixtures, and reduced states', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · The density operator'},
+  {t:'title', text:'The Density Operator (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figRho(),
+      caption:'Where each product lands. Entry $jk$ of $|\\psi\\rangle\\langle\\psi|$ is $c_{j}c_{k}^{*}$: the diagonal holds $|c_{j}|^{2}$, and the off-diagonal holds the coherence.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Multiply the column by the row', tex:'\\begin{aligned}|\\psi\\rangle\\langle\\psi|&=\\begin{bmatrix}c_{0}\\\\c_{1}\\end{bmatrix}\\begin{bmatrix}c_{0}^{*}&c_{1}^{*}\\end{bmatrix}\\\\&=\\begin{bmatrix}|c_{0}|^{2}&c_{0}c_{1}^{*}\\\\c_{1}c_{0}^{*}&|c_{1}|^{2}\\end{bmatrix}\\end{aligned}',
+      note:'The bra is the conjugate transpose of the ket. A column times a row is a matrix, and entry $jk$ is $c_{j}c_{k}^{*}$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Put in the numbers', tex:'\\begin{aligned}c_{0}&=\\tfrac{1}{\\sqrt2},\\quad c_{1}=\\tfrac{i}{\\sqrt2},\\quad c_{0}c_{1}^{*}=\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{-i}{\\sqrt2}=-\\tfrac{i}{2}\\\\\\rho&=\\tfrac12\\begin{bmatrix}1&-i\\\\i&1\\end{bmatrix}\\end{aligned}',
+        note:'For $|\\psi\\rangle=\\tfrac{1}{\\sqrt2}(|0\\rangle+i|1\\rangle)$. Conjugating $c_{1}=i/\\sqrt2$ gives $-i/\\sqrt2$, and that sign is the relative phase.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Check that it is pure', tex:'\\begin{aligned}\\rho^{2}&=\\tfrac14\\begin{bmatrix}1+(-i)(i)&-i-i\\\\i+i&(i)(-i)+1\\end{bmatrix}\\\\&=\\tfrac14\\begin{bmatrix}2&-2i\\\\2i&2\\end{bmatrix}=\\rho\\end{aligned}',
+        note:'Square the matrix row by column. The result is $\\rho$ again, and $\\operatorname{Tr}\\rho=\\tfrac12+\\tfrac12=1$. Both hold for every pure state, because $\\langle\\psi|\\psi\\rangle=1$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 3.1.2 -- */
 { id:'m3-physical', module:'M3', nav:'Physical Density Matrices', title:'Physical Density Matrices',
   objective:'Test a candidate matrix against the three conditions and say which one a given matrix fails.',
@@ -689,6 +711,28 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'$M=\\begin{bmatrix}0.9&0.4\\\\0.4&0.1\\end{bmatrix}$.<div class="nsep"></div>Is $M$ a state?',
         ask:{key:'m3-physical', choices:['Yes','No: it is not positive','No: its trace is not one'], answer:1,
           why:'$p_{0}(1-p_{0})=0.09$, so $|\\rho_{01}|$ may be at most $0.3$, and $0.4$ is larger. One eigenvalue is negative.'}}]}
+  ]}
+]},
+
+/* Derivation: the qubit positivity condition from the two eigenvalues. */
+{ id:'m3-physical-b', module:'M3', nav:'Physical Density Matrices (Derivation)', title:'Physical Density Matrices (Derivation)',
+  objective:'Derive the positivity condition for a qubit matrix from its eigenvalues, and apply it to a matrix that fails.',
+  keywords:'derivation positivity eigenvalues characteristic polynomial determinant coherence bound qubit physical state',
+  src:'L6 · which matrices are physical states?', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · The density operator'},
+  {t:'title', text:'Physical Density Matrices (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figPhysical(),
+      caption:'The half disc is $|c|^{2}\\le p(1-p)$, the condition derived here. The red point has $p=0.5$ and $c=0.8$, outside it.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Write a Hermitian matrix of trace one', tex:'M=\\begin{bmatrix}p&c\\\\c^{*}&1-p\\end{bmatrix},\\qquad \\det M=p(1-p)-|c|^{2}',
+      note:'Hermitian puts $c^{*}$ below the diagonal. Trace one fixes the second diagonal entry. Positivity is the only test left.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Find the two eigenvalues', tex:'\\begin{aligned}\\lambda^{2}-\\lambda+\\det M&=0\\\\\\lambda&=\\tfrac12\\pm\\sqrt{\\tfrac14-\\det M}\\end{aligned}',
+        note:'For a two-by-two matrix the characteristic polynomial is $\\lambda^{2}-(\\operatorname{Tr}M)\\lambda+\\det M$, and here $\\operatorname{Tr}M=1$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Ask for the smaller one to be non-negative', tex:'\\begin{aligned}\\lambda_{-}\\ge0&\\iff\\sqrt{\\tfrac14-\\det M}\\le\\tfrac12\\\\&\\iff\\det M\\ge0\\iff|c|^{2}\\le p(1-p)\\end{aligned}',
+        note:'For $p=0.5$, $c=0.8$: $\\det M=0.25-0.64=-0.39$, so $\\lambda=0.5\\pm\\sqrt{0.64}=1.3$ and $-0.3$. The negative one is the failure.'}]}
   ]}
 ]},
 
@@ -717,6 +761,28 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: why Tr(rho A) is the mean, then the running example by matrices. */
+{ id:'m3-expect-b', module:'M3', nav:'Expectation Values from the Trace (Derivation)', title:'Expectation Values from the Trace (Derivation)',
+  objective:'Derive the trace formula for a mean from the pure-state mean, and compute the running example by matrix products.',
+  keywords:'derivation trace of outer product completeness linearity expectation value mixture matrix product example',
+  src:'L6 · expectation values and measurement probabilities', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · The density operator'},
+  {t:'title', text:'Expectation Values from the Trace (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figExpect(),
+      caption:'The running example, $\\rho=\\tfrac12|0\\rangle\\langle 0|+\\tfrac12|{+}\\rangle\\langle{+}|$. Step 3 gets the green bars from two matrix products.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The trace of an outer product', tex:'\\operatorname{Tr}\\left(|u\\rangle\\langle v|\\right)=\\sum_{k}\\langle k|u\\rangle\\langle v|k\\rangle=\\langle v|\\Big(\\sum_{k}|k\\rangle\\langle k|\\Big)|u\\rangle=\\langle v|u\\rangle',
+      note:'Write the trace in a basis. The two factors are numbers, so swap them. Then use completeness, $\\sum_{k}|k\\rangle\\langle k|=I$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Apply it to a mixture', tex:'\\begin{aligned}\\operatorname{Tr}\\left(|\\psi\\rangle\\langle\\psi|A\\right)&=\\langle\\psi|A|\\psi\\rangle\\\\\\operatorname{Tr}(\\rho A)&=\\sum_{i}p_{i}\\operatorname{Tr}\\left(|\\psi_{i}\\rangle\\langle\\psi_{i}|A\\right)=\\sum_{i}p_{i}\\langle\\psi_{i}|A|\\psi_{i}\\rangle\\end{aligned}',
+        note:'In Step 1 take $|u\\rangle=|\\psi\\rangle$ and $\\langle v|=\\langle\\psi|A$. The trace is linear, so the weights $p_{i}$ come outside.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The running example by matrices', tex:'\\begin{aligned}\\rho Z&=\\begin{bmatrix}0.75&-0.25\\\\0.25&-0.25\\end{bmatrix},\\quad\\langle Z\\rangle=0.75-0.25=0.5\\\\\\rho X&=\\begin{bmatrix}0.25&0.75\\\\0.25&0.25\\end{bmatrix},\\quad\\langle X\\rangle=0.25+0.25=0.5\\end{aligned}',
+        note:'$Z$ on the right changes the sign of the second column. $X$ on the right swaps the two columns. Add the diagonal of each product.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 3.1.4 -- */
 { id:'m3-ensemble', module:'M3', nav:'Non-Uniqueness of Ensembles', title:'Non-Uniqueness of Ensembles',
   objective:'Show two different ensembles with the same density operator and say what follows.',
@@ -739,6 +805,28 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'A third device emits $|{+}i\\rangle$ or $|{-}i\\rangle$ on a fair coin.<div class="nsep"></div>Can any measurement tell it from the first two?',
         ask:{key:'m3-ensemble', choices:['No: its matrix is also $I/2$','Yes: measure $Y$','Yes, with enough copies'], answer:0,
           why:'$\\tfrac12\\left(|{+}i\\rangle\\langle{+}i|+|{-}i\\rangle\\langle{-}i|\\right)=I/2$. The same matrix gives the same statistics for every measurement.'}}]}
+  ]}
+]},
+
+/* Derivation: the three fair-coin ensembles, each summed entry by entry. */
+{ id:'m3-ensemble-b', module:'M3', nav:'Non-Uniqueness of Ensembles (Derivation)', title:'Non-Uniqueness of Ensembles (Derivation)',
+  objective:'Add the outer products of two different ensembles entry by entry and show that both give the identity over two.',
+  keywords:'derivation ensemble outer products plus minus circular states off diagonal cancel maximally mixed',
+  src:'L6 · density operators: pure states, mixtures, and reduced states', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · The density operator'},
+  {t:'title', text:'Non-Uniqueness of Ensembles (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figEnsemble(),
+      caption:'Each pair of opposite points averages to the centre. Beside it, the same fact as matrices: the off-diagonal entries of each pair have opposite signs.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Write each outer product', tex:'|{\\pm}\\rangle\\langle{\\pm}|=\\tfrac12\\begin{bmatrix}1&\\pm1\\\\\\pm1&1\\end{bmatrix},\\qquad|{\\pm}i\\rangle\\langle{\\pm}i|=\\tfrac12\\begin{bmatrix}1&\\mp i\\\\\\pm i&1\\end{bmatrix}',
+      note:'Use entry $jk=c_{j}c_{k}^{*}$. For $|{+}i\\rangle=\\tfrac{1}{\\sqrt2}(1,\\,i)$ the top-right entry is $\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{-i}{\\sqrt2}=-\\tfrac{i}{2}$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Average the X-basis pair', tex:'\\tfrac12\\left(|{+}\\rangle\\langle{+}|+|{-}\\rangle\\langle{-}|\\right)=\\tfrac14\\begin{bmatrix}1+1&1-1\\\\1-1&1+1\\end{bmatrix}=\\tfrac12 I',
+        note:'Each weight is $\\tfrac12$ and each matrix carries another $\\tfrac12$. The off-diagonal entries are $+1$ and $-1$, and they cancel.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Average the Y-basis pair', tex:'\\tfrac12\\left(|{+}i\\rangle\\langle{+}i|+|{-}i\\rangle\\langle{-}i|\\right)=\\tfrac14\\begin{bmatrix}2&-i+i\\\\i-i&2\\end{bmatrix}=\\tfrac12 I',
+        note:'The same cancellation, with $\\pm i$ in place of $\\pm1$. Three preparations, one matrix, so no measurement can tell them apart.'}]}
   ]}
 ]},
 
@@ -777,6 +865,28 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: the entry formula for the purity, then its two bounds. */
+{ id:'m3-purity-b', module:'M3', nav:'Purity (Derivation)', title:'Purity (Derivation)',
+  objective:'Derive the entry formula for the purity and its two bounds from the eigenvalues.',
+  keywords:'derivation purity sum of squared entries eigenvalues bounds one over d cauchy schwarz pure maximally mixed',
+  src:'L6 · which matrices are physical states?', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Purity and the ball of states'},
+  {t:'title', text:'Purity (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figPurity(),
+      caption:'The curve stays between the two bounds derived here: $1$ at the ends, where one eigenvalue is $1$, and $\\tfrac12=1/d$ in the middle, where both are $\\tfrac12$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Write the trace of the square', tex:'\\operatorname{Tr}\\left(\\rho^{2}\\right)=\\sum_{j}\\sum_{k}\\rho_{jk}\\,\\rho_{kj}=\\sum_{j,k}|\\rho_{jk}|^{2}',
+      note:'Entry $jj$ of $\\rho^{2}$ is $\\sum_{k}\\rho_{jk}\\rho_{kj}$. Since $\\rho$ is Hermitian, $\\rho_{kj}=\\rho_{jk}^{*}$, and each product is a squared modulus.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The upper bound', tex:'0\\le\\lambda_{k}\\le1\\;\\Longrightarrow\\;\\gamma=\\sum_{k}\\lambda_{k}^{2}\\le\\sum_{k}\\lambda_{k}=1',
+        note:'In the eigenbasis $\\rho^{2}$ has entries $\\lambda_{k}^{2}$. Each $\\lambda_{k}$ is a probability, so $\\lambda_{k}^{2}\\le\\lambda_{k}$. Equality needs every $\\lambda_{k}$ to be $0$ or $1$: a pure state.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The lower bound', tex:'1=\\Big(\\sum_{k=1}^{d}1\\cdot\\lambda_{k}\\Big)^{2}\\le d\\sum_{k}\\lambda_{k}^{2}\\;\\Longrightarrow\\;\\gamma\\ge\\frac1d',
+        note:'This is Cauchy-Schwarz for the vector of ones and the vector of eigenvalues. Equality needs the two vectors parallel: every $\\lambda_{k}=1/d$, which is $I/d$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 3.2.2 -- */
 { id:'m3-ball', module:'M3', nav:'The Bloch Ball', title:'The Bloch Ball',
   objective:'Write a qubit density operator in the Pauli basis and read purity off the length of its vector.',
@@ -799,6 +909,28 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'A qubit state has $\\mathbf{r}=(0.6,\\,0,\\,0)$.<div class="nsep"></div>What are the eigenvalues of $\\rho$?',
         ask:{key:'m3-ball', choices:['$0.8$ and $0.2$','$0.6$ and $0.4$','$0.68$ and $0.32$'], answer:0,
           why:'$\\tfrac12(1\\pm 0.6)$ gives $0.8$ and $0.2$.'}}]}
+  ]}
+]},
+
+/* Derivation: purity and eigenvalues from the Pauli form. */
+{ id:'m3-ball-b', module:'M3', nav:'The Bloch Ball (Derivation)', title:'The Bloch Ball (Derivation)',
+  objective:'Write the Pauli form of a qubit state as a matrix and derive its purity and eigenvalues from the Bloch vector.',
+  keywords:'derivation bloch vector pauli form matrix entries purity determinant eigenvalues length ball',
+  src:'L6 · example: a pure qubit', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Purity and the ball of states'},
+  {t:'title', text:'The Bloch Ball (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figBall(),
+      caption:'Step 3 shows why the rim is the edge: at $|\\mathbf{r}|=1$ the smaller eigenvalue reaches $0$, and outside the ball it would be negative.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Write the Pauli form as a matrix', tex:'\\rho=\\tfrac12\\left(I+r_{x}X+r_{y}Y+r_{z}Z\\right)=\\tfrac12\\begin{bmatrix}1+r_{z}&r_{x}-ir_{y}\\\\r_{x}+ir_{y}&1-r_{z}\\end{bmatrix}',
+      note:'Add the four matrices entry by entry. $X$ fills the off-diagonal with $r_{x}$, $Y$ with $\\mp ir_{y}$, and $Z$ the diagonal with $\\pm r_{z}$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The purity', tex:'\\begin{aligned}\\operatorname{Tr}\\rho^{2}&=\\tfrac14\\left[(1+r_{z})^{2}+(1-r_{z})^{2}+2(r_{x}^{2}+r_{y}^{2})\\right]\\\\&=\\tfrac14\\left[2+2|\\mathbf{r}|^{2}\\right]=\\tfrac12\\left(1+|\\mathbf{r}|^{2}\\right)\\end{aligned}',
+        note:'Use the purity as the sum of $|\\rho_{jk}|^{2}$. Each off-diagonal entry has $|r_{x}\\pm ir_{y}|^{2}=r_{x}^{2}+r_{y}^{2}$, and the cross terms $\\pm2r_{z}$ cancel.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The eigenvalues', tex:'\\det\\rho=\\tfrac14\\left(1-|\\mathbf{r}|^{2}\\right)\\;\\Longrightarrow\\;\\lambda=\\tfrac12\\pm\\sqrt{\\tfrac14-\\det\\rho}=\\tfrac12\\left(1\\pm|\\mathbf{r}|\\right)',
+        note:'The determinant is $\\tfrac14\\left[(1-r_{z}^{2})-(r_{x}^{2}+r_{y}^{2})\\right]$. The eigenvalue formula is the one from the derivation of physical matrices.'}]}
   ]}
 ]},
 
@@ -848,6 +980,29 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: why the completeness condition keeps the trace, then the bit
+   flip worked term by term. */
+{ id:'m3-kraus-b', module:'M3', nav:'Quantum Channels and Kraus Operators (Derivation)', title:'Quantum Channels and Kraus Operators (Derivation)',
+  objective:'Derive trace preservation from the Kraus condition, and apply the bit-flip channel to a state term by term.',
+  keywords:'derivation kraus trace preserving cyclic trace completeness bit flip term by term output state',
+  src:'L6 · quantum channels and Kraus operators', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Quantum channels'},
+  {t:'title', text:'Quantum Channels and Kraus Operators (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figKraus(),
+      caption:'Each Kraus operator is one way the environment can end up. The terms $K_{k}\\rho K_{k}^{\\dagger}$ are the branches, and their traces are the branch probabilities.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The trace is kept', tex:'\\begin{aligned}\\operatorname{Tr}\\mathcal{E}(\\rho)&=\\sum_{k}\\operatorname{Tr}\\left(K_{k}\\rho K_{k}^{\\dagger}\\right)=\\sum_{k}\\operatorname{Tr}\\left(K_{k}^{\\dagger}K_{k}\\rho\\right)\\\\&=\\operatorname{Tr}\\Big(\\big(\\textstyle\\sum_{k}K_{k}^{\\dagger}K_{k}\\big)\\rho\\Big)=\\operatorname{Tr}\\rho=1\\end{aligned}',
+      note:'The trace is linear, and a product inside a trace may be rotated: $\\operatorname{Tr}(ABC)=\\operatorname{Tr}(CAB)$. The completeness condition then turns the sum into $I$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Bit flip on the ground state, term by term', tex:'\\begin{aligned}K_{0}\\rho K_{0}^{\\dagger}&=\\tfrac34\\,|0\\rangle\\langle 0|\\\\K_{1}\\rho K_{1}^{\\dagger}&=\\tfrac14\\,X|0\\rangle\\langle 0|X=\\tfrac14\\,|1\\rangle\\langle 1|\\end{aligned}',
+        note:'For $\\rho=|0\\rangle\\langle 0|$ and $p=\\tfrac14$: $K_{0}=\\sqrt{3/4}\\,I$ and $K_{1}=\\sqrt{1/4}\\,X$. Each square root appears twice, once on each side, so it gives the weight itself.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Add the branches', tex:'\\mathcal{E}(\\rho)=\\begin{bmatrix}\\tfrac34&0\\\\0&\\tfrac14\\end{bmatrix},\\qquad\\operatorname{Tr}\\mathcal{E}(\\rho)=\\tfrac34+\\tfrac14=1',
+        note:'A pure input has become a mixture. The trace is one, as Step 1 promised.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 3.3.2 -- */
 { id:'m3-damp', module:'M3', nav:'Amplitude Damping', title:'Amplitude Damping',
   objective:'Apply the amplitude-damping Kraus operators and say what happens to each entry.',
@@ -873,6 +1028,56 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: the two Kraus terms of amplitude damping multiplied out. */
+{ id:'m3-damp-b', module:'M3', nav:'Amplitude Damping (Derivation)', title:'Amplitude Damping (Derivation)',
+  objective:'Multiply out the two amplitude-damping terms and derive the map on each entry of the density matrix.',
+  keywords:'derivation amplitude damping kraus terms entries population moves coherence square root trace kept',
+  src:'L6 · quantum channels and Kraus operators', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Quantum channels'},
+  {t:'title', text:'Amplitude Damping (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figDamp(),
+      caption:'The two rules derived here. The population falls as $1-\\gamma$ and the coherence as $\\sqrt{1-\\gamma}$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The term that keeps the qubit', tex:'K_{0}\\rho K_{0}^{\\dagger}=\\begin{bmatrix}\\rho_{00}&\\sqrt{1-\\gamma}\\,\\rho_{01}\\\\\\sqrt{1-\\gamma}\\,\\rho_{10}&(1-\\gamma)\\,\\rho_{11}\\end{bmatrix}',
+      note:'$K_{0}=\\operatorname{diag}(1,\\sqrt{1-\\gamma})$ is diagonal, so entry $jk$ is multiplied by $d_{j}d_{k}$. The upper level appears twice in $\\rho_{11}$ and once in $\\rho_{01}$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The term that emits', tex:'K_{1}\\rho K_{1}^{\\dagger}=\\gamma\\,|0\\rangle\\langle 1|\\rho|1\\rangle\\langle 0|=\\gamma\\,\\rho_{11}\\,|0\\rangle\\langle 0|',
+        note:'$K_{1}=\\sqrt{\\gamma}\\,|0\\rangle\\langle 1|$ takes the upper level to the lower one. $\\langle 1|\\rho|1\\rangle=\\rho_{11}$ is a number.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Add the two terms', tex:'\\mathcal{E}(\\rho)=\\begin{bmatrix}\\rho_{00}+\\gamma\\rho_{11}&\\sqrt{1-\\gamma}\\,\\rho_{01}\\\\\\sqrt{1-\\gamma}\\,\\rho_{10}&(1-\\gamma)\\,\\rho_{11}\\end{bmatrix}',
+        note:'The population $\\gamma\\rho_{11}$ leaves the upper level and arrives in the lower one, so the trace is kept. The coherence only shrinks.'}]}
+  ]}
+]},
+
+/* Worked example: damping applied to |+>, to the final purity. */
+{ id:'m3-damp-ex', module:'M3', nav:'Worked example · damping a superposition', title:'Worked example: damping a superposition',
+  objective:'Apply amplitude damping to a superposition entry by entry and compute the purity of the result.',
+  keywords:'worked example amplitude damping plus state gamma one half entries purity square root error',
+  src:'L6 · quantum channels and Kraus operators', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'title', text:'Worked Example: Damping a Superposition'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figDamp(),
+      caption:'Read the two curves at $\\gamma=0.5$: the population is $0.25$ and the coherence about $0.354$.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Multiplying the coherence by $1-\\gamma$, like the population. That gives $\\rho_{01}=0.25$ and a purity of $0.75$. The coherence carries one factor of the amplitude, so it takes the square root.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$|{+}\\rangle$ goes through amplitude damping with $\\gamma=\\tfrac12$.<div class="nsep"></div>What is the purity of the output?',
+      ask:{key:'m3-damp-ex', choices:['$0.875$','$0.75$','$1$'], answer:0,
+        why:'$0.75^{2}+0.25^{2}+2\\left(\\tfrac{\\sqrt2}{4}\\right)^{2}=0.5625+0.0625+0.25=0.875$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Write the input and the map', tex:'\\rho=\\tfrac12\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix},\\qquad\\rho_{00}\\to\\rho_{00}+\\gamma\\rho_{11},\\;\\;\\rho_{11}\\to(1-\\gamma)\\rho_{11},\\;\\;\\rho_{01}\\to\\sqrt{1-\\gamma}\\,\\rho_{01}',
+        note:'Every entry of $|{+}\\rangle\\langle{+}|$ is $\\tfrac12$. The map is the one derived on the previous slide.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Put in the numbers', tex:'\\rho_{00}=\\tfrac12+\\tfrac12\\cdot\\tfrac12=0.75,\\quad\\rho_{11}=\\tfrac12\\cdot\\tfrac12=0.25,\\quad\\rho_{01}=\\sqrt{0.5}\\cdot\\tfrac12\\approx0.354',
+        note:'The trace is $0.75+0.25=1$, so no probability was lost.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · The purity', tex:'\\begin{aligned}\\gamma_{\\mathrm{out}}&=0.75^{2}+0.25^{2}+2\\left(\\tfrac{\\sqrt2}{4}\\right)^{2}\\\\&=0.5625+0.0625+0.25=0.875\\end{aligned}',
+        note:'The purity is the sum of $|\\rho_{jk}|^{2}$ over all four entries, and the coherence appears twice. Below one, so the output is mixed.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 3.3.3 -- */
 { id:'m3-dephase', module:'M3', nav:'Dephasing', title:'Dephasing',
   objective:'Apply the phase-flip channel and identify what it does and does not change.',
@@ -895,6 +1100,28 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'$|{+}\\rangle$ goes through the phase-flip channel with $p=0.1$.<div class="nsep"></div>What is $|\\rho_{01}|$ afterwards?',
         ask:{key:'m3-dephase', choices:['$0.4$','$0.45$','$0.5$'], answer:0,
           why:'$\\rho_{01}=\\tfrac12$ for $|{+}\\rangle$, times $1-2p=0.8$, gives $0.4$.'}}]}
+  ]}
+]},
+
+/* Derivation: Z rho Z entry by entry, then the mixture and its two special values. */
+{ id:'m3-dephase-b', module:'M3', nav:'Dephasing (Derivation)', title:'Dephasing (Derivation)',
+  objective:'Derive the effect of the phase-flip channel on each entry, and show that at one half it is a measurement with the result ignored.',
+  keywords:'derivation phase flip Z rho Z sign of coherence one minus two p measurement result ignored projectors',
+  src:'L6 · quantum channels and Kraus operators', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Quantum channels'},
+  {t:'title', text:'Dephasing (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figDephase(),
+      caption:'The figure plots the size of the coherence of $|{+}\\rangle$, $\\tfrac12|1-2p|$, from Step 2. It is zero at $p=\\tfrac12$ and back to $\\tfrac12$ at $p=1$, where only the sign has changed.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · What Z does on both sides', tex:'Z\\rho Z=\\begin{bmatrix}\\rho_{00}&-\\rho_{01}\\\\-\\rho_{10}&\\rho_{11}\\end{bmatrix}',
+      note:'$Z=\\operatorname{diag}(1,-1)$, so entry $jk$ is multiplied by $z_{j}z_{k}$. On the diagonal that is $(\\pm1)^{2}=1$; off it, $(1)(-1)=-1$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Mix the two branches', tex:'(1-p)\\rho+pZ\\rho Z=\\begin{bmatrix}\\rho_{00}&(1-2p)\\,\\rho_{01}\\\\(1-2p)\\,\\rho_{10}&\\rho_{11}\\end{bmatrix}',
+        note:'The diagonal gets $(1-p)+p=1$. The off-diagonal gets $(1-p)-p=1-2p$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · At one half', tex:'p=\\tfrac12:\\quad\\begin{bmatrix}\\rho_{00}&0\\\\0&\\rho_{11}\\end{bmatrix}=|0\\rangle\\langle 0|\\rho|0\\rangle\\langle 0|+|1\\rangle\\langle 1|\\rho|1\\rangle\\langle 1|',
+        note:'$|0\\rangle\\langle 0|\\rho|0\\rangle\\langle 0|=\\rho_{00}|0\\rangle\\langle 0|$, and the same for $1$. This is a $Z$ measurement whose result nobody reads.'}]}
   ]}
 ]},
 
@@ -941,6 +1168,28 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'A qubit has $T_{1}=100\\,\\mu\\text{s}$ and $T_{\\phi}=200\\,\\mu\\text{s}$.<div class="nsep"></div>What is $T_{2}$?',
         ask:{key:'m3-t1t2', choices:['$100\\,\\mu\\text{s}$','$200\\,\\mu\\text{s}$','$67\\,\\mu\\text{s}$'], answer:0,
           why:'$1/T_{2}=1/200+1/200=1/100$, so $T_{2}=100\\,\\mu\\text{s}$: half the ceiling $2T_{1}=200\\,\\mu\\text{s}$.'}}]}
+  ]}
+]},
+
+/* Derivation: the coherence decay rate from damping plus pure dephasing. */
+{ id:'m3-t1t2-b', module:'M3', nav:'Relaxation and Dephasing Times (Derivation)', title:'Relaxation and Dephasing Times (Derivation)',
+  objective:'Derive the rate formula for T2 from amplitude damping over time and a separate dephasing, and the bound T2 at most 2 T1.',
+  keywords:'derivation T1 T2 rate damping over time square root half rate pure dephasing multiply bound',
+  src:'L6 · Markovian relaxation and dephasing', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Relaxation and dephasing'},
+  {t:'title', text:'Relaxation and Dephasing Times (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figT1T2(),
+      caption:'The faint ceiling is the case $1/T_{\\phi}=0$ in Step 3. Any pure dephasing pulls the coherence below it.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Damping over a time interval', tex:'1-\\gamma(t)=e^{-t/T_{1}}\\;\\Longrightarrow\\;\\rho_{11}(t)=e^{-t/T_{1}}\\,\\rho_{11}(0)',
+      note:'Take the qubit cold enough that $\\rho_{11}^{\\mathrm{eq}}=0$. Then the population rule $(1-\\gamma)\\rho_{11}$ of amplitude damping is the $T_{1}$ decay.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · What damping does to the coherence', tex:'\\sqrt{1-\\gamma(t)}=\\sqrt{e^{-t/T_{1}}}=e^{-t/(2T_{1})}',
+        note:'The coherence takes the square root of the same factor, so it decays at half the rate. Damping alone gives $T_{2}=2T_{1}$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Add pure dephasing', tex:'\\begin{aligned}\\rho_{01}(t)&=e^{-t/(2T_{1})}\\,e^{-t/T_{\\phi}}\\,\\rho_{01}(0)=e^{-t/T_{2}}\\,\\rho_{01}(0)\\\\\\frac{1}{T_{2}}&=\\frac{1}{2T_{1}}+\\frac{1}{T_{\\phi}}\\ge\\frac{1}{2T_{1}}\\;\\Longrightarrow\\;T_{2}\\le2T_{1}\\end{aligned}',
+        note:'Dephasing multiplies the coherence by its own factor and leaves the populations alone. Exponentials multiply, so the rates add. For $T_{1}=100$ and $T_{\\phi}=200\\,\\mu\\text{s}$: $1/T_{2}=1/200+1/200$, so $T_{2}=100\\,\\mu\\text{s}$.'}]}
   ]}
 ]},
 
@@ -992,6 +1241,28 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
       {t:'note', kind:'def', head:'Given', html:'The state $\\tfrac{1}{\\sqrt2}\\left(|0\\rangle+|1\\rangle\\right)\\otimes|1\\rangle$.<div class="nsep"></div>Which entries of the column are non-zero?',
         ask:{key:'m3-order', choices:['$c_{1}$ and $c_{3}$','$c_{2}$ and $c_{3}$','$c_{0}$ and $c_{1}$'], answer:0,
           why:'The right qubit is $1$ in both terms, so the strings are $01$ and $11$: entries $1$ and $3$.'}}]}
+  ]}
+]},
+
+/* Derivation: the product of two qubit states, expanded and read off in order. */
+{ id:'m3-order-b', module:'M3', nav:'Two-Qubit States and Qubit Ordering (Derivation)', title:'Two-Qubit States and Qubit Ordering (Derivation)',
+  objective:'Expand the tensor product of two qubit states term by term and place each amplitude in the fixed ordering.',
+  keywords:'derivation tensor product distribute bit strings ordering q1 q0 kronecker entries example plus one',
+  src:'L6 · composite systems and tensor products', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Composite systems and the partial trace'},
+  {t:'title', text:'Two-Qubit States and Qubit Ordering (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figOrder(),
+      caption:'The left factor is $q_{1}$, the more significant bit. So its letter changes every two entries, and the right factor\u2019s letter changes every entry.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Distribute the product', tex:'\\left(a|0\\rangle+b|1\\rangle\\right)\\otimes\\left(c|0\\rangle+d|1\\rangle\\right)=ac\\,|00\\rangle+ad\\,|01\\rangle+bc\\,|10\\rangle+bd\\,|11\\rangle',
+      note:'The tensor product is linear in each factor, like an ordinary product. Each pair of kets joins into one bit string, left bit first: $|x\\rangle\\otimes|y\\rangle=|xy\\rangle$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Read the entries in order', tex:'\\left(c_{0},c_{1},c_{2},c_{3}\\right)=\\left(ac,\\;ad,\\;bc,\\;bd\\right)',
+        note:'Entry $x$ is the amplitude of the bit string $x$ written in binary: $00,01,10,11$ are entries $0,1,2,3$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · An example', tex:'|{+}\\rangle\\otimes|1\\rangle:\\quad a=b=\\tfrac{1}{\\sqrt2},\\;c=0,\\;d=1\\;\\Longrightarrow\\;\\left(0,\\;\\tfrac{1}{\\sqrt2},\\;0,\\;\\tfrac{1}{\\sqrt2}\\right)',
+        note:'Only $ad$ and $bd$ survive, entries $1$ and $3$. Both strings end in $1$, the value of the right qubit.'}]}
   ]}
 ]},
 
@@ -1111,6 +1382,28 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
   ]}
 ]},
 
+/* Derivation: the purity of a pure pair, of a product half, and of a singlet half. */
+{ id:'m3-local-b', module:'M3', nav:'Reduced States of a Pure Pair (Derivation)', title:'Reduced States of a Pure Pair (Derivation)',
+  objective:'Derive the purity of a pure pair, of one half of a product pair and of one half of a singlet.',
+  keywords:'derivation purity pure pair product half singlet partial trace one term rule maximally mixed',
+  src:'L6 · partial trace: the state of a subsystem', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Composite systems and the partial trace'},
+  {t:'title', text:'Reduced States of a Pure Pair (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figLocal(),
+      caption:'The four bars, each one of the steps here: both pairs are pure (Step 1), the product half is pure (Step 2), the entangled half has purity one half (Step 3).'}
+  ], right:[
+    {t:'eq', label:'Step 1 · A pure pair has purity one', tex:'\\rho_{AB}^{2}=|\\psi\\rangle\\langle\\psi|\\psi\\rangle\\langle\\psi|=\\rho_{AB}\\;\\Longrightarrow\\;\\operatorname{Tr}\\rho_{AB}^{2}=\\operatorname{Tr}\\rho_{AB}=1',
+      note:'The middle factor $\\langle\\psi|\\psi\\rangle$ is $1$. This holds for every pure state, entangled or not.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · A product pair has a pure half', tex:'\\operatorname{Tr}_{B}\\left(|a\\rangle\\langle a|\\otimes|b\\rangle\\langle b|\\right)=|a\\rangle\\langle a|\\,\\langle b|b\\rangle=|a\\rangle\\langle a|',
+        note:'Use the one-term rule of the worked example: keep the $A$ factor and multiply by the trace of the $B$ factor.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · A singlet has a mixed half', tex:'\\begin{aligned}\\rho_{A}&=\\tfrac12\\left(|0\\rangle\\langle 0|\\langle 1|1\\rangle-|0\\rangle\\langle 1|\\langle 0|1\\rangle-|1\\rangle\\langle 0|\\langle 1|0\\rangle+|1\\rangle\\langle 1|\\langle 0|0\\rangle\\right)\\\\&=\\tfrac12 I,\\qquad\\operatorname{Tr}\\rho_{A}^{2}=\\tfrac14+\\tfrac14=\\tfrac12\\end{aligned}',
+        note:'For $\\tfrac{1}{\\sqrt2}(|01\\rangle-|10\\rangle)$, $\\rho_{AB}$ has four terms. In the cross terms the $B$ factors are $|1\\rangle\\langle 0|$ and $|0\\rangle\\langle 1|$, whose traces are $0$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 3.L1b -- */
 { id:'m3-lab-f2', module:'M3', nav:'Laboratory F2 — The Partial Trace, Live', title:'Laboratory F2 — The Partial Trace, Live',
   objective:'Let the reader steer a two-qubit state and watch both reduced states computed by the block rule.',
@@ -1157,6 +1450,28 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
   ]}
 ]},
 
+/* Derivation: the determinant test in both directions, then a factoring. */
+{ id:'m3-sep-b', module:'M3', nav:'Separable and Entangled States (Derivation)', title:'Separable and Entangled States (Derivation)',
+  objective:'Derive the determinant test for a product state in both directions and factor a state that passes it.',
+  keywords:'derivation product test determinant rank one rows proportional factor plus plus converse',
+  src:'L6 · separability and the Schmidt decomposition', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Separability and the Schmidt decomposition'},
+  {t:'title', text:'Separable and Entangled States (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figSep(),
+      caption:'The amplitude array, rows for $q_{1}$ and columns for $q_{0}$. A product makes the two rows multiples of one row.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · A product has determinant zero', tex:'\\begin{bmatrix}c_{0}&c_{1}\\\\c_{2}&c_{3}\\end{bmatrix}=\\begin{bmatrix}ac&ad\\\\bc&bd\\end{bmatrix},\\qquad(ac)(bd)-(ad)(bc)=0',
+      note:'The amplitudes of a product come from the ordering derivation. The two products in the determinant are the same four numbers.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Determinant zero gives a product', tex:'\\begin{aligned}c_{0}c_{3}=c_{1}c_{2}&\\;\\Longrightarrow\\;(c_{0},c_{1})=a\\,(c,d),\\;\\;(c_{2},c_{3})=b\\,(c,d)\\\\&\\;\\Longrightarrow\\;|\\psi\\rangle=\\left(a|0\\rangle+b|1\\rangle\\right)\\otimes\\left(c|0\\rangle+d|1\\rangle\\right)\\end{aligned}',
+        note:'A two-by-two matrix with determinant zero has rank one, so both rows are multiples of one row $(c,d)$. Those multiples are the left qubit\u2019s amplitudes.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Factor the example', tex:'\\tfrac12\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}:\\quad(c,d)=\\tfrac{1}{\\sqrt2}(1,1),\\;\\;a=b=\\tfrac{1}{\\sqrt2}\\;\\Longrightarrow\\;|{+}\\rangle\\otimes|{+}\\rangle',
+        note:'Both rows are $\\tfrac{1}{\\sqrt2}$ times the unit row $\\tfrac{1}{\\sqrt2}(1,1)$. Check: $ac=\\tfrac12$, as in the array.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 3.6.2 -- */
 { id:'m3-schmidt', module:'M3', nav:'The Schmidt Decomposition', title:'The Schmidt Decomposition',
   objective:'State the Schmidt decomposition and read the entanglement off its rank.',
@@ -1182,6 +1497,28 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
   ]}
 ]},
 
+/* Derivation: the reduced states from the Schmidt form. */
+{ id:'m3-schmidt-b', module:'M3', nav:'The Schmidt Decomposition (Derivation)', title:'The Schmidt Decomposition (Derivation)',
+  objective:'Derive both reduced states from the Schmidt form and show that they share their non-zero eigenvalues.',
+  keywords:'derivation schmidt form reduced states orthonormal one term rule eigenvalues shared purity example',
+  src:'L6 · separability and the Schmidt decomposition', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Separability and the Schmidt decomposition'},
+  {t:'title', text:'The Schmidt Decomposition (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figSchmidt(),
+      caption:'The two curves are $\\lambda_{1}=\\cos^{2}\\theta$ and $\\lambda_{2}=\\sin^{2}\\theta$, the eigenvalues of both $\\rho_{A}$ and $\\rho_{B}$ by Step 2.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Form the joint operator', tex:'\\rho_{AB}=\\sum_{k,l}\\sqrt{\\lambda_{k}\\lambda_{l}}\\;|u_{k}\\rangle\\langle u_{l}|\\otimes|v_{k}\\rangle\\langle v_{l}|',
+      note:'Multiply the Schmidt sum by its own bra. Each term of the double sum is already split into an $A$ factor and a $B$ factor.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Trace out each side', tex:'\\begin{aligned}\\rho_{A}&=\\sum_{k,l}\\sqrt{\\lambda_{k}\\lambda_{l}}\\,|u_{k}\\rangle\\langle u_{l}|\\,\\langle v_{l}|v_{k}\\rangle=\\sum_{k}\\lambda_{k}|u_{k}\\rangle\\langle u_{k}|\\\\\\rho_{B}&=\\sum_{k}\\lambda_{k}|v_{k}\\rangle\\langle v_{k}|\\end{aligned}',
+        note:'By the one-term rule. The $v_{k}$ are orthonormal, so $\\langle v_{l}|v_{k}\\rangle$ is $1$ when $l=k$ and $0$ otherwise. The same with the $u_{k}$ gives $\\rho_{B}$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The example', tex:'\\tfrac{\\sqrt3}{2}|00\\rangle+\\tfrac12|11\\rangle:\\quad\\rho_{A}=\\begin{bmatrix}\\tfrac34&0\\\\0&\\tfrac14\\end{bmatrix},\\quad\\operatorname{Tr}\\rho_{A}^{2}=\\tfrac{9}{16}+\\tfrac{1}{16}=0.625',
+        note:'Here $\\sqrt{\\lambda_{1}}=\\tfrac{\\sqrt3}{2}$ and $\\sqrt{\\lambda_{2}}=\\tfrac12$. Two terms, so the state is entangled, and the purity is above one half, so not maximally.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 3.6.3 -- */
 { id:'m3-svd', module:'M3', nav:'Computing the Schmidt Decomposition', title:'Computing the Schmidt Decomposition',
   objective:'Reshape a state vector into a coefficient matrix and get the Schmidt data from its singular values.',
@@ -1204,6 +1541,52 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
       {t:'note', kind:'def', head:'Given', html:'$c=\\tfrac12\\left(1,\\,-1,\\,1,\\,-1\\right)$.<div class="nsep"></div>How many non-zero singular values does $C$ have?',
         ask:{key:'m3-svd', choices:['$1$','$2$','$4$'], answer:0,
           why:'Both rows of $C$ are $\\left(\\tfrac12,-\\tfrac12\\right)$, so $C$ has rank one. One Schmidt term: the product $|{+}\\rangle\\otimes|{-}\\rangle$.'}}]}
+  ]}
+]},
+
+/* Worked example, part 1: reshape a state with three amplitudes and form rho_A. */
+{ id:'m3-svd-ex', module:'M3', nav:'Worked example · a Schmidt decomposition by hand (1/2)', title:'Worked example: a Schmidt decomposition by hand (1/2)',
+  objective:'Reshape a two-qubit state into its coefficient matrix and form the reduced state of the first qubit.',
+  keywords:'worked example schmidt decomposition reshape coefficient matrix C C dagger reduced state three amplitudes',
+  src:'L6 · computing Schmidt decompositions with an SVD', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'title', text:'Worked Example: A Schmidt Decomposition by Hand (1/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figSVD(),
+      caption:'The recipe: reshape, then find the singular values of $C$. By hand, the squares of the singular values are the eigenvalues of $CC^{\\dagger}$.'}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac{1}{\\sqrt3}\\left(|00\\rangle+|01\\rangle+|11\\rangle\\right)$.<div class="nsep"></div>Find its Schmidt coefficients. What is the larger $\\lambda$?',
+      ask:{key:'m3-svd-ex', choices:['about $0.873$','$\\tfrac23$','$\\tfrac12$'], answer:0,
+        why:'$\\lambda=\\tfrac12\\pm\\tfrac{\\sqrt5}{6}$, from the eigenvalues of $CC^{\\dagger}$. $\\tfrac23$ is $|c_{0}|^{2}+|c_{1}|^{2}$, the probability that $q_{1}$ reads $0$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Reshape the amplitudes', tex:'c=\\tfrac{1}{\\sqrt3}\\left(1,\\,1,\\,0,\\,1\\right)\\;\\Longrightarrow\\;C=\\tfrac{1}{\\sqrt3}\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}',
+        note:'Rows are the values of $q_{1}$, columns the values of $q_{0}$: entry $C_{ij}$ is the amplitude of $|ij\\rangle$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Form the reduced state', tex:'\\rho_{A}=CC^{\\dagger}=\\tfrac13\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}\\begin{bmatrix}1&0\\\\1&1\\end{bmatrix}=\\tfrac13\\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}',
+        note:'$C^{\\dagger}$ is the conjugate transpose; the entries are real, so it is the transpose. The trace is $\\tfrac23+\\tfrac13=1$, as a state needs.'}]}
+  ]}
+]},
+
+/* Worked example, part 2: the eigenvalues, the Schmidt coefficients, and checks. */
+{ id:'m3-svd-ex-b', module:'M3', nav:'Worked example · a Schmidt decomposition by hand (2/2)', title:'Worked example: a Schmidt decomposition by hand (2/2)',
+  objective:'Find the eigenvalues of the reduced state, read off the Schmidt coefficients and check them two ways.',
+  keywords:'worked example eigenvalues determinant schmidt coefficients singular values check product of singular values ordering error',
+  src:'L6 · computing Schmidt decompositions with an SVD', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'title', text:'Worked Example: A Schmidt Decomposition by Hand (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figSVD(),
+      caption:'The last box of the recipe: the singular values of $C$ are $\\sqrt{\\lambda_{k}}$, here about $0.934$ and $0.357$.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Putting $q_{0}$ in the rows. That gives $C^{\\mathsf T}$. The singular values do not change, but the two Schmidt bases swap sides, and every later step names the wrong qubit.'}]}
+  ], right:[
+    {t:'eq', label:'Step 3 · The eigenvalues', tex:'\\begin{aligned}\\det\\rho_{A}&=\\tfrac19(2\\cdot1-1\\cdot1)=\\tfrac19\\\\\\lambda&=\\tfrac12\\pm\\sqrt{\\tfrac14-\\tfrac19}=\\tfrac12\\pm\\tfrac{\\sqrt5}{6}\\approx0.873,\\;0.127\\end{aligned}',
+      note:'Use the two-by-two rule from the derivation of physical matrices, $\\lambda=\\tfrac12\\pm\\sqrt{\\tfrac14-\\det}$. And $\\tfrac14-\\tfrac19=\\tfrac{5}{36}$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · The Schmidt coefficients', tex:'\\sqrt{\\lambda_{1}}\\approx0.934,\\qquad\\sqrt{\\lambda_{2}}\\approx0.357,\\qquad r=2',
+        note:'Two non-zero terms, so the state is entangled, though far from maximally: the larger coefficient carries $87\\%$ of the weight.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'ok', head:'Check', html:'The two $\\lambda$ add to $1$. The singular values multiply to $|\\det C|=\\tfrac13$: $0.934\\times0.357\\approx0.333$. And $\\det C\\neq0$, so the product test also says entangled.'}]}
   ]}
 ]},
 
@@ -1269,6 +1652,28 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
   ]}
 ]},
 
+/* Derivation: the two end values of the entropy, then the example to the last digit. */
+{ id:'m3-entropy-b', module:'M3', nav:'Entanglement Entropy (Derivation)', title:'Entanglement Entropy (Derivation)',
+  objective:'Derive the entropy of a pure state and of the maximally mixed state, and compute the example entropy step by step.',
+  keywords:'derivation von neumann entropy pure zero log d maximally mixed zero log zero example logarithm base two',
+  src:'L6 · separability and the Schmidt decomposition', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Entropy'},
+  {t:'title', text:'Entanglement Entropy (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figEntropy(),
+      caption:'The ends of the curve are Step 1 and the top is Step 2. Step 3 reads the curve at $\\lambda_{1}=0.75$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · A pure state', tex:'\\lambda=(1,0,\\ldots,0):\\quad S=-1\\log_{2}1-0\\log_{2}0=0',
+      note:'$\\log_{2}1=0$. The term $0\\log_{2}0$ is taken as $0$, its limit, because $x\\log_{2}x\\to0$ as $x\\to0$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The maximally mixed state', tex:'\\lambda_{k}=\\tfrac1d:\\quad S=-\\sum_{k=1}^{d}\\tfrac1d\\log_{2}\\tfrac1d=-\\log_{2}\\tfrac1d=\\log_{2}d',
+        note:'All $d$ terms are equal, so the sum is $d$ times one term. For a qubit, $d=2$ gives one bit.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The example', tex:'\\begin{aligned}\\log_{2}0.75&=\\log_{2}3-2\\approx-0.415,\\qquad\\log_{2}0.25=-2\\\\S&=0.75(0.415)+0.25(2)\\approx0.311+0.5\\approx0.811\\end{aligned}',
+        note:'Write $0.75=3/4$, so $\\log_{2}0.75=\\log_{2}3-\\log_{2}4$, with $\\log_{2}3\\approx1.585$. The minus signs in $S$ make both terms positive.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 3.L1d -- */
 { id:'m3-lab-f4', module:'M3', nav:'Laboratory F4 — Entanglement Entropy Along a Family', title:'Laboratory F4 — Entanglement Entropy Along a Family',
   objective:'Let the reader sweep the Schmidt angle and follow the entropy, the two Schmidt weights and the purity together.',
@@ -1315,6 +1720,28 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
   ]}
 ]},
 
+/* Derivation: the three Pauli correlations of a Bell state, and the classical mixture. */
+{ id:'m3-bell-b', module:'M3', nav:'The Bell States (Derivation)', title:'The Bell States (Derivation)',
+  objective:'Derive the three Pauli correlations of a Bell state by acting on its two terms, and compare a classical mixture.',
+  keywords:'derivation bell state correlations XX YY ZZ eigenvector pauli action classical mixture comparison',
+  src:'L6 · Bell states, correlations, and no signaling', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Bell correlations'},
+  {t:'title', text:'The Bell States (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figBell(),
+      caption:'The bars of the Bell state are Steps 1 to 3. The bars of the mixture are the last line of Step 3.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · X on both qubits', tex:'X\\otimes X\\,|00\\rangle=|11\\rangle,\\quad X\\otimes X\\,|11\\rangle=|00\\rangle\\;\\Longrightarrow\\;X\\otimes X\\,|\\Phi^{+}\\rangle=|\\Phi^{+}\\rangle,\\;\\;\\langle X\\otimes X\\rangle=1',
+      note:'$X$ flips a bit. The two terms swap, and a sum does not change when its terms swap. An eigenvector with eigenvalue $1$ has mean $1$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Y on both qubits', tex:'\\begin{aligned}Y\\otimes Y\\,|00\\rangle&=(i)(i)\\,|11\\rangle=-|11\\rangle,\\quad Y\\otimes Y\\,|11\\rangle=(-i)(-i)\\,|00\\rangle=-|00\\rangle\\\\&\\Longrightarrow\\;\\langle Y\\otimes Y\\rangle=-1\\end{aligned}',
+        note:'$Y|0\\rangle=i|1\\rangle$ and $Y|1\\rangle=-i|0\\rangle$, from the columns of $Y$. Both terms pick up $-1$, so the state is an eigenvector with eigenvalue $-1$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Z on both, and the mixture', tex:'\\begin{aligned}Z\\otimes Z\\,|00\\rangle&=|00\\rangle,\\quad Z\\otimes Z\\,|11\\rangle=(-1)^{2}|11\\rangle\\;\\Longrightarrow\\;\\langle Z\\otimes Z\\rangle=1\\\\\\text{mixture: }\\langle X\\otimes X\\rangle&=\\tfrac12\\langle 00|11\\rangle+\\tfrac12\\langle 11|00\\rangle=0\\end{aligned}',
+        note:'The mixture agrees on $Z\\otimes Z$, since each branch has equal bits. On $X\\otimes X$ each branch is sent to the other, which is orthogonal to it, so the mean is $0$. $Y\\otimes Y$ is $0$ the same way.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 3.8.2 -- */
 { id:'m3-chsh', module:'M3', nav:'The CHSH Inequality', title:'The CHSH Inequality',
   objective:'Assemble the CHSH combination and derive the bound a model with pre-existing values obeys.',
@@ -1340,6 +1767,28 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
   ]}
 ]},
 
+/* Derivation: the classical bound, run by run and then on average. */
+{ id:'m3-chsh-b', module:'M3', nav:'The CHSH Inequality (Derivation)', title:'The CHSH Inequality (Derivation)',
+  objective:'Derive the classical CHSH bound by grouping one run, checking both cases, and averaging over runs.',
+  keywords:'derivation chsh classical bound group terms two cases plus minus two average pre-existing values',
+  src:'L6 · Bell states, correlations, and no signaling', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Bell correlations'},
+  {t:'title', text:'The CHSH Inequality (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figChshBox(),
+      caption:'The assumption in symbols: each run fixes $a_{0},a_{1},b_{0},b_{1}$, all $\\pm1$, before either party chooses a setting.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Group one run', tex:'s=a_{0}b_{0}+a_{0}b_{1}+a_{1}b_{0}-a_{1}b_{1}=a_{0}\\left(b_{0}+b_{1}\\right)+a_{1}\\left(b_{0}-b_{1}\\right)',
+      note:'Take out $a_{0}$ from the first two terms and $a_{1}$ from the last two. This needs all four values in the same run, which is the assumption.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Check the two cases', tex:'\\begin{aligned}b_{0}=b_{1}:&\\quad s=a_{0}(\\pm2)+a_{1}(0)=\\pm2\\\\b_{0}=-b_{1}:&\\quad s=a_{0}(0)+a_{1}(\\pm2)=\\pm2\\end{aligned}',
+        note:'$b_{0}$ and $b_{1}$ are each $\\pm1$, so they are either equal or opposite. In each case one bracket is $0$ and the other is $\\pm2$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Average over runs', tex:'S=\\langle A_{0}B_{0}\\rangle+\\langle A_{0}B_{1}\\rangle+\\langle A_{1}B_{0}\\rangle-\\langle A_{1}B_{1}\\rangle=\\overline{s}\\;\\Longrightarrow\\;|S|\\le2',
+        note:'Each correlation is an average of a product over the runs. If the settings are chosen independently of the run, the four averages are over the same runs, and an average of numbers $\\pm2$ stays in $[-2,2]$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 3.8.3 -- */
 { id:'m3-violate', module:'M3', nav:'The Quantum Violation of CHSH', title:'The Quantum Violation of CHSH',
   objective:'Evaluate the CHSH combination on a Bell state and say precisely which assumption fails.',
@@ -1362,6 +1811,56 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
       {t:'note', kind:'def', head:'Given', html:'On $|\\Phi^{+}\\rangle$ all four settings are $Z$.<div class="nsep"></div>What is $S$?',
         ask:{key:'m3-violate', choices:['$2$','$2\\sqrt2$','$0$'], answer:0,
           why:'Every correlation is $\\langle Z\\otimes Z\\rangle=1$, so $S=1+1+1-1=2$: on the bound, not above it. A violation needs different settings.'}}]}
+  ]}
+]},
+
+/* Derivation: the Bell-state correlation for any two measurement directions. */
+{ id:'m3-violate-b', module:'M3', nav:'The Quantum Violation of CHSH (Derivation)', title:'The Quantum Violation of CHSH (Derivation)',
+  objective:'Derive the correlation of two spin measurements on a Bell state from the nine Pauli correlations.',
+  keywords:'derivation correlation bell state spin directions pauli expansion nine terms unequal paulis zero cosine',
+  src:'L6 · Bell states, correlations, and no signaling', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Bell correlations'},
+  {t:'title', text:'The Quantum Violation of CHSH (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figCHSH(),
+      caption:'Every point of the curve is a sum of four of the $\\cos(\\alpha-\\beta)$ correlations derived here.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Expand both directions', tex:'\\langle(\\mathbf{n}\\cdot\\boldsymbol\\sigma)\\otimes(\\mathbf{m}\\cdot\\boldsymbol\\sigma)\\rangle=\\sum_{a,b\\in\\{x,y,z\\}}n_{a}m_{b}\\,\\langle\\sigma_{a}\\otimes\\sigma_{b}\\rangle',
+      note:'$\\mathbf{n}\\cdot\\boldsymbol\\sigma=n_{x}X+n_{y}Y+n_{z}Z$. The tensor product and the mean are both linear, so nine terms appear.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Find the nine Pauli correlations', tex:'\\begin{aligned}\\langle X\\otimes X\\rangle&=1,\\quad\\langle Y\\otimes Y\\rangle=-1,\\quad\\langle Z\\otimes Z\\rangle=1\\\\X\\otimes Z\\,|\\Phi^{+}\\rangle&=\\tfrac{1}{\\sqrt2}\\left(|10\\rangle-|01\\rangle\\right)\\perp|\\Phi^{+}\\rangle\\;\\Longrightarrow\\;\\langle X\\otimes Z\\rangle=0\\end{aligned}',
+        note:'The three equal pairs come from the Bell-state derivation. Every unequal pair sends $|\\Phi^{+}\\rangle$ to another Bell state, as $X\\otimes Z$ does here, and the Bell states are orthogonal.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Sum, then use angles', tex:'\\begin{aligned}\\langle\\cdots\\rangle&=n_{x}m_{x}-n_{y}m_{y}+n_{z}m_{z}\\\\\\mathbf{n}=(\\sin\\alpha,0,\\cos\\alpha),\\;\\mathbf{m}=(\\sin\\beta,0,\\cos\\beta):&\\quad\\sin\\alpha\\sin\\beta+\\cos\\alpha\\cos\\beta=\\cos(\\alpha-\\beta)\\end{aligned}',
+        note:'Only the three equal pairs survive. In the $z$\u2013$x$ plane $n_{y}=m_{y}=0$, and the angle-difference formula finishes it.'}]}
+  ]}
+]},
+
+/* Worked example: the four correlations at the best settings, and S. */
+{ id:'m3-violate-ex', module:'M3', nav:'Worked example · reaching 2\u221a2', title:'Worked example: reaching 2\u221a2',
+  objective:'Compute the four CHSH correlations on a Bell state at the standard settings and add them to the quantum value.',
+  keywords:'worked example chsh settings angles four correlations cosine two root two minus sign error',
+  src:'L6 · Bell states, correlations, and no signaling', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'title', text:'Worked Example: Reaching 2\u221a2'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figCHSH(),
+      caption:'The settings here put the second party at $\\pm45^{\\circ}$, the peak of the curve.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Losing one of the two minus signs, the one in $S$ or the one in $\\cos135^{\\circ}$, gives $S=\\sqrt2$. Both are needed: together they make the last term $+\\tfrac{1}{\\sqrt2}$.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'On $|\\Phi^{+}\\rangle$: $A_{0}=Z$, $A_{1}=X$, $B_{0}=(Z+X)/\\sqrt2$, $B_{1}=(Z-X)/\\sqrt2$.<div class="nsep"></div>What is $\\langle A_{1}B_{1}\\rangle$?',
+      ask:{key:'m3-violate-ex', choices:['$-\\tfrac{1}{\\sqrt2}$','$\\tfrac{1}{\\sqrt2}$','$0$'], answer:0,
+        why:'$A_{1}$ is at $90^{\\circ}$ and $B_{1}$ at $-45^{\\circ}$, so the correlation is $\\cos135^{\\circ}=-\\tfrac{1}{\\sqrt2}$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Turn each setting into an angle', tex:'A_{0}:\\;\\alpha=0^{\\circ},\\quad A_{1}:\\;\\alpha=90^{\\circ},\\quad B_{0}:\\;\\beta=45^{\\circ},\\quad B_{1}:\\;\\beta=-45^{\\circ}',
+        note:'$(Z-X)/\\sqrt2$ is $\\mathbf{m}\\cdot\\boldsymbol\\sigma$ with $\\mathbf{m}=(-\\tfrac{1}{\\sqrt2},0,\\tfrac{1}{\\sqrt2})$, so $\\sin\\beta<0$ and $\\beta=-45^{\\circ}$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The four correlations', tex:'\\cos(-45^{\\circ})=\\cos45^{\\circ}=\\cos45^{\\circ}=\\tfrac{1}{\\sqrt2},\\qquad\\cos135^{\\circ}=-\\tfrac{1}{\\sqrt2}',
+        note:'In the order $A_{0}B_{0}$, $A_{0}B_{1}$, $A_{1}B_{0}$, $A_{1}B_{1}$, with $\\cos(\\alpha-\\beta)$ from the derivation.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Add them with the CHSH signs', tex:'S=\\tfrac{1}{\\sqrt2}+\\tfrac{1}{\\sqrt2}+\\tfrac{1}{\\sqrt2}-\\left(-\\tfrac{1}{\\sqrt2}\\right)=\\tfrac{4}{\\sqrt2}=2\\sqrt2\\approx2.828>2',
+        note:'Above the classical bound of the CHSH derivation by about $41\\%$.'}]}
   ]}
 ]},
 
@@ -1398,6 +1897,34 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
       {t:'note', kind:'def', head:'Given', html:'The second party measures $Z$ on their half of $|\\Phi^{+}\\rangle$ and tells no one.<div class="nsep"></div>What does the first party now predict for $p(0)$ in $Z$?',
         ask:{key:'m3-nosig', choices:['$\\tfrac12$','$1$','$0$'], answer:0,
           why:'Each outcome has probability $\\tfrac12$ and leaves $|0\\rangle$ or $|1\\rangle$, so the average is $\\tfrac12(1)+\\tfrac12(0)=\\tfrac12$, as before.'}}]}
+  ]}
+]},
+
+/* Worked example: a measurement on one half of a Bell pair, seen from the other half. */
+{ id:'m3-nosig-ex', module:'M3', nav:'Worked example · a measurement nobody hears about', title:'Worked example: a measurement nobody hears about',
+  objective:'Compute the first party\u2019s state after each outcome of a measurement on the other half of a Bell pair, and average over the outcomes.',
+  keywords:'worked example no signalling bell pair measure Z measure X conditional states average maximally mixed',
+  src:'L6 · Bell states, correlations, and no signaling', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'title', text:'Worked Example: A Measurement Nobody Hears About'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figNoSig(),
+      caption:'The first two cases in the figure are Steps 1 to 3 here. Each bar is one half.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Saying the first qubit "becomes $|0\\rangle$" once the second reads $0$. That is true only for someone who knows the reading. Without it, the first party must average over the readings.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'The second party measures their half of $|\\Phi^{+}\\rangle$ in the $X$ basis and reads $+$.<div class="nsep"></div>What state does the first qubit then have?',
+      ask:{key:'m3-nosig-ex', choices:['$|{+}\\rangle$','$|0\\rangle$','$I/2$'], answer:0,
+        why:'$|\\Phi^{+}\\rangle=\\tfrac{1}{\\sqrt2}(|{+}{+}\\rangle+|{-}{-}\\rangle)$, so the reading $+$ leaves $|{+}\\rangle$. $I/2$ is the state for someone who does not know the reading.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Each outcome of a Z measurement', tex:'\\left(I\\otimes\\langle 0|\\right)|\\Phi^{+}\\rangle=\\tfrac{1}{\\sqrt2}|0\\rangle,\\qquad\\left(I\\otimes\\langle 1|\\right)|\\Phi^{+}\\rangle=\\tfrac{1}{\\sqrt2}|1\\rangle',
+        note:'Apply the bra to the second qubit only. The squared length of what is left is the probability, $\\tfrac12$ each, and its direction is the first qubit\u2019s state, $|0\\rangle$ or $|1\\rangle$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Average over the outcomes', tex:'\\tfrac12|0\\rangle\\langle 0|+\\tfrac12|1\\rangle\\langle 1|=\\tfrac12 I=\\rho_{A}',
+        note:'Nobody told the first party the outcome, so they hold the weighted mixture. It is $\\rho_{A}$ from the partial-trace worked example: nothing changed.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Measure X instead', tex:'|\\Phi^{+}\\rangle=\\tfrac{1}{\\sqrt2}\\left(|{+}{+}\\rangle+|{-}{-}\\rangle\\right)\\;\\Longrightarrow\\;\\tfrac12|{+}\\rangle\\langle{+}|+\\tfrac12|{-}\\rangle\\langle{-}|=\\tfrac12 I',
+        note:'Expand $|{+}{+}\\rangle$ and $|{-}{-}\\rangle$: the $|01\\rangle$ and $|10\\rangle$ terms cancel. A different measurement gives a different ensemble, and the same matrix.'}]}
   ]}
 ]},
 
