@@ -175,10 +175,12 @@ with them.
 that changes with each step, a caption, a timeline and a GitHub button; then the facts row, the seven
 chapters and the three documents. It is dark only.
 
-Figure 1 (`web/fig.js`) is section 0.5 of the course, the interferometer H · P(φ) · H, in three steps
-driven by the scroll: the flat p(0) = ½ after the first Hadamard, the fringe after the second, and a
-fixed run of shots estimating p(0) at φ = 120°. Every number in it is computed from p(0) = cos²(φ/2)
-and one binomial sample. The backdrop (`web/backdrop.js`) is this course's Moiré shader on the
+Figure 1 (`web/fig.js`) is section 5.5 of the course, the teleportation circuit with q₀ at the top,
+in three steps driven by the scroll: the shared pair (Bob's qubit alone reads p(0) = ½), Alice's
+rotation and two readings, and the classical bits switching X^m₁ and then Z^m₀ on Bob's qubit. One run
+is shown, |ψ⟩ = 0.6|0⟩ + 0.8|1⟩ and m₁m₀ = 11, the course's own example. Bars under the circuit are
+Bob's two outcome probabilities with |α|² and |β|² marked, and every number is computed from α, β and
+the two bits. The backdrop (`web/backdrop.js`) is this course's Moiré shader on the
 reference's schedule.
 
 The documents are linked by address (`/artifact`, `/notes`, `/workbook`, `/reference`), never by file

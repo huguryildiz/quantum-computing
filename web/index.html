@@ -211,17 +211,17 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--coral); outline-o
 
         <div class="body">
           <div class="copy">
-            <p class="chapter label">Figure 1 · section 0.5</p>
+            <p class="chapter label">Figure 1 · section 5.5</p>
             <div class="titles">
               <h1 data-s="0">Quantum<br><em>Computing.</em></h1>
-              <h2 data-s="1" aria-hidden="true">Read by<br><em>interference.</em></h2>
-              <h2 data-s="2" aria-hidden="true">Counted,<br><em>shot by shot.</em></h2>
+              <h2 data-s="1" aria-hidden="true">Measured,<br><em>not copied.</em></h2>
+              <h2 data-s="2" aria-hidden="true">Moved,<br><em>two bits later.</em></h2>
             </div>
             <div class="rule" aria-hidden="true"></div>
             <div class="caps" aria-live="polite">
-              <p data-s="0">One qubit in an even superposition, with a phase written between its two terms. Measured here, both outcomes are one half for every &phi;.</p>
-              <p data-s="1">A second Hadamard brings the two amplitudes into the same outcome, so that they add or cancel: p(0) = cos&sup2;(&phi;&thinsp;/&thinsp;2).</p>
-              <p data-s="2">A run of shots estimates that probability. The gap to the exact value is what a finite run costs, and it closes as one over the square root of the shot count.</p>
+              <p data-s="0">Teleportation moves an unknown state |&psi;&#10217; from Alice to Bob. First, a Hadamard and a CNOT make a shared pair, and Bob takes one half.</p>
+              <p data-s="1">Alice applies a CNOT and a Hadamard and reads her two qubits. She gets two bits, and |&psi;&#10217; is gone from her side. Bob still needs her two bits to recover it.</p>
+              <p data-s="2">The two bits reach Bob on an ordinary channel. He applies X if m&#8321; = 1, then Z if m&#8320; = 1, and his qubit now holds |&psi;&#10217;.</p>
             </div>
             <div class="actions">
               <a class="btn" href="Quantum_Computing.html" data-goatcounter-click="/quantum-computing/open/Quantum_Computing">Open the course
@@ -231,10 +231,10 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--coral); outline-o
           </div>
 
           <figure class="fig">
-            <canvas id="plot" data-pad="40,16,24,40" data-glow role="img"
-              aria-label="One qubit through a Hadamard, a phase and a Hadamard: the probability of reading zero against the phase, first flat, then the interference fringe, then estimated from a run of shots."></canvas>
+            <canvas id="plot" data-glow role="img"
+              aria-label="The teleportation circuit on three qubits: a shared pair is made, Alice measures her two qubits, and two classical bits choose the X and Z corrections on Bob's qubit. Bars below show Bob's outcome probabilities reaching those of the input state."></canvas>
             <figcaption class="tag"><span class="plus" aria-hidden="true">+</span>
-              <span class="label"><b id="tag-t">H · P(φ)</b><small id="tag-s">p(0) = 0.500 for every φ</small></span></figcaption>
+              <span class="label"><b id="tag-t">Shared pair</b><small id="tag-s">Bob alone: p(0) = 0.500, whatever |ψ⟩ is</small></span></figcaption>
           </figure>
         </div>
 
@@ -244,9 +244,9 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--coral); outline-o
             <div class="line__head"><span class="label">Quantum Computing · Figure 1</span><span class="label" id="pct">0%</span></div>
             <div class="line__track"><div class="line__fill" id="fill"></div><div class="line__knob" id="knob"></div></div>
             <div class="line__marks">
-              <button class="label" data-go="0" style="left:0%">Superposition</button>
-              <button class="label" data-go=".36" style="left:36%">Interference</button>
-              <button class="label" data-go=".68" style="left:68%">Shots</button>
+              <button class="label" data-go="0" style="left:0%">Pair</button>
+              <button class="label" data-go=".36" style="left:36%">Measure</button>
+              <button class="label" data-go=".68" style="left:68%">Correct</button>
               <button class="label" data-go="1" style="left:100%">Documents</button>
             </div>
           </div>
@@ -328,10 +328,8 @@ window.onFig = function (f) {
   document.getElementById('fill').style.width = pc;
   document.getElementById('knob').style.left = pc;
   document.querySelectorAll('.line__marks button').forEach(function (b, i) { b.classList.toggle('on', i === f.s); });
-  document.getElementById('tag-t').textContent = ['H · P(φ)', 'H · P(φ) · H', 'N shots'][f.s];
-  document.getElementById('tag-s').textContent = f.s === 0 ? 'p(0) = 0.500 for every φ'
-    : f.s === 1 ? 'p(0) = cos²(φ/2) · φ = 120°, p(0) = ' + f.p0.toFixed(3)
-    : f.shots + ' shots · measured ' + (f.shots ? (f.zeros / f.shots).toFixed(3) : '—') + ' · exact 0.250';
+  document.getElementById('tag-t').textContent = f.title;
+  document.getElementById('tag-s').textContent = f.sub;
 };
 document.querySelectorAll('.line__marks button').forEach(function (b) {
   b.addEventListener('click', function () {
