@@ -170,17 +170,17 @@ CONTENT.SECTIONS = {
   M5: [
     { n:'5.0', title:'Opening',                           ids:['m5-open'] },
     { n:'5.1', title:'The circuit model',                 ids:[
-        'm5-circuit','m5-model','m5-read','m5-depth','m5-lab-j1','m5-code-circuit'] },
+        'm5-circuit','m5-circuit-ex','m5-model','m5-read','m5-depth','m5-depth-b','m5-lab-j1','m5-code-circuit'] },
     { n:'5.2', title:'Running a circuit',                 ids:[
-        'm5-state','m5-shots','m5-measure','m5-feed','m5-real-run','m5-lab-j2','m5-code-run'] },
+        'm5-state','m5-state-ex','m5-shots','m5-measure','m5-measure-b','m5-feed','m5-real-run','m5-lab-j2','m5-code-run'] },
     { n:'5.3', title:'Compiling for a machine',           ids:[
-        'm5-iset','m5-transpile','m5-cost','m5-fault','m5-lab-j3','m5-code-compile'] },
-    { n:'5.4', title:'Interference in a circuit',         ids:['m5-ramsey','m5-real-ramsey','m5-code-ramsey'] },
+        'm5-iset','m5-iset-b','m5-transpile','m5-transpile-b','m5-cost','m5-fault','m5-fault-b','m5-lab-j3','m5-code-compile'] },
+    { n:'5.4', title:'Interference in a circuit',         ids:['m5-ramsey','m5-ramsey-ex','m5-real-ramsey','m5-code-ramsey'] },
     { n:'5.5', title:'Teleportation',                     ids:[
-        'm5-nocopy','m5-tele','m5-teleid','m5-telecorr','m5-nosig','m5-teleres',
+        'm5-nocopy','m5-nocopy-b','m5-tele','m5-teleid','m5-teleid-ex','m5-teleid-ex-b','m5-teleid-ex-c','m5-telecorr','m5-nosig','m5-teleres','m5-teleres-b',
         'm5-lab-i','m5-code-tele'] },
     { n:'5.6', title:'Grover search',                     ids:[
-        'm5-search','m5-kick','m5-geom','m5-rotate','m5-iter','m5-claim','m5-real-grover',
+        'm5-search','m5-kick','m5-kick-b','m5-geom','m5-geom-b','m5-rotate','m5-rotate-b','m5-iter','m5-iter-ex','m5-claim','m5-claim-ex','m5-real-grover',
         'm5-lab-j','m5-code-grover'] },
     { n:'5.7', title:'Summary and practice',              ids:['m5-quick','m5-synth','m5-projects','m5-shapes'] }
   ],
@@ -543,26 +543,41 @@ CONTENT.BOOK = {
      section number must never be guessed. Read the book's contents and write
      it. */
   'm5-circuit':'1.3.4',
+  'm5-circuit-ex':'1.3.4',
   'm5-model':'4.6',
   'm5-read':'2.2.8',
   'm5-depth':'4.6',
+  'm5-depth-b':'4.6',
   'm5-measure':'4.4',
+  'm5-measure-b':'4.4',
   'm5-feed':'4.4',
   'm5-iset':'4.5.3',
+  'm5-iset-b':'4.5.3',
   'm5-cost':'3.2.1',
   'm5-ramsey':'4.2',
+  'm5-ramsey-ex':'4.2',
   'm5-nocopy':'1.3.5',
+  'm5-nocopy-b':'1.3.5',
   'm5-tele':'1.3.7',
   'm5-teleid':'1.3.7',
+  'm5-teleid-ex':'1.3.7',
+  'm5-teleid-ex-b':'1.3.7',
+  'm5-teleid-ex-c':'1.3.7',
   'm5-telecorr':'1.3.7',
   'm5-nosig':'1.3.7',
   'm5-teleres':'12.5',
+  'm5-teleres-b':'12.5',
   'm5-search':'6.1.1',
   'm5-kick':'6.1.1',
+  'm5-kick-b':'6.1.1',
   'm5-geom':'6.1.3',
+  'm5-geom-b':'6.1.3',
   'm5-rotate':'6.1.2',
+  'm5-rotate-b':'6.1.2',
   'm5-iter':'6.1.4',
+  'm5-iter-ex':'6.1.4',
   'm5-claim':'6.6',
+  'm5-claim-ex':'6.6',
   /* The code pages take the anchor most scenes of their section carry. 5.1
      takes 4.6 from `m5-model` and `m5-depth` (`m5-circuit` has 1.3.4 and
      `m5-read` 2.2.8). 5.2 takes 4.4 from `m5-measure` and `m5-feed`; its

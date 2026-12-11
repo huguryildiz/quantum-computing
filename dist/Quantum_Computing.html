@@ -25650,6 +25650,34 @@ const SC = [
   ]}
 ]},
 
+/* Worked example: the three-qubit circuit followed gate by gate, with its outcome probabilities. */
+{ id:'m5-circuit-ex', module:'M5', nav:'Worked example · following a circuit gate by gate', title:'Worked Example: Following a Circuit Gate by Gate',
+  objective:'Follow a three-qubit state through four gates, one at a time, and read off the outcome probabilities.',
+  keywords:'worked example circuit GHZ hadamard CNOT T gate state after each gate probabilities',
+  src:'L8 · building an abstract circuit', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'title', text:'Worked Example: Following a Circuit Gate by Gate'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figCircuit(),
+      caption:'Three qubits and four gates, one layer each. The steps beside it write the state after every layer.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Expecting the $T$ gate to change the counts. It multiplies one amplitude by a phase of modulus one, so $|e^{i\\pi/4}/\\sqrt2|^{2}=\\tfrac12$ as before. Only a later gate that mixes terms could turn it into a probability.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$|000\\rangle$, then $H$ on $q_{0}$, $\\mathrm{CNOT}_{0\\to1}$, $\\mathrm{CNOT}_{1\\to2}$ and $T$ on $q_{2}$.<div class="nsep"></div>What is the probability of reading $111$?',
+      ask:{key:'m5-circuit-ex', choices:['$\\tfrac12$','$\\tfrac14$','$\\tfrac18$'], answer:0,
+        why:'The final state is $\\tfrac{1}{\\sqrt2}(|000\\rangle+e^{i\\pi/4}|111\\rangle)$, and $|e^{i\\pi/4}|^{2}=1$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The Hadamard', tex:'|000\\rangle\\;\\xrightarrow{\\;H\\text{ on }q_{0}\\;}\\;\\tfrac{1}{\\sqrt2}\\left(|000\\rangle+|001\\rangle\\right)',
+        note:'$q_{0}$ is the last digit of the ket. Only that digit splits.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The two CNOTs', tex:'\\xrightarrow{\\;\\mathrm{CNOT}_{0\\to1}\\;}\\;\\tfrac{1}{\\sqrt2}\\left(|000\\rangle+|011\\rangle\\right)\\;\\xrightarrow{\\;\\mathrm{CNOT}_{1\\to2}\\;}\\;\\tfrac{1}{\\sqrt2}\\left(|000\\rangle+|111\\rangle\\right)',
+        note:'Each CNOT flips its target only in the term where its control is $1$. The $|000\\rangle$ term is never touched.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · The phase, and the readings', tex:'\\xrightarrow{\\;T\\text{ on }q_{2}\\;}\\;\\tfrac{1}{\\sqrt2}\\left(|000\\rangle+e^{i\\pi/4}|111\\rangle\\right),\\qquad P(000)=P(111)=\\tfrac12',
+        note:'$T$ multiplies the terms with $q_{2}=1$ by $e^{i\\pi/4}$. The other six strings never appear.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 5.1.2 -- */
 { id:'m5-model', module:'M5', nav:'The Circuit Model of Computation', title:'The Circuit Model of Computation',
   objective:'State the four steps of the circuit model and say what each one fixes.',
@@ -25725,6 +25753,28 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: the depth of the chain and of the tree for a GHZ state. */
+{ id:'m5-depth-b', module:'M5', nav:'Circuit Depth and Gate Count (Derivation)', title:'Circuit Depth and Gate Count (Derivation)',
+  objective:'Derive the gate count and the depth of the chain and the tree circuits for a GHZ state.',
+  keywords:'derivation GHZ chain tree depth logarithm doubling gate count layers',
+  src:'L8 · GHZ state, transpilation and instruction-set compliance', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · The circuit model'},
+  {t:'title', text:'Circuit Depth and Gate Count (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figDepth(),
+      caption:'The chain and the tree for four qubits. The steps beside it count their layers for any number of qubits.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The gate count is the same', tex:'1\\;H+(n-1)\\;\\mathrm{CNOT}=n\\text{ gates, for both shapes}',
+      note:'Every qubit except the first has to be joined to the entangled set once, and one CNOT joins one qubit.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The chain waits', tex:'\\text{depth}_{\\text{chain}}=1+(n-1)=n',
+        note:'Each CNOT in the chain uses the qubit the CNOT before it has just reached, so no two can share a layer.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The tree doubles', tex:'\\text{after }k\\text{ CNOT layers: at most }2^{k}\\text{ qubits}\\;\\Longrightarrow\\;2^{k}\\ge n\\;\\Longrightarrow\\;\\text{depth}_{\\text{tree}}=1+\\lceil\\log_{2}n\\rceil',
+        note:'Every qubit already in the set can act as a control in the next layer, so the set doubles. For $n=16$: chain $16$, tree $1+4=5$. This assumes the needed connections and gates that run in parallel.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 5.L3 --- */
 { id:'m5-lab-j1', module:'M5', nav:'Laboratory J1 — Depth Against Gate Count', title:'Laboratory J1 — Depth Against Gate Count',
   objective:'Let the reader build a GHZ state as a chain or a tree and read the depth the schedule needs.',
@@ -25768,6 +25818,34 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'A laptop with $16\\,\\text{GB}$ of memory stores one exact state vector.<div class="nsep"></div>What is the largest number of qubits?',
         ask:{key:'m5-state', choices:['$29$','$30$','$34$'], answer:0,
           why:'$16\\cdot2^{n}\\le16\\times10^{9}$ gives $2^{n}\\le10^{9}$ and $n\\le29.9$. Thirty qubits need $17.2\\,\\text{GB}$, just too much.'}}]}
+  ]}
+]},
+
+/* Worked example: the memory of a state vector and of a unitary matrix. */
+{ id:'m5-state-ex', module:'M5', nav:'Worked example · the memory of a simulation', title:'Worked Example: The Memory of a Simulation',
+  objective:'Compute the memory of a 30-qubit state vector and compare it with the memory of a unitary matrix.',
+  keywords:'worked example statevector memory bytes complex number unitary matrix four to the n gigabytes',
+  src:'L8 · exact statevector evolution and the operator representation', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'title', text:'Worked Example: The Memory of a Simulation'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figState(),
+      caption:'The memory of one state vector against the qubit count, on a logarithmic axis. Step 3 shows that the unitary matrix climbs twice as fast.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Counting one byte for each amplitude. A complex number in double precision takes $16$ bytes, $8$ for each part, so the answer is $16$ times larger.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'A simulator stores each amplitude as two $8$-byte numbers.<div class="nsep"></div>How much memory does a $30$-qubit state vector take?',
+      ask:{key:'m5-state-ex', choices:['$\\approx17.2\\,\\text{GB}$','$\\approx1.1\\,\\text{GB}$','$480\\,\\text{bytes}$'], answer:0,
+        why:'$16\\cdot2^{30}=17{,}179{,}869{,}184$ bytes.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Count the amplitudes', tex:'2^{30}=\\left(2^{10}\\right)^{3}=1024^{3}=1{,}073{,}741{,}824',
+        note:'One amplitude for each bit string of length $30$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Multiply by the bytes', tex:'16\\cdot2^{30}=17{,}179{,}869{,}184\\text{ bytes}\\approx17.2\\,\\text{GB}',
+        note:'A gigabyte here is $10^{9}$ bytes. One more qubit doubles it.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · The unitary instead', tex:'16\\cdot4^{n}=16\\cdot2^{2n}:\\qquad n=15\\;\\Longrightarrow\\;16\\cdot2^{30}\\approx17.2\\,\\text{GB}',
+        note:'A $2^{n}\\times2^{n}$ matrix has $4^{n}$ entries. The memory that holds a $30$-qubit state holds the unitary of only $15$ qubits.'}]}
   ]}
 ]},
 
@@ -25818,6 +25896,28 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'$q_{0}=\\sqrt{0.3}\\,|0\\rangle+\\sqrt{0.7}\\,|1\\rangle$ and $q_{1}=|0\\rangle$, in the right-hand circuit.<div class="nsep"></div>What is the probability of reading $q_{1}q_{0}=11$?',
         ask:{key:'m5-measure', choices:['$0.7$','$0.49$','$0.3$'], answer:0,
           why:'The first reading is $1$ with probability $0.7$, and then the $X$ sets $q_{1}=1$ too. The left circuit gives $|\\sqrt{0.7}|^{2}=0.7$ on $|11\\rangle$ as well.'}}]}
+  ]}
+]},
+
+/* Derivation: measuring a control first gives the same counts as controlling first and measuring last. */
+{ id:'m5-measure-b', module:'M5', nav:'Mid-Circuit Measurement (Derivation)', title:'Mid-Circuit Measurement (Derivation)',
+  objective:'Derive that measuring a control qubit first and switching a gate on its bit gives the same counts as a quantum control measured last.',
+  keywords:'derivation deferred measurement CNOT branches probabilities same distribution projector commute',
+  src:'L8 · measurement, barriers and finite shots', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Running a circuit'},
+  {t:'title', text:'Mid-Circuit Measurement (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figMeasure(),
+      caption:'The two circuits. Step 1 runs the left one, Step 2 the right one, for a general state on $q_{0}$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Control first, measure last', tex:'\\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)_{0}|0\\rangle_{1}\\;\\xrightarrow{\\;\\mathrm{CNOT}_{0\\to1}\\;}\\;\\alpha|00\\rangle+\\beta|11\\rangle,\\qquad P(00)=|\\alpha|^{2},\\;P(11)=|\\beta|^{2}',
+      note:'The CNOT flips $q_{1}$ only in the term where $q_{0}=1$. Then both qubits are read. The figure draws only the readout of $q_{0}$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Measure first, switch the gate', tex:'m=0:\\;|\\alpha|^{2},\\;|00\\rangle;\\qquad m=1:\\;|\\beta|^{2},\\;X\\text{ on }q_{1}\\to|11\\rangle',
+        note:'The reading of $q_{0}$ leaves it in the state that was read. The switched $X$ then makes $q_{1}$ agree. Same strings, same probabilities.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Why it always works', tex:'\\mathrm{CNOT}_{0\\to1}=I\\otimes|0\\rangle\\langle0|+X\\otimes|1\\rangle\\langle1|\\;\\Longrightarrow\\;\\left(I\\otimes|m\\rangle\\langle m|\\right)\\mathrm{CNOT}_{0\\to1}=\\left(X^{m}\\otimes|m\\rangle\\langle m|\\right)',
+        note:'The projector of the reading picks one branch of the gate. So the gate acts on each branch separately, and the reading may happen before it or after it.'}]}
   ]}
 ]},
 
@@ -25907,6 +26007,28 @@ realGallery({ id:'m5-real-run', nav:'Running a Circuit Around Us',
   ]}
 ]},
 
+/* Derivation: the Hadamard from three native rotations, by multiplying the matrices. */
+{ id:'m5-iset-b', module:'M5', nav:'Native Gate Sets (Derivation)', title:'Native Gate Sets (Derivation)',
+  objective:'Multiply out three native rotations and show that they give the Hadamard up to a global phase.',
+  keywords:'derivation native gate set hadamard Rz Rx product global phase matrix multiplication',
+  src:'L8 · transpilation and instruction-set compliance', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Compiling for a machine'},
+  {t:'title', text:'Native Gate Sets (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figIset(),
+      caption:'Two translations into the instruction set. The steps beside it check the upper one by multiplying its matrices.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The two matrices', tex:'R_{z}\\!\\left(\\tfrac{\\pi}{2}\\right)=\\begin{bmatrix}e^{-i\\pi/4}&0\\\\0&e^{i\\pi/4}\\end{bmatrix},\\qquad R_{x}\\!\\left(\\tfrac{\\pi}{2}\\right)=\\tfrac{1}{\\sqrt2}\\begin{bmatrix}1&-i\\\\-i&1\\end{bmatrix}',
+      note:'Both use half the angle: $\\cos\\frac{\\pi}{4}=\\sin\\frac{\\pi}{4}=\\frac{1}{\\sqrt2}$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Multiply', tex:'R_{z}R_{x}R_{z}=\\tfrac{1}{\\sqrt2}\\begin{bmatrix}e^{-i\\pi/2}&-i\\\\-i&e^{i\\pi/2}\\end{bmatrix}=\\tfrac{1}{\\sqrt2}\\begin{bmatrix}-i&-i\\\\-i&i\\end{bmatrix}=-i\\,H',
+        note:'A diagonal matrix on the left multiplies the rows, and on the right the columns. Entry $(j,k)$ of $R_{x}$ picks up both phases.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Fix the phase', tex:'e^{i\\pi/2}\\cdot(-i\\,H)=i\\cdot(-i)\\,H=H',
+        note:'On one qubit the factor $-i$ would be invisible. The rewrite keeps it so the identity also holds under a control.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 5.3.2 -- */
 { id:'m5-transpile', module:'M5', nav:'Layout and Routing', title:'Layout and Routing',
   objective:'Count what routing a gate between distant qubits costs on a stated coupling map.',
@@ -25929,6 +26051,28 @@ realGallery({ id:'m5-real-run', nav:'Running a Circuit Around Us',
       {t:'note', kind:'def', head:'Given', html:'A line of six qubits and $\\mathrm{CNOT}_{0\\to5}$, with no swap back.<div class="nsep"></div>How many two-qubit gates does it cost?',
         ask:{key:'m5-transpile', choices:['$13$','$16$','$10$'], answer:0,
           why:'$Q_{0}$ and $Q_{5}$ are five steps apart, so four SWAPs bring them together: $4\\times3+1=13$.'}}]}
+  ]}
+]},
+
+/* Derivation: the two-qubit cost of a CNOT between distant qubits on a line. */
+{ id:'m5-transpile-b', module:'M5', nav:'Layout and Routing (Derivation)', title:'Layout and Routing (Derivation)',
+  objective:'Derive the two-qubit gate cost of a CNOT between two qubits a given number of steps apart on a line.',
+  keywords:'derivation routing SWAP chain distance line coupling map CNOT count swap back',
+  src:'L8 · transpilation and instruction-set compliance', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Compiling for a machine'},
+  {t:'title', text:'Layout and Routing (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figRoute(),
+      caption:'A line-shaped chip and a gate between its two ends. The steps beside it count the SWAPs for any distance.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Bring the two qubits together', tex:'d\\text{ steps apart}\\;\\Longrightarrow\\;d-1\\text{ SWAPs}',
+      note:'Each SWAP moves one state one place along the line. After $d-1$ moves the two states sit on neighbouring qubits.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Count in CNOTs', tex:'3(d-1)+1\\text{ two-qubit gates}',
+        note:'A SWAP is three CNOTs, and the wanted CNOT is one more.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Check, and the swap back', tex:'d=3:\\;3\\cdot2+1=7,\\qquad\\text{with swap back: }2\\cdot3(d-1)+1=13',
+        note:'The line of four with $\\mathrm{CNOT}_{0\\to3}$ gives the $7$ of the example. Moving the states back doubles the SWAPs; relabelling avoids that.'}]}
   ]}
 ]},
 
@@ -25982,6 +26126,28 @@ realGallery({ id:'m5-real-run', nav:'Running a Circuit Around Us',
   ]}
 ]},
 
+/* Derivation: the logical error of the three-copy code and its threshold. */
+{ id:'m5-fault-b', module:'M5', nav:'Physical and Logical Qubits (Derivation)', title:'Physical and Logical Qubits (Derivation)',
+  objective:'Derive the logical error of the three-copy majority code and the physical error below which it helps.',
+  keywords:'derivation repetition code majority vote logical error threshold binomial three copies',
+  src:'L0 · physical qubits, logical qubits and fault tolerance; L11 · fault-tolerant logical operations; L12 · error budgets and logical qubits; L13 · error correction changes scaling', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Compiling for a machine'},
+  {t:'title', text:'Physical and Logical Qubits (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figFault(),
+      caption:'The protection loop. The steps beside it work out its smallest case, three copies of one bit against bit flips.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · When the vote fails', tex:'p_{L}=\\binom32p^{2}(1-p)+\\binom33p^{3}=3p^{2}(1-p)+p^{3}',
+      note:'The majority is wrong when two or three of the copies flip. The copies flip independently, so the counts are binomial.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Simplify', tex:'p_{L}=3p^{2}-3p^{3}+p^{3}=3p^{2}-2p^{3}',
+        note:'At $p=0.01$: $3\\times10^{-4}-2\\times10^{-6}\\approx3.0\\times10^{-4}$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · When the code helps', tex:'p_{L}<p\\iff3p-2p^{2}<1\\iff(2p-1)(p-1)>0\\iff p<\\tfrac12',
+        note:'Divide by $p>0$ and factor. For $0<p<1$ the factor $p-1$ is negative, so $2p-1$ must be negative too. That is the threshold of this code.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 5.L5 --- */
 { id:'m5-lab-j3', module:'M5', nav:'Laboratory J3 — Routing on a Line', title:'Laboratory J3 — Routing on a Line',
   objective:'Let the reader route a CNOT between two distant qubits on a line and check that the routed circuit reproduces the unrouted answer.',
@@ -26025,6 +26191,34 @@ realGallery({ id:'m5-real-run', nav:'Running a Circuit Around Us',
       {t:'note', kind:'def', head:'Given', html:'The phase in the middle is $\\varphi=60^{\\circ}$.<div class="nsep"></div>What is $p(0)$?',
         ask:{key:'m5-ramsey', choices:['$0.75$','$0.25$','$0.5$'], answer:0,
           why:'$\\cos^{2}30^{\\circ}=0.75$. The half angle is the step to watch: $\\cos^{2}60^{\\circ}$ would give $0.25$.'}}]}
+  ]}
+]},
+
+/* Worked example: reading a phase back from Ramsey counts, with its error bar. */
+{ id:'m5-ramsey-ex', module:'M5', nav:'Worked example · a phase from the counts', title:'Worked Example: A Phase From the Counts',
+  objective:'Turn Ramsey counts into an estimate of the phase, and carry the sampling error through to the phase.',
+  keywords:'worked example ramsey phase estimate counts arccos standard error derivative propagation',
+  src:'L8 · Ramsey-style phase-to-population conversion', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'title', text:'Worked Example: A Phase From the Counts'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figRamsey(),
+      caption:'The fringe $p(0)=\\cos^{2}(\\varphi/2)$. The example reads it backwards, from a measured $p(0)$ to a phase.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Without the range in the Given, reporting $60^{\\circ}$ as the only answer would be wrong. The fringe is symmetric, so $-60^{\\circ}$ gives the same $p(0)$. One more circuit with an $S$ before the last Hadamard tells the two apart.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'The Hadamard sandwich is run $2000$ times and reads $0$ in $1500$ of them.<div class="nsep"></div>What phase does that indicate, taking $0\\le\\varphi\\le180^{\\circ}$?',
+      ask:{key:'m5-ramsey-ex', choices:['$60^{\\circ}$','$30^{\\circ}$','$75^{\\circ}$'], answer:0,
+        why:'$\\cos^{2}(\\varphi/2)=0.75$ gives $\\varphi/2=30^{\\circ}$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Estimate and invert', tex:'\\hat{p}=\\tfrac{1500}{2000}=0.75,\\qquad\\cos\\tfrac{\\varphi}{2}=\\sqrt{0.75}\\;\\Longrightarrow\\;\\varphi=2\\cdot30^{\\circ}=60^{\\circ}',
+        note:'Solve the fringe for the phase. The half angle is undone by doubling.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The error of the count', tex:'\\mathrm{SE}(\\hat{p})=\\sqrt{\\frac{0.75\\cdot0.25}{2000}}\\approx0.0097',
+        note:'The binomial standard error of Chapter 2.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Carry it to the phase', tex:'\\left|\\frac{\\mathrm dp}{\\mathrm d\\varphi}\\right|=\\tfrac12\\sin\\varphi\\approx0.433,\\qquad\\sigma_{\\varphi}\\approx\\frac{0.0097}{0.433}\\approx0.022\\,\\text{rad}\\approx1.3^{\\circ}',
+        note:'A small change in $\\varphi$ moves $p$ by the slope times that change. Divide the error of $p$ by the slope. The slope is taken per radian. With shot noise alone, the error of $p$ falls with the slope, so the phase error is about the same at any angle away from the ends of the fringe.'}]}
   ]}
 ]},
 
@@ -26078,6 +26272,28 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
   ]}
 ]},
 
+/* Derivation: a copier keeps inner products, which forces every overlap to be 0 or 1. */
+{ id:'m5-nocopy-b', module:'M5', nav:'The No-Cloning Theorem (Derivation)', title:'The No-Cloning Theorem (Derivation)',
+  objective:'Derive the no-cloning theorem by comparing inner products before and after a hypothetical copier.',
+  keywords:'derivation no cloning inner product unitary preserves overlap x equals x squared orthogonal identical',
+  src:'L9 · the no-cloning theorem', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Teleportation'},
+  {t:'title', text:'The No-Cloning Theorem (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figClone(),
+      caption:'The CNOT copier. It works on the two basis states only, and the steps beside it show why no circuit can do better.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Suppose a copier exists', tex:'U|\\psi\\rangle|0\\rangle=|\\psi\\rangle|\\psi\\rangle,\\qquad U|\\phi\\rangle|0\\rangle=|\\phi\\rangle|\\phi\\rangle',
+      note:'One unitary $U$ that copies two states $|\\psi\\rangle$ and $|\\phi\\rangle$, starting from a blank qubit.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Take the inner product of both sides', tex:'\\left(\\langle\\phi|\\langle0|\\right)U^{\\dagger}U\\left(|\\psi\\rangle|0\\rangle\\right)=\\langle\\phi|\\psi\\rangle\\langle0|0\\rangle=\\langle\\phi|\\psi\\rangle,\\qquad\\left(\\langle\\phi|\\langle\\phi|\\right)\\left(|\\psi\\rangle|\\psi\\rangle\\right)=\\langle\\phi|\\psi\\rangle^{2}',
+        note:'On the left $U^{\\dagger}U=I$. On the right the inner product of two products is the product of the inner products.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Solve', tex:'x=x^{2},\\quad x=\\langle\\phi|\\psi\\rangle\\;\\Longrightarrow\\;x(1-x)=0\\;\\Longrightarrow\\;x=0\\text{ or }x=1',
+        note:'So the two states are orthogonal or the same. A copier cannot work on $|0\\rangle$ and $|{+}\\rangle$ together, whose overlap is $1/\\sqrt2$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 5.5.2 -- */
 { id:'m5-tele', module:'M5', nav:'The Teleportation Circuit', title:'The Teleportation Circuit',
   objective:'Read the teleportation circuit stage by stage, name what each stage does, and state its role in a quantum network.',
@@ -26125,6 +26341,78 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
       {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=0.6\\,|0\\rangle+0.8\\,|1\\rangle$, and Alice reads $m_{1}m_{0}=10$.<div class="nsep"></div>What does Bob hold before any correction?',
         ask:{key:'m5-teleid', choices:['$0.8\\,|0\\rangle+0.6\\,|1\\rangle$','$0.6\\,|0\\rangle-0.8\\,|1\\rangle$','$0.6\\,|0\\rangle+0.8\\,|1\\rangle$'], answer:0,
           why:'With $m_{1}=1$ and $m_{0}=0$ Bob holds $X|\\psi\\rangle$, which exchanges the two amplitudes. In the eight terms: $q_{1}q_{0}=10$ picks $\\alpha|110\\rangle$ and $\\beta|010\\rangle$.'}}]}
+  ]}
+]},
+
+/* Worked example, part 1: teleporting 0.6|0> + 0.8|1>, the state before Alice acts. */
+{ id:'m5-teleid-ex', module:'M5', nav:'Worked example · teleporting a state (1/3)', title:'Worked Example: Teleporting a State (1/3)',
+  objective:'Write the three-qubit starting state of teleportation for a given input, term by term, in the course qubit order.',
+  keywords:'worked example teleportation input state bell pair product expand terms qubit order',
+  src:'L9 · teleportation identity, resources and no signaling', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'title', text:'Worked Example: Teleporting a State (1/3)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figTele(true),
+      caption:'The circuit with its marked states. This part builds the state at the first mark for $\\alpha=0.6$, $\\beta=0.8$.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Writing the input digit first, as $|q_{0}q_{1}q_{2}\\rangle$. Then every later step flips the wrong digit. In this course $q_{0}$ is the <b>last</b> digit of the ket.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'Alice holds $|\\psi\\rangle=0.6\\,|0\\rangle+0.8\\,|1\\rangle$ on $q_{0}$. The pair $\\tfrac{1}{\\sqrt2}(|00\\rangle+|11\\rangle)$ sits on $q_{2}q_{1}$.<div class="nsep"></div>What is the amplitude of $|110\\rangle$ in the starting state?',
+      ask:{key:'m5-teleid-ex', choices:['$\\tfrac{0.6}{\\sqrt2}$','$\\tfrac{0.8}{\\sqrt2}$','$0.6$'], answer:0,
+        why:'$|110\\rangle$ has $q_{0}=0$, which carries $\\alpha=0.6$, and $q_{2}q_{1}=11$, which carries $1/\\sqrt2$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The two pieces', tex:'|\\psi\\rangle_{0}=0.6\\,|0\\rangle+0.8\\,|1\\rangle,\\qquad|\\Phi^{+}\\rangle_{21}=\\tfrac{1}{\\sqrt2}\\left(|00\\rangle+|11\\rangle\\right)',
+        note:'Alice holds $q_{0}$ and $q_{1}$; Bob holds $q_{2}$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Multiply out', tex:'|\\Psi_{0}\\rangle=\\tfrac{1}{\\sqrt2}\\Big[0.6\\left(|000\\rangle+|110\\rangle\\right)+0.8\\left(|001\\rangle+|111\\rangle\\right)\\Big]',
+        note:'Write each ket as $|q_{2}q_{1}q_{0}\\rangle$: the input digit goes last.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Check the length', tex:'4\\text{ terms}:\\quad\\tfrac12\\left(0.36+0.36+0.64+0.64\\right)=1',
+        note:'The product of two normalised states is normalised. This is a useful check before going on.'}]}
+  ]}
+]},
+
+/* Worked example, part 2: Alice's CNOT and Hadamard on the numbers. */
+{ id:'m5-teleid-ex-b', module:'M5', nav:'Worked example · teleporting a state (2/3)', title:'Worked Example: Teleporting a State (2/3)',
+  objective:'Apply Alice\u2019s CNOT and Hadamard to the starting state of teleportation, term by term.',
+  keywords:'worked example teleportation CNOT hadamard eight terms alice operations',
+  src:'L9 · teleportation identity, resources and no signaling', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'title', text:'Worked Example: Teleporting a State (2/3)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figTele(true),
+      caption:'This part runs Alice\u2019s two gates, from the first mark to the third.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The CNOT from q0 to q1', tex:'|\\Psi_{1}\\rangle=\\tfrac{1}{\\sqrt2}\\Big[0.6\\left(|000\\rangle+|110\\rangle\\right)+0.8\\left(|011\\rangle+|101\\rangle\\right)\\Big]',
+      note:'It flips the middle digit only where the last digit is $1$: $|001\\rangle\\to|011\\rangle$ and $|111\\rangle\\to|101\\rangle$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The Hadamard on q0', tex:'|{\\cdot}{\\cdot}0\\rangle\\to\\tfrac{1}{\\sqrt2}\\left(|{\\cdot}{\\cdot}0\\rangle+|{\\cdot}{\\cdot}1\\rangle\\right),\\qquad|{\\cdot}{\\cdot}1\\rangle\\to\\tfrac{1}{\\sqrt2}\\left(|{\\cdot}{\\cdot}0\\rangle-|{\\cdot}{\\cdot}1\\rangle\\right)',
+        note:'Each of the four terms splits in two on its last digit. A term whose last digit was $1$ gets a minus sign on its new $1$ part.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The eight terms', tex:'\\begin{aligned}|\\Psi_{2}\\rangle=\\tfrac12\\Big[&0.6|000\\rangle+0.6|001\\rangle+0.6|110\\rangle+0.6|111\\rangle\\\\&+0.8|010\\rangle-0.8|011\\rangle+0.8|100\\rangle-0.8|101\\rangle\\Big]\\end{aligned}',
+        note:'The two factors $1/\\sqrt2$ make $\\tfrac12$. Every amplitude has modulus $0.3$ or $0.4$.'}]}
+  ]}
+]},
+
+/* Worked example, part 3: grouping by Alice's readings, the branch probabilities and Bob's corrections. */
+{ id:'m5-teleid-ex-c', module:'M5', nav:'Worked example · teleporting a state (3/3)', title:'Worked Example: Teleporting a State (3/3)',
+  objective:'Group the eight terms by Alice\u2019s two readings, find each branch probability, and apply Bob\u2019s correction.',
+  keywords:'worked example teleportation group by readings branch probability correction X Z bob',
+  src:'L9 · teleportation identity, resources and no signaling', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'title', text:'Worked Example: Teleporting a State (3/3)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figTele(true),
+      caption:'This part reads Alice\u2019s two qubits and applies the correction on Bob\u2019s wire.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Group by the readings', tex:'\\begin{aligned}m_{1}m_{0}=00:&\\;\\tfrac12\\left(0.6|0\\rangle+0.8|1\\rangle\\right)_{2},\\qquad01:\\;\\tfrac12\\left(0.6|0\\rangle-0.8|1\\rangle\\right)_{2}\\\\10:&\\;\\tfrac12\\left(0.8|0\\rangle+0.6|1\\rangle\\right)_{2},\\qquad11:\\;\\tfrac12\\left(-0.8|0\\rangle+0.6|1\\rangle\\right)_{2}\\end{aligned}',
+      note:'Collect the terms with the same last two digits $q_{1}q_{0}$; the first digit is Bob\u2019s qubit. For $10$: $0.6|110\\rangle$ and $0.8|010\\rangle$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Each branch has probability one quarter', tex:'P(m_{1}m_{0})=\\tfrac14\\left(0.36+0.64\\right)=\\tfrac14',
+        note:'The same two moduli appear in every branch, so the readings say nothing about $\\alpha$ or $\\beta$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Bob corrects', tex:'11:\\;-0.8|0\\rangle+0.6|1\\rangle\\;\\xrightarrow{\\;X\\;}\\;0.6|0\\rangle-0.8|1\\rangle\\;\\xrightarrow{\\;Z\\;}\\;0.6|0\\rangle+0.8|1\\rangle',
+        note:'He applies $X^{m_{1}}$, then $Z^{m_{0}}$. Dividing a branch by $\\sqrt{P}=\\tfrac12$ removes its factor $\\tfrac12$. Each of the four branches ends in the input state.'}]}
   ]}
 ]},
 
@@ -26203,6 +26491,28 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
   ]}
 ]},
 
+/* Derivation: the average fidelity of teleportation with a pair of quality f. */
+{ id:'m5-teleres-b', module:'M5', nav:'The Cost and Fidelity of Teleportation (Derivation)', title:'The Cost and Fidelity of Teleportation (Derivation)',
+  objective:'Derive the average teleportation fidelity for a pair of quality f, from the average overlap after a wrong Pauli.',
+  keywords:'derivation average fidelity teleportation pair quality pauli error sphere average one third',
+  src:'L9 · teleportation fidelity and experimental claims', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Teleportation'},
+  {t:'title', text:'The Cost and Fidelity of Teleportation (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figAccount(),
+      caption:'The account and the classical line at two thirds. The steps beside it derive the fidelity formula from a simple error model.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The error model', tex:'\\text{with probability }f:\\;F=1;\\qquad\\text{with probability }1-f:\\;\\text{one of }X,Y,Z\\text{, each equally likely}',
+      note:'A faulty pair acts like a wrong Pauli on Bob\u2019s qubit after the correction. Here $f$ is the probability that the pair is the intended Bell state. Each of the other three Bell states is the intended one with $X$, $Y$ or $Z$ on Bob’s qubit, so it leaves that Pauli error after the correction.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The overlap after a wrong Pauli', tex:'\\left|\\langle\\psi|\\sigma_{a}|\\psi\\rangle\\right|^{2}=r_{a}^{2},\\qquad\\overline{r_{a}^{2}}=\\tfrac13\\left(r_{x}^{2}+r_{y}^{2}+r_{z}^{2}\\right)=\\tfrac13',
+        note:'The mean of a Pauli is a Bloch component. Averaged over the sphere the three components are alike, and their squares add to one.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Combine', tex:'F_{\\text{avg}}=f\\cdot1+(1-f)\\cdot\\tfrac13=\\frac{2f+1}{3}',
+        note:'Check: $f=1$ gives $1$, and $f=\\tfrac12$ gives $\\tfrac23$, the classical line.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 5.L1 --- */
 { id:'m5-lab-i', module:'M5', nav:'Laboratory I \u2014 Teleportation, Step by Step', title:'Laboratory I \u2014 Teleportation, Step by Step',
   objective:'Let the reader step the teleportation circuit and see the correction selected by the measured bits.',
@@ -26274,6 +26584,28 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
   ]}
 ]},
 
+/* Derivation: phase kickback from the two cases of the oracle bit. */
+{ id:'m5-kick-b', module:'M5', nav:'The Phase Oracle (Derivation)', title:'The Phase Oracle (Derivation)',
+  objective:'Derive phase kickback by applying the bit oracle to the minus state in both cases of the oracle bit.',
+  keywords:'derivation phase kickback oracle minus state two cases sign f of x eigenstate',
+  src:'L9 · oracles and hidden implementation cost', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Grover search'},
+  {t:'title', text:'The Phase Oracle (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figKick(),
+      caption:'Kickback in two lines: the top line is $X|-\\rangle=-|-\\rangle$, the bottom line the general oracle identity. The steps beside it derive the bottom line for each value of $f(x)$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Expand the target', tex:'U_{f}|x\\rangle|{-}\\rangle=\\tfrac{1}{\\sqrt2}\\left(|x\\rangle|0\\oplus f(x)\\rangle-|x\\rangle|1\\oplus f(x)\\rangle\\right)',
+      note:'Apply the oracle to each of the two terms of $|{-}\\rangle=(|0\\rangle-|1\\rangle)/\\sqrt2$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The two cases', tex:'f(x)=0:\\;\\tfrac{1}{\\sqrt2}|x\\rangle\\left(|0\\rangle-|1\\rangle\\right)=|x\\rangle|{-}\\rangle,\\qquad f(x)=1:\\;\\tfrac{1}{\\sqrt2}|x\\rangle\\left(|1\\rangle-|0\\rangle\\right)=-|x\\rangle|{-}\\rangle',
+        note:'When $f(x)=1$ the two terms change places, which is a minus sign.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · One formula, then a superposition', tex:'U_{f}|x\\rangle|{-}\\rangle=(-1)^{f(x)}|x\\rangle|{-}\\rangle\\;\\Longrightarrow\\;U_{f}\\sum_{x}c_{x}|x\\rangle|{-}\\rangle=\\Big(\\sum_{x}(-1)^{f(x)}c_{x}|x\\rangle\\Big)|{-}\\rangle',
+        note:'$(-1)^{0}=1$ and $(-1)^{1}=-1$ cover both cases. The oracle is linear, so on a superposition each term gets its own sign.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 5.6.3 -- */
 { id:'m5-geom', module:'M5', nav:'The Geometry of Grover Search', title:'The Geometry of Grover Search',
   objective:'Write the uniform superposition in the marked and unmarked basis and give the angle it makes.',
@@ -26296,6 +26628,28 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
       {t:'note', kind:'def', head:'Given', html:'$N=64$ candidates, of which $M=4$ are marked.<div class="nsep"></div>What is the angle $\\theta$?',
         ask:{key:'m5-geom', choices:['$14.5^{\\circ}$','$3.6^{\\circ}$','$0.25^{\\circ}$'], answer:0,
           why:'$\\sin\\theta=\\sqrt{4/64}=0.25$, so $\\theta=\\arcsin0.25=14.5^{\\circ}$. The $0.25$ is the sine, not the angle.'}}]}
+  ]}
+]},
+
+/* Derivation: the uniform start written in the plane of the marked and unmarked states. */
+{ id:'m5-geom-b', module:'M5', nav:'The Geometry of Grover Search (Derivation)', title:'The Geometry of Grover Search (Derivation)',
+  objective:'Derive how the uniform starting state splits into a marked and an unmarked part, and read off the angle.',
+  keywords:'derivation grover plane uniform superposition marked unmarked split sine angle M over N',
+  src:'L9 · geometry of amplitude amplification', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Grover search'},
+  {t:'title', text:'The Geometry of Grover Search (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figGeom(),
+      caption:'The plane of $|G\\rangle$ and $|B\\rangle$. The steps beside it show where the start $|s\\rangle$ lies in it.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Split the uniform sum', tex:'|s\\rangle=\\frac{1}{\\sqrt N}\\sum_{x}|x\\rangle=\\frac{1}{\\sqrt N}\\sum_{f(x)=1}|x\\rangle+\\frac{1}{\\sqrt N}\\sum_{f(x)=0}|x\\rangle',
+      note:'Hadamards on all $n$ qubits give every string the amplitude $1/\\sqrt N$. Sort the strings into marked and unmarked.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Write each part with a unit vector', tex:'|s\\rangle=\\sqrt{\\frac{M}{N}}\\,|G\\rangle+\\sqrt{\\frac{N-M}{N}}\\,|B\\rangle',
+        note:'$\\sum_{f(x)=1}|x\\rangle=\\sqrt M\\,|G\\rangle$, because $|G\\rangle$ divides that sum by $\\sqrt M$. The same holds for $|B\\rangle$ with $N-M$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Read the angle', tex:'\\sin\\theta=\\sqrt{\\frac{M}{N}},\\qquad\\cos\\theta=\\sqrt{\\frac{N-M}{N}},\\qquad\\sin^{2}\\theta+\\cos^{2}\\theta=1',
+        note:'A unit vector in a plane is $(\\cos\\theta,\\sin\\theta)$. Measuring $|s\\rangle$ at once finds a marked item with probability $\\sin^{2}\\theta=M/N$.'}]}
   ]}
 ]},
 
@@ -26324,6 +26678,31 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
   ]}
 ]},
 
+/* Derivation: two reflections make a rotation, and the diffusion inverts about the mean. */
+{ id:'m5-rotate-b', module:'M5', nav:'The Grover Iteration (Derivation)', title:'The Grover Iteration (Derivation)',
+  objective:'Derive that the oracle and the diffusion together turn the state by twice the starting angle, and that the diffusion inverts each amplitude about the mean.',
+  keywords:'derivation two reflections rotation two theta inversion about the mean diffusion operator',
+  src:'L9 · geometry of amplitude amplification', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Grover search'},
+  {t:'title', text:'The Grover Iteration (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figGeom(),
+      caption:'One iteration as two mirrors. Steps 1 to 3 follow the angle of the state through both.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The oracle reflects in the B axis', tex:'\\cos\\alpha\\,|B\\rangle+\\sin\\alpha\\,|G\\rangle\\;\\xrightarrow{\\;O_{f}\\;}\\;\\cos\\alpha\\,|B\\rangle-\\sin\\alpha\\,|G\\rangle',
+      note:'$O_{f}$ signs the marked part. In the plane the angle $\\alpha$ becomes $-\\alpha$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The diffusion reflects in the start', tex:'\\text{angle }-\\alpha\\;\\xrightarrow{\\;D\\;}\\;2\\theta-(-\\alpha)=\\alpha+2\\theta',
+        note:'A reflection in a line at angle $\\theta$ sends angle $\\beta$ to $2\\theta-\\beta$. The two steps together add $2\\theta$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · After r iterations', tex:'\\theta\\;\\to\\;3\\theta\\;\\to\\;5\\theta\\;\\to\\;\\cdots\\;\\to\\;(2r+1)\\theta',
+        note:'The start sits at $\\theta$, and each iteration adds the same $2\\theta$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 4 · The diffusion in the computational basis', tex:'\\left(D\\,c\\right)_{x}=2\\cdot\\frac{1}{\\sqrt N}\\sum_{y}\\frac{1}{\\sqrt N}c_{y}-c_{x}=2\\bar{c}-c_{x}',
+        note:'$D=2|s\\rangle\\langle s|-I$ and every entry of $|s\\rangle$ is $1/\\sqrt N$. Each amplitude is reflected about the mean $\\bar{c}$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 5.6.5 -- */
 { id:'m5-iter', module:'M5', nav:'The Optimal Number of Iterations', title:'The Optimal Number of Iterations',
   objective:'Compute the optimal iteration count and the success probability, and describe the overshoot.',
@@ -26349,6 +26728,34 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
   ]}
 ]},
 
+/* Worked example: the best iteration count for 4 marked items among 64, checked on both neighbours. */
+{ id:'m5-iter-ex', module:'M5', nav:'Worked example · choosing the iteration count', title:'Worked Example: Choosing the Iteration Count',
+  objective:'Compute the optimal Grover iteration count for a given N and M, and check the two whole numbers beside it.',
+  keywords:'worked example grover optimal iterations round nearest success probability sine squared',
+  src:'L9 · geometry of amplitude amplification', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'title', text:'Worked Example: Choosing the Iteration Count'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figIter(),
+      caption:'The figure is drawn for one marked item among $1024$. The example has a larger angle, so its peak comes after only a few iterations.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Rounding $r_{*}\\approx2.61$ down to $2$ because "the formula gives $2.something$". Round to the nearest whole number, and check both neighbours when in doubt.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$N=64$ candidates, of which $M=4$ are marked.<div class="nsep"></div>Which whole number of iterations is nearest the first peak?',
+      ask:{key:'m5-iter-ex', choices:['$3$','$2$','$6$'], answer:0,
+        why:'$r_{*}\\approx2.61$, and $P(3)\\approx0.961$ beats $P(2)\\approx0.908$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The angle', tex:'\\sin\\theta=\\sqrt{\\tfrac{4}{64}}=\\tfrac14\\;\\Longrightarrow\\;\\theta\\approx14.48^{\\circ}',
+        note:'The marked fraction gives the sine of the starting angle.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The optimum', tex:'r_{*}=\\frac{90^{\\circ}}{2\\theta}-\\tfrac12\\approx\\frac{90}{28.96}-0.5\\approx2.61',
+        note:'This is $\\pi/(4\\theta)-\\tfrac12$ in degrees: the count that brings $(2r+1)\\theta$ to a right angle.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Check the two neighbours', tex:'P(2)=\\sin^{2}5\\theta\\approx\\sin^{2}72.4^{\\circ}\\approx0.908,\\qquad P(3)=\\sin^{2}7\\theta\\approx\\sin^{2}101.4^{\\circ}\\approx0.961',
+        note:'Three iterations overshoot the right angle a little and still do better than two.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 5.6.6 -- */
 { id:'m5-claim', module:'M5', nav:'The Grover Speedup', title:'The Grover Speedup',
   objective:'Write Grover\u2019s claim against the five components and say precisely what it does and does not assert.',
@@ -26371,6 +26778,34 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
       {t:'note', kind:'def', head:'Given', html:'The same query times, $10\\,\\mu\\text{s}$ and $10\\,\\text{ns}$, at $N=2^{20}$ with one marked item.<div class="nsep"></div>Which run finishes first?',
         ask:{key:'m5-claim', choices:['classical, $5.2$ vs $8.0\\,\\text{ms}$','quantum, $8.0\\,\\text{ms}$ vs $5.2\\,\\text{s}$','they tie'], answer:0,
           why:'Grover needs $804$ queries, $8.0\\,\\text{ms}$. The classical scan needs $2^{19}=524{,}288$ queries, $5.2\\,\\text{ms}$. The crossing is near $N=2.5\\times10^{6}$.'}}]}
+  ]}
+]},
+
+/* Worked example: the problem size at which Grover's slower queries start to win. */
+{ id:'m5-claim-ex', module:'M5', nav:'Worked example · where the speedup starts', title:'Worked Example: Where the Speedup Starts',
+  objective:'Find the problem size at which Grover search with slow queries overtakes a classical scan with fast ones.',
+  keywords:'worked example grover crossover problem size query time square root break even classical scan',
+  src:'L9 · oracles and hidden implementation cost', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'title', text:'Worked Example: Where the Speedup Starts'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figGroverClaim(),
+      caption:'Grover\u2019s claim against the five. The figure shows a separate case, $N=1024$ with one marked item. The example puts a number on one of the two that are usually left out: the hardware.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Comparing query counts and calling the quantum run faster. Below about $2.5$ million candidates these query times make the classical scan win.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'A quantum query takes $10\\,\\mu\\text{s}$ and a classical one $10\\,\\text{ns}$, with one marked item.<div class="nsep"></div>Above about which $N$ does Grover finish first?',
+      ask:{key:'m5-claim-ex', choices:['$2.5\\times10^{6}$','$1570$','$10^{3}$'], answer:0,
+        why:'The times are equal at $\\sqrt N=500\\pi\\approx1571$, which is $N\\approx2.5\\times10^{6}$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Write both times', tex:'T_{Q}\\approx\\tfrac{\\pi}{4}\\sqrt N\\cdot10\\,\\mu\\text{s},\\qquad T_{C}\\approx\\tfrac{N}{2}\\cdot10\\,\\text{ns}',
+        note:'Query count times the time of one query, for each method. The classical scan checks half the list on average, for a marked item placed at random. The quantum count leaves out preparation, diffusion and readout.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Set them equal', tex:'\\tfrac{\\pi}{4}\\sqrt N\\cdot10^{4}\\,\\text{ns}=\\tfrac{N}{2}\\cdot10\\,\\text{ns}\\;\\Longrightarrow\\;\\sqrt N=\\frac{2\\pi\\cdot10^{4}}{4\\cdot10}=500\\pi\\approx1571',
+        note:'Divide both sides by $\\sqrt N$ and by $5\\,\\text{ns}$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · The size', tex:'N\\approx1571^{2}\\approx2.5\\times10^{6}',
+        note:'Above this size the square root wins. Each tenfold slowdown of the quantum query moves the crossing a hundredfold further out.'}]}
   ]}
 ]},
 
@@ -28595,17 +29030,17 @@ CONTENT.SECTIONS = {
   M5: [
     { n:'5.0', title:'Opening',                           ids:['m5-open'] },
     { n:'5.1', title:'The circuit model',                 ids:[
-        'm5-circuit','m5-model','m5-read','m5-depth','m5-lab-j1','m5-code-circuit'] },
+        'm5-circuit','m5-circuit-ex','m5-model','m5-read','m5-depth','m5-depth-b','m5-lab-j1','m5-code-circuit'] },
     { n:'5.2', title:'Running a circuit',                 ids:[
-        'm5-state','m5-shots','m5-measure','m5-feed','m5-real-run','m5-lab-j2','m5-code-run'] },
+        'm5-state','m5-state-ex','m5-shots','m5-measure','m5-measure-b','m5-feed','m5-real-run','m5-lab-j2','m5-code-run'] },
     { n:'5.3', title:'Compiling for a machine',           ids:[
-        'm5-iset','m5-transpile','m5-cost','m5-fault','m5-lab-j3','m5-code-compile'] },
-    { n:'5.4', title:'Interference in a circuit',         ids:['m5-ramsey','m5-real-ramsey','m5-code-ramsey'] },
+        'm5-iset','m5-iset-b','m5-transpile','m5-transpile-b','m5-cost','m5-fault','m5-fault-b','m5-lab-j3','m5-code-compile'] },
+    { n:'5.4', title:'Interference in a circuit',         ids:['m5-ramsey','m5-ramsey-ex','m5-real-ramsey','m5-code-ramsey'] },
     { n:'5.5', title:'Teleportation',                     ids:[
-        'm5-nocopy','m5-tele','m5-teleid','m5-telecorr','m5-nosig','m5-teleres',
+        'm5-nocopy','m5-nocopy-b','m5-tele','m5-teleid','m5-teleid-ex','m5-teleid-ex-b','m5-teleid-ex-c','m5-telecorr','m5-nosig','m5-teleres','m5-teleres-b',
         'm5-lab-i','m5-code-tele'] },
     { n:'5.6', title:'Grover search',                     ids:[
-        'm5-search','m5-kick','m5-geom','m5-rotate','m5-iter','m5-claim','m5-real-grover',
+        'm5-search','m5-kick','m5-kick-b','m5-geom','m5-geom-b','m5-rotate','m5-rotate-b','m5-iter','m5-iter-ex','m5-claim','m5-claim-ex','m5-real-grover',
         'm5-lab-j','m5-code-grover'] },
     { n:'5.7', title:'Summary and practice',              ids:['m5-quick','m5-synth','m5-projects','m5-shapes'] }
   ],
@@ -28968,26 +29403,41 @@ CONTENT.BOOK = {
      section number must never be guessed. Read the book's contents and write
      it. */
   'm5-circuit':'1.3.4',
+  'm5-circuit-ex':'1.3.4',
   'm5-model':'4.6',
   'm5-read':'2.2.8',
   'm5-depth':'4.6',
+  'm5-depth-b':'4.6',
   'm5-measure':'4.4',
+  'm5-measure-b':'4.4',
   'm5-feed':'4.4',
   'm5-iset':'4.5.3',
+  'm5-iset-b':'4.5.3',
   'm5-cost':'3.2.1',
   'm5-ramsey':'4.2',
+  'm5-ramsey-ex':'4.2',
   'm5-nocopy':'1.3.5',
+  'm5-nocopy-b':'1.3.5',
   'm5-tele':'1.3.7',
   'm5-teleid':'1.3.7',
+  'm5-teleid-ex':'1.3.7',
+  'm5-teleid-ex-b':'1.3.7',
+  'm5-teleid-ex-c':'1.3.7',
   'm5-telecorr':'1.3.7',
   'm5-nosig':'1.3.7',
   'm5-teleres':'12.5',
+  'm5-teleres-b':'12.5',
   'm5-search':'6.1.1',
   'm5-kick':'6.1.1',
+  'm5-kick-b':'6.1.1',
   'm5-geom':'6.1.3',
+  'm5-geom-b':'6.1.3',
   'm5-rotate':'6.1.2',
+  'm5-rotate-b':'6.1.2',
   'm5-iter':'6.1.4',
+  'm5-iter-ex':'6.1.4',
   'm5-claim':'6.6',
+  'm5-claim-ex':'6.6',
   /* The code pages take the anchor most scenes of their section carry. 5.1
      takes 4.6 from `m5-model` and `m5-depth` (`m5-circuit` has 1.3.4 and
      `m5-read` 2.2.8). 5.2 takes 4.4 from `m5-measure` and `m5-feed`; its
