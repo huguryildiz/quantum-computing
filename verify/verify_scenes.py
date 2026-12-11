@@ -3723,6 +3723,33 @@ CHECKS += [
      "derive": lambda: float(mod_order(4, 21)), "atol": 1e-12},
 ]
 
+# ── chapter 0 worked examples ───────────────────────────────────────────────
+CHECKS += [
+    {"name": "m0-scale-ex 30 qubits take 1.72e10 bytes", "stated": 1.72e10,
+     "derive": lambda: 16.0 * 2 ** 30, "rtol": 2e-3},
+    {"name": "m0-scale-ex log2(1e15/16)", "stated": 45.8,
+     "derive": lambda: math.log2(1e15 / 16), "rtol": 1e-3},
+    {"name": "m0-scale-ex largest register in 1e15 bytes", "stated": 45,
+     "derive": lambda: max(n for n in range(80) if 16 * 2 ** n <= 1e15), "rtol": 0},
+    {"name": "m0-scale-ex 46 qubits need 1.13e15 bytes", "stated": 1.13e15,
+     "derive": lambda: 16.0 * 2 ** 46, "rtol": 5e-3},
+    {"name": "m0-scale-ex a dense 30-qubit operator takes 1.8e19 bytes", "stated": 1.8e19,
+     "derive": lambda: 16.0 * 4 ** 30, "rtol": 3e-2},
+    {"name": "m0-phase-ex P(0) at 120 degrees, from the circuit", "stated": 0.25,
+     "derive": lambda: abs((H @ phase_gate(2 * math.pi / 3) @ H @ KET0)[0]) ** 2, "rtol": 1e-12},
+    {"name": "m0-phase-ex amplitude of |0> is 1/4 + i sqrt3/4", "stated": 0.0,
+     "derive": lambda: abs((H @ phase_gate(2 * math.pi / 3) @ H @ KET0)[0] - (0.25 + 1j * math.sqrt(3) / 4)),
+     "atol": 1e-12},
+    {"name": "m0-fringe-ex phase from P(0) = 0.75, in degrees", "stated": 60.0,
+     "derive": lambda: math.degrees(2 * math.acos(math.sqrt(0.75))), "rtol": 1e-12},
+    {"name": "m0-fringe-ex field in tesla", "stated": 5.9e-6,
+     "derive": lambda: (math.pi / 3) / (1.76e11 * 1e-6), "rtol": 1e-2},
+    {"name": "m0-fringe-ex the half-angle mistake gives about 3 uT", "stated": 3e-6,
+     "derive": lambda: (math.pi / 6) / (1.76e11 * 1e-6), "rtol": 2e-2},
+    {"name": "m0-fringe-ex shots for a standard error of 0.01 at P = 0.75", "stated": 1875,
+     "derive": lambda: 0.75 * 0.25 / 1e-4, "rtol": 1e-9},
+]
+
 
 if __name__ == "__main__":
     main(CHECKS, "verify_scenes — chapters 1 to 6, teaching scenes")

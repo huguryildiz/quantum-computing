@@ -321,6 +321,34 @@ const SC = [
   ]}
 ]},
 
+/* Worked example: the memory of a dense state vector and of a dense operator. */
+{ id:'m0-scale-ex', module:'M0', nav:'Worked example · how many qubits fit', title:'Worked Example: How Many Qubits Fit',
+  objective:'Compute the memory of a dense state vector, find the largest register a given memory can hold, and compare with a dense operator.',
+  keywords:'worked example state vector memory bytes petabyte logarithm largest register dense operator four to the n',
+  src:'L0 · the state-space scaling challenge', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 0 · Worked example'},
+  {t:'title', text:'Worked Example: How Many Qubits Fit'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figMemory(),
+      caption:'Memory for a dense state vector against the number of qubits. The example reads three points of this curve by hand.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Rounding $45.8$ up to $46$. The $46$-qubit vector needs $1.13\\times10^{15}$ bytes, more than the machine has, so the answer is the whole number below.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'Each amplitude takes $16$ bytes. A machine has $10^{15}$ bytes of memory, one petabyte.<div class="nsep"></div>What is the largest number of qubits whose dense state vector fits?',
+      ask:{key:'m0-scale-ex', choices:['$45$','$46$','$50$'], answer:0,
+        why:'$16\\times2^{n}\\le10^{15}$ gives $n\\le45.8$, so $n=45$. At $46$ the vector is $1.13\\times10^{15}$ bytes.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Thirty qubits', tex:'M=16\\times2^{30}=1.72\\times10^{10}\\ \\text{bytes}=16\\ \\text{GiB}',
+        note:'One amplitude for each of the $2^{30}$ basis strings, sixteen bytes each. This is the memory of a laptop.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Solve for n', tex:'16\\times2^{n}\\le10^{15}\\;\\Longrightarrow\\;n\\le\\log_{2}\\frac{10^{15}}{16}=\\log_{2}\\big(6.25\\times10^{13}\\big)\\approx45.8\\;\\Longrightarrow\\;n=45',
+        note:'Divide by $16$, then take $\\log_{2}$ of both sides. The number of qubits is a whole number.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · The operator is worse', tex:'16\\times4^{30}=16\\times2^{60}\\approx1.8\\times10^{19}\\ \\text{bytes}',
+        note:'A dense operator on $30$ qubits has $2^{30}\\times2^{30}=4^{30}$ entries. That is about $10^{9}$ times the state vector, and far beyond the petabyte machine.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 0.4 ---- */
 { id:'m0-phase', module:'M0', nav:'From Phase to Probability', title:'From Phase to Probability',
   objective:'Follow the three-gate interferometer that turns a relative phase into a measurable population.',
@@ -356,6 +384,34 @@ const SC = [
   ]}
 ]},
 
+/* Worked example: the interferometer at one phase, amplitude by amplitude. */
+{ id:'m0-phase-ex', module:'M0', nav:'Worked example · one phase through the interferometer', title:'Worked Example: One Phase Through the Interferometer',
+  objective:'Follow the three-gate interferometer at a phase of 120 degrees and compute both outcome probabilities from the amplitudes.',
+  keywords:'worked example interferometer hadamard phase 120 degrees amplitude modulus squared probability check cos squared',
+  src:'L0 · converting phase into a measurable probability', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 0 · Worked example'},
+  {t:'title', text:'Worked Example: One Phase Through the Interferometer'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figInterferometer(),
+      caption:'Split, phase, recombine. The example puts one number in the middle gate and follows it to the readout.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Squaring the amplitude instead of its modulus. $(\\tfrac14+i\\tfrac{\\sqrt3}{4})^{2}$ is a complex number, not a probability.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'From $|0\\rangle$: $H$, a phase $\\varphi=120^{\\circ}$ on the $|1\\rangle$ term, then $H$.<div class="nsep"></div>What is the probability of reading $0$?',
+      ask:{key:'m0-phase-ex', choices:['$\\tfrac14$','$\\tfrac34$','$\\tfrac12$'], answer:0,
+        why:'The amplitude of $|0\\rangle$ is $\\tfrac14+i\\tfrac{\\sqrt3}{4}$, and $\\tfrac{1}{16}+\\tfrac{3}{16}=\\tfrac14$. $\\tfrac34$ is the probability of reading $1$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The phase as a number', tex:'e^{i\\,120^{\\circ}}=\\cos120^{\\circ}+i\\sin120^{\\circ}=-\\tfrac12+i\\tfrac{\\sqrt3}{2}',
+        note:'Split the phase factor into real and imaginary parts.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The two amplitudes', tex:'\\begin{aligned} \\tfrac12\\big(1+e^{i\\varphi}\\big)&=\\tfrac12\\big(\\tfrac12+i\\tfrac{\\sqrt3}{2}\\big)=\\tfrac14+i\\tfrac{\\sqrt3}{4} \\\\ \\tfrac12\\big(1-e^{i\\varphi}\\big)&=\\tfrac12\\big(\\tfrac32-i\\tfrac{\\sqrt3}{2}\\big)=\\tfrac34-i\\tfrac{\\sqrt3}{4} \\end{aligned}',
+        note:'The amplitudes of $|0\\rangle$ and $|1\\rangle$ after the second Hadamard.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Probabilities, and a check', tex:'\\begin{aligned} P(0)&=\\tfrac{1}{16}+\\tfrac{3}{16}=\\tfrac14=\\cos^{2}60^{\\circ} \\\\ P(1)&=\\tfrac{9}{16}+\\tfrac{3}{16}=\\tfrac34=\\sin^{2}60^{\\circ} \\end{aligned}',
+        note:'Square the real part, square the imaginary part, add. The two add to one and match $\\cos^{2}(\\varphi/2)$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 0.5 ----
    The fringe and the sensing reading are their own scene. Held together with
    the derivation the scene needed a scale of 0.82 to fit, which is the layout
@@ -379,6 +435,34 @@ const SC = [
   ], right:[
     {t:'fig', frame:true, svg:()=>figFringe(),
       caption:'The probability of reading zero, against the phase that was applied. A quantity that could not be measured has become a curve that can be, one shot at a time.'}
+  ]}
+]},
+
+/* Worked example: a field from one point of the fringe. */
+{ id:'m0-fringe-ex', module:'M0', nav:'Worked example · a field from the fringe', title:'Worked Example: A Field from the Fringe',
+  objective:'Turn a measured fraction of zeros into a phase and then into a magnetic field, and state the shot cost of that fraction.',
+  keywords:'worked example sensing magnetometer fringe phase field gyromagnetic ratio exposure time standard error shots',
+  src:'L0 · why the same sequence is useful for sensing', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 0 · Worked example'},
+  {t:'title', text:'Worked Example: A Field from the Fringe'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figFringe(),
+      caption:'The probability of reading zero against the phase. The example reads one point of this curve backwards, from a probability to a phase.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Forgetting that the fringe repeats. $P(0)=0.75$ also fits $\\varphi=-60^{\\circ}$ and $\\varphi=300^{\\circ}$. The answer is unique only because the phase is known to lie between $0$ and $180^{\\circ}$.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'An electron spin with $\\gamma=1.76\\times10^{11}\\ \\text{rad s}^{-1}\\text{T}^{-1}$ is exposed for $t=1\\ \\mu\\text{s}$, and the fraction of zeros is $P(0)=0.75$. The phase is known to lie between $0$ and $180^{\\circ}$.<div class="nsep"></div>What is the field $B$?',
+      ask:{key:'m0-fringe-ex', choices:['about $6\\ \\mu\\text{T}$','about $3\\ \\mu\\text{T}$','about $0.6\\ \\mu\\text{T}$'], answer:0,
+        why:'$\\varphi=\\pi/3=1.047$ rad, and $B=1.047/(1.76\\times10^{11}\\times10^{-6})\\approx5.9\\ \\mu\\text{T}$. The second choice uses $\\varphi/2$ in place of $\\varphi$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Invert the fringe', tex:'\\cos^{2}\\!\\tfrac{\\varphi}{2}=0.75\\;\\Longrightarrow\\;\\cos\\tfrac{\\varphi}{2}=\\tfrac{\\sqrt3}{2}\\;\\Longrightarrow\\;\\tfrac{\\varphi}{2}=30^{\\circ},\\ \\ \\varphi=60^{\\circ}=\\tfrac{\\pi}{3}',
+        note:'Take the positive root, because $\\varphi/2$ lies between $0$ and $90^{\\circ}$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Invert the phase', tex:'\\varphi=\\gamma Bt\\;\\Longrightarrow\\;B=\\frac{\\varphi}{\\gamma t}=\\frac{1.047}{1.76\\times10^{11}\\times10^{-6}}\\approx5.9\\times10^{-6}\\ \\text{T}',
+        note:'The phase must be in radians here, because $\\gamma$ is in radians per second per tesla.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · What the fraction cost', tex:'\\sigma_{P}=\\sqrt{\\frac{P(1-P)}{N}}\\le0.01\\;\\Longrightarrow\\;N\\ge\\frac{0.75\\times0.25}{10^{-4}}=1875\\ \\text{shots}',
+        note:'Each shot returns one bit, so $P(0)=0.75$ is itself an estimate. At $P=0.75$, about $1900$ independent shots give a standard error of $0.01$.'}]}
   ]}
 ]},
 

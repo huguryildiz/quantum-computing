@@ -54,7 +54,7 @@ CONTENT.CHAPTERS = [
 CONTENT.SECTIONS = {
 
   M0: [
-    { n:'0', ids:['m0-open','m0-what','m0-regimes','m0-scale','m0-phase','m0-fringe','m0-map','m0-how'] }
+    { n:'0', ids:['m0-open','m0-what','m0-regimes','m0-scale','m0-scale-ex','m0-phase','m0-phase-ex','m0-fringe','m0-fringe-ex','m0-map','m0-how'] }
   ],
 
   /* Chapter 1 carries two source lectures, so it is long. The section titles
@@ -242,8 +242,11 @@ CONTENT.BOOK = {
      interferometer scene and the fringe beside it both rest on. */
   'm0-what':'1.1',
   'm0-scale':'1.1',
+  'm0-scale-ex':'1.1',
   'm0-phase':'1.3.1',
+  'm0-phase-ex':'1.3.1',
   'm0-fringe':'1.3.1',
+  'm0-fringe-ex':'1.3.1',
 
   /* Chapter 1 sits almost entirely inside the book's section 2.1, which is the
      linear algebra its chapter 2 opens with. Four scenes reach outside it: the

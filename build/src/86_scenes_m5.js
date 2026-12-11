@@ -1932,7 +1932,7 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
       {t:'eq', label:'Step 2 · The optimum', tex:'r_{*}=\\frac{90^{\\circ}}{2\\theta}-\\tfrac12\\approx\\frac{90}{28.96}-0.5\\approx2.61',
         note:'This is $\\pi/(4\\theta)-\\tfrac12$ in degrees: the count that brings $(2r+1)\\theta$ to a right angle.'}]},
     {t:'reveal', at:3, items:[
-      {t:'eq', label:'Step 3 · Check the two neighbours', tex:'P(2)=\\sin^{2}5\\theta\\approx\\sin^{2}72.4^{\\circ}\\approx0.908,\\qquad P(3)=\\sin^{2}7\\theta\\approx\\sin^{2}101.4^{\\circ}\\approx0.961',
+      {t:'eq', label:'Step 3 · Check the two neighbours', tex:'P(2)=\\sin^{2}5\\theta\\approx\\sin^{2}72.4^{\\circ}\\approx0.908,\\qquad P(3)=\\sin^{2}7\\theta\\approx\\sin^{2}101.3^{\\circ}\\approx0.961',
         note:'Three iterations overshoot the right angle a little and still do better than two.'}]}
   ]}
 ]},
