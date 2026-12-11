@@ -304,6 +304,23 @@ def _entrywise_exponential_negative_eigenvalue():
 # compatibility, the Pauli algebra, evolution, and finite-shot estimation.
 
 
+
+def _m2_uncert_ex():
+    """Spread product of X and Z, and |<Y>|, on (sqrt3 |0> + e^{i pi/4} |1>)/2."""
+    psi = np.array([math.sqrt(3), cmath.exp(1j * math.pi / 4)]) / 2
+    mean = lambda A: float(np.real(np.vdot(psi, A @ psi)))      # expectation value
+    spread = lambda A: math.sqrt(mean(A @ A) - mean(A) ** 2)     # standard deviation
+    return spread(X) * spread(Z), abs(mean(Y))
+
+
+def _m2_canonical_commutator():
+    """(x p - p x) psi - i psi at one point, with p = -i d/dx done symbolically."""
+    x = sp.Symbol('x')
+    psi = sp.exp(-x ** 2)                                         # a test function
+    p = lambda f: -sp.I * sp.diff(f, x)                            # momentum, hbar = 1
+    resid = x * p(psi) - p(x * psi) - sp.I * psi                  # should vanish
+    return abs(complex(resid.subs(x, 0.7)))
+
 def _m2_state(theta, phi):
     """cos(theta/2)|0> + e^{i phi} sin(theta/2)|1>, built by two rotations.
 
@@ -1390,6 +1407,83 @@ CHECKS = [
      "rtol": 1e-12},
     {"name": "2.7.1 prediction: SE at N = 10000, p = 1/2", "stated": 0.005,
      "derive": lambda: float(binom.std(10000, 0.5)) / 10000, "rtol": 1e-12},
+
+    # ---- chapter 2 derivation and worked-example scenes -------------------
+    {"name": "m2-born-ex p(1) of (1, 1+2i)/sqrt6 is 5/6", "stated": 5 / 6,
+     "derive": lambda: abs(np.vdot(KET1, np.array([1, 1 + 2j]) / math.sqrt(6))) ** 2, "rtol": 1e-12},
+    {"name": "m2-born-ex (1+2i)^2 = -3 + 4i", "stated": 0.0,
+     "derive": lambda: abs((1 + 2j) ** 2 - (-3 + 4j)), "atol": 1e-15},
+    {"name": "m2-bases-ex p(+) of (sqrt3, 1)/2 is (2 + sqrt3)/4", "stated": (2 + math.sqrt(3)) / 4,
+     "derive": lambda: abs(np.vdot(KETP, np.array([math.sqrt(3), 1]) / 2)) ** 2, "rtol": 1e-12},
+    {"name": "m2-bases-ex p(+i) of (sqrt3, 1)/2 is 1/2", "stated": 0.5,
+     "derive": lambda: abs(np.vdot(np.array([1, 1j]) / math.sqrt(2), np.array([math.sqrt(3), 1]) / 2)) ** 2,
+     "rtol": 1e-12},
+    {"name": "m2-distinguish-b Helstrom optimum for |0>, |+> is 0.854", "stated": 0.5 * (1 + math.sin(math.pi / 4)),
+     "derive": lambda: 0.5 + 0.5 * float(np.sum(np.abs(np.linalg.eigvalsh(
+         0.5 * proj(KET0) - 0.5 * proj(KETP))))), "rtol": 1e-12},
+    {"name": "m2-distinguish-b symmetric basis (u = c/2) maximises the success over u", "stated": 0.0,
+     "derive": lambda: abs(max(0.5 * math.cos(u) ** 2 + 0.5 * math.cos(math.pi / 4 - u) ** 2
+                               for u in np.linspace(-1, 2, 300001)) - 0.5 * (1 + math.sin(math.pi / 4))),
+     "atol": 1e-9},
+    {"name": "m2-proj-b p(-1) of diag(1,1,-1) on (1,1,1)/sqrt3 is 1/3", "stated": 1 / 3,
+     "derive": lambda: abs(np.ones(3)[2] / math.sqrt(3)) ** 2, "rtol": 1e-12},
+    {"name": "m2-collapse-ex post-reading state is (|0> + |1>)/sqrt2", "stated": 0.0,
+     "derive": lambda: dev(np.diag([1, 1, 0]) @ np.ones(3) / np.linalg.norm(np.diag([1, 1, 0]) @ np.ones(3)),
+                           np.array([1, 1, 0]) / math.sqrt(2)), "atol": 1e-15},
+    {"name": "m2-povm-b q = (0.77 - 0.05)/(1 - 0.1)", "stated": 0.8,
+     "derive": lambda: float(np.linalg.solve(np.array([[0.95, 0.05], [0.05, 0.95]]), np.array([0.77, 0.23]))[0]),
+     "rtol": 1e-12},
+    {"name": "m2-obs-b <X> on (2, 1)/sqrt5 is 4/5", "stated": 0.8,
+     "derive": lambda: float(np.real(np.vdot(np.array([2, 1]) / math.sqrt(5), X @ np.array([2, 1]) / math.sqrt(5)))),
+     "rtol": 1e-12},
+    {"name": "m2-obs-b p(+) on (2, 1)/sqrt5 is 9/10", "stated": 0.9,
+     "derive": lambda: abs(np.vdot(KETP, np.array([2, 1]) / math.sqrt(5))) ** 2, "rtol": 1e-12},
+    {"name": "m2-var-ex Delta X on (2, 1)/sqrt5 is 3/5", "stated": 0.6,
+     "derive": lambda: float(np.sqrt(np.sum(np.array([1, -1]) ** 2 * np.array([0.9, 0.1]))
+                                     - np.sum(np.array([1, -1]) * np.array([0.9, 0.1])) ** 2)), "rtol": 1e-12},
+    {"name": "m2-comm-b [X, Z] = -2iY", "stated": 0.0,
+     "derive": lambda: dev(X @ Z - Z @ X, -2j * Y), "atol": 1e-15},
+    {"name": "m2-uncert-ex Delta X Delta Z = sqrt30/8", "stated": math.sqrt(30) / 8,
+     "derive": lambda: _m2_uncert_ex()[0], "rtol": 1e-12},
+    {"name": "m2-uncert-ex bound |<Y>| = sqrt6/4", "stated": math.sqrt(6) / 4,
+     "derive": lambda: _m2_uncert_ex()[1], "rtol": 1e-12},
+    {"name": "m2-uncert-ex squared product minus squared bound is <X>^2 <Z>^2", "stated": 6 / 64,
+     "derive": lambda: _m2_uncert_ex()[0] ** 2 - _m2_uncert_ex()[1] ** 2, "rtol": 1e-12},
+    {"name": "m2-pauli-b Y (1, i) = (1, i)", "stated": 0.0,
+     "derive": lambda: dev(Y @ np.array([1, 1j]), np.array([1, 1j])), "atol": 1e-15},
+    {"name": "m2-paulialg-ex XYZ = iI", "stated": 0.0,
+     "derive": lambda: dev(X @ Y @ Z, 1j * I2), "atol": 1e-15},
+    {"name": "m2-paulialg-ex XZ = -iY", "stated": 0.0,
+     "derive": lambda: dev(X @ Z, -1j * Y), "atol": 1e-15},
+    {"name": "m2-paulialg-ex ((X + Z)/sqrt2)^2 = I", "stated": 0.0,
+     "derive": lambda: dev(((X + Z) / math.sqrt(2)) @ ((X + Z) / math.sqrt(2)), I2), "atol": 1e-15},
+    {"name": "m2-ndotsigma-ex p(+) of |+> along 60 deg from z in xz is (2 + sqrt3)/4",
+     "stated": (2 + math.sqrt(3)) / 4,
+     "derive": lambda: abs(np.vdot(np.linalg.eigh(math.sqrt(3) / 2 * X + 0.5 * Z)[1][:, 1], KETP)) ** 2,
+     "rtol": 1e-12},
+    {"name": "m2-position-b [x, p] psi = i psi (hbar = 1) on psi = exp(-x^2) at x = 0.7", "stated": 0.0,
+     "derive": lambda: _m2_canonical_commutator(), "atol": 1e-12},
+    {"name": "m2-schrod-b exp(-iHt) is unitary for a random Hermitian H", "stated": 0.0,
+     "derive": lambda: dev(expm(-1j * 0.9 * np.array([[1, 2 - 1j], [2 + 1j, -0.5]])).conj().T
+                           @ expm(-1j * 0.9 * np.array([[1, 2 - 1j], [2 + 1j, -0.5]])), I2), "atol": 1e-12},
+    {"name": "m2-stationary-ex P(+) at t = pi/4 under diag(1, 3) is 1/2", "stated": 0.5,
+     "derive": lambda: abs(np.vdot(KETP, expm(-1j * np.diag([1, 3]) * math.pi / 4) @ KETP)) ** 2, "rtol": 1e-12},
+    {"name": "m2-stationary-ex P(+) at t = pi/2 under diag(1, 3) is 0", "stated": 0.0,
+     "derive": lambda: abs(np.vdot(KETP, expm(-1j * np.diag([1, 3]) * math.pi / 2) @ KETP)) ** 2, "atol": 1e-15},
+    {"name": "m2-well-b integral of (2/a) sin^2(n pi x/a) over the well is 1 (a = 3, n = 2)", "stated": 1.0,
+     "derive": lambda: float(sp.integrate(sp.Rational(2, 3) * sp.sin(2 * sp.pi * sp.Symbol('x') / 3) ** 2,
+                                          (sp.Symbol('x'), 0, 3))), "rtol": 1e-12},
+    {"name": "m2-gate-ex detuned pi pulse (Delta = Omega_x) gives P(1) = 1/2", "stated": 0.5,
+     "derive": lambda: abs((expm(-1j * math.pi / 2 * (X + Z) / math.sqrt(2)) @ KET0)[1]) ** 2, "rtol": 1e-12},
+    {"name": "m2-gate-ex no pulse length beats 1/2 at Delta = Omega_x", "stated": 0.5,
+     "derive": lambda: max(abs((expm(-1j * t / 2 * (X + Z)) @ KET0)[1]) ** 2
+                           for t in np.linspace(0, 10, 4001)), "rtol": 1e-6},
+    {"name": "m2-shots-b SE at N = 1000, p = 1/2", "stated": 0.0158,
+     "derive": lambda: float(binom.std(1000, 0.5)) / 1000, "rtol": 1e-3},
+    {"name": "m2-shots-ex N for SE 0.01 at p = 0.2", "stated": 1600,
+     "derive": lambda: 0.2 * 0.8 / 0.01 ** 2, "rtol": 1e-12},
+    {"name": "m2-shots-ex N for SE 0.005 at p = 0.2", "stated": 6400,
+     "derive": lambda: 0.2 * 0.8 / 0.005 ** 2, "rtol": 1e-12},
 
     # ---- 3.1 -----------------------------------------------------------
     {"name": "3.1.1 the coherence of (|0> + i|1>)/sqrt2 is -i/2", "stated": -0.5,

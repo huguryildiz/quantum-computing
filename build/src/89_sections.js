@@ -89,18 +89,18 @@ CONTENT.SECTIONS = {
   M2: [
     { n:'2.0', title:'Opening',                           ids:['m2-open'] },
     { n:'2.1', title:'The Born rule',                     ids:[
-        'm2-born','m2-bases','m2-distinguish','m2-real-detector','m2-lab-c','m2-code-born'] },
+        'm2-born','m2-born-b','m2-born-ex','m2-bases','m2-bases-ex','m2-distinguish','m2-distinguish-b','m2-real-detector','m2-lab-c','m2-code-born'] },
     { n:'2.2', title:'Projective measurement',            ids:[
-        'm2-proj','m2-collapse','m2-povm','m2-lab-d1','m2-code-measure'] },
-    { n:'2.3', title:'Observables',                       ids:['m2-obs','m2-var','m2-code-obs'] },
+        'm2-proj','m2-proj-b','m2-collapse','m2-collapse-ex','m2-povm','m2-povm-b','m2-lab-d1','m2-code-measure'] },
+    { n:'2.3', title:'Observables',                       ids:['m2-obs','m2-obs-b','m2-var','m2-var-ex','m2-code-obs'] },
     { n:'2.4', title:'Compatibility and uncertainty',     ids:[
-        'm2-comm','m2-uncert','m2-lab-d2','m2-code-comm'] },
+        'm2-comm','m2-comm-b','m2-uncert','m2-uncert-b','m2-uncert-ex','m2-lab-d2','m2-code-comm'] },
     { n:'2.5', title:'The Pauli algebra',                 ids:[
-        'm2-pauli','m2-paulialg','m2-ndotsigma','m2-lab-d3','m2-code-pauli'] },
+        'm2-pauli','m2-pauli-b','m2-paulialg','m2-paulialg-ex','m2-ndotsigma','m2-ndotsigma-b','m2-ndotsigma-ex','m2-lab-d3','m2-code-pauli'] },
     { n:'2.6', title:'Dynamics',                          ids:[
-        'm2-position','m2-schrod','m2-stationary','m2-well','m2-gate','m2-real-mri','m2-lab-d',
+        'm2-position','m2-position-b','m2-schrod','m2-schrod-b','m2-stationary','m2-stationary-ex','m2-well','m2-well-b','m2-gate','m2-gate-ex','m2-real-mri','m2-lab-d',
         'm2-code-dynamics'] },
-    { n:'2.7', title:'Finite shots',                      ids:['m2-shots','m2-real-geiger','m2-code-shots'] },
+    { n:'2.7', title:'Finite shots',                      ids:['m2-shots','m2-shots-b','m2-shots-ex','m2-real-geiger','m2-code-shots'] },
     { n:'2.8', title:'Summary and practice',              ids:[
         'm2-quick','m2-synth','m2-projects','m2-shapes'] }
   ],
@@ -322,21 +322,40 @@ CONTENT.BOOK = {
      where this chapter needs it. The opening, the summary and the question
      taxonomy have no counterpart, and neither do the two laboratories. */
   'm2-born':'2.2.3',
+  'm2-born-b':'2.2.3',
+  'm2-born-ex':'2.2.3',
   'm2-bases':'2.2.5',
+  'm2-bases-ex':'2.2.5',
   'm2-distinguish':'2.2.4',
+  'm2-distinguish-b':'2.2.4',
   'm2-proj':'2.2.5',
+  'm2-proj-b':'2.2.5',
   'm2-collapse':'2.2.5',
+  'm2-collapse-ex':'2.2.5',
   'm2-povm':'2.2.6',
+  'm2-povm-b':'2.2.6',
   'm2-obs':'2.2.5',
+  'm2-obs-b':'2.2.5',
   'm2-var':'2.2.5',
+  'm2-var-ex':'2.2.5',
   'm2-comm':'2.1.9',
+  'm2-comm-b':'2.1.9',
   'm2-uncert':'2.1.9',
+  'm2-uncert-b':'2.1.9',
+  'm2-uncert-ex':'2.1.9',
   'm2-pauli':'2.1.3',
+  'm2-pauli-b':'2.1.3',
   'm2-paulialg':'2.1.3',
+  'm2-paulialg-ex':'2.1.3',
   'm2-ndotsigma':'2.2.5',
+  'm2-ndotsigma-b':'2.2.5',
+  'm2-ndotsigma-ex':'2.2.5',
   'm2-schrod':'2.2.2',
+  'm2-schrod-b':'2.2.2',
   'm2-stationary':'2.2.2',
+  'm2-stationary-ex':'2.2.2',
   'm2-gate':'2.2.2',
+  'm2-gate-ex':'2.2.2',
   /* The code pages take the anchor of the section they close. The finite-shot
      page has none, for the reason `m2-shots` has none. */
   'm2-code-born':'2.2.3',

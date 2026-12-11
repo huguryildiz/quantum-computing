@@ -19278,6 +19278,56 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: Born probabilities are never negative and add to one; a phase on one amplitude drops out. */
+{ id:'m2-born-b', module:'M2', nav:'The Born Rule (Derivation)', title:'The Born Rule (Derivation)',
+  objective:'Derive that Born probabilities are not negative and add to one, and that a phase on one amplitude does not change them.',
+  keywords:'derivation born rule probabilities add to one resolution of identity normalised phase modulus',
+  src:'L4 · Born rule', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · The Born rule'},
+  {t:'title', text:'The Born Rule (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figShot(),
+      caption:'Each shot gives one outcome. The steps beside it show why the long-run fractions of all the outcomes always add to one.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Each probability is a squared modulus', tex:'p(n)=\\left|\\langle n|\\psi\\rangle\\right|^{2}=\\langle n|\\psi\\rangle^{*}\\langle n|\\psi\\rangle\\ge0',
+      note:'A squared modulus is real and never negative, so the rule always gives a number a probability can be.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Add them up', tex:'\\sum_{n}p(n)=\\sum_{n}\\langle\\psi|n\\rangle\\langle n|\\psi\\rangle=\\langle\\psi|\\Big(\\sum_{n}|n\\rangle\\langle n|\\Big)|\\psi\\rangle=\\langle\\psi|\\psi\\rangle=1',
+        note:'Write $\\langle n|\\psi\\rangle^{*}$ as $\\langle\\psi|n\\rangle$. The sum in the bracket is the resolution of the identity from Chapter 1, and the state is normalised.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · A phase on one amplitude', tex:'\\left|e^{i\\varphi}c_{n}\\right|^{2}=\\left(e^{-i\\varphi}c_{n}^{*}\\right)\\left(e^{i\\varphi}c_{n}\\right)=|c_{n}|^{2}',
+        note:'The two phase factors cancel. So $3|0\\rangle+4i|1\\rangle$ and $3|0\\rangle+4|1\\rangle$, each over $5$, give the same $\\tfrac{9}{25}$ and $\\tfrac{16}{25}$ in this basis.'}]}
+  ]}
+]},
+
+/* Worked example: Born probabilities for a state with a complex amplitude, checked to add to one. */
+{ id:'m2-born-ex', module:'M2', nav:'Worked example · Born probabilities', title:'Worked Example: Born Probabilities',
+  objective:'Compute the outcome probabilities of a state with a complex amplitude and check that they add to one.',
+  keywords:'worked example born rule complex amplitude squared modulus normalisation probability check',
+  src:'L4 · Born rule', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'title', text:'Worked Example: Born Probabilities'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figShot(),
+      caption:'One shot gives one outcome. The probabilities computed here are the long-run fractions of each outcome.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Squaring the amplitude instead of its modulus: $(1+2i)^{2}=-3+4i$, which is not even a real number. Always use $|c|^{2}=c^{*}c$.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac{1}{\\sqrt6}\\left(|0\\rangle+(1+2i)|1\\rangle\\right)$, measured in the computational basis.<div class="nsep"></div>What is $p(1)$?',
+      ask:{key:'m2-born-ex', choices:['$\\tfrac56$','$\\tfrac16$','$\\tfrac{5}{\\sqrt6}$'], answer:0,
+        why:'$|1+2i|^{2}=1+4=5$, divided by $6$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Read off the amplitudes', tex:'c_{0}=\\langle 0|\\psi\\rangle=\\tfrac{1}{\\sqrt6},\\qquad c_{1}=\\langle 1|\\psi\\rangle=\\tfrac{1+2i}{\\sqrt6}',
+        note:'In the computational basis the amplitudes are the entries of the column.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Square the moduli', tex:'\\begin{aligned}p(0)&=\\tfrac16\\\\p(1)&=\\tfrac{(1-2i)(1+2i)}{6}=\\tfrac{1+4}{6}=\\tfrac56\\end{aligned}',
+        note:'Multiply each amplitude by its conjugate. The cross terms $\\pm2i$ cancel.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Check the sum', tex:'p(0)+p(1)=\\tfrac16+\\tfrac56=1',
+        note:'The sum is one because the state was normalised: $1+5=6$ under the root.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 2.1.2 -- */
 { id:'m2-bases', module:'M2', nav:'Measurement Bases', title:'Measurement Bases',
   objective:'Separate a passive change of coordinates from the choice of what to measure.',
@@ -19303,6 +19353,34 @@ const SC = [
   ]}
 ]},
 
+/* Worked example: one state measured in the Z, X and Y bases. */
+{ id:'m2-bases-ex', module:'M2', nav:'Worked example · one state, three bases', title:'Worked Example: One State, Three Bases',
+  objective:'Compute the outcome probabilities of one state in the Z, X and Y bases and see that they differ.',
+  keywords:'worked example measurement basis Z X Y probability interference inner product conjugate',
+  src:'L4 · three standard qubit bases', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'title', text:'Worked Example: One State, Three Bases'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figThreeBases(),
+      caption:'One state read by three instruments. The figure uses its own state; the steps beside it do the same work for the state in the example.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Mixing probabilities instead of amplitudes: $\\tfrac34\\cdot\\tfrac12+\\tfrac14\\cdot\\tfrac12=\\tfrac12$ for $p(+)$. That drops the cross term. Add the amplitudes first, then square.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac12\\left(\\sqrt3\\,|0\\rangle+|1\\rangle\\right)$, measured in $Z$, in $X$ and in $Y$.<div class="nsep"></div>Which measurement gives the most certain answer?',
+      ask:{key:'m2-bases-ex', choices:['$X$','$Z$','$Y$'], answer:0,
+        why:'$p(+)\\approx0.933$ in $X$, against $0.75$ in $Z$ and $0.5$ in $Y$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The Z basis', tex:'p(0)=\\left|\\tfrac{\\sqrt3}{2}\\right|^{2}=\\tfrac34,\\qquad p(1)=\\left|\\tfrac12\\right|^{2}=\\tfrac14',
+        note:'In $Z$ the amplitudes are the entries of the column.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The X basis', tex:'\\langle +|\\psi\\rangle=\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{\\sqrt3+1}{2},\\qquad p(+)=\\tfrac{(\\sqrt3+1)^{2}}{8}=\\tfrac{4+2\\sqrt3}{8}=\\tfrac{2+\\sqrt3}{4}\\approx0.933',
+        note:'Take the inner product with $|+\\rangle=(|0\\rangle+|1\\rangle)/\\sqrt2$, then square. $p(-)=\\tfrac{2-\\sqrt3}{4}\\approx0.067$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · The Y basis', tex:'\\langle {+}i|\\psi\\rangle=\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{\\sqrt3-i}{2},\\qquad p({+}i)=\\tfrac{3+1}{8}=\\tfrac12',
+        note:'The bra of $|{+}i\\rangle=(|0\\rangle+i|1\\rangle)/\\sqrt2$ carries $-i$. The state has no imaginary part, so in $Y$ it is a coin.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 2.1.3 -- */
 { id:'m2-distinguish', module:'M2', nav:'Distinguishing Quantum States', title:'Distinguishing Quantum States',
   objective:'Show that one measurement separates two states with certainty exactly when they are orthogonal.',
@@ -19325,6 +19403,30 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'The states $|0\\rangle$ and $|+\\rangle$, each sent half the time, one copy.<div class="nsep"></div>What is the best chance of naming the state correctly?',
         ask:{key:'m2-distinguish', choices:['$0.5$','$0.854$','$1$'], answer:1,
           why:'$|\\langle 0|+\\rangle|=1/\\sqrt2$, so $\\theta=\\pi/4$ and $\\tfrac12\\left(1+\\sin\\tfrac{\\pi}{4}\\right)\\approx 0.854$.'}}]}
+  ]}
+]},
+
+/* Derivation: the best single-shot guess between two states from a basis placed symmetrically around them. */
+{ id:'m2-distinguish-b', module:'M2', nav:'Distinguishing Quantum States (Derivation)', title:'Distinguishing Quantum States (Derivation)',
+  objective:'Derive the best chance of naming one of two equally likely states from a measurement basis placed symmetrically around them.',
+  keywords:'derivation state discrimination best guess symmetric basis angle double angle sine helstrom',
+  src:'L4 · projectors and measurement geometry', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · The Born rule'},
+  {t:'title', text:'Distinguishing Quantum States (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figDistinguish(),
+      caption:'Two real states at an angle $\\theta$. The best measurement, not drawn here, uses two orthogonal directions placed symmetrically, one on the far side of each state.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Place the basis symmetrically', tex:'|m_{a}\\rangle\\perp|m_{b}\\rangle,\\qquad\\angle(a,m_{a})=\\angle(b,m_{b})=\\tfrac12\\left(\\tfrac{\\pi}{2}-\\theta\\right)',
+      note:'The two basis vectors are $\\pi/2$ apart and the two states are $\\theta$ apart. Share the leftover angle $\\tfrac{\\pi}{2}-\\theta$ equally between the two sides. Read $m_{a}$ as "guess $a$".'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The chance of a right guess', tex:'p_{\\text{correct}}=\\tfrac12\\left|\\langle m_{a}|a\\rangle\\right|^{2}+\\tfrac12\\left|\\langle m_{b}|b\\rangle\\right|^{2}=\\cos^{2}\\!\\left(\\tfrac{\\pi}{4}-\\tfrac{\\theta}{2}\\right)',
+        note:'Each state is sent half the time. For real unit vectors the overlap is the cosine of the angle between them, and both terms are equal.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Use the double-angle rule', tex:'\\cos^{2}u=\\tfrac12(1+\\cos2u)\\;\\Longrightarrow\\;p_{\\text{correct}}=\\tfrac12\\left(1+\\cos\\left(\\tfrac{\\pi}{2}-\\theta\\right)\\right)=\\tfrac12(1+\\sin\\theta)',
+        note:'$\\cos(\\pi/2-\\theta)=\\sin\\theta$. At $\\theta=\\pi/4$ this is $\\tfrac12\\left(1+\\tfrac{\\sqrt2}{2}\\right)\\approx0.854$; at $\\theta=\\pi/2$ it is $1$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'ok', head:'Why the symmetric choice is best', html:'Put the basis at angle $u$ beyond $|a\\rangle$ and $c-u$ beyond $|b\\rangle$, with $c=\\tfrac{\\pi}{2}-\\theta$. Then $p_{\\text{correct}}=\\tfrac12+\\tfrac12\\cos c\\,\\cos(2u-c)$, which is largest at $u=c/2$. At $\\theta=0$ the formula gives $\\tfrac12$: a blind guess.'}]}
   ]}
 ]},
 
@@ -19390,6 +19492,28 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
   ]}
 ]},
 
+/* Derivation: projector probabilities are not negative, add to one, and reduce to the Born rule for rank one. */
+{ id:'m2-proj-b', module:'M2', nav:'Projective Measurement (Derivation)', title:'Projective Measurement (Derivation)',
+  objective:'Derive that projector probabilities are not negative and add to one, and that rank-one projectors give the Born rule.',
+  keywords:'derivation projective measurement projector probability squared length completeness rank one born degenerate',
+  src:'L5 · projective measurement', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Projective measurement'},
+  {t:'title', text:'Projective Measurement (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figObservable(),
+      caption:'An observable taken apart into eigenvalues and projectors. The steps beside it use only two facts about the projectors: $P^{2}=P=P^{\\dagger}$ and $\\sum_{a}P_{a}=I$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Each probability is a squared length', tex:'p(a)=\\langle\\psi|P_{a}|\\psi\\rangle=\\langle\\psi|P_{a}^{\\dagger}P_{a}|\\psi\\rangle=\\left\\|P_{a}|\\psi\\rangle\\right\\|^{2}\\ge0',
+      note:'A projector is Hermitian and squares to itself, so $P_{a}=P_{a}^{\\dagger}P_{a}$. A squared length is never negative.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The probabilities add to one', tex:'\\sum_{a}p(a)=\\langle\\psi|\\Big(\\sum_{a}P_{a}\\Big)|\\psi\\rangle=\\langle\\psi|I|\\psi\\rangle=1',
+        note:'Move the sum inside the sandwich, then use completeness.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Rank one gives the Born rule', tex:'P_{n}=|n\\rangle\\langle n|\\;\\Longrightarrow\\;p(n)=\\langle\\psi|n\\rangle\\langle n|\\psi\\rangle=\\left|\\langle n|\\psi\\rangle\\right|^{2}',
+        note:'Check on the degenerate example: $p(+1)=\\tfrac23$ from the rank-two projector, $p(-1)=\\left|\\tfrac{1}{\\sqrt3}\\right|^{2}=\\tfrac13$, and the two add to one.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 2.2.2 -- */
 { id:'m2-collapse', module:'M2', nav:'The Post-Measurement State', title:'The Post-Measurement State',
   objective:'Apply the projection update rule and show that an immediate repeat gives the same answer.',
@@ -19415,6 +19539,34 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
   ]}
 ]},
 
+/* Worked example: the state after a degenerate reading keeps its superposition inside the eigenspace. */
+{ id:'m2-collapse-ex', module:'M2', nav:'Worked example · a degenerate reading', title:'Worked Example: A Degenerate Reading',
+  objective:'Apply the projection update rule to a reading whose eigenvalue is repeated, and check that a repeat is certain.',
+  keywords:'worked example post measurement state degenerate eigenvalue luders rule renormalise repeat certain',
+  src:'L5 · projective measurement', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'title', text:'Worked Example: A Degenerate Reading'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figCollapse(),
+      caption:'The figure shows a qubit reading, where the eigenspace is one line. In the example the reading belongs to a plane, and the state keeps a superposition inside it.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Collapsing to one eigenvector, say $|0\\rangle$. The reading $+1$ does not tell $|0\\rangle$ from $|1\\rangle$, so the projector keeps both, with their relative phase.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$A=\\operatorname{diag}(1,1,-1)$ is measured on $\\tfrac{1}{\\sqrt3}\\left(|0\\rangle+|1\\rangle+|2\\rangle\\right)$, and the reading is $+1$.<div class="nsep"></div>What is the state afterwards?',
+      ask:{key:'m2-collapse-ex', choices:['$\\tfrac{1}{\\sqrt2}\\left(|0\\rangle+|1\\rangle\\right)$','$|0\\rangle$','$\\tfrac{1}{\\sqrt3}\\left(|0\\rangle+|1\\rangle\\right)$'], answer:0,
+        why:'Project onto the plane of $|0\\rangle$ and $|1\\rangle$, then divide by $\\sqrt{2/3}$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Project', tex:'P_{+1}|\\psi\\rangle=\\left(|0\\rangle\\langle 0|+|1\\rangle\\langle 1|\\right)|\\psi\\rangle=\\tfrac{1}{\\sqrt3}\\left(|0\\rangle+|1\\rangle\\right)',
+        note:'The projector keeps the parts along $|0\\rangle$ and $|1\\rangle$ and removes the part along $|2\\rangle$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Renormalise', tex:'p(+1)=\\left\\|P_{+1}|\\psi\\rangle\\right\\|^{2}=\\tfrac23,\\qquad|\\psi_{+1}\\rangle=\\frac{\\tfrac{1}{\\sqrt3}\\left(|0\\rangle+|1\\rangle\\right)}{\\sqrt{2/3}}=\\tfrac{1}{\\sqrt2}\\left(|0\\rangle+|1\\rangle\\right)',
+        note:'Divide by the square root of the probability. $\\tfrac{1}{\\sqrt3}\\big/\\sqrt{\\tfrac23}=\\tfrac{1}{\\sqrt2}$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Check with a repeat', tex:'\\langle\\psi_{+1}|P_{+1}|\\psi_{+1}\\rangle=\\tfrac12+\\tfrac12=1',
+        note:'The new state lies inside the eigenspace, so a second reading gives $+1$ with certainty.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 2.2.3 -- */
 { id:'m2-povm', module:'M2', nav:'Generalized Measurements and Readout Error', title:'Generalized Measurements and Readout Error',
   objective:'Use effects for outcome probabilities, an instrument for the conditional state, and a POVM to model imperfect readout.',
@@ -19437,6 +19589,30 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
       {t:'note', kind:'def', head:'Given', html:'The error rate is $\\epsilon=0.1$ and the state is $|0\\rangle$, so $q=1$.<div class="nsep"></div>What is the reported $p(0)$?',
         ask:{key:'m2-povm', choices:['$1$','$0.9$','$0.8$'], answer:1,
           why:'$\\epsilon+(1-2\\epsilon)q=0.1+0.8=0.9$. One shot in ten is flipped.'}}]}
+  ]}
+]},
+
+/* Derivation: the reported probability under a bit-flip readout, then its inversion with a worked number. */
+{ id:'m2-povm-b', module:'M2', nav:'Generalized Measurements and Readout Error (Derivation)', title:'Generalized Measurements and Readout Error (Derivation)',
+  objective:'Derive the reported probability under a bit-flip readout from its effect, invert it, and correct a measured frequency.',
+  keywords:'derivation readout error effect povm reported probability inversion correction error bar positive',
+  src:'L5 · general measurements: POVMs and instruments', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Projective measurement'},
+  {t:'title', text:'Generalized Measurements and Readout Error (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figReadout(),
+      caption:'The reported $p(0)$ against the true $q$ is a straight line. Step 3 reads a point off such a line backwards.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Sandwich the effect', tex:'p_{\\text{rep}}(0)=\\langle\\psi|E_{0}|\\psi\\rangle=(1-\\epsilon)\\left|\\langle 0|\\psi\\rangle\\right|^{2}+\\epsilon\\left|\\langle 1|\\psi\\rangle\\right|^{2}=(1-\\epsilon)q+\\epsilon(1-q)',
+      note:'$E_{0}$ is a weighted sum of the two projectors, so the sandwich is the same weighted sum of the two Born probabilities $q$ and $1-q$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Solve for the true value', tex:'p_{\\text{rep}}=\\epsilon+(1-2\\epsilon)q\\;\\Longrightarrow\\;q=\\frac{p_{\\text{rep}}-\\epsilon}{1-2\\epsilon}',
+        note:'Collect the terms in $q$, then divide. This needs $\\epsilon\\ne\\tfrac12$: at $\\tfrac12$ the readout carries no information.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Correct a measured number', tex:'\\epsilon=0.05,\\;p_{\\text{rep}}=0.77:\\qquad q=\\frac{0.77-0.05}{0.9}=0.8',
+        note:'The sampling error bar on $0.77$ is also divided by $0.9$, so it grows by about $11\\%$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'ok', head:'Check', html:'$E_{0}=\\operatorname{diag}(1-\\epsilon,\\epsilon)$ and $E_{1}=\\operatorname{diag}(\\epsilon,1-\\epsilon)$ have no negative eigenvalue and add to $I$, so they form a POVM. Neither squares to itself unless $\\epsilon$ is $0$ or $1$.'}]}
   ]}
 ]},
 
@@ -19486,6 +19662,28 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
   ]}
 ]},
 
+/* Derivation: the sandwich is the probability-weighted mean of the eigenvalues, and it is real. */
+{ id:'m2-obs-b', module:'M2', nav:'Expectation Values (Derivation)', title:'Expectation Values (Derivation)',
+  objective:'Derive that the sandwich of an observable is the probability-weighted mean of its eigenvalues, show it is real, and check both routes on a state.',
+  keywords:'derivation expectation value spectral form projectors weighted mean real hermitian two routes',
+  src:'L5 · expectation values and variance', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Observables'},
+  {t:'title', text:'Expectation Values (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figExpectation(),
+      caption:'Two outcomes, their probabilities and the long-run mean, for a state of its own. The steps beside it show that the sandwich computes this kind of mean.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Insert the spectral form', tex:'\\langle\\psi|A|\\psi\\rangle=\\langle\\psi|\\Big(\\sum_{a}a\\,P_{a}\\Big)|\\psi\\rangle=\\sum_{a}a\\,\\langle\\psi|P_{a}|\\psi\\rangle=\\sum_{a}a\\,p(a)',
+      note:'Write $A$ as eigenvalues times projectors, then pull the numbers $a$ out of the sandwich. What is left is the probability of each reading.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · It is real', tex:'\\langle\\psi|A|\\psi\\rangle^{*}=\\langle\\psi|A^{\\dagger}|\\psi\\rangle=\\langle\\psi|A|\\psi\\rangle',
+        note:'Conjugating a sandwich takes the adjoint of the middle. For a Hermitian $A$ that changes nothing, so the number equals its own conjugate.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Check both routes', tex:'\\begin{aligned}\\text{matrix: }\\langle X\\rangle&=\\tfrac15\\begin{bmatrix}2&1\\end{bmatrix}\\begin{bmatrix}1\\\\2\\end{bmatrix}=\\tfrac45\\\\\\text{probabilities: }\\langle X\\rangle&=\\tfrac{9}{10}-\\tfrac{1}{10}=\\tfrac45\\end{aligned}',
+        note:'For $|\\psi\\rangle=\\tfrac{1}{\\sqrt5}(2|0\\rangle+|1\\rangle)$: $X|\\psi\\rangle=\\tfrac{1}{\\sqrt5}(1,2)$, and $p(\\pm)=\\tfrac{(2\\pm1)^{2}}{10}$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 2.3.2 -- */
 { id:'m2-var', module:'M2', nav:'Variance and Sharp Observables', title:'Variance and Sharp Observables',
   objective:'Compute a variance and identify the states for which it vanishes.',
@@ -19508,6 +19706,34 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
       {t:'note', kind:'def', head:'Given', html:'The observable $Z$ and the state $\\tfrac12\\left(|0\\rangle+\\sqrt3\\,|1\\rangle\\right)$.<div class="nsep"></div>What is $\\operatorname{Var}(Z)$?',
         ask:{key:'m2-var', choices:['$\\tfrac34$','$\\tfrac14$','$1$'], answer:0,
           why:'$\\langle Z\\rangle=\\tfrac14-\\tfrac34=-\\tfrac12$, so $\\operatorname{Var}(Z)=1-\\tfrac14=\\tfrac34$.'}}]}
+  ]}
+]},
+
+/* Worked example: the spread of X on a real state, by the formula and by the distribution. */
+{ id:'m2-var-ex', module:'M2', nav:'Worked example · a spread computed two ways', title:'Worked Example: A Spread Computed Two Ways',
+  objective:'Compute the variance of X on a state from the formula and again from the outcome distribution.',
+  keywords:'worked example variance standard deviation X observable two routes distribution mean squared',
+  src:'L5 · expectation values and variance', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'title', text:'Worked Example: A Spread Computed Two Ways'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figVariance(),
+      caption:'The figure shows the mean and spread of $Z$ on a family of states. The example computes the spread of $X$ on one state in the same way.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Writing $\\langle X^{2}\\rangle=\\langle X\\rangle^{2}=\\tfrac{16}{25}$. Then the variance is zero, which would mean every reading is the same. Square the matrix first: $X^{2}=I$.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac{1}{\\sqrt5}\\left(2|0\\rangle+|1\\rangle\\right)$, on which $\\langle X\\rangle=\\tfrac45$.<div class="nsep"></div>What is $\\Delta X$?',
+      ask:{key:'m2-var-ex', choices:['$\\tfrac35$','$\\tfrac{9}{25}$','$0$'], answer:0,
+        why:'$\\operatorname{Var}(X)=1-\\tfrac{16}{25}=\\tfrac{9}{25}$, and its square root is $\\tfrac35$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The two averages', tex:'\\langle X^{2}\\rangle=\\langle I\\rangle=1,\\qquad\\langle X\\rangle^{2}=\\left(\\tfrac45\\right)^{2}=\\tfrac{16}{25}',
+        note:'$X^{2}=I$, and the sandwich of $I$ is the squared length of the state.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Subtract and take the root', tex:'\\operatorname{Var}(X)=1-\\tfrac{16}{25}=\\tfrac{9}{25},\\qquad\\Delta X=\\tfrac35',
+        note:'The standard deviation has the same units as the readings.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Check from the distribution', tex:'\\begin{aligned}\\operatorname{Var}(X)&=\\left(1-\\tfrac45\\right)^{2}\\cdot\\tfrac{9}{10}+\\left(-1-\\tfrac45\\right)^{2}\\cdot\\tfrac{1}{10}\\\\&=\\tfrac{9}{250}+\\tfrac{81}{250}=\\tfrac{9}{25}\\end{aligned}',
+        note:'The mean squared distance of each reading from the mean, weighted by $p(+)=\\tfrac{9}{10}$ and $p(-)=\\tfrac{1}{10}$.'}]}
   ]}
 ]},
 
@@ -19546,6 +19772,28 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
   ]}
 ]},
 
+/* Derivation: a shared eigenbasis forces a zero commutator, so a non-zero commutator rules one out. */
+{ id:'m2-comm-b', module:'M2', nav:'Commutators and Compatibility (Derivation)', title:'Commutators and Compatibility (Derivation)',
+  objective:'Derive that two observables with a shared eigenbasis commute, and use the converse direction on X and Z.',
+  keywords:'derivation commutator shared eigenbasis diagonal matrices commute compatible contrapositive',
+  src:'L5 · compatibility, commutators and uncertainty', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Compatibility and uncertainty'},
+  {t:'title', text:'Commutators and Compatibility (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figSequence(),
+      caption:'Three measurements on $|0\\rangle$. Step 3 explains why the $X$ reading spoils the certainty of $Z$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Write both in the shared basis', tex:'A=\\sum_{k}a_{k}|k\\rangle\\langle k|,\\qquad B=\\sum_{k}b_{k}|k\\rangle\\langle k|',
+      note:'If every $|k\\rangle$ is an eigenvector of both, both operators are diagonal in that basis.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Multiply in both orders', tex:'AB=\\sum_{j,k}a_{j}b_{k}|j\\rangle\\langle j|k\\rangle\\langle k|=\\sum_{k}a_{k}b_{k}|k\\rangle\\langle k|=BA',
+        note:'$\\langle j|k\\rangle=\\delta_{jk}$ keeps only $j=k$. The numbers $a_{k}b_{k}$ do not care about order, so $[A,B]=0$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Apply it to X and Z', tex:'[X,Z]=-2iY\\ne0\\;\\Longrightarrow\\;\\text{no common eigenvector}',
+        note:'If $|\\psi\\rangle$ were an eigenvector of both, $[X,Z]|\\psi\\rangle$ would be zero. But it equals $-2iY|\\psi\\rangle$, and $Y^{2}=I$ means $Y|\\psi\\rangle\\ne0$. So no state gives both readings with certainty.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 2.4.2 -- */
 { id:'m2-uncert', module:'M2', nav:'The Uncertainty Relation', title:'The Uncertainty Relation',
   objective:'State the Robertson relation, check it on a family of states, and say what it does not claim.',
@@ -19568,6 +19816,59 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
       {t:'note', kind:'def', head:'Given', html:'The state $|{+}i\\rangle$, on which $\\langle Y\\rangle=1$.<div class="nsep"></div>What lower bound does the relation give for $\\Delta X\\,\\Delta Z$?',
         ask:{key:'m2-uncert', choices:['$0$','$\\tfrac12$','$1$'], answer:2,
           why:'The bound is $|\\langle Y\\rangle|=1$. Here $\\Delta X=\\Delta Z=1$, so the state meets it exactly.'}}]}
+  ]}
+]},
+
+/* Derivation: the Robertson relation from Cauchy-Schwarz on the two shifted states. */
+{ id:'m2-uncert-b', module:'M2', nav:'The Uncertainty Relation (Derivation)', title:'The Uncertainty Relation (Derivation)',
+  objective:'Derive the Robertson relation from the Cauchy-Schwarz inequality applied to the two shifted states.',
+  keywords:'derivation robertson uncertainty relation cauchy schwarz shifted state variance imaginary part commutator',
+  src:'L5 · Robertson uncertainty relation', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Compatibility and uncertainty'},
+  {t:'title', text:'The Uncertainty Relation (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figUncertainty(),
+      caption:'The product of the two spreads never falls below the bound. The steps beside it prove this for every state.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Two shifted states', tex:'|f\\rangle=(A-\\langle A\\rangle)|\\psi\\rangle,\\quad|g\\rangle=(B-\\langle B\\rangle)|\\psi\\rangle,\\qquad\\langle f|f\\rangle=\\operatorname{Var}(A),\\quad\\langle g|g\\rangle=\\operatorname{Var}(B)',
+      note:'$A-\\langle A\\rangle$ is Hermitian, so $\\langle f|f\\rangle=\\langle(A-\\langle A\\rangle)^{2}\\rangle=\\langle A^{2}\\rangle-\\langle A\\rangle^{2}$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Cauchy-Schwarz, then keep the imaginary part', tex:'\\operatorname{Var}(A)\\operatorname{Var}(B)\\ge\\left|\\langle f|g\\rangle\\right|^{2}\\ge\\left(\\operatorname{Im}\\langle f|g\\rangle\\right)^{2}=\\tfrac14\\left|\\langle f|g\\rangle-\\langle g|f\\rangle\\right|^{2}',
+        note:'For any complex number, $|z|^{2}=(\\operatorname{Re}z)^{2}+(\\operatorname{Im}z)^{2}\\ge(\\operatorname{Im}z)^{2}$. $\\langle g|f\\rangle$ is the conjugate of $\\langle f|g\\rangle$, so their difference is $2i\\operatorname{Im}\\langle f|g\\rangle$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The difference is the commutator', tex:'\\langle f|g\\rangle-\\langle g|f\\rangle=\\langle\\psi|(A-\\langle A\\rangle)(B-\\langle B\\rangle)-(B-\\langle B\\rangle)(A-\\langle A\\rangle)|\\psi\\rangle=\\langle[A,B]\\rangle',
+        note:'Multiply out both products. Every term that contains a number $\\langle A\\rangle$ or $\\langle B\\rangle$ appears in both and cancels.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 4 · Take the square root', tex:'\\Delta A\\,\\Delta B\\ge\\tfrac12\\left|\\langle[A,B]\\rangle\\right|',
+        note:'Both sides of Step 2 are not negative, so the square root keeps the inequality.'}]}
+  ]}
+]},
+
+/* Worked example: the Robertson relation for X and Z on one state, which does not reach the bound. */
+{ id:'m2-uncert-ex', module:'M2', nav:'Worked example · checking the bound', title:'Worked Example: Checking the Bound',
+  objective:'Compute the means and spreads of X and Z on one state and compare their product with the Robertson bound.',
+  keywords:'worked example robertson bound X Z spread product mean Y expectation complex phase check',
+  src:'L5 · Robertson uncertainty relation', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'title', text:'Worked Example: Checking the Bound'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figUncertainty(),
+      caption:'The state of the example is the point $\\theta=\\pi/3$ of this family. There the product stays above the bound.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Dropping the $\\tfrac12$: the bound then reads $|\\langle -2iY\\rangle|=2|\\langle Y\\rangle|\\approx1.22$, which is larger than the product, and the relation seems to fail.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac12\\left(\\sqrt3\\,|0\\rangle+e^{i\\pi/4}|1\\rangle\\right)$ and the pair $X$, $Z$, with $[X,Z]=-2iY$.<div class="nsep"></div>What is the bound $\\tfrac12|\\langle[X,Z]\\rangle|$?',
+      ask:{key:'m2-uncert-ex', choices:['$\\tfrac{\\sqrt6}{4}$','$\\tfrac{\\sqrt6}{2}$','$0$'], answer:0,
+        why:'$\\tfrac12|\\langle -2iY\\rangle|=|\\langle Y\\rangle|=\\tfrac{\\sqrt6}{4}\\approx0.612$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The three means', tex:'\\begin{aligned}\\alpha^{*}\\beta&=\\tfrac{\\sqrt3}{4}e^{i\\pi/4}=\\tfrac{\\sqrt6}{8}(1+i)\\\\\\langle X\\rangle&=2\\operatorname{Re}(\\alpha^{*}\\beta)=\\tfrac{\\sqrt6}{4},\\quad\\langle Y\\rangle=2\\operatorname{Im}(\\alpha^{*}\\beta)=\\tfrac{\\sqrt6}{4},\\quad\\langle Z\\rangle=\\tfrac34-\\tfrac14=\\tfrac12\\end{aligned}',
+        note:'For $\\alpha|0\\rangle+\\beta|1\\rangle$ the sandwiches of $X$ and $Y$ come from the cross term $\\alpha^{*}\\beta$. $e^{i\\pi/4}=(1+i)/\\sqrt2$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The two spreads', tex:'\\Delta X=\\sqrt{1-\\tfrac{6}{16}}=\\tfrac{\\sqrt{10}}{4},\\qquad\\Delta Z=\\sqrt{1-\\tfrac14}=\\tfrac{\\sqrt3}{2}',
+        note:'Every Pauli squares to $I$, so $\\operatorname{Var}=1-\\langle\\cdot\\rangle^{2}$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Compare', tex:'\\Delta X\\,\\Delta Z=\\tfrac{\\sqrt{30}}{8}\\approx0.685\\;\\ge\\;|\\langle Y\\rangle|=\\tfrac{\\sqrt6}{4}\\approx0.612',
+        note:'The relation holds with room to spare. For a pure qubit state the squared product exceeds the squared bound by exactly $\\langle X\\rangle^{2}\\langle Z\\rangle^{2}$, which is not zero here.'}]}
   ]}
 ]},
 
@@ -19617,6 +19918,28 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
   ]}
 ]},
 
+/* Derivation: eigenvalues of a Pauli matrix from squaring to the identity and a zero trace. */
+{ id:'m2-pauli-b', module:'M2', nav:'The Pauli Operators (Derivation)', title:'The Pauli Operators (Derivation)',
+  objective:'Derive the eigenvalues of every Pauli matrix from two facts, and check an eigenvector of Y.',
+  keywords:'derivation pauli eigenvalues square identity trace zero plus minus one eigenvector Y check',
+  src:'L5 · spin-1/2 observables and Pauli matrices', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · The Pauli algebra'},
+  {t:'title', text:'The Pauli Operators (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figAxes(),
+      caption:'One axis for each Pauli operator. Along every axis the instrument reads $+1$ or $-1$, and the steps beside it show why.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Square the eigenvalue equation', tex:'\\sigma|v\\rangle=\\lambda|v\\rangle\\;\\Longrightarrow\\;|v\\rangle=\\sigma^{2}|v\\rangle=\\lambda^{2}|v\\rangle\\;\\Longrightarrow\\;\\lambda=\\pm1',
+      note:'Apply $\\sigma$ twice. Since $\\sigma^{2}=I$ and $|v\\rangle\\ne0$, $\\lambda^{2}=1$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The trace picks one of each', tex:'\\lambda_{1}+\\lambda_{2}=\\operatorname{tr}\\sigma=0\\;\\Longrightarrow\\;\\{\\lambda_{1},\\lambda_{2}\\}=\\{+1,-1\\}',
+        note:'The trace is the sum of the eigenvalues. Two values from $\\pm1$ that add to zero must be one $+1$ and one $-1$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Check an eigenvector of Y', tex:'Y\\begin{bmatrix}1\\\\i\\end{bmatrix}=\\begin{bmatrix}0&-i\\\\i&0\\end{bmatrix}\\begin{bmatrix}1\\\\i\\end{bmatrix}=\\begin{bmatrix}-i\\cdot i\\\\i\\end{bmatrix}=\\begin{bmatrix}1\\\\i\\end{bmatrix}',
+        note:'So $|{+}i\\rangle=(|0\\rangle+i|1\\rangle)/\\sqrt2$ has eigenvalue $+1$. The same product for $(1,-i)$ gives $(-1,i)$, which is $-1$ times it.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 2.5.2 -- */
 { id:'m2-paulialg', module:'M2', nav:'The Pauli Algebra', title:'The Pauli Algebra',
   objective:'Use the Pauli product rule to get any commutator or anticommutator without multiplying matrices.',
@@ -19642,6 +19965,34 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
   ]}
 ]},
 
+/* Worked example: a triple product and the square of a sum, both by the product rule. */
+{ id:'m2-paulialg-ex', module:'M2', nav:'Worked example · products without matrices', title:'Worked Example: Products Without Matrices',
+  objective:'Simplify a product of three Pauli operators and the square of a sum with the product rule alone.',
+  keywords:'worked example pauli product rule triple product anticommute hadamard square cyclic order sign',
+  src:'L5 · Pauli algebra', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'title', text:'Worked Example: Products Without Matrices'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figCycle(),
+      caption:'The cyclic order $X\\to Y\\to Z\\to X$. Every sign in the steps beside it is read off this picture.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Writing $XZ=iY$. The step $X\\to Z$ goes against the cycle, so $XZ=-iY$ and $ZX=+iY$. With the wrong sign the two do not cancel in Step 3.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'The product $XYZ$, and $H=\\tfrac{1}{\\sqrt2}(X+Z)$.<div class="nsep"></div>What is $XYZ$?',
+      ask:{key:'m2-paulialg-ex', choices:['$iI$','$I$','$-iI$'], answer:0,
+        why:'$YZ=iX$, so $XYZ=X(iX)=iX^{2}=iI$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The last two first', tex:'YZ=iX',
+        note:'$Y\\to Z$ follows the cycle, so the sign is $+i$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Finish the triple product', tex:'XYZ=X(iX)=i\\,X^{2}=i\\,I',
+        note:'A number moves freely past an operator, and every Pauli squares to $I$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · The square of a sum', tex:'\\begin{aligned}H^{2}&=\\tfrac12\\left(X^{2}+XZ+ZX+Z^{2}\\right)\\\\&=\\tfrac12\\left(I-iY+iY+I\\right)=I\\end{aligned}',
+        note:'Expand without changing the order of any product. The two cross terms anticommute and cancel, so the Hadamard gate is its own inverse.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 2.5.3 -- */
 { id:'m2-ndotsigma', module:'M2', nav:'Spin Along an Arbitrary Direction', title:'Spin Along an Arbitrary Direction',
   objective:'Build the projectors for a measurement along an arbitrary axis and read off the outcome probability.',
@@ -19664,6 +20015,56 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
       {t:'note', kind:'def', head:'Given', html:'The instrument points along $x$, $\\mathbf{n}=(1,0,0)$, and the state is $|0\\rangle$.<div class="nsep"></div>What is $p(+)$?',
         ask:{key:'m2-ndotsigma', choices:['$1$','$\\tfrac12$','$0$'], answer:1,
           why:'$\\mathbf{r}=(0,0,1)$, so $\\mathbf{n}\\cdot\\mathbf{r}=0$ and $p(+)=\\tfrac12$.'}}]}
+  ]}
+]},
+
+/* Derivation: n.sigma squares to I, so P+ is a projector, and its sandwich is linear in the Bloch vector. */
+{ id:'m2-ndotsigma-b', module:'M2', nav:'Spin Along an Arbitrary Direction (Derivation)', title:'Spin Along an Arbitrary Direction (Derivation)',
+  objective:'Derive that the spin along a unit vector squares to the identity, that its half-sum with I is a projector, and the probability formula.',
+  keywords:'derivation n dot sigma square identity product rule projector bloch vector probability linear',
+  src:'L5 · Stern-Gerlach experiment', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · The Pauli algebra'},
+  {t:'title', text:'Spin Along an Arbitrary Direction (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figNdotR(),
+      caption:'The probability of $+1$ depends only on the angle between $\\mathbf{n}$ and $\\mathbf{r}$. Step 3 shows why: the formula contains only $\\mathbf{n}\\cdot\\mathbf{r}$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Square with the product rule', tex:'(\\mathbf{n}\\cdot\\boldsymbol\\sigma)^{2}=\\sum_{i,j}n_{i}n_{j}\\,\\sigma_{i}\\sigma_{j}=\\sum_{i,j}n_{i}n_{j}\\left(\\delta_{ij}I+i\\sum_{k}\\varepsilon_{ijk}\\sigma_{k}\\right)=|\\mathbf{n}|^{2}I=I',
+      note:'$n_{i}n_{j}$ does not change when $i$ and $j$ swap, and $\\varepsilon_{ijk}$ changes sign, so every cross term cancels with its partner.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The half-sum is a projector', tex:'P_{+}^{2}=\\tfrac14\\left(I+2\\,\\mathbf{n}\\cdot\\boldsymbol\\sigma+(\\mathbf{n}\\cdot\\boldsymbol\\sigma)^{2}\\right)=\\tfrac14\\left(2I+2\\,\\mathbf{n}\\cdot\\boldsymbol\\sigma\\right)=P_{+}',
+        note:'Use Step 1 for the last term. The same working gives $P_{-}^{2}=P_{-}$, and $P_{+}+P_{-}=I$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Sandwich it', tex:'p(+)=\\langle\\psi|P_{+}|\\psi\\rangle=\\tfrac12\\Big(1+\\sum_{a}n_{a}\\langle\\sigma_{a}\\rangle\\Big)=\\tfrac12\\left(1+\\mathbf{n}\\cdot\\mathbf{r}\\right)',
+        note:'The sandwich is linear, $\\langle I\\rangle=1$, and $r_{a}=\\langle\\sigma_{a}\\rangle$ by definition.'}]}
+  ]}
+]},
+
+/* Worked example: a tilted instrument on the plus state, by the dot product and by the eigenvector. */
+{ id:'m2-ndotsigma-ex', module:'M2', nav:'Worked example · a tilted instrument', title:'Worked Example: A Tilted Instrument',
+  objective:'Compute the outcome probability of a tilted measurement from the dot product, and check it with the eigenvector.',
+  keywords:'worked example tilted measurement n dot sigma bloch vector plus state eigenvector half angle check',
+  src:'L5 · Stern-Gerlach experiment', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'title', text:'Worked Example: A Tilted Instrument'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figNdotR(),
+      caption:'The example sits at $\\alpha=\\pi/6$ on this curve, where $p(+)=\\tfrac12(1+\\cos\\alpha)$.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Taking $\\cos^{2}$ of the angle between the vectors: $\\cos^{2}30^{\\circ}=\\tfrac34$. The state angle is half the vector angle, so the right value is $\\cos^{2}15^{\\circ}\\approx0.933$.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'The state $|+\\rangle$ and an instrument along $\\mathbf{n}=\\left(\\tfrac{\\sqrt3}{2},0,\\tfrac12\\right)$, which is $60^{\\circ}$ from $z$.<div class="nsep"></div>What is $p(+)$?',
+      ask:{key:'m2-ndotsigma-ex', choices:['$\\tfrac{2+\\sqrt3}{4}$','$\\tfrac34$','$\\tfrac12$'], answer:0,
+        why:'$\\mathbf{r}=(1,0,0)$, so $\\mathbf{n}\\cdot\\mathbf{r}=\\tfrac{\\sqrt3}{2}$ and $p(+)=\\tfrac12\\left(1+\\tfrac{\\sqrt3}{2}\\right)$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The Bloch vector of the state', tex:'\\mathbf{r}=\\left(\\langle X\\rangle,\\langle Y\\rangle,\\langle Z\\rangle\\right)=(1,0,0)',
+        note:'$|+\\rangle$ is the $+1$ eigenstate of $X$, so $\\langle X\\rangle=1$ and the other two means are zero.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Use the formula', tex:'p(+)=\\tfrac12\\left(1+\\tfrac{\\sqrt3}{2}\\right)=\\tfrac{2+\\sqrt3}{4}\\approx0.933',
+        note:'The angle between $\\mathbf{n}$ and $\\mathbf{r}$ is $30^{\\circ}$, and $\\cos30^{\\circ}=\\sqrt3/2$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Check with the eigenvector', tex:'\\begin{aligned}\\mathbf{n}\\cdot\\boldsymbol\\sigma&=\\begin{bmatrix}\\tfrac12&\\tfrac{\\sqrt3}{2}\\\\\\tfrac{\\sqrt3}{2}&-\\tfrac12\\end{bmatrix},\\quad|n_{+}\\rangle=\\begin{bmatrix}\\tfrac{\\sqrt3}{2}\\\\\\tfrac12\\end{bmatrix}\\\\\\left|\\langle n_{+}|+\\rangle\\right|^{2}&=\\tfrac{(\\sqrt3+1)^{2}}{8}=\\tfrac{2+\\sqrt3}{4}\\end{aligned}',
+        note:'The $+1$ eigenvector is $(\\cos30^{\\circ},\\sin30^{\\circ})$, half the $60^{\\circ}$ tilt. The Born rule gives the same number.'}]}
   ]}
 ]},
 
@@ -19713,6 +20114,28 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
   ]}
 ]},
 
+/* Derivation: the commutator of position and momentum from the product rule. */
+{ id:'m2-position-b', module:'M2', nav:'Position and Momentum Operators (Derivation)', title:'Position and Momentum Operators (Derivation)',
+  objective:'Derive the commutator of position and momentum with the product rule, and check it on one function.',
+  keywords:'derivation canonical commutator position momentum product rule derivative i hbar uncertainty',
+  src:'L5 · coordinate representation and the free particle', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Dynamics'},
+  {t:'title', text:'Position and Momentum Operators (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figWavePacket(),
+      caption:'A wave packet has some spread in position and some in wave number. Step 3 is the reason neither spread can shrink to zero together with the other.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Apply the two orders to a function', tex:'\\hat{x}\\hat{p}\\,\\psi=x\\left(-i\\hbar\\,\\psi^{\\prime}\\right),\\qquad\\hat{p}\\hat{x}\\,\\psi=-i\\hbar\\,\\frac{\\mathrm d}{\\mathrm dx}\\left(x\\psi\\right)=-i\\hbar\\left(\\psi+x\\psi^{\\prime}\\right)',
+      note:'In $\\hat{p}\\hat{x}$ the derivative acts on the product $x\\psi$, so the product rule gives two terms.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Subtract', tex:'[\\hat{x},\\hat{p}]\\,\\psi=-i\\hbar x\\psi^{\\prime}+i\\hbar\\psi+i\\hbar x\\psi^{\\prime}=i\\hbar\\,\\psi',
+        note:'The terms with $\\psi^{\\prime}$ cancel. What is left holds for every $\\psi$, so $[\\hat{x},\\hat{p}]=i\\hbar$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Check on one function and conclude', tex:'\\begin{aligned}\\psi=x:\\quad\\hat{x}\\hat{p}\\,x-\\hat{p}\\hat{x}\\,x&=-i\\hbar x-(-2i\\hbar x)=i\\hbar x\\\\\\Delta x\\,\\Delta p&\\ge\\tfrac12\\left|\\langle i\\hbar\\rangle\\right|=\\tfrac{\\hbar}{2}\\end{aligned}',
+        note:'$\\frac{\\mathrm d}{\\mathrm dx}x^{2}=2x$. Put the commutator into the Robertson relation of Section 2.4: the bound is the same for every state.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 2.6.2 -- */
 { id:'m2-schrod', module:'M2', nav:'The Schrödinger Equation', title:'The Schrödinger Equation',
   objective:'Go from the Schrodinger equation to the evolution operator and check that it is unitary.',
@@ -19738,6 +20161,28 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
   ]}
 ]},
 
+/* Derivation: the exponential solves the equation, and it is unitary because H is Hermitian. */
+{ id:'m2-schrod-b', module:'M2', nav:'The Schrödinger Equation (Derivation)', title:'The Schrödinger Equation (Derivation)',
+  objective:'Derive that the exponential of the Hamiltonian solves the Schrodinger equation and that it keeps the state normalised.',
+  keywords:'derivation schrodinger equation exponential series derivative unitary hermitian adjoint norm conserved',
+  src:'L5 · closed-system time evolution', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Dynamics'},
+  {t:'title', text:'The Schrödinger Equation (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figPhaseCircle(),
+      caption:'Under $H=\\tfrac{\\omega}{2}Z$ the amplitude turns but keeps its length, because $H$ is diagonal in this basis. Step 3 shows the general fact: the whole state keeps its length.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Differentiate the exponential', tex:'\\frac{\\mathrm d}{\\mathrm dt}e^{-iHt}=\\frac{\\mathrm d}{\\mathrm dt}\\sum_{n}\\frac{(-iHt)^{n}}{n!}=-iH\\sum_{n\\ge1}\\frac{(-iHt)^{n-1}}{(n-1)!}=-iH\\,e^{-iHt}',
+      note:'Differentiate the power series term by term. Multiply by $i$: then $i\\frac{\\mathrm d}{\\mathrm dt}|\\psi(t)\\rangle=H|\\psi(t)\\rangle$, the Schrödinger equation.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The adjoint undoes it', tex:'U^{\\dagger}=\\left(e^{-iHt}\\right)^{\\dagger}=e^{iH^{\\dagger}t}=e^{iHt},\\qquad U^{\\dagger}U=e^{iHt}e^{-iHt}=I',
+        note:'The adjoint conjugates $-i$ and takes $H^{\\dagger}=H$. Both exponents are multiples of the same $H$, so they add like numbers.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The length is kept', tex:'\\langle\\psi(t)|\\psi(t)\\rangle=\\langle\\psi(0)|U^{\\dagger}U|\\psi(0)\\rangle=\\langle\\psi(0)|\\psi(0)\\rangle=1',
+        note:'For $H=\\tfrac{\\omega}{2}Z$, $U=\\operatorname{diag}(e^{-i\\omega t/2},e^{i\\omega t/2})$, and each entry has modulus one.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 2.6.3 -- */
 { id:'m2-stationary', module:'M2', nav:'Stationary States and Beats', title:'Stationary States and Beats',
   objective:'Show that an energy eigenstate is stationary and that a superposition of two oscillates at their difference.',
@@ -19760,6 +20205,34 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
       {t:'note', kind:'def', head:'Given', html:'Two levels with $E_{1}=2$ and $E_{2}=5$, in units with $\\hbar=1$.<div class="nsep"></div>At what angular frequency does the relative phase turn?',
         ask:{key:'m2-stationary', choices:['$3$','$7$','$5$'], answer:0,
           why:'Only the difference $E_{2}-E_{1}=3$ is observable.'}}]}
+  ]}
+]},
+
+/* Worked example: an X measurement on a two-level superposition oscillates at the energy difference. */
+{ id:'m2-stationary-ex', module:'M2', nav:'Worked example · a beat in the X basis', title:'Worked Example: A Beat in the X Basis',
+  objective:'Evolve an equal superposition of two energy levels and compute the probability of an X reading as a function of time.',
+  keywords:'worked example beat energy difference relative phase X measurement probability cosine squared time',
+  src:'L5 · stationary states and superpositions', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'title', text:'Worked Example: A Beat in the X Basis'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figBeat(),
+      caption:'This is the example with $\\omega=E_{2}-E_{1}=2$: $P(+)$ reaches zero at $\\omega t=\\pi$, which is $t=\\pi/2$.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Using the sum $E_{1}+E_{2}=4$ as the frequency. The phase $e^{-iE_{1}t}$ is global and drops out, so only the difference $2$ can appear.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$H=\\operatorname{diag}(E_{1},E_{2})$ with $E_{1}=1$, $E_{2}=3$, in units with $\\hbar=1$. The state starts as $|+\\rangle$ and is measured in the $X$ basis.<div class="nsep"></div>What is $P(+)$ at $t=\\pi/2$?',
+      ask:{key:'m2-stationary-ex', choices:['$0$','$1$','$\\tfrac12$'], answer:0,
+        why:'$P(+)=\\cos^{2}t$, and $\\cos(\\pi/2)=0$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Evolve and pull out a global phase', tex:'|\\psi(t)\\rangle=\\tfrac{1}{\\sqrt2}\\left(e^{-it}|0\\rangle+e^{-3it}|1\\rangle\\right)\\equiv\\tfrac{1}{\\sqrt2}\\left(|0\\rangle+e^{-2it}|1\\rangle\\right)',
+        note:'Each energy eigenstate gains its own phase $e^{-iE_{n}t}$. Taking $e^{-it}$ outside leaves the relative phase $e^{-2it}$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Project onto the plus state', tex:'\\langle +|\\psi(t)\\rangle=\\tfrac12\\left(1+e^{-2it}\\right),\\qquad P(+)=\\tfrac14\\left|1+e^{-2it}\\right|^{2}=\\tfrac14(2+2\\cos2t)=\\cos^{2}t',
+        note:'$|1+e^{-iu}|^{2}=2+2\\cos u$, and $\\tfrac12(1+\\cos2t)=\\cos^{2}t$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Read off two times', tex:'t=\\tfrac{\\pi}{4}:\\;P(+)=\\tfrac12,\\qquad t=\\tfrac{\\pi}{2}:\\;P(+)=0',
+        note:'At $t=\\pi/2$ the relative phase is $e^{-i\\pi}=-1$, so the state is $|-\\rangle$. In the $Z$ basis $P(0)=\\tfrac12$ at every time.'}]}
   ]}
 ]},
 
@@ -19789,6 +20262,31 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
   ]}
 ]},
 
+/* Derivation: boundary conditions give the allowed wave numbers, energies and normalisation. */
+{ id:'m2-well-b', module:'M2', nav:'The Infinite Square Well (Derivation)', title:'The Infinite Square Well (Derivation)',
+  objective:'Derive the allowed wave numbers, energies and normalisation of the infinite square well from its boundary conditions.',
+  keywords:'derivation infinite square well boundary condition sine cosine wave number quantisation energy normalisation',
+  src:'L5 · infinite square well', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Dynamics'},
+  {t:'title', text:'The Infinite Square Well (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figWell(),
+      caption:'Each standing wave fits a whole number of half wavelengths between the walls. Step 2 is where that whole number comes from.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Solve inside the well', tex:'-\\frac{\\hbar^{2}}{2m}\\phi^{\\prime\\prime}=E\\phi\\;\\Longrightarrow\\;\\phi(x)=A\\sin kx+B\\cos kx,\\qquad k=\\frac{\\sqrt{2mE}}{\\hbar}',
+      note:'Inside $0<x<a$ there is no potential, so the equation is the free one. Its solutions are sines and cosines.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Make it vanish at both walls', tex:'\\phi(0)=B=0,\\qquad\\phi(a)=A\\sin ka=0\\;\\Longrightarrow\\;k_{n}=\\frac{n\\pi}{a},\\;n=1,2,\\ldots',
+        note:'The first wall removes the cosine. The second needs a zero of the sine at $x=a$; $A=0$ would leave no particle at all.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Energy from the wave number', tex:'E_{n}=\\frac{\\hbar^{2}k_{n}^{2}}{2m}=\\frac{\\hbar^{2}\\pi^{2}n^{2}}{2ma^{2}}',
+        note:'Invert $k=\\sqrt{2mE}/\\hbar$. Only the allowed $k_{n}$ are possible, so only these energies are.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 4 · Normalise', tex:'\\int_{0}^{a}A^{2}\\sin^{2}\\!\\frac{n\\pi x}{a}\\,\\mathrm dx=A^{2}\\cdot\\frac{a}{2}=1\\;\\Longrightarrow\\;A=\\sqrt{\\frac{2}{a}}',
+        note:'$\\sin^{2}u=\\tfrac12(1-\\cos2u)$ with $u=n\\pi x/a$. The cosine runs over whole periods and integrates to zero.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 2.6.5 -- */
 { id:'m2-gate', module:'M2', nav:'Gates as Hamiltonian Evolution', title:'Gates as Hamiltonian Evolution',
   objective:'Read a driven-qubit Hamiltonian as a rotation axis and an angle, and identify what each control sets.',
@@ -19811,6 +20309,34 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
       {t:'note', kind:'def', head:'Given', html:'A resonant pulse ($\\Delta=0$, $\\Omega_{y}=0$) with pulse area $\\Omega t=\\pi/2$ acts on $|0\\rangle$.<div class="nsep"></div>What is $P(1)$ afterwards?',
         ask:{key:'m2-gate', choices:['$\\tfrac12$','$1$','$\\tfrac14$'], answer:0,
           why:'$U=\\cos(\\pi/4)I-i\\sin(\\pi/4)X$, so $P(1)=\\sin^{2}(\\pi/4)=\\tfrac12$.'}}]}
+  ]}
+]},
+
+/* Worked example: a detuned pulse with the drive equal to the detuning acts as a Hadamard and cannot flip the qubit. */
+{ id:'m2-gate-ex', module:'M2', nav:'Worked example · a detuned pulse', title:'Worked Example: A Detuned Pulse',
+  objective:'Compute the gate made by a detuned pulse, its effect on the ground state, and the largest population it can transfer.',
+  keywords:'worked example detuning rabi drive rotation axis hadamard pulse area population detuned pulse',
+  src:'L5 · driven qubit: Hamiltonians become gates', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'title', text:'Worked Example: A Detuned Pulse'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figDrive(),
+      caption:'The more the detuning, the more the axis tilts toward $z$. In the example the axis lies halfway between $x$ and $z$.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Timing the pulse from the drive alone, $\\Omega_{x}t=\\pi$, as if on resonance. With detuning the rate is $\\Omega$, not $\\Omega_{x}$, and the axis is tilted, so no pulse length gives $P(1)$ above $\\tfrac12$.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'A drive with $\\Omega_{y}=0$ and $\\Delta=\\Omega_{x}>0$, and a pulse with $\\Omega t=\\pi$, acting on $|0\\rangle$.<div class="nsep"></div>What is $P(1)$ afterwards?',
+      ask:{key:'m2-gate-ex', choices:['$\\tfrac12$','$1$','$0$'], answer:0,
+        why:'The gate is $-iH$, and $H|0\\rangle=|+\\rangle$, so $P(1)=\\tfrac12$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The rate and the axis', tex:'\\Omega=\\sqrt{\\Omega_{x}^{2}+\\Delta^{2}}=\\sqrt2\\,\\Omega_{x},\\qquad\\mathbf{n}=\\tfrac{1}{\\sqrt2}(1,0,1),\\qquad\\mathbf{n}\\cdot\\boldsymbol\\sigma=\\tfrac{1}{\\sqrt2}(X+Z)=H',
+        note:'Divide $(\\Omega_{x},0,\\Delta)$ by its length. The resulting operator is the Hadamard matrix.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The gate for this pulse', tex:'U=\\cos\\tfrac{\\pi}{2}\\,I-i\\sin\\tfrac{\\pi}{2}\\,H=-iH,\\qquad U|0\\rangle=-i|+\\rangle',
+        note:'$\\Omega t=\\pi$ makes the cosine zero. The factor $-i$ is a global phase.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · The population and its ceiling', tex:'P(1)=\\left|\\tfrac{1}{\\sqrt2}\\right|^{2}=\\tfrac12,\\qquad P(1)\\le n_{x}^{2}+n_{y}^{2}=\\frac{\\Omega_{x}^{2}}{\\Omega^{2}}=\\tfrac12',
+        note:'In general $P(1)=(n_{x}^{2}+n_{y}^{2})\\sin^{2}(\\Omega t/2)$. Here the pulse already reaches the largest value this drive allows.'}]}
   ]}
 ]},
 
@@ -19873,6 +20399,56 @@ realGallery({ id:'m2-real-mri', nav:'Dynamics Around Us',
       {t:'note', kind:'def', head:'Given', html:'$N=10\\,000$ shots of a circuit with $p=\\tfrac12$.<div class="nsep"></div>What is the standard error of $K/N$?',
         ask:{key:'m2-shots', choices:['$0.005$','$0.05$','$0.0005$'], answer:0,
           why:'$\\sqrt{0.25/10\\,000}=0.5/100=0.005$.'}}]}
+  ]}
+]},
+
+/* Derivation: the standard error of a shot fraction from the variance of a sum of independent coins. */
+{ id:'m2-shots-b', module:'M2', nav:'Finite Shots and Estimation (Derivation)', title:'Finite Shots and Estimation (Derivation)',
+  objective:'Derive the standard error of an estimated probability from the variance of one shot and the independence of the shots.',
+  keywords:'derivation standard error bernoulli variance independent shots sum binomial square root scaling',
+  src:'L5 · finite-shot estimation', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Finite shots'},
+  {t:'title', text:'Finite Shots and Estimation (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figShots(),
+      caption:'The standard error against the shot count. Step 3 is where the square root in these lines comes from.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · One shot is a coin', tex:'X_{i}\\in\\{0,1\\},\\quad\\Pr(X_{i}=1)=p:\\qquad\\mathbb{E}X_{i}=p,\\quad\\operatorname{Var}X_{i}=\\mathbb{E}X_{i}^{2}-p^{2}=p-p^{2}=p(1-p)',
+      note:'Write $1$ for the outcome being counted. Since $X_{i}^{2}=X_{i}$, $\\mathbb{E}X_{i}^{2}=p$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Add independent shots', tex:'K=\\sum_{i=1}^{N}X_{i},\\qquad\\operatorname{Var}K=\\sum_{i=1}^{N}\\operatorname{Var}X_{i}=N\\,p(1-p)',
+        note:'For independent shots the variances add. Each shot starts from a fresh preparation, so the shots are independent.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Divide by the shot count', tex:'\\operatorname{Var}\\!\\left(\\tfrac{K}{N}\\right)=\\frac{N\\,p(1-p)}{N^{2}}=\\frac{p(1-p)}{N},\\qquad\\mathrm{SE}=\\sqrt{\\frac{p(1-p)}{N}}',
+        note:'Scaling a quantity by $1/N$ scales its variance by $1/N^{2}$. Check: $p=\\tfrac12$, $N=1000$ gives $\\sqrt{0.25/1000}\\approx0.0158$.'}]}
+  ]}
+]},
+
+/* Worked example: how many shots a target standard error needs, for a known p and for the worst case. */
+{ id:'m2-shots-ex', module:'M2', nav:'Worked example · planning the shot count', title:'Worked Example: Planning the Shot Count',
+  objective:'Solve the standard-error formula for the shot count, for a known probability and for the worst case.',
+  keywords:'worked example shot count planning standard error target precision worst case quadruple',
+  src:'L5 · finite-shot estimation', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'title', text:'Worked Example: Planning the Shot Count'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figShots(),
+      caption:'Reading a line of this figure backwards gives the shot count for a target error. The steps beside it do the same with the formula.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Doubling the shots to halve the error. The error falls as $1/\\sqrt{N}$, so halving it takes four times the shots.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'An outcome with $p=0.2$ is to be estimated with a standard error of $0.01$.<div class="nsep"></div>How many shots does that take?',
+      ask:{key:'m2-shots-ex', choices:['$1600$','$400$','$16\\,000$'], answer:0,
+        why:'$N=p(1-p)/\\mathrm{SE}^{2}=0.16/0.0001=1600$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Solve the formula for the shot count', tex:'\\mathrm{SE}=\\sqrt{\\frac{p(1-p)}{N}}\\;\\Longrightarrow\\;N=\\frac{p(1-p)}{\\mathrm{SE}^{2}}',
+        note:'Square both sides, then multiply across.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Put in the numbers', tex:'N=\\frac{0.2\\cdot0.8}{0.01^{2}}=\\frac{0.16}{0.0001}=1600',
+        note:'If $p$ is not known in advance, use the worst case $p=\\tfrac12$: $N=0.25/0.0001=2500$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Halve the error', tex:'\\mathrm{SE}=0.005:\\qquad N=\\frac{0.16}{0.005^{2}}=6400=4\\times1600',
+        note:'The target appears squared in the denominator. Each extra decimal place of precision costs a hundred times the shots.'}]}
   ]}
 ]},
 
@@ -27450,18 +28026,18 @@ CONTENT.SECTIONS = {
   M2: [
     { n:'2.0', title:'Opening',                           ids:['m2-open'] },
     { n:'2.1', title:'The Born rule',                     ids:[
-        'm2-born','m2-bases','m2-distinguish','m2-real-detector','m2-lab-c','m2-code-born'] },
+        'm2-born','m2-born-b','m2-born-ex','m2-bases','m2-bases-ex','m2-distinguish','m2-distinguish-b','m2-real-detector','m2-lab-c','m2-code-born'] },
     { n:'2.2', title:'Projective measurement',            ids:[
-        'm2-proj','m2-collapse','m2-povm','m2-lab-d1','m2-code-measure'] },
-    { n:'2.3', title:'Observables',                       ids:['m2-obs','m2-var','m2-code-obs'] },
+        'm2-proj','m2-proj-b','m2-collapse','m2-collapse-ex','m2-povm','m2-povm-b','m2-lab-d1','m2-code-measure'] },
+    { n:'2.3', title:'Observables',                       ids:['m2-obs','m2-obs-b','m2-var','m2-var-ex','m2-code-obs'] },
     { n:'2.4', title:'Compatibility and uncertainty',     ids:[
-        'm2-comm','m2-uncert','m2-lab-d2','m2-code-comm'] },
+        'm2-comm','m2-comm-b','m2-uncert','m2-uncert-b','m2-uncert-ex','m2-lab-d2','m2-code-comm'] },
     { n:'2.5', title:'The Pauli algebra',                 ids:[
-        'm2-pauli','m2-paulialg','m2-ndotsigma','m2-lab-d3','m2-code-pauli'] },
+        'm2-pauli','m2-pauli-b','m2-paulialg','m2-paulialg-ex','m2-ndotsigma','m2-ndotsigma-b','m2-ndotsigma-ex','m2-lab-d3','m2-code-pauli'] },
     { n:'2.6', title:'Dynamics',                          ids:[
-        'm2-position','m2-schrod','m2-stationary','m2-well','m2-gate','m2-real-mri','m2-lab-d',
+        'm2-position','m2-position-b','m2-schrod','m2-schrod-b','m2-stationary','m2-stationary-ex','m2-well','m2-well-b','m2-gate','m2-gate-ex','m2-real-mri','m2-lab-d',
         'm2-code-dynamics'] },
-    { n:'2.7', title:'Finite shots',                      ids:['m2-shots','m2-real-geiger','m2-code-shots'] },
+    { n:'2.7', title:'Finite shots',                      ids:['m2-shots','m2-shots-b','m2-shots-ex','m2-real-geiger','m2-code-shots'] },
     { n:'2.8', title:'Summary and practice',              ids:[
         'm2-quick','m2-synth','m2-projects','m2-shapes'] }
   ],
@@ -27683,21 +28259,40 @@ CONTENT.BOOK = {
      where this chapter needs it. The opening, the summary and the question
      taxonomy have no counterpart, and neither do the two laboratories. */
   'm2-born':'2.2.3',
+  'm2-born-b':'2.2.3',
+  'm2-born-ex':'2.2.3',
   'm2-bases':'2.2.5',
+  'm2-bases-ex':'2.2.5',
   'm2-distinguish':'2.2.4',
+  'm2-distinguish-b':'2.2.4',
   'm2-proj':'2.2.5',
+  'm2-proj-b':'2.2.5',
   'm2-collapse':'2.2.5',
+  'm2-collapse-ex':'2.2.5',
   'm2-povm':'2.2.6',
+  'm2-povm-b':'2.2.6',
   'm2-obs':'2.2.5',
+  'm2-obs-b':'2.2.5',
   'm2-var':'2.2.5',
+  'm2-var-ex':'2.2.5',
   'm2-comm':'2.1.9',
+  'm2-comm-b':'2.1.9',
   'm2-uncert':'2.1.9',
+  'm2-uncert-b':'2.1.9',
+  'm2-uncert-ex':'2.1.9',
   'm2-pauli':'2.1.3',
+  'm2-pauli-b':'2.1.3',
   'm2-paulialg':'2.1.3',
+  'm2-paulialg-ex':'2.1.3',
   'm2-ndotsigma':'2.2.5',
+  'm2-ndotsigma-b':'2.2.5',
+  'm2-ndotsigma-ex':'2.2.5',
   'm2-schrod':'2.2.2',
+  'm2-schrod-b':'2.2.2',
   'm2-stationary':'2.2.2',
+  'm2-stationary-ex':'2.2.2',
   'm2-gate':'2.2.2',
+  'm2-gate-ex':'2.2.2',
   /* The code pages take the anchor of the section they close. The finite-shot
      page has none, for the reason `m2-shots` has none. */
   'm2-code-born':'2.2.3',
