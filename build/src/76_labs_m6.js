@@ -432,7 +432,7 @@ Object.assign(LABS, (function(){
        the laboratory walks the sequence a^k mod N term by term until it
        returns to 1, which is the order r by definition. The right panel is
        the r eigenphases s/r of the multiplication operator, each drawn with
-       weight 1/r, the even mixture that preparing the work register in |1>
+       weight 1/r, the equal superposition that preparing the work register in |1>
        actually gives.
 
    The point the controls are for: r is read off a cycle, not looked up, and
@@ -529,7 +529,7 @@ Object.assign(LABS, (function(){
         : `<div class="note ok"><span class="note-h">The cycle closes at r = ${r}</span>
              The ${r} eigenphases ${T('s/r',false)} are what phase estimation samples from, each
              with probability ${T('1/'+r,false)}, because starting the work register in
-             ${T('|1\\rangle',false)} is exactly their even mixture. Continued fractions turn a
+             ${T('|1\\rangle',false)} is exactly their equal superposition. Continued fractions turn a
              sampled ${T('s/r',false)} back into the denominator ${T('r',false)}.</div>`;
       root.querySelector('.verdict').innerHTML = verdict;
 

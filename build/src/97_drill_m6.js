@@ -54,7 +54,7 @@ CONTENT.DRILLTYPES.M6 = [
   { k:'order', name:'Order finding and its classical steps',
     asks:'A base and a modulus are given. Find the order, the eigenphases, the continued-fraction reading, or the factors.',
     method:['For the order, list the powers until one returns. For a candidate order, confirm it with one modular exponentiation.',
-            'The eigenphases are the $r$ fractions $s/r$, each reached with probability $1/r$, and the register started in $|1\\rangle$ is their even mixture.',
+            'The eigenphases are the $r$ fractions $s/r$, each reached with probability $1/r$, and the register started in $|1\\rangle$ is their equal superposition.',
             'For a reading, expand $y/Q$ as a continued fraction and take the last convergent whose denominator is below $N$.',
             'For the factors, check $r$ is even and $a^{r/2}\\not\\equiv-1$, then take $\\gcd(a^{r/2}\\pm1,N)$ and multiply the two answers back together.'],
     go:'m6-cf' },

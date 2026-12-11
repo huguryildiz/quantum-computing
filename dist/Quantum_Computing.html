@@ -10896,7 +10896,7 @@ Object.assign(LABS, (function(){
        the laboratory walks the sequence a^k mod N term by term until it
        returns to 1, which is the order r by definition. The right panel is
        the r eigenphases s/r of the multiplication operator, each drawn with
-       weight 1/r, the even mixture that preparing the work register in |1>
+       weight 1/r, the equal superposition that preparing the work register in |1>
        actually gives.
 
    The point the controls are for: r is read off a cycle, not looked up, and
@@ -10993,7 +10993,7 @@ Object.assign(LABS, (function(){
         : `<div class="note ok"><span class="note-h">The cycle closes at r = ${r}</span>
              The ${r} eigenphases ${T('s/r',false)} are what phase estimation samples from, each
              with probability ${T('1/'+r,false)}, because starting the work register in
-             ${T('|1\\rangle',false)} is exactly their even mixture. Continued fractions turn a
+             ${T('|1\\rangle',false)} is exactly their equal superposition. Continued fractions turn a
              sampled ${T('s/r',false)} back into the denominator ${T('r',false)}.</div>`;
       root.querySelector('.verdict').innerHTML = verdict;
 
@@ -27533,7 +27533,7 @@ function figOrder(){
 
 /* Where the order hides: the eigenphases of the multiplication operator are
    the r fractions s/r, and the state the circuit actually starts in is their
-   even mixture. */
+   equal superposition. */
 function figOrderEig(){
   const r = 4;
   const a = P.Axes({w:560,h:280,xr:[-0.06,1.06],yr:[0,1.30],
@@ -27957,6 +27957,34 @@ const SC = [
   ]}
 ]},
 
+/* Worked example: the problem size at which a query saving becomes a saving in work. */
+{ id:'m6-query-ex', module:'M6', nav:'Worked example · where the query saving pays', title:'Worked Example: Where the Query Saving Pays',
+  objective:'Find the search size at which a quantum method with costly queries does less total work than a classical scan with cheap ones.',
+  keywords:'worked example query count gate count total work crossover square root search cost of one query',
+  src:'L10 · computational models: what is being counted?', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Worked example'},
+  {t:'title', text:'Worked Example: Where the Query Saving Pays'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figQuery(),
+      caption:'The same box, counted three ways. The example puts a number on the cost of one query, which the query count leaves out.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Comparing query counts alone. At $N=1024$, $25$ queries against $512$ looks like a win, but one quantum query here costs more than $100$ times the work of a classical one.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'A search over $N$ items with one marked. The quantum method needs $\\tfrac{\\pi}{4}\\sqrt N$ queries at $4000$ gates each. The classical scan needs $N/2$ queries at $30$ operations each.<div class="nsep"></div>Above about which $N$ does the quantum method do less work?',
+      ask:{key:'m6-query-ex', choices:['about $4.4\\times10^{4}$','about $210$','about $1024$'], answer:0,
+        why:'$\\sqrt N\\approx3142/15\\approx209$, so $N\\approx209^{2}\\approx4.4\\times10^{4}$. The second choice forgets to square.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Write both totals', tex:'W_{Q}=\\tfrac{\\pi}{4}\\sqrt N\\cdot4000\\approx3142\\sqrt N,\\qquad W_{C}=\\tfrac{N}{2}\\cdot30=15N',
+        note:'Total work is the number of queries times the work in one query, for each method.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Set them equal', tex:'3142\\sqrt N=15N\\;\\Longrightarrow\\;\\sqrt N=\\frac{3142}{15}\\approx209.4\\;\\Longrightarrow\\;N\\approx4.4\\times10^{4}',
+        note:'Divide both sides by $15\\sqrt N$, then square.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Check below the crossing', tex:'N=1024:\\qquad W_{Q}\\approx3142\\times32\\approx1.0\\times10^{5},\\qquad W_{C}=15\\times1024\\approx1.5\\times10^{4}',
+        note:'Below the crossing the classical scan does less work. These are the numbers of the scene before, now explained.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 6.1.2 -- */
 { id:'m6-classes', module:'M6', nav:'Complexity Classes', title:'Complexity Classes',
   objective:'State what P, BPP, BQP and NP contain, and which containments are known.',
@@ -28017,6 +28045,28 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: phase kickback from the definition of the oracle. */
+{ id:'m6-kick-b', module:'M6', nav:'Phase Kickback (Derivation)', title:'Phase Kickback (Derivation)',
+  objective:'Derive the kickback identity from the definition of the oracle, one case of f(x) at a time.',
+  keywords:'derivation phase kickback minus state oracle exclusive or swap terms sign relative phase',
+  src:'L10 · phase kickback and the Deutsch-Jozsa proof', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Phase kickback'},
+  {t:'title', text:'Phase Kickback (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figKick(),
+      caption:'The oracle with its target in $|{-}\\rangle$. The steps beside it show why the target comes out unchanged and the sign moves to the query register.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Apply the oracle to each term', tex:'U_{f}\\,|x\\rangle|{-}\\rangle=|x\\rangle\\,\\frac{|f(x)\\rangle-|1\\oplus f(x)\\rangle}{\\sqrt2}',
+      note:'Write $|{-}\\rangle=(|0\\rangle-|1\\rangle)/\\sqrt2$ and use $U_{f}|x\\rangle|y\\rangle=|x\\rangle|y\\oplus f(x)\\rangle$ on each of its two terms.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The two cases', tex:'\\begin{aligned} f(x)=0:&\\quad\\frac{|0\\rangle-|1\\rangle}{\\sqrt2}=|{-}\\rangle \\\\ f(x)=1:&\\quad\\frac{|1\\rangle-|0\\rangle}{\\sqrt2}=-|{-}\\rangle \\end{aligned}',
+        note:'When $f(x)=1$ the two terms change places, and that changes the sign of the difference.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · One formula, then a superposition', tex:'\\begin{aligned} U_{f}\\,|x\\rangle|{-}\\rangle &= (-1)^{f(x)}\\,|x\\rangle|{-}\\rangle \\\\ U_{f}\\sum_{x}c_{x}|x\\rangle|{-}\\rangle &= \\Big(\\sum_{x}(-1)^{f(x)}c_{x}|x\\rangle\\Big)|{-}\\rangle \\end{aligned}',
+        note:'The phase is relative only when two terms of the superposition have different values of $f(x)$; otherwise it is global. The target factor is the same in every term, so it stays a separate factor.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 6.2.2 -- */
 { id:'m6-eigen', module:'M6', nav:'Phase Kickback from an Eigenstate', title:'Phase Kickback from an Eigenstate',
   objective:'Show that a controlled unitary acting on one of its eigenstates writes the eigenphase onto the control qubit.',
@@ -28039,6 +28089,28 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'$U = S = \\operatorname{diag}(1, i)$, the control in $|{+}\\rangle$, and the target in $|0\\rangle$.<div class="nsep"></div>What is the control after the controlled-$S$?',
         ask:{key:'m6-eigen', choices:['$|{+}\\rangle$, unchanged: here $\\varphi = 0$','$\\tfrac{1}{\\sqrt2}\\big(|0\\rangle+i|1\\rangle\\big)$','entangled with the target'], answer:0,
           why:'$S|0\\rangle = |0\\rangle$, so the eigenvalue is $1$ and $\\varphi = 0$. The phase $i$ belongs to the other eigenstate, $|1\\rangle$.'}}]}
+  ]}
+]},
+
+/* Derivation: kickback from an eigenstate, and the probability a Hadamard then gives. */
+{ id:'m6-eigen-b', module:'M6', nav:'Phase Kickback from an Eigenstate (Derivation)', title:'Phase Kickback from an Eigenstate (Derivation)',
+  objective:'Derive the state of the control after a controlled unitary acts on an eigenstate, and the probability a Hadamard then gives.',
+  keywords:'derivation controlled unitary eigenstate eigenphase factor out hadamard probability cosine squared',
+  src:'L10 · quantum phase estimation: interface and limitations', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Phase kickback'},
+  {t:'title', text:'Phase Kickback from an Eigenstate (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figEigen(),
+      caption:'One controlled gate on an eigenstate. The steps beside it show the target factoring out and the phase landing on the control.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The control acts term by term', tex:'\\mathrm{c}U\\,\\tfrac{1}{\\sqrt2}\\big(|0\\rangle+|1\\rangle\\big)|u\\rangle=\\tfrac{1}{\\sqrt2}\\big(|0\\rangle|u\\rangle+|1\\rangle\\,U|u\\rangle\\big)',
+      note:'The controlled gate does nothing to the term with control $0$ and applies $U$ to the term with control $1$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Use the eigenvalue', tex:'=\\tfrac{1}{\\sqrt2}\\big(|0\\rangle|u\\rangle+e^{2\\pi i\\varphi}|1\\rangle|u\\rangle\\big)=\\tfrac{1}{\\sqrt2}\\big(|0\\rangle+e^{2\\pi i\\varphi}|1\\rangle\\big)\\otimes|u\\rangle',
+        note:'$U|u\\rangle$ is $|u\\rangle$ times a number, so $|u\\rangle$ is a common factor of both terms and comes out.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Read it with a Hadamard', tex:'\\begin{aligned} H:\\quad &\\tfrac12\\big(1+e^{2\\pi i\\varphi}\\big)|0\\rangle+\\tfrac12\\big(1-e^{2\\pi i\\varphi}\\big)|1\\rangle \\\\ P(0)&=\\tfrac14\\left|1+e^{2\\pi i\\varphi}\\right|^{2}=\\cos^{2}(\\pi\\varphi) \\end{aligned}',
+        note:'Use $|1+e^{i\\alpha}|^{2}=2+2\\cos\\alpha=4\\cos^{2}(\\alpha/2)$. For $\\varphi=\\tfrac18$: $P(0)=\\cos^{2}22.5^{\\circ}\\approx0.854$.'}]}
   ]}
 ]},
 
@@ -28102,6 +28174,31 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: Deutsch's algorithm, state by state. */
+{ id:'m6-deutsch-b', module:'M6', nav:'Deutsch\u2019s Algorithm (Derivation)', title:'Deutsch\u2019s Algorithm (Derivation)',
+  objective:'Follow the state through Deutsch\u2019s circuit and show that the reading is f(0) XOR f(1).',
+  keywords:'derivation deutsch algorithm hadamard oracle kickback global phase exclusive or reading',
+  src:'L10 · Deutsch\u2019s promise problem', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Deutsch and Deutsch\u2013Jozsa'},
+  {t:'title', text:'Deutsch\u2019s Algorithm (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figDeutsch(),
+      caption:'The circuit and the four promised functions. The steps beside it follow the state through the circuit for any of the four.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Prepare', tex:'|0\\rangle|1\\rangle\\;\\xrightarrow{\\;H\\otimes H\\;}\\;\\tfrac{1}{\\sqrt2}\\big(|0\\rangle+|1\\rangle\\big)|{-}\\rangle',
+      note:'The first qubit is the query qubit and the second is the target. $H|1\\rangle=|{-}\\rangle$, the state that makes the oracle kick back.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Query once', tex:'\\xrightarrow{\\;U_{f}\\;}\\;\\tfrac{1}{\\sqrt2}\\Big((-1)^{f(0)}|0\\rangle+(-1)^{f(1)}|1\\rangle\\Big)|{-}\\rangle',
+        note:'Kickback acts on each term with its own value of $f$. One query has touched both values.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Take out the first sign', tex:'=(-1)^{f(0)}\\,\\tfrac{1}{\\sqrt2}\\Big(|0\\rangle+(-1)^{f(0)\\oplus f(1)}|1\\rangle\\Big)|{-}\\rangle',
+        note:'$(-1)^{f(1)}=(-1)^{f(0)}(-1)^{f(0)\\oplus f(1)}$, because the signs multiply when the bits add modulo two. The factor in front is a global phase and is dropped.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 4 · The last Hadamard', tex:'H\\,\\tfrac{1}{\\sqrt2}\\big(|0\\rangle\\pm|1\\rangle\\big)=|0\\rangle\\text{ or }|1\\rangle\\;\\Longrightarrow\\;\\text{reading }f(0)\\oplus f(1)',
+        note:'Constant: the bits agree, the sign is $+$, and the reading is $0$. Balanced: the sign is $-$ and the reading is $1$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 6.3.2 -- */
 { id:'m6-dj', module:'M6', nav:'The Deutsch\u2013Jozsa Algorithm', title:'The Deutsch\u2013Jozsa Algorithm',
   objective:'Run the Deutsch-Jozsa circuit on n query qubits and evaluate the amplitude of the all-zero string.',
@@ -28127,6 +28224,59 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: the Hadamard transform of a basis state and the all-zero amplitude. */
+{ id:'m6-dj-b', module:'M6', nav:'The Deutsch\u2013Jozsa Algorithm (Derivation)', title:'The Deutsch\u2013Jozsa Algorithm (Derivation)',
+  objective:'Derive the Hadamard transform of a basis state and from it the amplitude of the all-zero string.',
+  keywords:'derivation hadamard transform basis state dot product modulo two all zero amplitude mean of signs',
+  src:'L10 · extending Deutsch\u2019s algorithm to n inputs', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Deutsch and Deutsch\u2013Jozsa'},
+  {t:'title', text:'The Deutsch\u2013Jozsa Algorithm (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figDJ(),
+      caption:'Four promised functions on three bits and the mean of their signs. The steps beside it show where that mean comes from.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · One Hadamard', tex:'H|x\\rangle=\\tfrac{1}{\\sqrt2}\\sum_{z\\in\\{0,1\\}}(-1)^{xz}|z\\rangle',
+      note:'For $x=0$ both signs are $+$. For $x=1$ only the $|1\\rangle$ term is negative, and that is the case $xz=1$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Hadamards on n qubits', tex:'H^{\\otimes n}|x\\rangle=\\frac{1}{2^{n/2}}\\sum_{z\\in\\{0,1\\}^{n}}(-1)^{x\\cdot z}|z\\rangle,\\qquad x\\cdot z=x_{0}z_{0}\\oplus\\cdots\\oplus x_{n-1}z_{n-1}',
+        note:'Multiply out the $n$ one-qubit sums. The signs multiply, so their exponents add, and only the sum modulo two matters.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The state before the last layer', tex:'\\frac{1}{2^{n/2}}\\sum_{x}(-1)^{f(x)}|x\\rangle\\;\\xrightarrow{\\;H^{\\otimes n}\\;}\\;\\frac{1}{2^{n}}\\sum_{z}\\Big(\\sum_{x}(-1)^{f(x)+x\\cdot z}\\Big)|z\\rangle',
+        note:'The first layer and one query with kickback give the left state. Apply Step 2 to every $|x\\rangle$ and collect the terms of each $|z\\rangle$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 4 · The all-zero string', tex:'z=0^{n}:\\quad x\\cdot z=0\\;\\Longrightarrow\\;a_{0^{n}}=\\frac{1}{2^{n}}\\sum_{x}(-1)^{f(x)}=\\begin{cases}\\pm1&\\text{constant}\\\\0&\\text{balanced}\\end{cases}',
+        note:'A constant $f$ gives $2^{n}$ equal signs. A balanced one gives $2^{n-1}$ plus signs and $2^{n-1}$ minus signs, which cancel exactly.'}]}
+  ]}
+]},
+
+/* Worked example: every amplitude of Deutsch-Jozsa for one balanced function on three bits. */
+{ id:'m6-dj-ex', module:'M6', nav:'Worked example · Deutsch\u2013Jozsa on three qubits', title:'Worked Example: Deutsch\u2013Jozsa on Three Qubits',
+  objective:'Compute every output amplitude of Deutsch\u2013Jozsa for a balanced parity function on three bits, and read the result.',
+  keywords:'worked example deutsch jozsa three qubits parity function hidden string amplitude cancellation reading qubit order',
+  src:'L10 · extending Deutsch\u2019s algorithm to n inputs', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Worked example'},
+  {t:'title', text:'Worked Example: Deutsch\u2013Jozsa on Three Qubits'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figDJ(),
+      caption:'Four promised functions and the mean of their signs. The example computes every output amplitude for one balanced function, not only the one of $000$.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Writing the bits left to right as $x_{0}x_{1}x_{2}$. The course writes $q_{2}q_{1}q_{0}$, so for $f=x_{0}\\oplus x_{1}$ the reading is $011$, not $110$.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'Deutsch\u2013Jozsa with $n=3$ and the balanced function $f(x)=x_{0}\\oplus x_{2}$.<div class="nsep"></div>What is the amplitude of $|101\\rangle$ after the last layer?',
+      ask:{key:'m6-dj-ex', choices:['$1$','$\\tfrac18$','$0$'], answer:0,
+        why:'All eight terms of the sum for $z=101$ are $+1$, so the amplitude is $8/8=1$. The third choice is the amplitude of $000$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Write f as a dot product', tex:'f(x)=x_{0}\\oplus x_{2}=x\\cdot s,\\qquad s=101\\;\\;(\\text{order }q_{2}q_{1}q_{0})',
+        note:'$s$ has a $1$ at each bit that $f$ uses: bits $0$ and $2$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The amplitude of any z', tex:'a_{z}=\\frac18\\sum_{x}(-1)^{x\\cdot s+x\\cdot z}=\\frac18\\sum_{x}(-1)^{x\\cdot(s\\oplus z)}',
+        note:'Use Step 3 of the derivation. Two dot products with the same $x$ add bit by bit: $x\\cdot s\\oplus x\\cdot z=x\\cdot(s\\oplus z)$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Sum the signs', tex:'\\begin{aligned} z=s:&\\quad s\\oplus z=000,\\ \\ a_{101}=\\tfrac88=1 \\\\ z\\ne s:&\\quad\\text{4 signs }+,\\ \\text{4 signs }-,\\ \\ a_{z}=0 \\end{aligned}',
+        note:'If $s\\oplus z$ has a $1$ in some bit, flipping that bit of $x$ flips the sign, so the eight terms cancel in pairs. Every shot reads $101$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 6.3.3 -- */
 { id:'m6-djcost', module:'M6', nav:'The Deutsch\u2013Jozsa Separation', title:'The Deutsch\u2013Jozsa Separation',
   objective:'Compare the quantum query count with the exact and the randomised classical query counts, and say which separation is real.',
@@ -28149,6 +28299,28 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'A randomised classical tester may be wrong once in a billion, $\\varepsilon = 10^{-9}$, and $n = 20$.<div class="nsep"></div>How many queries does it need?',
         ask:{key:'m6-djcost', choices:['$31$','$524\\,289$','$30$'], answer:0,
           why:'$2^{-(k-1)} \\le 10^{-9}$ needs $k-1 \\ge 29.9$, so $k = 31$, whatever $n$ is. $524\\,289 = 2^{19}+1$ is the exact count.'}}]}
+  ]}
+]},
+
+/* Derivation: the exact classical count and the randomised error bound. */
+{ id:'m6-djcost-b', module:'M6', nav:'The Deutsch\u2013Jozsa Separation (Derivation)', title:'The Deutsch\u2013Jozsa Separation (Derivation)',
+  objective:'Derive the exact classical query count and the error of a randomised tester that makes k queries.',
+  keywords:'derivation exact classical queries adversary randomised tester error bound independent queries logarithm',
+  src:'L10 · extending Deutsch\u2019s algorithm to n inputs', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Deutsch and Deutsch\u2013Jozsa'},
+  {t:'title', text:'The Deutsch\u2013Jozsa Separation (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figDJcost(),
+      caption:'Three counts on a logarithmic axis. The steps beside it derive the top curve and the flat line.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The exact count', tex:'2^{n-1}\\text{ equal answers fit both cases}\\;\\Longrightarrow\\;2^{n-1}+1\\text{ queries}',
+      note:'A balanced $f$ has $2^{n-1}$ zeros. The first $2^{n-1}$ answers can all be $0$, and both a constant and a balanced $f$ still agree with them. One more query decides.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The error of k random queries', tex:'P(\\text{all }k\\text{ agree}\\mid\\text{balanced})=\\left(\\tfrac12\\right)^{k-1}',
+        note:'Each query picks an input at random, independently. On a balanced $f$, each answer after the first agrees with the first with probability $\\tfrac12$. The tester says constant when all agree; a constant $f$ is never called balanced, so this is the only error.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Solve for k', tex:'2^{-(k-1)}\\le\\varepsilon\\;\\Longrightarrow\\;k\\ge1+\\log_{2}\\frac{1}{\\varepsilon};\\qquad\\varepsilon=10^{-6}:\\ k\\ge20.93,\\ k=21',
+        note:'Take $\\log_{2}$ of both sides. The bound does not contain $n$, which is why the randomised line is flat.'}]}
   ]}
 ]},
 
@@ -28198,6 +28370,34 @@ const SC = [
   ]}
 ]},
 
+/* Worked example: the transform of one basis state on two qubits, and an orthogonality check. */
+{ id:'m6-qft-ex', module:'M6', nav:'Worked example · the transform on two qubits', title:'Worked Example: The Transform on Two Qubits',
+  objective:'Compute the four amplitudes of the Fourier transform of one basis state on two qubits, and check that two outputs are orthogonal.',
+  keywords:'worked example quantum fourier transform two qubits amplitudes quarter turn orthogonal inner product conjugate',
+  src:'L10 · quantum Fourier transform', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Worked example'},
+  {t:'title', text:'Worked Example: The Transform on Two Qubits'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figQFT(),
+      caption:'The figure draws $F_{8}|3\\rangle$. The example works the smaller case $Q=4$ by hand.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Leaving out the conjugate in the check. Then the sum is $\\sum_{k}i^{k}(-i)^{k}=4$, which would say the two outputs are the same state.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$Q=4$ and the input $|1\\rangle$.<div class="nsep"></div>What are the four amplitudes of $F_{4}|1\\rangle$, for $k=0,1,2,3$?',
+      ask:{key:'m6-qft-ex', choices:['$\\tfrac12(1,\\,i,\\,-1,\\,-i)$','$\\tfrac12(1,\\,1,\\,1,\\,1)$','$\\tfrac12(1,\\,-1,\\,1,\\,-1)$'], answer:0,
+        why:'Each step turns the phase by a quarter turn, so the amplitudes are $i^{k}/2$. The other two are $F_{4}|0\\rangle$ and $F_{4}|2\\rangle$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The turn per step', tex:'\\frac{2\\pi x}{Q}=\\frac{2\\pi}{4}=\\frac{\\pi}{2},\\qquad e^{i\\pi/2}=i',
+        note:'The input $x=1$ sets how far the phase turns from one output index to the next.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The amplitudes', tex:'a_{k}=\\tfrac12\\,i^{k}:\\quad F_{4}|1\\rangle=\\tfrac12\\big(|0\\rangle+i|1\\rangle-|2\\rangle-i|3\\rangle\\big),\\qquad 4\\times\\tfrac14=1',
+        note:'$i^{2}=-1$ and $i^{3}=-i$. Every amplitude has modulus $\\tfrac12$, so the state is normalised.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Check against the input 3', tex:'F_{4}|3\\rangle=\\tfrac12\\big(1,-i,-1,i\\big):\\quad\\langle F_{4}1|F_{4}3\\rangle=\\tfrac14\\sum_{k}(-i)^{k}(-i)^{k}=\\tfrac14(1-1+1-1)=0',
+        note:'The inner product conjugates the first vector, and $\\overline{i^{k}}=(-i)^{k}$. A unitary maps orthogonal inputs to orthogonal outputs.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 6.4.2 -- */
 { id:'m6-qftcirc', module:'M6', nav:'The QFT Circuit', title:'The QFT Circuit',
   objective:'Read the QFT circuit, count its gates, and say what an approximate version trades away.',
@@ -28223,6 +28423,31 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: the product form of the transform and the circuit that follows from it. */
+{ id:'m6-qftcirc-b', module:'M6', nav:'The QFT Circuit (Derivation)', title:'The QFT Circuit (Derivation)',
+  objective:'Derive the product form of the quantum Fourier transform and count the gates of the circuit it gives.',
+  keywords:'derivation qft product form binary expansion tensor product controlled rotation hadamard gate count swap',
+  src:'L10 · QFT circuit in Qiskit', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · The quantum Fourier transform'},
+  {t:'title', text:'The QFT Circuit (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figQFTcirc(),
+      caption:'Three qubits: three Hadamards, three controlled rotations and one swap. The steps beside it derive this shape from the transform.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Write k in binary', tex:'k=\\sum_{j=0}^{n-1}k_{j}2^{j}\\;\\Longrightarrow\\;e^{2\\pi i\\,xk/2^{n}}=\\prod_{j=0}^{n-1}e^{2\\pi i\\,x\\,k_{j}2^{j}/2^{n}}',
+      note:'The exponential of a sum is a product, one factor for each bit of $k$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Sum each bit on its own', tex:'F|x\\rangle=\\bigotimes_{j=n-1}^{0}\\frac{|0\\rangle+e^{2\\pi i\\,x/2^{n-j}}|1\\rangle}{\\sqrt2}\\quad(\\text{factor }j\\text{ on qubit }j)',
+        note:'Each $k_{j}$ is $0$ or $1$ on its own, so the sum over $k$ is a product of $n$ two-term sums.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Which input bits enter', tex:'\\frac{x}{2^{n-j}}=\\sum_{m}x_{m}\\,2^{m-(n-j)}:\\quad m=n-1-j\\text{ gives }\\tfrac12,\\ \\ \\text{smaller }m\\text{ gives }\\frac{1}{2^{\\,n-j-m}}',
+        note:'Bits with $m\\ge n-j$ add whole turns. The half-turn bit is a Hadamard; each smaller bit is a controlled $R_{k}$, $k=n-j-m$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 4 · Count the gates', tex:'\\sum_{j=0}^{n-1}\\big(1+(n-1-j)\\big)=n+\\tfrac12n(n-1)=\\tfrac12n(n+1);\\qquad n=3:\\ 6',
+        note:'One Hadamard and $n-1-j$ rotations per factor. Factor $j$ lands on the wire of input bit $n-1-j$, so swaps restore the order.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 6.4.3 -- */
 { id:'m6-qftnot', module:'M6', nav:'What the QFT Returns', title:'What the QFT Returns',
   objective:'Say what a run of the quantum Fourier transform actually gives back, and why it is not a spectrum.',
@@ -28245,6 +28470,34 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'The input $\\tfrac12\\big(|0\\rangle+|2\\rangle+|4\\rangle+|6\\rangle\\big)$ on $Q = 8$.<div class="nsep"></div>What can one run of the transform return?',
         ask:{key:'m6-qftnot', choices:['$0$ or $4$, each with probability $\\tfrac12$','any even index, each with $\\tfrac14$','the four amplitudes'], answer:0,
           why:'The input repeats every $2$ steps, so the transform has weight only on multiples of $8/2 = 4$. A shorter period in $x$ means a wider spacing in $k$.'}}]}
+  ]}
+]},
+
+/* Worked example: the transform of a two-term periodic input. */
+{ id:'m6-qftnot-ex', module:'M6', nav:'Worked example · the transform of a periodic input', title:'Worked Example: The Transform of a Periodic Input',
+  objective:'Compute the output amplitudes of the Fourier transform for a two-term input and read which outcomes can appear.',
+  keywords:'worked example qft periodic input two terms linearity cancellation even outcomes period spacing',
+  src:'L10 · what the QFT does and does not return', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Worked example'},
+  {t:'title', text:'Worked Example: The Transform of a Periodic Input'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figQFTnot(),
+      caption:'Eight numbers exist inside the machine and one index comes out. The example computes those eight numbers for a two-term input.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Adding the probabilities of the two inputs instead of their amplitudes. That gives $\\tfrac18$ for every $k$ and loses the cancellation the method relies on.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'The input $\\tfrac{1}{\\sqrt2}\\big(|1\\rangle+|5\\rangle\\big)$ on $Q=8$.<div class="nsep"></div>What is the probability of reading $k=3$ after the transform?',
+      ask:{key:'m6-qftnot-ex', choices:['$0$','$\\tfrac14$','$\\tfrac18$'], answer:0,
+        why:'For odd $k$ the two terms have opposite signs and cancel. $\\tfrac14$ belongs to the even outcomes.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Transform each term', tex:'\\tilde a_{k}=\\frac{1}{\\sqrt2}\\cdot\\frac{1}{\\sqrt8}\\Big(e^{2\\pi i\\,k/8}+e^{2\\pi i\\,5k/8}\\Big)',
+        note:'The transform is linear: transform $|1\\rangle$ and $|5\\rangle$ on their own and add the results.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Take out the common phase', tex:'e^{2\\pi i\\,5k/8}=e^{2\\pi i\\,k/8}\\,e^{i\\pi k}\\;\\Longrightarrow\\;\\tilde a_{k}=\\tfrac14\\,e^{2\\pi i\\,k/8}\\big(1+(-1)^{k}\\big)',
+        note:'$5k/8=k/8+k/2$, and $e^{i\\pi k}=(-1)^{k}$. Also $\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{1}{\\sqrt8}=\\tfrac14$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Read the outcomes', tex:'k\\text{ even}:\\ |\\tilde a_{k}|=\\tfrac12,\\ P=\\tfrac14;\\qquad k\\text{ odd}:\\ \\tilde a_{k}=0;\\qquad4\\times\\tfrac14=1',
+        note:'The two inputs are $4$ apart, so the input repeats with period $4$, and the weight sits on multiples of $8/4=2$.'}]}
   ]}
 ]},
 
@@ -28294,6 +28547,28 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: the state of the counting register after the controlled powers. */
+{ id:'m6-qpe-b', module:'M6', nav:'Quantum Phase Estimation (Derivation)', title:'Quantum Phase Estimation (Derivation)',
+  objective:'Derive the state of the counting register after the controlled powers, and show that it is a Fourier state.',
+  keywords:'derivation phase estimation counting register controlled powers kickback product state fourier transform binary',
+  src:'L10 · quantum phase estimation: interface and limitations', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Phase estimation'},
+  {t:'title', text:'Quantum Phase Estimation (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figQPE(),
+      caption:'Three counting qubits, three controlled powers and the inverse transform. The steps beside it derive the state of the counting register.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · One control at a time', tex:'U^{2^{j}}|u\\rangle=e^{2\\pi i\\,2^{j}\\varphi}|u\\rangle\\;\\Longrightarrow\\;\\text{control }j:\\ \\frac{|0\\rangle+e^{2\\pi i\\,2^{j}\\varphi}|1\\rangle}{\\sqrt2}',
+      note:'Applying $U$ $2^{j}$ times multiplies the eigenvalue by itself $2^{j}$ times. Kickback puts that phase on control $j$, and $|u\\rangle$ is not changed.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · All t controls together', tex:'\\bigotimes_{j=t-1}^{0}\\frac{|0\\rangle+e^{2\\pi i\\,2^{j}\\varphi}|1\\rangle}{\\sqrt2}=\\frac{1}{2^{t/2}}\\sum_{k=0}^{2^{t}-1}e^{2\\pi i\\,k\\varphi}|k\\rangle',
+        note:'Multiply out the product with $k=\\sum_{j}k_{j}2^{j}$. The phases of the chosen terms multiply into $e^{2\\pi i\\varphi\\sum_{j}k_{j}2^{j}}=e^{2\\pi ik\\varphi}$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Compare with the transform', tex:'\\varphi=\\frac{m}{2^{t}}:\\quad\\frac{1}{2^{t/2}}\\sum_{k}e^{2\\pi i\\,mk/2^{t}}|k\\rangle=F|m\\rangle\\;\\Longrightarrow\\;F^{-1}\\text{ gives }|m\\rangle',
+        note:'The transform of $|m\\rangle$ with $Q=2^{t}$ has the phase $2\\pi mk/2^{t}=2\\pi k\\varphi$, the same state. Undoing the transform returns the number $m$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 6.5.2 -- */
 { id:'m6-qpeexact', module:'M6', nav:'Exact Phase Estimation', title:'Exact Phase Estimation',
   objective:'Show that a phase of the form y/2^t is returned with probability one, and identify the cancellation that makes it so.',
@@ -28319,6 +28594,28 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: the amplitude of every reading as a geometric sum. */
+{ id:'m6-qpeexact-b', module:'M6', nav:'Exact Phase Estimation (Derivation)', title:'Exact Phase Estimation (Derivation)',
+  objective:'Write the amplitude of every reading as a geometric sum and show that an exact phase gives one reading with certainty.',
+  keywords:'derivation phase estimation amplitude geometric series inverse transform exact phase cancellation zero',
+  src:'L10 · quantum phase estimation: interface and limitations', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Phase estimation'},
+  {t:'title', text:'Exact Phase Estimation (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figQPEexact(),
+      caption:'Three counting qubits and $\\varphi = 3/8$. The steps beside it show why seven of the readings get exactly zero.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The amplitude of a reading', tex:'a_{y}=\\frac{1}{2^{t}}\\sum_{k=0}^{2^{t}-1}e^{2\\pi i\\,k\\varphi}e^{-2\\pi i\\,ky/2^{t}}=\\frac{1}{2^{t}}\\sum_{k=0}^{2^{t}-1}\\omega^{k},\\qquad\\omega=e^{2\\pi i\\delta},\\ \\delta=\\varphi-\\frac{y}{2^{t}}',
+      note:'The inverse transform has the conjugate phase $e^{-2\\pi iky/2^{t}}$. Collect the two phases of each term into one power of $\\omega$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Sum the geometric series', tex:'\\sum_{k=0}^{2^{t}-1}\\omega^{k}=\\frac{1-\\omega^{2^{t}}}{1-\\omega}\\qquad(\\omega\\ne1)',
+        note:'Multiply the sum by $1-\\omega$: every term cancels except the first and the last.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · An exact phase', tex:'\\begin{aligned} \\varphi=\\tfrac{m}{2^{t}},\\ y=m:&\\quad\\omega=1,\\ a_{m}=\\tfrac{2^{t}}{2^{t}}=1 \\\\ y\\ne m:&\\quad\\omega^{2^{t}}=e^{2\\pi i(m-y)}=1,\\ a_{y}=0 \\end{aligned}',
+        note:'For $y\\ne m$, $2^{t}\\delta=m-y$ is a whole number that is not zero. So $\\omega\\ne1$ while $\\omega^{2^{t}}=1$, and the numerator vanishes.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 6.5.3 -- */
 { id:'m6-qpeprec', module:'M6', nav:'Precision and Success Probability', title:'Precision and Success Probability',
   objective:'Describe the outcome distribution for a general phase and say how many counting qubits a stated accuracy and confidence need.',
@@ -28335,12 +28632,65 @@ const SC = [
     {t:'eq', key:true, label:'Distribution and register size', tex:'\\begin{aligned} P(y) &= \\frac{1}{2^{2t}}\\left|\\frac{\\sin\\!\\big(\\pi\\,2^{t}\\delta\\big)}{\\sin(\\pi\\delta)}\\right|^{2}, \\qquad \\delta = \\varphi - \\frac{y}{2^{t}} \\\\ t &= n + \\left\\lceil \\log_{2}\\!\\left(2 + \\frac{1}{2\\varepsilon}\\right) \\right\\rceil \\end{aligned}',
       note:'A general phase gives a peak at $2^{t}\\varphi$ with tails. The nearest outcome carries at least $4/\\pi^{2}\\approx0.405$, the two nearest at least $8/\\pi^{2}\\approx0.811$. For $n$ correct bits with failure at most $\\varepsilon$, take the $t$ of the second line; halving $\\varepsilon$ costs about one qubit.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Example', tex:'\\varphi = 0.3,\\ t = 3: \\quad P(2) = 0.577,\\ \\ P(3) = 0.259, \\qquad \\text{together } 0.836',
-        note:'$0.836$ is above the guaranteed $0.811$. The other $0.164$ is spread over six outcomes, and a run that lands there returns a wrong phase with no warning.'}]},
+      {t:'eq', label:'Example', tex:'\\varphi = 0.3,\\ t = 3: \\quad P(2) = 0.578,\\ \\ P(3) = 0.259, \\qquad \\text{together } 0.837',
+        note:'$0.837$ is above the guaranteed $0.811$. The other $0.163$ is spread over six outcomes, and a run that lands there returns a wrong phase with no warning.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'Three correct bits are wanted, with failure probability at most $1\\%$.<div class="nsep"></div>How many counting qubits?',
         ask:{key:'m6-qpeprec', choices:['$9$','$4$','$10$'], answer:0,
           why:'$2 + 1/(2\\times0.01) = 52$ and $\\lceil\\log_{2}52\\rceil = 6$, so $t = 3 + 6 = 9$. Four is the three bits with a single qubit of margin.'}}]}
+  ]}
+]},
+
+/* Derivation: the nearest reading has probability at least 4 over pi squared. */
+{ id:'m6-qpeprec-b', module:'M6', nav:'Precision and Success Probability (Derivation)', title:'Precision and Success Probability (Derivation)',
+  objective:'Derive the lower bound 4 over pi squared on the probability of the reading nearest the phase.',
+  keywords:'derivation phase estimation nearest reading lower bound sine chord tangent four over pi squared',
+  src:'L10 · quantum phase estimation: interface and limitations', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Phase estimation'},
+  {t:'title', text:'Precision and Success Probability (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figQPEprec(),
+      caption:'The phase $\\varphi = 0.3$ read with three and with six counting qubits. The steps beside it derive the lowest value the tallest bar can take.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The modulus of the sum', tex:'|a_{y}|=\\frac{1}{2^{t}}\\left|\\frac{1-e^{2\\pi i\\,2^{t}\\delta}}{1-e^{2\\pi i\\delta}}\\right|=\\frac{\\left|\\sin\\!\\big(\\pi\\,2^{t}\\delta\\big)\\right|}{2^{t}\\left|\\sin(\\pi\\delta)\\right|}',
+      note:'Use $|1-e^{i\\alpha}|=2|\\sin(\\alpha/2)|$ in the numerator and in the denominator.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The nearest reading', tex:'\\tilde y=\\operatorname{round}\\big(2^{t}\\varphi\\big),\\quad y=\\tilde y\\bmod2^{t},\\quad\\delta=\\varphi-\\frac{\\tilde y}{2^{t}}:\\qquad\\left|2^{t}\\delta\\right|\\le\\tfrac12',
+        note:'The readings are whole numbers one step apart, taken around a circle, so $2^{t}$ is the same reading as $0$. A whole turn added to $\\delta$ does not change $|a_{y}|$, so $\\delta$ is measured to the nearest reading on that circle.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Two bounds on the sine', tex:'|\\sin\\pi u|\\ge2|u|\\ \\ \\text{for }|u|\\le\\tfrac12,\\qquad|\\sin\\pi\\delta|\\le\\pi|\\delta|',
+        note:'On $[0,\\tfrac12]$ the curve $\\sin\\pi u$ lies above its chord $2u$. For $v\\ge0$, $\\sin v\\le v$, and the sine is odd, so $|\\sin v|\\le|v|$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 4 · Combine', tex:'|a_{y}|\\ge\\frac{2\\cdot2^{t}|\\delta|}{2^{t}\\,\\pi|\\delta|}=\\frac{2}{\\pi}\\;\\Longrightarrow\\;P(y)\\ge\\frac{4}{\\pi^{2}}\\approx0.405',
+        note:'If $\\delta=0$ the phase is exact and $P(y)=1$. Otherwise use the first bound with $u=2^{t}\\delta$ in the numerator and the second in the denominator. Then $|\\delta|$ and $2^{t}$ cancel, and the bound holds for every $t$.'}]}
+  ]}
+]},
+
+/* Worked example: the two tallest readings for a phase that is not a three-bit fraction. */
+{ id:'m6-qpeprec-ex', module:'M6', nav:'Worked example · a phase between two readings', title:'Worked Example: A Phase Between Two Readings',
+  objective:'Compute the probabilities of the two readings nearest a phase that is not a three-bit fraction.',
+  keywords:'worked example phase estimation non exact phase nearest reading probability sine ratio three counting qubits',
+  src:'L10 · quantum phase estimation: interface and limitations', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Worked example'},
+  {t:'title', text:'Worked Example: A Phase Between Two Readings'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figQPEprec(),
+      caption:'The figure draws the same phase with three and with six counting qubits. The example computes the two tallest bars of the three-qubit case.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Rounding $2.4$ to $2$ and treating the reading as certain. A phase that is not a three-bit fraction always spreads, and here about one run in six lands on neither neighbour.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'The phase $\\varphi=0.3$ and $t=3$ counting qubits.<div class="nsep"></div>What is the probability of the reading $y=2$?',
+      ask:{key:'m6-qpeprec-ex', choices:['$0.578$','$0.405$','$0.259$'], answer:0,
+        why:'$\\tfrac{1}{64}(0.9511/0.1564)^{2}\\approx0.578$. $0.405$ is only the guaranteed floor, and $0.259$ is the reading $y=3$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Where the peak sits', tex:'2^{t}\\varphi=8\\times0.3=2.4:\\qquad\\delta_{2}=0.3-\\tfrac28=0.05,\\qquad\\delta_{3}=0.3-\\tfrac38=-0.075',
+        note:'The two nearest readings are $2$ and $3$. Each $\\delta$ is the distance from the phase to that reading, in turns.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The reading 2', tex:'P(2)=\\frac{1}{64}\\left(\\frac{\\sin(0.4\\pi)}{\\sin(0.05\\pi)}\\right)^{2}=\\frac{1}{64}\\left(\\frac{0.9511}{0.1564}\\right)^{2}\\approx\\frac{36.96}{64}\\approx0.578',
+        note:'Put $2^{t}\\delta=0.4$ and $\\delta=0.05$ into the formula of the derivation, then square.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · The reading 3', tex:'P(3)=\\frac{1}{64}\\left(\\frac{\\sin(0.6\\pi)}{\\sin(0.075\\pi)}\\right)^{2}=\\frac{1}{64}\\left(\\frac{0.9511}{0.2334}\\right)^{2}\\approx0.259',
+        note:'$\\sin0.6\\pi=\\sin0.4\\pi$, so only the denominator changes. Together the two readings carry about $0.84$, above the guaranteed $8/\\pi^{2}\\approx0.811$.'}]}
   ]}
 ]},
 
@@ -28394,6 +28744,34 @@ const SC = [
   ]}
 ]},
 
+/* Worked example: from an estimated angle to a count and an iteration number. */
+{ id:'m6-count-ex', module:'M6', nav:'Worked example · counting, then searching', title:'Worked Example: Counting, Then Searching',
+  objective:'Turn an estimated Grover angle into the number of marked items and then into the number of search iterations.',
+  keywords:'worked example quantum counting estimated angle marked items round iterations grover success probability',
+  src:'L10 · Grover search and amplitude amplification', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Worked example'},
+  {t:'title', text:'Worked Example: Counting, Then Searching'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figCount(),
+      caption:'The estimator pointed at the search step. The example turns one estimated angle into a count and an iteration number.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Using the count for one marked item, $\\tfrac{\\pi}{4}\\sqrt{2048}\\approx36$ iterations. With $32$ marked items that turns the state far past the target.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$N=2048$ candidates, and counting returns the angle $\\theta\\approx7.2^{\\circ}$.<div class="nsep"></div>How many Grover iterations should the search run?',
+      ask:{key:'m6-count-ex', choices:['$6$','$5$','$32$'], answer:0,
+        why:'$M=32$ and $\\theta\\approx7.18^{\\circ}$, so $r_{*}\\approx5.77$, and the nearest whole number is $6$. $32$ is the number of marked items.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The marked count', tex:'M=N\\sin^{2}\\theta\\approx2048\\times0.01571\\approx32.2\\;\\to\\;M=32',
+        note:'$M$ is a whole number, so round the estimate.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The angle of the whole number', tex:'\\theta=\\arcsin\\sqrt{M/N}=\\arcsin\\sqrt{32/2048}=\\arcsin0.125\\approx7.18^{\\circ}',
+        note:'Recompute the angle from the rounded $M$. From here on the example assumes that the rounded estimate is the true count.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · The iterations', tex:'\\begin{aligned} r_{*}&=\\frac{90^{\\circ}}{2\\theta}-\\tfrac12=\\frac{90^{\\circ}}{14.36^{\\circ}}-\\tfrac12\\approx5.77\\;\\to\\;6 \\\\ P(6)&=\\sin^{2}(13\\theta)\\approx\\sin^{2}93.3^{\\circ}\\approx0.997 \\end{aligned}',
+        note:'Use the exact angle, with $\\pi/4$ written as $90^{\\circ}/2$. After $r$ iterations the angle from the unmarked direction is $(2r+1)\\theta$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 6.L1 --- */
 { id:'m6-lab-k', module:'M6', nav:'Laboratory K \u2014 Phase Estimation', title:'Laboratory K \u2014 Phase Estimation',
   objective:'Let the reader turn the phase and the number of counting qubits and watch the outcome distribution answer.',
@@ -28443,18 +28821,18 @@ const SC = [
 /* ---------------------------------------------------------------- 6.6.2 -- */
 { id:'m6-ordereig', module:'M6', nav:'Eigenphases of Modular Multiplication', title:'Eigenphases of Modular Multiplication',
   objective:'Give the eigenstates and eigenphases of the modular multiplier and explain why the register is started in the state one.',
-  keywords:'eigenstates modular multiplier eigenphase s over r superposition state one even mixture sampling eigenphase preparation trick',
+  keywords:'eigenstates modular multiplier eigenphase s over r superposition state one equal superposition sampling eigenphase preparation trick',
   src:'L10 · order-finding workflow', steps:3, slide:true, blocks:[
   {t:'eyebrow', text:'Module 6 · Order finding'},
   {t:'title', text:'Eigenphases of Modular Multiplication'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figOrderEig(),
-      caption:'The four eigenphases when the order is four, each reached with probability one quarter. Starting the work register in the state one is exactly this even mixture.'},
+      caption:'The four eigenphases when the order is four, each reached with probability one quarter. Starting the work register in the state one is exactly this equal superposition.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'The step worth understanding twice', html:'The circuit never holds an eigenstate and never learns $s$. It measures a phase whose denominator is $r$, and classical arithmetic recovers that denominator.'}]}
   ], right:[
     {t:'eq', key:true, label:'The eigenphases', tex:'\\begin{aligned} |u_{s}\\rangle &= \\frac{1}{\\sqrt r}\\sum_{k=0}^{r-1} e^{-2\\pi i sk/r}\\,|a^{k} \\bmod N\\rangle \\\\ U_{a}\\,|u_{s}\\rangle &= e^{2\\pi i s/r}\\,|u_{s}\\rangle, \\qquad \\frac{1}{\\sqrt r}\\sum_{s=0}^{r-1}|u_{s}\\rangle = |1\\rangle \\end{aligned}',
-      note:'The eigenvectors are the Fourier combinations of the cycle, and their eigenphases are $s/r$: the order sits in the denominators. Preparing one $|u_{s}\\rangle$ would need $r$. Their even mixture is $|1\\rangle$, one gate, so the circuit samples $s/r$ with $s$ uniform.'},
+      note:'The eigenvectors are the Fourier combinations of the cycle, and their eigenphases are $s/r$: the order sits in the denominators. Preparing one $|u_{s}\\rangle$ would need $r$. Their equal superposition is $|1\\rangle$, one gate, so the circuit samples $s/r$ with $s$ uniform.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'N = 15,\\ a = 2,\\ r = 4: \\quad \\varphi \\in \\{0, \\tfrac14, \\tfrac12, \\tfrac34\\}, \\text{ each with } \\tfrac14',
         note:'$s = 0$ says nothing about $r$; $s = 2$ reduces to $\\tfrac12$, and the candidate $2$ fails $2^{2}\\equiv1$. Only $s = 1$ and $s = 3$ give $r = 4$, so half the runs succeed.'}]},
@@ -28462,6 +28840,28 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'$N = 15$ and $a = 4$, whose order is $r = 2$.<div class="nsep"></div>Which eigenphases does a run sample?',
         ask:{key:'m6-ordereig', choices:['$0$ and $\\tfrac12$, each with probability $\\tfrac12$','$0$, $\\tfrac14$, $\\tfrac12$ and $\\tfrac34$','only $\\tfrac12$'], answer:0,
           why:'With $r = 2$ the eigenphases are $s/2$ for $s = 0, 1$, each drawn with probability $\\tfrac12$. The four quarters belong to $a = 2$, whose order is four.'}}]}
+  ]}
+]},
+
+/* Derivation: the eigenvalue of modular multiplication and the equal superposition that is the state 1. */
+{ id:'m6-ordereig-b', module:'M6', nav:'Eigenphases of Modular Multiplication (Derivation)', title:'Eigenphases of Modular Multiplication (Derivation)',
+  objective:'Check that the Fourier combinations of the cycle are eigenvectors of modular multiplication, and that their equal superposition is the state 1.',
+  keywords:'derivation modular multiplication eigenvector cycle shift index eigenphase sum of roots of unity state one',
+  src:'L10 · order-finding workflow', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Order finding'},
+  {t:'title', text:'Eigenphases of Modular Multiplication (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figOrderEig(),
+      caption:'The four eigenphases when the order is four. The steps beside it check the eigenvalue and the equal superposition for any order.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Apply the multiplication', tex:'U_{a}|u_{s}\\rangle=\\frac{1}{\\sqrt r}\\sum_{k=0}^{r-1}e^{-2\\pi i\\,sk/r}\\,|a^{k+1}\\bmod N\\rangle',
+      note:'$U_{a}$ multiplies each state of the cycle by $a$, so it moves every term one place along the cycle.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Shift the index', tex:'k\'=k+1:\\quad\\frac{1}{\\sqrt r}\\sum_{k\'=0}^{r-1}e^{-2\\pi i\\,s(k\'-1)/r}\\,|a^{k\'}\\bmod N\\rangle=e^{2\\pi i\\,s/r}\\,|u_{s}\\rangle',
+        note:'The term $k\'=r$ is the same state as $k\'=0$, because $a^{r}\\equiv1$, and its phase agrees since $e^{-2\\pi is}=1$. The factor $e^{2\\pi is/r}$ comes out of every term.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The equal superposition', tex:'\\frac{1}{\\sqrt r}\\sum_{s=0}^{r-1}|u_{s}\\rangle=\\frac1r\\sum_{k=0}^{r-1}\\Big(\\sum_{s=0}^{r-1}e^{-2\\pi i\\,sk/r}\\Big)|a^{k}\\bmod N\\rangle=|1\\rangle',
+        note:'Swap the two sums. The inner sum is $r$ when $k=0$ and $0$ otherwise, because $r$ points evenly spaced on a circle add to zero. Only $|a^{0}\\rangle=|1\\rangle$ is left.'}]}
   ]}
 ]},
 
@@ -28493,11 +28893,11 @@ const SC = [
 /* ---------------------------------------------------------------- 6.6.L -- */
 { id:'m6-lab-k3', module:'M6', nav:'Laboratory K3 — Order Finding', title:'Laboratory K3 — Order Finding',
   objective:'Let the reader choose N and a and watch the cycle close at the order, with its eigenphases beside it.',
-  keywords:'laboratory order finding cycle gcd coprime eigenphases even mixture continued fractions',
+  keywords:'laboratory order finding cycle gcd coprime eigenphases equal superposition continued fractions',
   steps:0, slide:true, blocks:[
   {t:'eyebrow', text:'Module 6 · Order finding'},
   {t:'title', text:'Laboratory K3 — Order Finding'},
-  {t:'small', html:'Choose the modulus $N$ and the base $a$. The left panel walks $a^{k}\\bmod N$ term by term until it returns to $1$, which is the order $r$; the right panel is the $r$ eigenphases $s/r$, each with weight $1/r$, the even mixture that starting the work register in $|1\\rangle$ actually gives. Two things to find: a base sharing a factor with $N$ never returns to $1$ at all, and that shared factor is already an answer with no quantum step needed.'},
+  {t:'small', html:'Choose the modulus $N$ and the base $a$. The left panel walks $a^{k}\\bmod N$ term by term until it returns to $1$, which is the order $r$; the right panel is the $r$ eigenphases $s/r$, each with weight $1/r$, the equal superposition that starting the work register in $|1\\rangle$ actually gives. Two things to find: a base sharing a factor with $N$ never returns to $1$ at all, and that shared factor is already an answer with no quantum step needed.'},
   {t:'lab', id:'K3'}
 ]},
 
@@ -28523,6 +28923,34 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'$N = 21$, $a = 2$, $Q = 512$, and the reading $y = 171$.<div class="nsep"></div>What does the classical step accept?',
         ask:{key:'m6-cf', choices:['nothing: the candidate $3$ fails the check','$r = 6$','$r = 3$'], answer:0,
           why:'$171/512$ has the convergents $0$, $\\tfrac12$, $\\tfrac13$ and then $\\tfrac{171}{512}$. The last denominator below $21$ is $3$, and $2^{3} = 8 \\not\\equiv 1$. The run drew $s/r = 2/6$, which reduced, and it is repeated.'}}]}
+  ]}
+]},
+
+/* Worked example: continued fractions on a second reading of the same register. */
+{ id:'m6-cf-ex', module:'M6', nav:'Worked example · an order from one reading', title:'Worked Example: An Order from One Reading',
+  objective:'Expand one reading of the counting register as a continued fraction and recover the order from its convergents.',
+  keywords:'worked example continued fraction euclid convergents denominator order check reading register',
+  src:'L10 · order-finding workflow', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Worked example'},
+  {t:'title', text:'Worked Example: An Order from One Reading'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figCF(),
+      caption:'The figure works the reading $y=85$. The example runs the same steps on another reading of the same register.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Stopping at the first small denominator. $\\tfrac11$ comes before $\\tfrac56$, and $2^{1}=2\\not\\equiv1$. Keep going while the denominator stays below $N$.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$N=21$, $a=2$, $Q=512$, and the reading $y=427$.<div class="nsep"></div>Which order does the classical step return?',
+      ask:{key:'m6-cf-ex', choices:['$6$','$253$','$5$'], answer:0,
+        why:'The convergents are $0,1,\\tfrac56,\\tfrac{211}{253},\\tfrac{427}{512}$; the last denominator below $21$ is $6$. $253$ is too large, and $5$ is the numerator.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Expand the fraction', tex:'\\begin{aligned} 512&=1\\cdot427+85,&427&=5\\cdot85+2 \\\\ 85&=42\\cdot2+1,&2&=2\\cdot1 \\end{aligned}\\qquad\\frac{427}{512}=[0;1,5,42,2]',
+        note:'Take the whole part, invert the remainder, repeat. These are the division steps of Euclid\u2019s algorithm on $427$ and $512$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The convergents', tex:'\\tfrac01,\\ \\tfrac11,\\ \\tfrac56,\\ \\tfrac{211}{253},\\ \\tfrac{427}{512}\\;\\Longrightarrow\\;r=6\\text{ is the candidate}',
+        note:'Each convergent is the fraction cut off after one more term. Keep the last one whose denominator is below $N=21$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Check', tex:'2^{6}=64=3\\cdot21+1\\equiv1,\\qquad2^{1}\\equiv2,\\ 2^{2}\\equiv4,\\ 2^{3}\\equiv8',
+        note:'No proper divisor of $6$ gives $1$, so the order is exactly $6$. Also $|\\tfrac{427}{512}-\\tfrac56|\\approx6.5\\times10^{-4}\\le\\tfrac{1}{1024}$, as the convergent test needs.'}]}
   ]}
 ]},
 
@@ -28583,6 +29011,56 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'$N = 33$ and $a = 5$, whose order is $r = 10$.<div class="nsep"></div>What does the procedure return?',
         ask:{key:'m6-shor', choices:['$3$ and $11$','nothing: choose another base','$23$ and $33$'], answer:0,
           why:'$5^{5} = 3125 = 94\\times33+23$, and $23 \\not\\equiv \\pm1$. Then $\\gcd(22,33) = 11$ and $\\gcd(24,33) = 3$.'}}]}
+  ]}
+]},
+
+/* Derivation: why the two gcds are proper factors. */
+{ id:'m6-shor-b', module:'M6', nav:'Shor\u2019s Algorithm (Derivation)', title:'Shor\u2019s Algorithm (Derivation)',
+  objective:'Prove that an even order with a half power not equal to minus one gives two proper factors.',
+  keywords:'derivation shor reduction difference of squares smallest order gcd proper factor prime divides product',
+  src:'L10 · Shor\u2019s factoring algorithm', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Factoring and period finding'},
+  {t:'title', text:'Shor\u2019s Algorithm (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figShor(),
+      caption:'The five steps, with the quantum one marked. The steps beside it prove that the last classical step gives a factor.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · A difference of squares', tex:'a^{r}\\equiv1\\;\\Longrightarrow\\;\\big(a^{r/2}-1\\big)\\big(a^{r/2}+1\\big)=a^{r}-1\\equiv0\\pmod N',
+      note:'This needs $r$ even, so that $a^{r/2}$ is a whole number. $N$ divides the product.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · N divides neither factor', tex:'\\begin{aligned} a^{r/2}-1\\not\\equiv0:&\\quad r\\text{ is the smallest order} \\\\ a^{r/2}+1\\not\\equiv0:&\\quad\\text{the condition }a^{r/2}\\not\\equiv-1 \\end{aligned}',
+        note:'If $a^{r/2}\\equiv1$, the order would be $r/2$ or less. The second line is the case the procedure has to exclude by checking.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The gcd is a proper factor', tex:'1<\\gcd\\big(a^{r/2}-1,\\,N\\big)<N',
+        note:'It is less than $N$ because $N$ does not divide $a^{r/2}-1$. If it were $1$, $N$ would share nothing with $a^{r/2}-1$, so $N$ would divide $a^{r/2}+1$, which Step 2 excludes. The same holds for $a^{r/2}+1$.'}]}
+  ]}
+]},
+
+/* Worked example: the classical steps of Shor's algorithm on 35. */
+{ id:'m6-shor-ex', module:'M6', nav:'Worked example · factoring 35', title:'Worked Example: Factoring 35',
+  objective:'Run the classical steps of Shor\u2019s algorithm on N = 35 with base 2, from the order to the two factors.',
+  keywords:'worked example shor factoring 35 base two order twelve half power gcd euclid check',
+  src:'L10 · Shor\u2019s factoring algorithm', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 6 · Worked example'},
+  {t:'title', text:'Worked Example: Factoring 35'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figShor(),
+      caption:'The five steps, with the quantum one marked. The example runs the classical steps on $N=35$.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Using the full power $2^{12}$ instead of the half power. $2^{12}-1=4095=117\\times35$, so its gcd with $35$ is $35$ and gives nothing.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$N=35$, $a=2$, and the circuit returns the order $r=12$.<div class="nsep"></div>Which factors does the procedure return?',
+      ask:{key:'m6-shor-ex', choices:['$5$ and $7$','$1$ and $35$','$3$ and $11$'], answer:0,
+        why:'$2^{6}\\equiv29$, and $\\gcd(28,35)=7$, $\\gcd(30,35)=5$. The second choice is what a base with $a^{r/2}\\equiv-1$ gives.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · First checks', tex:'\\gcd(2,35)=1,\\qquad r=12\\text{ is even}',
+        note:'A shared factor would end the work at once. An even order lets the half power be formed.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The half power', tex:'2^{6}=64=1\\cdot35+29\\equiv29,\\qquad29\\not\\equiv\\pm1\\ (-1\\equiv34)',
+        note:'Reduce modulo $35$ before the check. Neither $1$ nor $34$, so both gcds will be proper.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Two gcds', tex:'\\begin{aligned} \\gcd(28,35):&\\quad35=1\\cdot28+7,\\ 28=4\\cdot7\\;\\Rightarrow\\;7 \\\\ \\gcd(30,35):&\\quad35=1\\cdot30+5,\\ 30=6\\cdot5\\;\\Rightarrow\\;5 \\end{aligned}',
+        note:'Euclid\u2019s algorithm, a few lines each. The check $5\\times7=35$ confirms the answer.'}]}
   ]}
 ]},
 
@@ -29064,21 +29542,21 @@ CONTENT.SECTIONS = {
      end is what stops the chapter reading as a list of tricks. */
   M6: [
     { n:'6.0', title:'Opening',                           ids:['m6-open'] },
-    { n:'6.1', title:'The query model and complexity classes',   ids:['m6-query','m6-classes','m6-code-query'] },
+    { n:'6.1', title:'The query model and complexity classes',   ids:['m6-query','m6-query-ex','m6-classes','m6-code-query'] },
     { n:'6.2', title:'Phase kickback',                     ids:[
-        'm6-kick','m6-eigen','m6-cancel','m6-code-kick'] },
+        'm6-kick','m6-kick-b','m6-eigen','m6-eigen-b','m6-cancel','m6-code-kick'] },
     { n:'6.3', title:'Deutsch and Deutsch\u2013Jozsa',      ids:[
-        'm6-deutsch','m6-dj','m6-djcost','m6-lab-k1','m6-code-dj'] },
+        'm6-deutsch','m6-deutsch-b','m6-dj','m6-dj-b','m6-dj-ex','m6-djcost','m6-djcost-b','m6-lab-k1','m6-code-dj'] },
     { n:'6.4', title:'The quantum Fourier transform',     ids:[
-        'm6-qft','m6-qftcirc','m6-qftnot','m6-lab-k2','m6-code-qft'] },
+        'm6-qft','m6-qft-ex','m6-qftcirc','m6-qftcirc-b','m6-qftnot','m6-qftnot-ex','m6-lab-k2','m6-code-qft'] },
     { n:'6.5', title:'Phase estimation',                  ids:[
-        'm6-qpe','m6-qpeexact','m6-qpeprec','m6-qpecost','m6-count','m6-real-forks',
+        'm6-qpe','m6-qpe-b','m6-qpeexact','m6-qpeexact-b','m6-qpeprec','m6-qpeprec-b','m6-qpeprec-ex','m6-qpecost','m6-count','m6-count-ex','m6-real-forks',
         'm6-lab-k','m6-code-qpe'] },
     { n:'6.6', title:'Order finding',                     ids:[
-        'm6-order','m6-ordereig','m6-modexp','m6-lab-k3','m6-cf','m6-repeat',
+        'm6-order','m6-ordereig','m6-ordereig-b','m6-modexp','m6-lab-k3','m6-cf','m6-cf-ex','m6-repeat',
         'm6-real-gears','m6-code-order'] },
     { n:'6.7', title:'Factoring and period finding', ids:[
-        'm6-shor','m6-shor15','m6-rsa','m6-shorclaim','m6-family','m6-real-datacentre',
+        'm6-shor','m6-shor-b','m6-shor-ex','m6-shor15','m6-rsa','m6-shorclaim','m6-family','m6-real-datacentre',
         'm6-code-shor'] },
     { n:'6.8', title:'Summary and practice',              ids:['m6-quick','m6-synth','m6-projects','m6-shapes'] }
   ]
@@ -29474,26 +29952,45 @@ CONTENT.BOOK = {
      other: the book develops RSA in an appendix rather than in a numbered
      section, and this table has no form for that. */
   'm6-query':'3.2.1',
+  'm6-query-ex':'3.2.1',
   'm6-kick':'1.4.3',
+  'm6-kick-b':'1.4.3',
   'm6-eigen':'5.2',
+  'm6-eigen-b':'5.2',
   'm6-cancel':'1.4.2',
   'm6-deutsch':'1.4.3',
+  'm6-deutsch-b':'1.4.3',
   'm6-dj':'1.4.4',
+  'm6-dj-b':'1.4.4',
+  'm6-dj-ex':'1.4.4',
   'm6-djcost':'1.4.4',
+  'm6-djcost-b':'1.4.4',
   'm6-qft':'5.1',
+  'm6-qft-ex':'5.1',
   'm6-qftcirc':'5.1',
+  'm6-qftcirc-b':'5.1',
   'm6-qftnot':'5.1',
+  'm6-qftnot-ex':'5.1',
   'm6-qpe':'5.2',
+  'm6-qpe-b':'5.2',
   'm6-qpeexact':'5.2',
+  'm6-qpeexact-b':'5.2',
   'm6-qpeprec':'5.2.1',
+  'm6-qpeprec-b':'5.2.1',
+  'm6-qpeprec-ex':'5.2.1',
   'm6-qpecost':'5.2.1',
   'm6-count':'6.3',
+  'm6-count-ex':'6.3',
   'm6-order':'5.3.1',
   'm6-ordereig':'5.3.1',
+  'm6-ordereig-b':'5.3.1',
   'm6-modexp':'5.3.1',
   'm6-cf':'5.3.1',
+  'm6-cf-ex':'5.3.1',
   'm6-repeat':'5.3.2',
   'm6-shor':'5.3.2',
+  'm6-shor-b':'5.3.2',
+  'm6-shor-ex':'5.3.2',
   'm6-shor15':'5.3.2',
   'm6-shorclaim':'3.2.1',
   'm6-family':'5.4.1',
@@ -31617,7 +32114,7 @@ CONTENT.DRILLTYPES.M6 = [
   { k:'order', name:'Order finding and its classical steps',
     asks:'A base and a modulus are given. Find the order, the eigenphases, the continued-fraction reading, or the factors.',
     method:['For the order, list the powers until one returns. For a candidate order, confirm it with one modular exponentiation.',
-            'The eigenphases are the $r$ fractions $s/r$, each reached with probability $1/r$, and the register started in $|1\\rangle$ is their even mixture.',
+            'The eigenphases are the $r$ fractions $s/r$, each reached with probability $1/r$, and the register started in $|1\\rangle$ is their equal superposition.',
             'For a reading, expand $y/Q$ as a continued fraction and take the last convergent whose denominator is below $N$.',
             'For the factors, check $r$ is even and $a^{r/2}\\not\\equiv-1$, then take $\\gcd(a^{r/2}\\pm1,N)$ and multiply the two answers back together.'],
     go:'m6-cf' },

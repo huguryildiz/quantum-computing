@@ -334,6 +334,44 @@ def _m2_state(theta, phi):
     return psi / np.exp(1j * np.angle(psi[0])) if abs(psi[0]) > 1e-12 else psi
 
 
+def ket_n(x, n):
+    """The basis state |x> on n qubits as a vector."""
+    v = np.zeros(2 ** n, dtype=complex)
+    v[x] = 1.0
+    return v
+
+
+def _m6_mul_matrix(a, N):
+    """Multiplication by a modulo N on 0..N-1, as a permutation matrix."""
+    U = np.zeros((N, N), dtype=complex)
+    for y in range(N):
+        U[(a * y) % N if y > 0 else 0, y] = 1.0
+    return U
+
+
+def _m6_u_s(a, N, s):
+    """The Fourier combination of the cycle of a, built from its definition."""
+    r = mod_order(a, N)
+    v = np.zeros(N, dtype=complex)
+    for k in range(r):
+        v[pow(a, k, N)] += cmath.exp(-2j * math.pi * s * k / r) / math.sqrt(r)
+    return v
+
+
+def _m6_eig_residual(a, N, s):
+    """Size of U_a|u_s> - e^{2 pi i s/r}|u_s>, which the derivation says is zero."""
+    r = mod_order(a, N)
+    u = _m6_u_s(a, N, s)
+    return float(np.max(np.abs(_m6_mul_matrix(a, N) @ u - cmath.exp(2j * math.pi * s / r) * u)))
+
+
+def _m6_mixture_overlap(a, N):
+    """|<1| (1/sqrt r) sum_s |u_s>|, which the derivation says is one."""
+    r = mod_order(a, N)
+    v = sum(_m6_u_s(a, N, s) for s in range(r)) / math.sqrt(r)
+    return float(abs(v[1]))
+
+
 def _m2_bloch(psi):
     """The three Pauli means, from the sandwiches rather than from the angles."""
     Ymat = np.array([[0, -1j], [1j, 0]], dtype=complex)
@@ -2998,14 +3036,14 @@ CHECKS += [
 
     # 6.5.3 the general case, and the two guarantees
     {"name": "6.5.3 the nearest outcome for phi = 0.3 at three qubits",
-     "stated": 0.577, "derive": lambda: float(qpe_distribution(0.3, 3)[2]),
+     "stated": 0.578, "derive": lambda: float(qpe_distribution(0.3, 3)[2]),
      "rtol": 2e-3},
     {"name": "6.5.3 the second nearest outcome there", "stated": 0.259,
      "derive": lambda: float(qpe_distribution(0.3, 3)[3]), "rtol": 2e-3},
-    {"name": "6.5.3 the two together", "stated": 0.836,
+    {"name": "6.5.3 the two together", "stated": 0.837,
      "derive": lambda: qpe_two_nearest_prob(0.3, 3), "rtol": 2e-3},
     {"name": "6.5.3 the remainder is spread over the other six",
-     "stated": 0.164,
+     "stated": 0.163,
      "derive": lambda: 1 - qpe_two_nearest_prob(0.3, 3), "rtol": 2e-2},
     # The two floors, checked as floors: the worst phase over a fine sweep,
     # at four register sizes, never falls below either of them.
@@ -3145,6 +3183,74 @@ CHECKS += [
     {"name": "6.7.4 which is about five hours", "stated": 4.8,
      "derive": lambda: 4096 * 2048.0 ** 2 * 1e-6 / 3600, "rtol": 5e-2},
 
+    # ---- chapter 6 derivation and worked-example scenes -------------------
+    {"name": "m6-query-ex crossover N where (pi/4) sqrt(N) 4000 = 15 N", "stated": 4.4e4,
+     "derive": lambda: (math.pi / 4 * 4000 / 15) ** 2, "rtol": 1e-2},
+    {"name": "m6-query-ex quantum work at N = 1024", "stated": 1.0e5,
+     "derive": lambda: math.pi / 4 * math.sqrt(1024) * 4000, "rtol": 1e-2},
+    {"name": "m6-kick-b U_f |1>|-> = -|1>|-> for f(x) = x",
+     "stated": -1.0,
+     "derive": lambda: float(np.real(inner(kron_state(KET1, KETM), cnot(1, 0) @ kron_state(KET1, KETM)))),
+     "rtol": 1e-12},
+    {"name": "m6-eigen-b P(0) after H for phi = 1/8 is cos^2(pi/8)", "stated": 0.854,
+     "derive": lambda: abs((H @ (np.array([1, cmath.exp(2j * math.pi / 8)]) / math.sqrt(2)))[0]) ** 2,
+     "rtol": 1e-3},
+    {"name": "m6-dj-ex f = x0 xor x2 on n = 3 reads 101 with certainty", "stated": 1.0,
+     "derive": lambda: float(deutsch_jozsa(lambda x: (x & 1) ^ ((x >> 2) & 1), 3)[0b101]), "rtol": 1e-12},
+    {"name": "m6-dj-ex f = x0 xor x1 reads 011 in the order q2 q1 q0", "stated": 1.0,
+     "derive": lambda: float(deutsch_jozsa(lambda x: (x & 1) ^ ((x >> 1) & 1), 3)[0b011]), "rtol": 1e-12},
+    {"name": "m6-djcost-b k needed for error 1e-6", "stated": 21,
+     "derive": lambda: min(k for k in range(1, 100) if 2.0 ** (-(k - 1)) <= 1e-6), "rtol": 0},
+    {"name": "m6-djcost-b exact count for n = 10", "stated": 513,
+     "derive": lambda: 2 ** 9 + 1, "rtol": 0},
+    {"name": "m6-qft-ex F_4|1> = (1, i, -1, -i)/2", "stated": 0.0,
+     "derive": lambda: float(np.max(np.abs(qft_matrix(2)[:, 1] - np.array([1, 1j, -1, -1j]) / 2))),
+     "atol": 1e-12},
+    {"name": "m6-qft-ex <F_4 1|F_4 3> = 0", "stated": 0.0,
+     "derive": lambda: abs(inner(qft_matrix(2)[:, 1], qft_matrix(2)[:, 3])), "atol": 1e-12},
+    {"name": "m6-qftcirc-b gate count n(n+1)/2 for n = 3", "stated": 6,
+     "derive": lambda: sum(1 + (3 - 1 - j) for j in range(3)), "rtol": 0},
+    {"name": "m6-qftcirc-b product form equals F|x> for n = 3, x = 5", "stated": 0.0,
+     "derive": lambda: float(np.max(np.abs(
+         kron(*[np.array([1, cmath.exp(2j * math.pi * 5 / 2 ** (3 - j))]) / math.sqrt(2) for j in (2, 1, 0)])
+         - qft_matrix(3)[:, 5]))), "atol": 1e-12},
+    {"name": "m6-qftnot-ex P(k even) = 1/4", "stated": 0.25,
+     "derive": lambda: abs((qft_matrix(3) @ ((ket_n(1, 3) + ket_n(5, 3)) / math.sqrt(2)))[2]) ** 2, "rtol": 1e-12},
+    {"name": "m6-qftnot-ex P(k = 3) = 0", "stated": 0.0,
+     "derive": lambda: abs((qft_matrix(3) @ ((ket_n(1, 3) + ket_n(5, 3)) / math.sqrt(2)))[3]) ** 2, "atol": 1e-12},
+    {"name": "m6-qpeexact-b phi = 3/8, t = 3 reads 3 with certainty", "stated": 1.0,
+     "derive": lambda: float(qpe_distribution(3 / 8, 3)[3]), "rtol": 1e-12},
+    {"name": "m6-qpeprec-b nearest-reading floor 4/pi^2", "stated": 0.405,
+     "derive": lambda: 4 / math.pi ** 2, "rtol": 1e-3},
+    {"name": "m6-qpeprec-b floor holds for phi = 0.3 over t = 1..8", "stated": 1.0,
+     "derive": lambda: float(all(qpe_best_prob(0.3, t) >= 4 / math.pi ** 2 for t in range(1, 9))), "rtol": 0},
+    {"name": "m6-qpeprec-ex P(2) for phi = 0.3, t = 3", "stated": 0.578,
+     "derive": lambda: float(qpe_distribution(0.3, 3)[2]), "rtol": 1e-3},
+    {"name": "m6-qpeprec-ex P(3) for phi = 0.3, t = 3", "stated": 0.259,
+     "derive": lambda: float(qpe_distribution(0.3, 3)[3]), "rtol": 2e-3},
+    {"name": "m6-qpeprec-ex the two together, about 0.84", "stated": 0.84,
+     "derive": lambda: float(qpe_distribution(0.3, 3)[2] + qpe_distribution(0.3, 3)[3]), "rtol": 5e-3},
+    {"name": "m6-count-ex M from theta = 7.2 deg, N = 2048", "stated": 32.2,
+     "derive": lambda: 2048 * math.sin(math.radians(7.2)) ** 2, "rtol": 2e-3},
+    {"name": "m6-count-ex best iteration count for N = 2048, M = 32 is 6", "stated": 6,
+     "derive": lambda: grover_best(11, list(range(32)), 10), "rtol": 0},
+    {"name": "m6-count-ex P(6) for N = 2048, M = 32", "stated": 0.997,
+     "derive": lambda: grover_success(11, list(range(32)), 6), "rtol": 1e-3},
+    {"name": "m6-ordereig-b U_a |u_1> = e^{2 pi i/4} |u_1> for a = 2, N = 15", "stated": 0.0,
+     "derive": lambda: _m6_eig_residual(2, 15, 1), "atol": 1e-12},
+    {"name": "m6-ordereig-b the equal superposition of the |u_s> is |1>", "stated": 1.0,
+     "derive": lambda: _m6_mixture_overlap(2, 15), "rtol": 1e-12},
+    {"name": "m6-cf-ex y = 427, Q = 512, a = 2, N = 21 gives r = 6", "stated": 6,
+     "derive": lambda: order_from_reading(427, 512, 2, 21), "rtol": 0},
+    {"name": "m6-cf-ex the convergent 211/253 follows 5/6", "stated": 253,
+     "derive": lambda: convergents(427, 512)[3][1], "rtol": 0},
+    {"name": "m6-shor-ex order of 2 mod 35", "stated": 12,
+     "derive": lambda: mod_order(2, 35), "rtol": 0},
+    {"name": "m6-shor-ex 2^6 mod 35", "stated": 29, "derive": lambda: pow(2, 6, 35), "rtol": 0},
+    {"name": "m6-shor-ex the two factors 7 and 5", "stated": 35,
+     "derive": lambda: math.gcd(28, 35) * math.gcd(30, 35), "rtol": 0},
+    {"name": "m6-shor-ex 2^12 - 1 is a multiple of 35", "stated": 35,
+     "derive": lambda: math.gcd(2 ** 12 - 1, 35), "rtol": 0},
 ]
 
 
