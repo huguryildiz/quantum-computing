@@ -1,4 +1,15 @@
 <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quantum Computing">
+  <style>
+    /* Three electrons circle the three orbits. Scoped to svg:root so they move only
+       when the file is shown on its own; they rest invisible, so a still, a favicon
+       or an inlined copy shows the bare mark. */
+    .qc-e { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 0.5 99.5; opacity: 0; }
+    svg:root .qc-e { opacity: 1; animation: qc-orbit 4.8s linear infinite; }
+    svg:root .qc-e2 { animation-duration: 6.4s; animation-direction: reverse; }
+    svg:root .qc-e3 { animation-duration: 5.6s; animation-delay: -2s; }
+    @keyframes qc-orbit { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -100 } }
+    @media (prefers-reduced-motion: reduce) { svg:root .qc-e { animation: none; } }
+  </style>
   <defs>
     <linearGradient id="qc-border" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#4FBECE" stop-opacity="0.75"/><stop offset="0.5" stop-color="#AC99DC" stop-opacity="0.5"/><stop offset="1" stop-color="#E5B255" stop-opacity="0.75"/>
@@ -9,6 +20,11 @@
     <ellipse cx="24" cy="24" rx="16.2" ry="6.2" stroke="#4FBECE"/>
     <ellipse cx="24" cy="24" rx="16.2" ry="6.2" stroke="#AC99DC" transform="rotate(60 24 24)"/>
     <ellipse cx="24" cy="24" rx="16.2" ry="6.2" stroke="#E5B255" transform="rotate(120 24 24)"/>
+  </g>
+  <g>
+    <path class="qc-e qc-e1" pathLength="100" stroke="#bff3fa" d="M7.8 24 A16.2 6.2 0 1 1 40.2 24 A16.2 6.2 0 1 1 7.8 24"/>
+    <path class="qc-e qc-e2" pathLength="100" stroke="#e2d8ff" transform="rotate(60 24 24)" d="M7.8 24 A16.2 6.2 0 1 1 40.2 24 A16.2 6.2 0 1 1 7.8 24"/>
+    <path class="qc-e qc-e3" pathLength="100" stroke="#ffe7b8" transform="rotate(120 24 24)" d="M7.8 24 A16.2 6.2 0 1 1 40.2 24 A16.2 6.2 0 1 1 7.8 24"/>
   </g>
   <circle cx="24" cy="24" r="5.9" fill="#04050f"/>
   <g fill="#4FBECE">
