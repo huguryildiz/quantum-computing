@@ -409,8 +409,8 @@ Object.assign(LABS, (function(){
   /* =======================================================================
      J · GROVER, AND THE OVERSHOOT
 
-     The whole algorithm lives in the plane spanned by the even mixture of the
-     marked candidates and the even mixture of the rest, so the state is two
+     The whole algorithm lives in the plane spanned by the equal superposition of the
+     marked candidates and the equal superposition of the rest, so the state is two
      real numbers and the iteration is two reflections of the plane.
 
      Both reflections are performed here as reflections rather than replaced

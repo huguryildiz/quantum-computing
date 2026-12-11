@@ -1801,7 +1801,7 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
       {t:'note', kind:'warn', head:'$\\theta$ is not a Bloch-sphere angle', html:'This is a real plane inside a $2^{n}$-dimensional space. The half-angle rules of chapter 4 do not apply here, and mixing the two pictures gives answers wrong by a factor of two.'}]},
   ], right:[
     {t:'eq', key:true, label:'The plane', tex:'\\begin{aligned} |G\\rangle &= \\frac{1}{\\sqrt{M}}\\sum_{f(x)=1}|x\\rangle, \\qquad |B\\rangle = \\frac{1}{\\sqrt{N-M}}\\sum_{f(x)=0}|x\\rangle \\\\ |s\\rangle &= \\sin\\theta\\,|G\\rangle + \\cos\\theta\\,|B\\rangle, \\qquad \\sin\\theta = \\sqrt{\\frac{M}{N}} \\end{aligned}',
-      note:'$|G\\rangle$ is the even mixture of the marked candidates and $|B\\rangle$ of the rest; they are orthonormal. The start $|s\\rangle$, Hadamards on every qubit, lies in their plane, and both operations of the algorithm keep it there. A problem in $2^{n}$ dimensions has become a problem in two.'},
+      note:'$|G\\rangle$ is the equal superposition of the marked candidates and $|B\\rangle$ of the rest; they are orthonormal. The start $|s\\rangle$, Hadamards on every qubit, lies in their plane, and both operations of the algorithm keep it there. A problem in $2^{n}$ dimensions has become a problem in two.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'N = 1024,\\ M = 1: \\quad \\sin\\theta = \\tfrac{1}{32}, \\qquad \\theta = 1.79^{\\circ}, \\qquad \\sin^{2}\\theta = 0.000977',
         note:'The start makes an angle under two degrees with $|B\\rangle$. Measuring straight away finds the marked item with probability $1/1024$, one in $N$, which is the sanity test for the construction.'}]},
