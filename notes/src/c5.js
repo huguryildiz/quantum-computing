@@ -239,15 +239,33 @@ window.C5 = [
 {t:'eqbox', cap:'one state, named four ways', tex:'|q_{n-1}\\,\\ldots\\,q_{1}q_{0}\\rangle, \\qquad x = \\sum_{k} 2^{k} q_{k}',
  after:'A run that prints $101$ on three qubits read $q_{2}=1$, $q_{1}=0$ and $q_{0}=1$, which is the ket $|101\\rangle$ and entry $5$ of the state vector. Reading the string onto the wires from the top instead names $|101\\rangle$ again — a palindrome cannot expose the error — and names $|001\\rangle$ where the run printed $|100\\rangle$. Both are legal normalised states, so nothing downstream complains.'},
 
+{t:'ex', hd:'Example 5.1 · following a circuit gate by gate', rows:[
+ ['Given','$|000\\rangle$, then $H$ on $q_{0}$, $\\mathrm{CNOT}_{0\\to1}$, $\\mathrm{CNOT}_{1\\to2}$ and $T$ on $q_{2}$. These are the four gates of the figure above, one layer each.'],
+ ['Find','The state after every gate, and the probability of reading $111$.'],
+ ['Step 1 · Apply the Hadamard','$q_{0}$ is the last digit of the ket, so only that digit splits. $$|000\\rangle\\;\\xrightarrow{\\;H\\text{ on }q_{0}\\;}\\;\\tfrac{1}{\\sqrt2}\\left(|000\\rangle+|001\\rangle\\right)$$'],
+ ['Step 2 · Apply the two CNOTs','Each CNOT flips its target only in the term where its control is $1$. The $|000\\rangle$ term is never touched. $$\\begin{aligned}&\\xrightarrow{\\;\\mathrm{CNOT}_{0\\to1}\\;}\\;\\tfrac{1}{\\sqrt2}\\left(|000\\rangle+|011\\rangle\\right)\\\\&\\xrightarrow{\\;\\mathrm{CNOT}_{1\\to2}\\;}\\;\\tfrac{1}{\\sqrt2}\\left(|000\\rangle+|111\\rangle\\right)\\end{aligned}$$'],
+ ['Step 3 · Apply the phase and read the probabilities','$T$ multiplies the terms with $q_{2}=1$ by $e^{i\\pi/4}$. The other six strings never appear. $$\\begin{aligned}&\\xrightarrow{\\;T\\text{ on }q_{2}\\;}\\;\\tfrac{1}{\\sqrt2}\\left(|000\\rangle+e^{i\\pi/4}|111\\rangle\\right)\\\\&P(000)=P(111)=\\tfrac12\\end{aligned}$$'],
+ ['Check','The two probabilities add to one, and $|e^{i\\pi/4}/\\sqrt2|^{2}=\\tfrac12$.'],
+ ['Common error','Expecting the $T$ gate to change the counts. It multiplies one amplitude by a phase of modulus one, so $|e^{i\\pi/4}/\\sqrt2|^{2}=\\tfrac12$ as before. Only a later gate that mixes terms could turn it into a probability.']]},
+
 {t:'p', text:'Two numbers describe how big a circuit is and they answer different questions. The <b>gate count</b> is how much work there is; the <b>depth</b> is how many layers must run one after another, and therefore how long the circuit takes. Chapter 3 gave the reason the second is the one that hurts: a qubit keeps its phase for a time $T_{2}$, and a circuit of depth $d$ made of gates lasting $\\tau$ occupies about $d\\tau$, so it is useful only while $d\\tau \\ll T_{2}$.'},
 
 {t:'fig', svg:depth, cap:'The same four-qubit GHZ state, two ways. Four gates in both. The chain waits for each CNOT before starting the next; the tree runs two of them together in one layer.'},
 
-{t:'ex', hd:'Example 5.1 · the same work, a third of the time', rows:[
+{t:'ex', hd:'Derivation 5.1 · the gate count and the depth of a GHZ circuit', rows:[
+ ['Step 1 · Count the gates','Every qubit except the first has to be joined to the entangled set once, and one CNOT joins one qubit. The count is the same for both shapes. $$1\\;H+(n-1)\\;\\mathrm{CNOT}=n\\text{ gates}$$'],
+ ['Step 2 · Count the layers of the chain','Each CNOT in the chain uses the qubit that the CNOT before it has just reached. So no two CNOTs can share a layer. $$\\text{depth}_{\\text{chain}}=1+(n-1)=n$$'],
+ ['Step 3 · Count the layers of the tree','Every qubit already in the set can act as a control in the next layer, so the set doubles in each layer. After $k$ CNOT layers it holds at most $2^{k}$ qubits, and it must hold all $n$. $$\\begin{aligned}2^{k}&\\ge n\\\\\\text{depth}_{\\text{tree}}&=1+\\lceil\\log_{2}n\\rceil\\end{aligned}$$'],
+ ['Check','For $n=16$ the chain has depth $16$ and the tree has depth $1+4=5$. The tree count assumes that the needed qubits are connected and that gates on different qubits can run at the same time.']]},
+
+{t:'ex', hd:'Example 5.2 · the same work, a third of the time', rows:[
  ['Given','GHZ on $n=16$ qubits, gates of $200\\,\\text{ns}$, $T_{2}=80\\,\\mu\\text{s}$.'],
  ['Find','The gate count, the depth and the duration of each construction.'],
- ['Solution','Both use $1+15=16$ gates. The chain has depth $16$ and takes $3.2\\,\\mu\\text{s}$; the tree has depth $1+\\log_{2}16=5$ and takes $1.0\\,\\mu\\text{s}$.'],
- ['Check','Put $n=1000$ in. The chain needs $200\\,\\mu\\text{s}$ against a $T_{2}$ of $80$ and is impossible; the tree needs $2.2\\,\\mu\\text{s}$ and is not. The gate count never saw the difference.']]},
+ ['Step 1 · Count the gates','Derivation 5.1 gives $n$ gates for both shapes. $$1+15=16\\text{ gates}$$'],
+ ['Step 2 · Count the layers','The chain has one layer for each gate. The tree doubles the entangled set in each CNOT layer. $$\\text{depth}_{\\text{chain}}=16,\\qquad\\text{depth}_{\\text{tree}}=1+\\log_{2}16=5$$'],
+ ['Step 3 · Multiply the depth by the gate time','The duration is the number of layers times the time of one layer. $$16\\times200\\,\\text{ns}=3.2\\,\\mu\\text{s},\\qquad5\\times200\\,\\text{ns}=1.0\\,\\mu\\text{s}$$'],
+ ['Check','Put $n=1000$ in. The chain needs $200\\,\\mu\\text{s}$ against a $T_{2}$ of $80$ and is impossible; the tree needs $2.2\\,\\mu\\text{s}$ and is not. The gate count never saw the difference.'],
+ ['Common error','Multiplying the gate count by the gate time. That gives $3.2\\,\\mu\\text{s}$ for both circuits. The duration follows the depth, because gates in one layer run at the same time.']]},
 
 {t:'box', kind:'err', hd:'"Fewer gates" is not "faster" and not "more accurate"', html:'A rewrite that removes gates but serialises what was parallel makes the circuit slower. A rewrite that removes one-qubit gates and adds one two-qubit gate usually makes it less accurate, because a two-qubit gate is the expensive one by an order of magnitude. Compare two-qubit count, depth and duration, and say which of the three the claim is about.'},
 
@@ -261,6 +279,15 @@ window.C5 = [
 
 {t:'fig', svg:statecost, cap:'What one state vector costs, against the number of qubits. The vertical axis is logarithmic, so the exponential is a straight line and no amount of extra hardware bends it.'},
 
+{t:'ex', hd:'Example 5.3 · the memory of a simulation', rows:[
+ ['Given','A simulator stores each amplitude as two $8$-byte numbers.'],
+ ['Find','The memory of a $30$-qubit state vector, and the largest unitary matrix that fits in the same memory.'],
+ ['Step 1 · Count the amplitudes','There is one amplitude for each bit string of length $30$. $$2^{30}=\\left(2^{10}\\right)^{3}=1024^{3}=1{,}073{,}741{,}824$$'],
+ ['Step 2 · Multiply by the bytes','A gigabyte here is $10^{9}$ bytes. One more qubit doubles the memory. $$16\\cdot2^{30}=17{,}179{,}869{,}184\\text{ bytes}\\approx17.2\\,\\text{GB}$$'],
+ ['Step 3 · Do the same for the unitary','A $2^{n}\\times2^{n}$ matrix has $4^{n}$ entries. $$\\begin{aligned}16\\cdot4^{n}&=16\\cdot2^{2n}\\\\n=15:\\quad16\\cdot2^{30}&\\approx17.2\\,\\text{GB}\\end{aligned}$$'],
+ ['Check','The memory that holds a $30$-qubit state holds the unitary of only $15$ qubits.'],
+ ['Common error','Counting one byte for each amplitude. A complex number in double precision takes $16$ bytes, $8$ for each part, so the answer is $16$ times larger.']]},
+
 {t:'p', text:'A machine gives back strings, not amplitudes. Counting how often an outcome came up and dividing by the number of shots gives an <b>estimate</b> of its probability, and an estimate is not the probability.'},
 
 {t:'eqbox', cap:'the error bar on a probability read from a finite run', tex:'K \\sim \\text{Binomial}(N,p), \\qquad \\mathrm{SE}(\\hat{p}) = \\sqrt{\\frac{p(1-p)}{N}}',
@@ -273,6 +300,11 @@ window.C5 = [
 {t:'eqbox', cap:'deferred measurement', tex:'\\text{measure } q_{0},\\ \\text{then } X^{m}\\ \\text{on } q_{1} \\;\\equiv\\; \\mathrm{CNOT}_{0\\to1},\\ \\text{then measure } q_{0}',
  after:'Put a Hadamard on $q_{0}$ <b>after</b> the measurement and the two circuits stop agreeing at once, because the measurement destroyed the phase that Hadamard needed. The rule is about a measured wire used as a control and nothing else, and a barrier in a compiled circuit is the mark that tells an optimiser it may not move an instruction across a particular place.'},
 
+{t:'ex', hd:'Derivation 5.2 · deferred measurement', rows:[
+ ['Step 1 · Control first, measure last','Put a general state $\\alpha|0\\rangle+\\beta|1\\rangle$ on $q_{0}$. The CNOT flips $q_{1}$ only in the term where $q_{0}=1$. Then both qubits are read. $$\\begin{aligned}&\\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)_{0}|0\\rangle_{1}\\;\\xrightarrow{\\;\\mathrm{CNOT}_{0\\to1}\\;}\\;\\alpha|00\\rangle+\\beta|11\\rangle\\\\&P(00)=|\\alpha|^{2},\\qquad P(11)=|\\beta|^{2}\\end{aligned}$$'],
+ ['Step 2 · Measure first, then switch the gate','The reading of $q_{0}$ leaves it in the state that was read. The switched $X$ then makes $q_{1}$ agree. The strings and the probabilities are the same as in Step 1. $$\\begin{aligned}m=0:&\\quad|\\alpha|^{2},\\;|00\\rangle\\\\m=1:&\\quad|\\beta|^{2},\\;X\\text{ on }q_{1}\\to|11\\rangle\\end{aligned}$$'],
+ ['Step 3 · Show why it always works','Write the CNOT as a sum over the two values of the control. The projector of the reading picks one branch of the gate. So the gate acts on each branch separately, and the reading may happen before it or after it. $$\\begin{aligned}\\mathrm{CNOT}_{0\\to1}&=I\\otimes|0\\rangle\\langle0|+X\\otimes|1\\rangle\\langle1|\\\\\\left(I\\otimes|m\\rangle\\langle m|\\right)\\mathrm{CNOT}_{0\\to1}&=X^{m}\\otimes|m\\rangle\\langle m|\\end{aligned}$$']]},
+
 {t:'p', text:'A <b>dynamic circuit</b> goes the other way: it measures part-way through a shot and uses that classical bit to decide what to do next, inside the same shot, with the decision made by control electronics beside the machine. Teleportation, error correction and state reset all need a gate whose identity is not known until a measurement has happened, and none of them can wait for a result to travel to a host computer and back. Feedforward is not free — a mid-circuit measurement takes far longer than a gate, and the electronics need time to read the bit and act on it — so a dynamic circuit can be worse than the fixed circuit it replaced even with fewer gates.'},
 
 /* ---- 5.3 ---- */
@@ -283,9 +315,19 @@ window.C5 = [
 {t:'eqbox', cap:'two exact rewrites', tex:['H = e^{i\\pi/2} R_{z}\\!\\left(\\tfrac{\\pi}{2}\\right) R_{x}\\!\\left(\\tfrac{\\pi}{2}\\right) R_{z}\\!\\left(\\tfrac{\\pi}{2}\\right)', '\\mathrm{CNOT}_{0\\to1} = \\left(H \\text{ on } q_{1}\\right)\\;\\mathrm{CZ}\\;\\left(H \\text{ on } q_{1}\\right)'],
  after:'What is lost is only length: one gate becomes three, and a circuit of a thousand becomes a circuit of three thousand. The two-qubit count, which is the number the error budget cares about, does not move. The phase $e^{i\\pi/2}$ in the first line is invisible on its own and fully observable the moment the gate is controlled, which is why a compiler tracks it and a person rewriting a controlled gate by hand often does not.'},
 
+{t:'ex', hd:'Derivation 5.3 · the Hadamard from three native rotations', rows:[
+ ['Step 1 · Write the two matrices','Both rotations use half the angle, and $\\cos\\frac{\\pi}{4}=\\sin\\frac{\\pi}{4}=\\frac{1}{\\sqrt2}$. $$R_{z}\\!\\left(\\tfrac{\\pi}{2}\\right)=\\begin{bmatrix}e^{-i\\pi/4}&0\\\\0&e^{i\\pi/4}\\end{bmatrix},\\qquad R_{x}\\!\\left(\\tfrac{\\pi}{2}\\right)=\\tfrac{1}{\\sqrt2}\\begin{bmatrix}1&-i\\\\-i&1\\end{bmatrix}$$'],
+ ['Step 2 · Multiply','A diagonal matrix on the left multiplies the rows, and on the right it multiplies the columns. So entry $(j,k)$ of $R_{x}$ picks up both phases. $$\\begin{aligned}R_{z}R_{x}R_{z}&=\\tfrac{1}{\\sqrt2}\\begin{bmatrix}e^{-i\\pi/2}&-i\\\\-i&e^{i\\pi/2}\\end{bmatrix}\\\\&=\\tfrac{1}{\\sqrt2}\\begin{bmatrix}-i&-i\\\\-i&i\\end{bmatrix}=-i\\,H\\end{aligned}$$'],
+ ['Step 3 · Fix the phase','Multiply by the global phase of the rewrite. On one qubit the factor $-i$ would be invisible. The rewrite keeps it so that the identity also holds under a control. $$e^{i\\pi/2}\\cdot(-i\\,H)=i\\cdot(-i)\\,H=H$$']]},
+
 {t:'p', text:'A circuit also assumes that any two qubits can share a gate, and a chip does not: only certain pairs are physically joined, and the list of joined pairs is the <b>coupling map</b>. Bringing a circuit onto a chip is four compiler passes. <b>Layout</b> chooses which physical qubit plays each qubit of the circuit. <b>Routing</b> inserts SWAP gates so that every two-qubit gate acts on a joined pair when it runs. <b>Translation</b> rewrites into the instruction set, and <b>optimisation</b> then removes what it can.'},
 
 {t:'p', text:'Routing is the expensive one, and it is expensive in the currency that matters. A SWAP is three CNOTs, and a CNOT is the gate with the largest error, so a gate between qubits $d$ steps apart costs about $3(d-1)$ extra CNOTs to bring them together and possibly the same again to put them back. On a line of five qubits, a CNOT written between the two ends becomes ten two-qubit gates, or nineteen if the original layout has to be restored. Nothing about the algorithm changed; the chip decided the cost, after the circuit was written.'},
+
+{t:'ex', hd:'Derivation 5.3 · the cost of a CNOT across a line', rows:[
+ ['Step 1 · Bring the two qubits together','Each SWAP moves one state one place along the line. After $d-1$ moves the two states sit on neighbouring qubits. $$d\\text{ steps apart}\\;\\Longrightarrow\\;d-1\\text{ SWAPs}$$'],
+ ['Step 2 · Count in CNOTs','A SWAP is three CNOTs, and the wanted CNOT is one more. $$3(d-1)+1\\text{ two-qubit gates}$$'],
+ ['Step 3 · Check, and add the swap back','On a line of four qubits, $\\mathrm{CNOT}_{0\\to3}$ has $d=3$. Moving the states back afterwards doubles the SWAPs; relabelling the qubits avoids that. $$\\begin{aligned}d=3:&\\quad3\\cdot2+1=7\\\\\\text{with swap back:}&\\quad2\\cdot3(d-1)+1=13\\end{aligned}$$']]},
 
 {t:'box', kind:'warn', hd:'Two runs of a compiler need not agree', html:'Layout and routing are heuristic searches and most of them are randomised, so the same circuit compiled twice can differ in depth by a large factor and both results are correct. A published gate count is incomplete unless it names the compiler, its settings and its seed — the same discipline any numerical result needs.'},
 
@@ -301,6 +343,13 @@ window.C5 = [
 
 {t:'p', text:'A code corrects only the error patterns it was designed to handle. Increasing its <b>distance</b> can protect against more faults, but it also needs more physical qubits and more check rounds. Let $p$ be the physical error rate and $p_{\\mathrm{th}}$ the threshold for a stated code, noise model and control system. When $p<p_{\\mathrm{th}}$, increasing the distance can reduce the logical error rate. Above that threshold, making the same code larger does not provide scalable reliability. The threshold is not one universal hardware number.'},
 
+{t:'ex', hd:'Derivation 5.3 · the three-copy majority code', rows:[
+ ['Step 1 · Find when the vote fails','The smallest code stores one bit as three copies and reads it by majority vote. Each copy flips with probability $p$, independently. The majority is wrong when two or three copies flip, and the counts are binomial. $$p_{L}=\\binom32p^{2}(1-p)+\\binom33p^{3}=3p^{2}(1-p)+p^{3}$$'],
+ ['Step 2 · Simplify','Multiply out the bracket and collect the cubes. $$p_{L}=3p^{2}-3p^{3}+p^{3}=3p^{2}-2p^{3}$$'],
+ ['Step 3 · Put in a number','At $p=0.01$ the cube is small beside the square. $$p_{L}=3\\times10^{-4}-2\\times10^{-6}\\approx3.0\\times10^{-4}$$'],
+ ['Step 4 · Find when the code helps','The code helps when $p_{L}<p$. Divide by $p>0$ and factor. For $0<p<1$ the factor $p-1$ is negative, so $2p-1$ must be negative too. $$\\begin{aligned}p_{L}<p&\\iff3p-2p^{2}<1\\\\&\\iff(2p-1)(p-1)>0\\\\&\\iff p<\\tfrac12\\end{aligned}$$'],
+ ['Check','The value $p=\\tfrac12$ is the threshold of this code. It protects only against bit flips, so it shows the idea of a threshold and not the number for a real chip.']]},
+
 {t:'box', kind:'err', hd:'Logical resources are not hardware resources', html:'A count of logical qubits and logical gates is only the first line of a hardware estimate. The estimate must name the code and distance, physical error assumptions, ancillas and routing. It must also name the correction-cycle time and target failure probability. Error correction expands both space and time, sometimes by many orders of magnitude.'},
 
 /* ---- 5.4 ---- */
@@ -311,10 +360,25 @@ window.C5 = [
 {t:'eqbox', cap:'a phase written between two Hadamards', tex:['|0\\rangle \\;\\xrightarrow{\\;H\\;}\\; \\tfrac{1}{\\sqrt2}\\left(|0\\rangle+|1\\rangle\\right) \\;\\xrightarrow{\\;P(\\varphi)\\;}\\; \\tfrac{1}{\\sqrt2}\\left(|0\\rangle+e^{i\\varphi}|1\\rangle\\right)', '\\xrightarrow{\\;H\\;}\\; \\tfrac12\\left(1+e^{i\\varphi}\\right)|0\\rangle + \\tfrac12\\left(1-e^{i\\varphi}\\right)|1\\rangle, \\qquad p(0) = \\cos^{2}\\frac{\\varphi}{2}'],
  after:'The middle state has probability one half on each outcome for every $\\varphi$, so measuring there learns nothing about the phase at all. The second Hadamard is what makes the phase readable, and it does so by bringing the two amplitudes into the same outcome so that they can add or cancel. Replace $P(\\varphi)$ by a wait of duration $t$ and the phase becomes $\\Delta\\omega\\,t$, so the counts oscillate as the wait grows and their shrinking amplitude is the $T_{2}$ of chapter 3. The most common measurement made on a real qubit is this circuit with a dial on the middle gate.'},
 
+{t:'ex', hd:'Example 5.4 · a phase from the counts', rows:[
+ ['Given','The Hadamard sandwich is run $2000$ times and reads $0$ in $1500$ of them. The phase lies in $0\\le\\varphi\\le180^{\\circ}$.'],
+ ['Find','The phase, and its error from the finite number of shots.'],
+ ['Step 1 · Estimate the probability and invert the fringe','Solve $p(0)=\\cos^{2}(\\varphi/2)$ for the phase. The half angle is undone by doubling. $$\\begin{aligned}\\hat{p}&=\\tfrac{1500}{2000}=0.75\\\\\\cos\\tfrac{\\varphi}{2}&=\\sqrt{0.75}\\;\\Longrightarrow\\;\\varphi=2\\cdot30^{\\circ}=60^{\\circ}\\end{aligned}$$'],
+ ['Step 2 · Find the error of the count','Use the binomial standard error of chapter 2. $$\\mathrm{SE}(\\hat{p})=\\sqrt{\\frac{0.75\\cdot0.25}{2000}}\\approx0.0097$$'],
+ ['Step 3 · Carry the error to the phase','A small change in $\\varphi$ moves $p$ by the slope times that change. So divide the error of $p$ by the slope, taken per radian. $$\\begin{aligned}\\left|\\frac{\\mathrm dp}{\\mathrm d\\varphi}\\right|&=\\tfrac12\\sin\\varphi\\approx0.433\\\\\\sigma_{\\varphi}&\\approx\\frac{0.0097}{0.433}\\approx0.022\\,\\text{rad}\\approx1.3^{\\circ}\\end{aligned}$$'],
+ ['Check','With shot noise alone, the error of $p$ falls with the slope. So the phase error is about the same at any angle away from the ends of the fringe.'],
+ ['Common error','Reporting $60^{\\circ}$ as the only answer when the range is not given. The fringe is symmetric, so $-60^{\\circ}$ gives the same $p(0)$. One more circuit with an $S$ before the last Hadamard tells the two apart.']]},
+
 /* ---- 5.5 ---- */
 {t:'h2', num:'5.5', text:'Teleportation'},
 
-{t:'p', text:'Before asking how to move a quantum state from one place to another, it is worth knowing why the classical answer — copy it and send the copy — is unavailable. Suppose a unitary copied every state, so that $U|\\psi\\rangle|0\\rangle=|\\psi\\rangle|\\psi\\rangle$ for all $|\\psi\\rangle$. Apply it to two states and take the inner product of the results; a unitary preserves inner products, so $\\langle\\phi|\\psi\\rangle = \\left(\\langle\\phi|\\psi\\rangle\\right)^{2}$, which forces the overlap to be zero or one.'},
+{t:'p', text:'Before asking how to move a quantum state from one place to another, it is worth knowing why the classical answer — copy it and send the copy — is unavailable. The argument supposes that one unitary copies two states, and compares inner products before and after it. A unitary preserves inner products, and that is the whole proof.'},
+
+{t:'ex', hd:'Derivation 5.5 · the no-cloning theorem', rows:[
+ ['Step 1 · Suppose a copier exists','Take one unitary $U$ that copies two states $|\\psi\\rangle$ and $|\\phi\\rangle$, starting from a blank qubit. $$U|\\psi\\rangle|0\\rangle=|\\psi\\rangle|\\psi\\rangle,\\qquad U|\\phi\\rangle|0\\rangle=|\\phi\\rangle|\\phi\\rangle$$'],
+ ['Step 2 · Take the inner product of both sides','On the left $U^{\\dagger}U=I$. On the right the inner product of two products is the product of the inner products. $$\\begin{aligned}\\left(\\langle\\phi|\\langle0|\\right)U^{\\dagger}U\\left(|\\psi\\rangle|0\\rangle\\right)&=\\langle\\phi|\\psi\\rangle\\langle0|0\\rangle=\\langle\\phi|\\psi\\rangle\\\\\\left(\\langle\\phi|\\langle\\phi|\\right)\\left(|\\psi\\rangle|\\psi\\rangle\\right)&=\\langle\\phi|\\psi\\rangle^{2}\\end{aligned}$$'],
+ ['Step 3 · Solve','Both lines are the inner product of the same two output states, so they are equal. Call the overlap $x$. $$\\begin{aligned}x&=x^{2},\\quad x=\\langle\\phi|\\psi\\rangle\\\\x(1-x)&=0\\;\\Longrightarrow\\;x=0\\text{ or }x=1\\end{aligned}$$'],
+ ['Check','So the two states are orthogonal or the same. A copier cannot work on $|0\\rangle$ and $|{+}\\rangle$ together, whose overlap is $1/\\sqrt2$.']]},
 
 {t:'box', kind:'def', hd:'What no-cloning does and does not forbid', html:'A copier can exist only for a set of states that are all either identical or orthogonal, which is exactly a set of classical alternatives — and is why classical bits can be copied. A known state can be prepared again as often as wanted. What cannot be done is copying a state nobody has been told. The obvious circuit shows the failure directly: a CNOT sends $|{+}\\rangle|0\\rangle$ to $\\tfrac{1}{\\sqrt2}(|00\\rangle+|11\\rangle)$, which overlaps the real copy $|{+}\\rangle|{+}\\rangle$ with probability one half and leaves each half maximally mixed. It entangled instead of copying.'},
 
@@ -341,6 +405,21 @@ window.C5 = [
  ['$10$','$0.25$','$X|\\psi\\rangle$','$X$'],
  ['$11$','$0.25$','$XZ|\\psi\\rangle$','$X$ then $Z$']]},
 
+{t:'ex', hd:'Example 5.5 · teleporting a state', rows:[
+ ['Given','Alice holds $|\\psi\\rangle=0.6\\,|0\\rangle+0.8\\,|1\\rangle$ on $q_{0}$. The pair $\\tfrac{1}{\\sqrt2}(|00\\rangle+|11\\rangle)$ sits on $q_{2}q_{1}$. Alice holds $q_{0}$ and $q_{1}$; Bob holds $q_{2}$.'],
+ ['Find','The state after each of Alice’s gates, the probability of each of her four readings, and Bob’s state after his correction.'],
+ ['Step 1 · Write the two pieces','The input sits on $q_{0}$ and the pair on $q_{2}q_{1}$. $$\\begin{aligned}|\\psi\\rangle_{0}&=0.6\\,|0\\rangle+0.8\\,|1\\rangle\\\\|\\Phi^{+}\\rangle_{21}&=\\tfrac{1}{\\sqrt2}\\left(|00\\rangle+|11\\rangle\\right)\\end{aligned}$$'],
+ ['Step 2 · Multiply out','Write each ket as $|q_{2}q_{1}q_{0}\\rangle$, so the input digit goes last. For example $|110\\rangle$ has $q_{0}=0$, which carries $0.6$, and $q_{2}q_{1}=11$, which carries $1/\\sqrt2$. $$|\\Psi_{0}\\rangle=\\tfrac{1}{\\sqrt2}\\Big[0.6\\left(|000\\rangle+|110\\rangle\\right)+0.8\\left(|001\\rangle+|111\\rangle\\right)\\Big]$$'],
+ ['Step 3 · Check the length','The product of two normalised states is normalised. This is a useful check before going on. $$4\\text{ terms}:\\quad\\tfrac12\\left(0.36+0.36+0.64+0.64\\right)=1$$'],
+ ['Step 4 · Apply the CNOT from q0 to q1','It flips the middle digit only where the last digit is $1$: $|001\\rangle\\to|011\\rangle$ and $|111\\rangle\\to|101\\rangle$. $$|\\Psi_{1}\\rangle=\\tfrac{1}{\\sqrt2}\\Big[0.6\\left(|000\\rangle+|110\\rangle\\right)+0.8\\left(|011\\rangle+|101\\rangle\\right)\\Big]$$'],
+ ['Step 5 · Apply the Hadamard on q0','Each of the four terms splits in two on its last digit. A term whose last digit was $1$ gets a minus sign on its new $1$ part. $$\\begin{aligned}|{\\cdot}{\\cdot}0\\rangle&\\to\\tfrac{1}{\\sqrt2}\\left(|{\\cdot}{\\cdot}0\\rangle+|{\\cdot}{\\cdot}1\\rangle\\right)\\\\|{\\cdot}{\\cdot}1\\rangle&\\to\\tfrac{1}{\\sqrt2}\\left(|{\\cdot}{\\cdot}0\\rangle-|{\\cdot}{\\cdot}1\\rangle\\right)\\end{aligned}$$'],
+ ['Step 6 · Write the eight terms','The two factors $1/\\sqrt2$ make $\\tfrac12$. Every amplitude has modulus $0.3$ or $0.4$. $$\\begin{aligned}|\\Psi_{2}\\rangle=\\tfrac12\\Big[&0.6|000\\rangle+0.6|001\\rangle+0.6|110\\rangle+0.6|111\\rangle\\\\&+0.8|010\\rangle-0.8|011\\rangle+0.8|100\\rangle-0.8|101\\rangle\\Big]\\end{aligned}$$'],
+ ['Step 7 · Group the terms by the readings','Collect the terms with the same last two digits $q_{1}q_{0}$; the first digit is Bob’s qubit. For $10$ these are $0.6|110\\rangle$ and $0.8|010\\rangle$. $$\\begin{aligned}m_{1}m_{0}=00:&\\;\\tfrac12\\left(0.6|0\\rangle+0.8|1\\rangle\\right)_{2}\\\\01:&\\;\\tfrac12\\left(0.6|0\\rangle-0.8|1\\rangle\\right)_{2}\\\\10:&\\;\\tfrac12\\left(0.8|0\\rangle+0.6|1\\rangle\\right)_{2}\\\\11:&\\;\\tfrac12\\left(-0.8|0\\rangle+0.6|1\\rangle\\right)_{2}\\end{aligned}$$'],
+ ['Step 8 · Find the probability of each branch','The same two moduli appear in every branch. So the readings say nothing about $\\alpha$ or $\\beta$. $$P(m_{1}m_{0})=\\tfrac14\\left(0.36+0.64\\right)=\\tfrac14$$'],
+ ['Step 9 · Apply the correction','Bob applies $X^{m_{1}}$, then $Z^{m_{0}}$. Dividing a branch by $\\sqrt{P}=\\tfrac12$ removes its factor $\\tfrac12$. For the reading $11$: $$\\begin{aligned}-0.8|0\\rangle+0.6|1\\rangle\\;&\\xrightarrow{\\;X\\;}\\;0.6|0\\rangle-0.8|1\\rangle\\\\&\\xrightarrow{\\;Z\\;}\\;0.6|0\\rangle+0.8|1\\rangle\\end{aligned}$$'],
+ ['Check','Each of the four branches ends in the input state $0.6|0\\rangle+0.8|1\\rangle$, as the table above says.'],
+ ['Common error','Writing the input digit first, as $|q_{0}q_{1}q_{2}\\rangle$. Then every later step flips the wrong digit. In this course $q_{0}$ is the <b>last</b> digit of the ket.']]},
+
 {t:'p', text:'The two bits are individually fair coins and carry no information at all about $\\alpha$ or $\\beta$. What they carry is which of four known operations was applied, and that is why two classical bits are enough to move a state described by two continuous parameters: the bits do not describe the state, they select a correction. Skipping the correction does not give a slightly worse state — averaging the four branches with weight one quarter each is the depolarising channel of chapter 3 at full strength, and it destroys the state completely.'},
 
 {t:'p', text:'The same average is the reason nothing is sent. Chapter 3 proved that no local operation on one half of an entangled pair changes the other half\u2019s reduced state, and here that theorem becomes a circuit — the one everybody first suspects of sending something instantly.'},
@@ -354,6 +433,12 @@ window.C5 = [
 
 {t:'box', kind:'err', hd:'A best-case fidelity is not a result', html:'One fidelity on one input proves nothing: a machine that always outputs $|0\\rangle$ scores $F=1$ whenever the input happened to be $|0\\rangle$. The claim has to be an average over inputs covering the sphere, and it has to beat $2/3$ — what measuring the qubit and preparing a new one achieves with no entanglement at all. With pairs of singlet fraction $f$ the optimum is $F_{\\text{avg}}=(2f+1)/3$, which meets both ends correctly: $f=0.5$ gives exactly $2/3$ and $f=1$ gives $1$. A report must also state the unconditional success rate, what was discarded and by what rule, and a confidence interval.'},
 
+{t:'ex', hd:'Derivation 5.5 · the average fidelity of teleportation', rows:[
+ ['Step 1 · Choose an error model','Let $f$ be the probability that the pair is the intended Bell state. Each of the other three Bell states is the intended one with $X$, $Y$ or $Z$ on Bob\u2019s qubit. So after the correction it leaves that Pauli as an error. $$\\begin{aligned}&\\text{with probability }f:\\;F=1\\\\&\\text{with probability }1-f:\\;\\text{one of }X,Y,Z\\text{, each equally likely}\\end{aligned}$$'],
+ ['Step 2 · Find the overlap after a wrong Pauli','The mean of a Pauli in a pure state is a Bloch component. Averaged over the sphere the three components are alike, and their squares add to one. $$\\left|\\langle\\psi|\\sigma_{a}|\\psi\\rangle\\right|^{2}=r_{a}^{2},\\qquad\\overline{r_{a}^{2}}=\\tfrac13\\left(r_{x}^{2}+r_{y}^{2}+r_{z}^{2}\\right)=\\tfrac13$$'],
+ ['Step 3 · Combine the two cases','Weight each case by its probability. $$F_{\\text{avg}}=f\\cdot1+(1-f)\\cdot\\tfrac13=\\frac{2f+1}{3}$$'],
+ ['Check','$f=1$ gives $1$, and $f=\\tfrac12$ gives $\\tfrac23$, the classical line.']]},
+
 /* ---- 5.6 ---- */
 {t:'h2', num:'5.6', text:'Grover search'},
 
@@ -364,16 +449,33 @@ window.C5 = [
 {t:'eqbox', cap:'phase kickback', tex:['X|{-}\\rangle = -|{-}\\rangle', 'U_{f}\\,|x\\rangle|{-}\\rangle = (-1)^{f(x)}\\,|x\\rangle|{-}\\rangle'],
  after:'Read the second line carefully. The target register comes out exactly as it went in, so it is not entangled with anything and can be ignored from here on; the answer has landed on the first register, as a sign. Applied to a superposition, one query signs every marked term at once — which is not "trying every answer at once", because no probability has changed and a measurement here still returns one string. What has changed is a set of relative phases, and relative phases are the only thing an algorithm can work with. The argument needs the target to come out unchanged, so an oracle that leaves an ancilla behind entangles the register with it and the interference at the end simply does not happen.'},
 
+{t:'ex', hd:'Derivation 5.6 · phase kickback', rows:[
+ ['Step 1 · Expand the target','Write $|{-}\\rangle=(|0\\rangle-|1\\rangle)/\\sqrt2$ and apply the oracle to each of its two terms. $$U_{f}|x\\rangle|{-}\\rangle=\\tfrac{1}{\\sqrt2}\\left(|x\\rangle|0\\oplus f(x)\\rangle-|x\\rangle|1\\oplus f(x)\\rangle\\right)$$'],
+ ['Step 2 · Take the two cases','When $f(x)=1$ the two terms change places, which is a minus sign. $$\\begin{aligned}f(x)=0:&\\quad\\tfrac{1}{\\sqrt2}|x\\rangle\\left(|0\\rangle-|1\\rangle\\right)=|x\\rangle|{-}\\rangle\\\\f(x)=1:&\\quad\\tfrac{1}{\\sqrt2}|x\\rangle\\left(|1\\rangle-|0\\rangle\\right)=-|x\\rangle|{-}\\rangle\\end{aligned}$$'],
+ ['Step 3 · Write one formula, then use linearity','$(-1)^{0}=1$ and $(-1)^{1}=-1$ cover both cases. The oracle is linear, so on a superposition each term gets its own sign. $$\\begin{aligned}U_{f}|x\\rangle|{-}\\rangle&=(-1)^{f(x)}|x\\rangle|{-}\\rangle\\\\U_{f}\\sum_{x}c_{x}|x\\rangle|{-}\\rangle&=\\Big(\\sum_{x}(-1)^{f(x)}c_{x}|x\\rangle\\Big)|{-}\\rangle\\end{aligned}$$']]},
+
 {t:'p', text:'An $n$-qubit state lives in $2^{n}$ dimensions and following it there would be hopeless. It is not necessary. Define the even mixture of the marked candidates and the even mixture of the rest; they are orthonormal, the starting state lies in the plane they span, and both operations the algorithm uses keep the state inside that plane.'},
 
 {t:'eqbox', cap:'the plane the algorithm lives in', tex:['|G\\rangle = \\frac{1}{\\sqrt{M}}\\sum_{f(x)=1}|x\\rangle, \\qquad |B\\rangle = \\frac{1}{\\sqrt{N-M}}\\sum_{f(x)=0}|x\\rangle', '|s\\rangle = \\sin\\theta\\,|G\\rangle + \\cos\\theta\\,|B\\rangle, \\qquad \\sin\\theta = \\sqrt{\\frac{M}{N}}'],
  after:'A problem in $2^{n}$ dimensions has become a problem in two, and the two can be drawn on paper. One warning: this is a two-dimensional real plane inside a $2^{n}$-dimensional complex space. It is not a Bloch sphere, the vectors are not Bloch vectors, and the half-angle rules of chapter 4 do not apply to it.'},
+
+{t:'ex', hd:'Derivation 5.6 · where the starting state lies in the plane', rows:[
+ ['Step 1 · Split the uniform sum','Hadamards on all $n$ qubits give every string the amplitude $1/\\sqrt N$. Sort the strings into marked and unmarked. $$|s\\rangle=\\frac{1}{\\sqrt N}\\sum_{x}|x\\rangle=\\frac{1}{\\sqrt N}\\sum_{f(x)=1}|x\\rangle+\\frac{1}{\\sqrt N}\\sum_{f(x)=0}|x\\rangle$$'],
+ ['Step 2 · Write each part with a unit vector','$|G\\rangle$ divides the marked sum by $\\sqrt M$, so that sum is $\\sqrt M\\,|G\\rangle$. The same holds for $|B\\rangle$ with $N-M$. $$|s\\rangle=\\sqrt{\\frac{M}{N}}\\,|G\\rangle+\\sqrt{\\frac{N-M}{N}}\\,|B\\rangle$$'],
+ ['Step 3 · Read the angle','A unit vector in a plane is $(\\cos\\theta,\\sin\\theta)$. $$\\begin{aligned}\\sin\\theta&=\\sqrt{\\frac{M}{N}},\\qquad\\cos\\theta=\\sqrt{\\frac{N-M}{N}}\\\\\\sin^{2}\\theta+\\cos^{2}\\theta&=1\\end{aligned}$$'],
+ ['Check','Measuring $|s\\rangle$ at once finds a marked item with probability $\\sin^{2}\\theta=M/N$, which is the chance of a random guess.']]},
 
 {t:'p', text:'One iteration is two operations and each of them is a reflection of that plane. The <b>phase oracle</b> $O_{f}=I-2|G\\rangle\\langle G|$ puts a minus sign on the marked terms, which is a reflection in the $|B\\rangle$ axis. The <b>diffusion operator</b> $D=2|s\\rangle\\langle s|-I$ reflects in the starting vector. Two reflections of a plane, in lines separated by an angle, compose to a rotation by twice that angle — and the two lines here are separated by $\\theta$.'},
 
 {t:'fig', svg:geom, cap:'One iteration, drawn isotropically so the angles are the real ones. The oracle takes the vector below the horizontal; the diffusion takes it back above, but past where it started. The net turn is $2\\theta$.'},
 
 {t:'p', text:'Written out in the computational basis, $D$ says: replace each amplitude by twice the mean of all the amplitudes, minus itself. That is the familiar "inversion about the mean", and it is the same operator in a different basis. The reflection picture is the one to reason with and the mean picture is the one to program. Note also what $D$ is not: it contains no information about $f$, so it is not counted as a query — but it is still a circuit, and its multiply-controlled phase needs a chain of Toffolis and their ancillas.'},
+
+{t:'ex', hd:'Derivation 5.6 · one iteration turns the state by two theta', rows:[
+ ['Step 1 · The oracle reflects in the B axis','$O_{f}$ signs the marked part. In the plane the angle $\\alpha$ becomes $-\\alpha$. $$\\cos\\alpha\\,|B\\rangle+\\sin\\alpha\\,|G\\rangle\\;\\xrightarrow{\\;O_{f}\\;}\\;\\cos\\alpha\\,|B\\rangle-\\sin\\alpha\\,|G\\rangle$$'],
+ ['Step 2 · The diffusion reflects in the start','A reflection in a line at angle $\\theta$ sends angle $\\beta$ to $2\\theta-\\beta$. The two steps together add $2\\theta$. $$\\text{angle }-\\alpha\\;\\xrightarrow{\\;D\\;}\\;2\\theta-(-\\alpha)=\\alpha+2\\theta$$'],
+ ['Step 3 · Repeat r times','The start sits at $\\theta$, and each iteration adds the same $2\\theta$. $$\\theta\\;\\to\\;3\\theta\\;\\to\\;5\\theta\\;\\to\\;\\cdots\\;\\to\\;(2r+1)\\theta$$'],
+ ['Step 4 · Write the diffusion in the computational basis','Use $D=2|s\\rangle\\langle s|-I$, where every entry of $|s\\rangle$ is $1/\\sqrt N$. Each amplitude is reflected about the mean $\\bar{c}$. $$\\left(D\\,c\\right)_{x}=2\\cdot\\frac{1}{\\sqrt N}\\sum_{y}\\frac{1}{\\sqrt N}c_{y}-c_{x}=2\\bar{c}-c_{x}$$']]},
 
 {t:'p', text:'After $r$ iterations the state has turned to $(2r+1)\\theta$ from the $|B\\rangle$ axis, so the probability of measuring a marked candidate is a sine squared and nothing else.'},
 
@@ -382,11 +484,23 @@ window.C5 = [
 
 {t:'fig', svg:iter, cap:'The success probability against the iteration count, for a thousand candidates with one marked. It rises to almost one at twenty-five iterations and falls back to almost nothing at fifty. The curve is a sine squared and it keeps going.'},
 
-{t:'ex', hd:'Example 5.2 · eight candidates, two marked', rows:[
+{t:'ex', hd:'Example 5.6 · eight candidates, two marked', rows:[
  ['Given','$N=8$ and $M=2$.'],
  ['Find','The angle, the best iteration count, and the success probability at it and at the next one.'],
- ['Solution','$\\sin\\theta=\\sqrt{2/8}=0.5$, so $\\theta=30^{\\circ}$ and $r_{*}=\\tfrac{90}{60}-\\tfrac12=1$ exactly. Then $P(1)=\\sin^{2}90^{\\circ}=1$: the answer is certain after one iteration.'],
- ['Check','A second iteration gives $P=\\sin^{2}150^{\\circ}=0.25$, which is exactly $P(0)$ — the probability before any iteration at all. Two iterations have undone the work of one.']]},
+ ['Step 1 · Find the angle','The marked fraction gives the sine of the starting angle. $$\\sin\\theta=\\sqrt{\\tfrac{2}{8}}=0.5\\;\\Longrightarrow\\;\\theta=30^{\\circ}$$'],
+ ['Step 2 · Find the best count','Bring $(2r+1)\\theta$ to a right angle. $$r_{*}=\\frac{90^{\\circ}}{2\\theta}-\\tfrac12=\\tfrac{90}{60}-\\tfrac12=1$$'],
+ ['Step 3 · Find the success probability','One iteration turns the state to $3\\theta$. The answer is certain after one iteration. $$P(1)=\\sin^{2}(3\\cdot30^{\\circ})=\\sin^{2}90^{\\circ}=1$$'],
+ ['Check','A second iteration gives $P=\\sin^{2}150^{\\circ}=0.25$, which is exactly $P(0)$ — the probability before any iteration at all. Two iterations have undone the work of one.'],
+ ['Common error','Running a second iteration "to be safe". It carries the state past $|G\\rangle$ and drops the success probability from $1$ to $0.25$.']]},
+
+{t:'ex', hd:'Example 5.7 · choosing the iteration count', rows:[
+ ['Given','$N=64$ candidates, of which $M=4$ are marked.'],
+ ['Find','The whole number of iterations nearest the first peak, and the success probability there.'],
+ ['Step 1 · Find the angle','The marked fraction gives the sine of the starting angle. $$\\sin\\theta=\\sqrt{\\tfrac{4}{64}}=\\tfrac14\\;\\Longrightarrow\\;\\theta\\approx14.48^{\\circ}$$'],
+ ['Step 2 · Find the optimum','This is $\\pi/(4\\theta)-\\tfrac12$ written in degrees: the count that brings $(2r+1)\\theta$ to a right angle. $$r_{*}=\\frac{90^{\\circ}}{2\\theta}-\\tfrac12\\approx\\frac{90}{28.96}-0.5\\approx2.61$$'],
+ ['Step 3 · Check the two whole numbers beside it','Three iterations overshoot the right angle a little and still do better than two. $$\\begin{aligned}P(2)&=\\sin^{2}5\\theta\\approx\\sin^{2}72.4^{\\circ}\\approx0.908\\\\P(3)&=\\sin^{2}7\\theta\\approx\\sin^{2}101.3^{\\circ}\\approx0.961\\end{aligned}$$'],
+ ['Check','$P(3)>P(2)$, so three iterations is the answer. Both values are far above the $M/N=\\tfrac{1}{16}$ of a random guess.'],
+ ['Common error','Rounding $r_{*}\\approx2.61$ down to $2$ because "the formula gives $2.something$". Round to the nearest whole number, and check both neighbours when in doubt.']]},
 
 {t:'box', kind:'err', hd:'More iterations are not better', html:'Past $r_{*}$ the rotation carries the vector beyond $|G\\rangle$ and the success probability falls; at about $2r_{*}$ it is back where it started. Running "as many as the time allows" is therefore worse than running the right number, and it fails in a way that looks like a broken machine — a flat distribution over every outcome — produced by a perfect machine following a bad plan. When $M$ is not known the fix is not more iterations: it is a randomised schedule of iteration counts, or estimating $M$ first.'},
 
@@ -400,11 +514,22 @@ window.C5 = [
  '<b>Hardware model.</b> The count assumes ideal qubits. A circuit of $\\sqrt{N}$ oracle calls, each with its Toffolis and ancillas, needs error correction, and error correction multiplies both the qubit count and the depth by a large factor.',
  '<b>Baseline.</b> The comparison assumes the classical method must scan. Almost no real problem is unstructured enough for that to be true: a sorted list is searched in $\\log_{2}N$ steps and a hash table in one.']},
 
-{t:'ex', hd:'Example 5.3 · the query ratio and the time ratio point opposite ways', rows:[
+{t:'ex', hd:'Example 5.8 · the query ratio and the time ratio point opposite ways', rows:[
  ['Given','$N=1024$ with one marked candidate, an oracle circuit taking $10\\,\\mu\\text{s}$ per call, and a classical processor evaluating the same predicate in $10\\,\\text{ns}$.'],
  ['Find','The two query counts and the two runtimes.'],
- ['Solution','Queries: $25$ against $512$, a saving of about twenty times. Time: $25\\times10\\,\\mu\\text{s}=250\\,\\mu\\text{s}$ against $512\\times10\\,\\text{ns}=5.1\\,\\mu\\text{s}$ — the classical run is about fifty times faster.'],
- ['Check','Both ratios are correct. The crossing point is the $N$ at which $\\sqrt{N}$ slow queries beat $N$ fast ones, and finding that $N$ is the honest form of the question.']]},
+ ['Step 1 · Count the queries','Grover needs about $\\tfrac{\\pi}{4}\\sqrt N$ queries. A classical scan checks half the list on average. $$\\tfrac{\\pi}{4}\\sqrt{1024}\\approx25,\\qquad\\tfrac{1024}{2}=512$$'],
+ ['Step 2 · Multiply by the time of one query','The query count saves about twenty times. The time goes the other way: the classical run is about fifty times faster. $$25\\times10\\,\\mu\\text{s}=250\\,\\mu\\text{s},\\qquad512\\times10\\,\\text{ns}=5.1\\,\\mu\\text{s}$$'],
+ ['Check','Both ratios are correct. The crossing point is the $N$ at which $\\sqrt{N}$ slow queries beat $N$ fast ones, and Example 5.9 finds that $N$.'],
+ ['Common error','Reporting the query saving as a speedup. A speedup is a ratio of times, and here the times point the other way.']]},
+
+{t:'ex', hd:'Example 5.9 · where the speedup starts', rows:[
+ ['Given','A quantum query takes $10\\,\\mu\\text{s}$ and a classical one $10\\,\\text{ns}$, with one marked item.'],
+ ['Find','The $N$ above which Grover finishes first.'],
+ ['Step 1 · Write both times','Multiply the query count by the time of one query, for each method. The classical scan checks half the list on average, for a marked item placed at random. The quantum count leaves out preparation, diffusion and readout. $$T_{Q}\\approx\\tfrac{\\pi}{4}\\sqrt N\\cdot10\\,\\mu\\text{s},\\qquad T_{C}\\approx\\tfrac{N}{2}\\cdot10\\,\\text{ns}$$'],
+ ['Step 2 · Set them equal','Write both times in nanoseconds. Divide both sides by $\\sqrt N$ and by $5\\,\\text{ns}$. $$\\begin{aligned}\\tfrac{\\pi}{4}\\sqrt N\\cdot10^{4}\\,\\text{ns}&=\\tfrac{N}{2}\\cdot10\\,\\text{ns}\\\\\\sqrt N&=\\frac{2\\pi\\cdot10^{4}}{4\\cdot10}=500\\pi\\approx1571\\end{aligned}$$'],
+ ['Step 3 · Find the size','Square the root. Above this size the square root wins. $$N\\approx1571^{2}\\approx2.5\\times10^{6}$$'],
+ ['Check','Each tenfold slowdown of the quantum query moves the crossing a hundredfold further out, because $N$ grows as the square of the time ratio.'],
+ ['Common error','Comparing query counts and calling the quantum run faster. Below about $2.5$ million candidates these query times make the classical scan win.']]},
 
 {t:'box', kind:'ok', hd:'What the result does say, stated fairly', html:'For a problem with genuinely no structure, where the predicate is cheap to build as a reversible circuit and the data never has to be loaded, a quantum computer needs quadratically fewer evaluations of that predicate, and this is optimal. That is a strong theorem. It is a theorem about a count, and turning it into a statement about a wall clock needs every one of the other four components filled in.'},
 
