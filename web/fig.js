@@ -16,7 +16,9 @@
    The drawing is a pure function of how far the reader has scrolled through
    #track, so it never runs on its own and needs no reduced-motion branch. The
    shots are one fixed pseudo-random sequence, so the same scroll position
-   always shows the same counts. index.html styles the canvas with CSS custom
+   always shows the same counts. A strip across the top draws the circuit
+   itself: the second Hadamard fades in with the fringe, the phase box shows
+   the working point, and the meter shows the shot count. index.html styles the canvas with CSS custom
    properties (--cyan, --amber, --violet, --fig-axis, --fig-text) and data
    attributes (data-pad="L,R,T,B", data-glow), and receives the state through
    window.onFig(state) to update the caption and the readout.
@@ -52,7 +54,8 @@
     var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     C = { cyan: css('--cyan'), amber: css('--amber'), violet: css('--violet'),
-          axis: css('--fig-axis'), text: css('--fig-text') };
+          axis: css('--fig-axis'), text: css('--fig-text'),
+          ink: css('--ink'), bg: css('--bg-2') };
   }
   function progress() {
     var r = track.getBoundingClientRect();
@@ -65,7 +68,8 @@
   var BARS = 78;
   function fx(phi) { return L + (phi / PHI_MAX) * (W - L - R); }
   var TOP = 1.1;                                   // the data area runs to p = 1.1
-  function fy(p) { return T + (TOP - p) / TOP * (H - T - B - BARS); }
+  var CIRC = 58;                                   // height of the circuit strip above the plot
+  function fy(p) { return T + CIRC + (TOP - p) / TOP * (H - T - CIRC - B - BARS); }
 
   function curve(fn, upto, color, width, alpha, dash, glow) {
     var n = Math.max(240, Math.round(W * 1.5));
@@ -95,7 +99,45 @@
     ctx.fillText('1', L - 8, fy(1) + 4); ctx.fillText('½', L - 8, fy(.5) + 4); ctx.fillText('0', L - 8, y0 + 4);
     ctx.restore();
     label('φ', W - R, y0 + 34, 'right', C.text, 1);
-    label('p(0)', L + 8, T - 6, 'left', C.text, 1);
+    label('p(0)', L + 8, T + CIRC - 6, 'left', C.text, 1);
+  }
+
+  /* the circuit |0> -H- P(phi) -H- meter, drawn as a strip above the plot;
+     g fades in the second Hadamard, phi and n label the phase box and meter */
+  function circuit(g, phi, n, s) {
+    var cy = 22, bh = 30, x0 = L + 30, x1 = W - R, w = x1 - x0;
+    var deg = Math.round(phi * 180 / Math.PI);
+    var gates = [
+      { x: x0 + .14 * w, bw: 32, t: 'H', c: C.ink, a: 1 },
+      { x: x0 + .42 * w, bw: 52, t: 'P(φ)', c: C.cyan, a: 1, sub: 'φ = ' + deg + '°' },
+      { x: x0 + .70 * w, bw: 32, t: 'H', c: C.violet, a: .3 + .7 * g, dash: g < 1 }
+    ];
+    ctx.save();
+    label('|0⟩', L - 6, cy + 5, 'left', C.ink, 1);          // input state
+    ctx.strokeStyle = C.axis; ctx.lineWidth = 1.2;              // the wire
+    ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x1 - 34, cy); ctx.stroke();
+    gates.forEach(function (q) {                               // gate boxes over the wire
+      var bx = q.x - q.bw / 2, by = cy - bh / 2;
+      ctx.save(); ctx.globalAlpha = q.a;
+      ctx.fillStyle = C.bg; ctx.fillRect(bx, by, q.bw, bh);
+      ctx.strokeStyle = q.c; ctx.lineWidth = 1.3; if (q.dash) ctx.setLineDash([3, 4]);
+      ctx.strokeRect(bx, by, q.bw, bh); ctx.restore();
+      label(q.t, q.x, cy + 5, 'center', C.ink, q.a);
+      if (q.sub) {                                             // working point under the phase box
+        ctx.save(); ctx.fillStyle = C.text; ctx.font = 'italic 13px "Iowan Old Style", Palatino, Georgia, serif';
+        ctx.textAlign = 'center'; ctx.fillText(q.sub, q.x, cy + bh / 2 + 15); ctx.restore();
+      }
+    });
+    var mx = x1 - 17, mw = 34, mc = s === 2 ? C.amber : C.ink;  // the meter, amber while shots run
+    ctx.fillStyle = C.bg; ctx.fillRect(mx - mw / 2, cy - bh / 2, mw, bh);
+    ctx.strokeStyle = mc; ctx.lineWidth = 1.3; ctx.strokeRect(mx - mw / 2, cy - bh / 2, mw, bh);
+    ctx.beginPath(); ctx.arc(mx, cy + 7, 10, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();   // dial
+    ctx.beginPath(); ctx.moveTo(mx, cy + 7); ctx.lineTo(mx + 7, cy - 7); ctx.stroke();       // needle
+    if (s === 2) {                                             // shot count under the meter
+      ctx.fillStyle = C.text; ctx.font = '11.5px Inter, -apple-system, sans-serif';
+      ctx.textAlign = 'center'; ctx.fillText('N = ' + n, mx, cy + bh / 2 + 15);
+    }
+    ctx.restore();
   }
 
   function bars(p, n, alpha) {
@@ -131,6 +173,7 @@
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     ticks();
+    circuit(g, phi, n, s);
     if (s === 0) curve(function () { return .5; }, phi, C.cyan, 2.2, 1, null, true);
     else {
       curve(function () { return .5; }, PHI_MAX, C.cyan, 1.2, .35 * (1 - g), [4, 5]);
