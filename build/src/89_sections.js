@@ -65,19 +65,19 @@ CONTENT.SECTIONS = {
   M1: [
     { n:'1.0', title:'Opening',                          ids:['m1-open'] },
     { n:'1.1', title:'Vectors, dual vectors and the inner product', ids:[
-        'm1-ket','m1-bra','m1-overlap','m1-basis','m1-code-inner'] },
+        'm1-ket','m1-ket-ex','m1-bra','m1-bra-b','m1-overlap','m1-overlap-b','m1-basis','m1-basis-ex','m1-code-inner'] },
     { n:'1.2', title:'Amplitude, phase and interference', ids:[
-        'm1-amp','m1-phase','m1-lab-a','m1-code-phase'] },
+        'm1-amp','m1-amp-b','m1-phase','m1-phase-ex','m1-lab-a','m1-code-phase'] },
     { n:'1.3', title:'Outer products and projectors',     ids:[
-        'm1-outer','m1-proj','m1-resid','m1-real-projector','m1-lab-b1','m1-code-proj'] },
-    { n:'1.4', title:'Building an orthonormal basis',     ids:['m1-gs','m1-lab-b','m1-code-gs'] },
-    { n:'1.5', title:'The tensor product',                ids:['m1-tensor','m1-expo','m1-code-tensor'] },
+        'm1-outer','m1-outer-b','m1-proj','m1-proj-b','m1-resid','m1-resid-b','m1-real-projector','m1-lab-b1','m1-code-proj'] },
+    { n:'1.4', title:'Building an orthonormal basis',     ids:['m1-gs','m1-gs-ex','m1-gs-ex-b','m1-gs-ex-c','m1-lab-b','m1-code-gs'] },
+    { n:'1.5', title:'The tensor product',                ids:['m1-tensor','m1-tensor-b','m1-expo','m1-expo-ex','m1-code-tensor'] },
     { n:'1.6', title:'Hermitian and unitary operators',   ids:[
-        'm1-adjoint','m1-herm','m1-unit','m1-gen','m1-halfangle','m1-lab-b2','m1-code-herm'] },
+        'm1-adjoint','m1-adjoint-b','m1-herm','m1-herm-ex','m1-herm-ex-b','m1-unit','m1-unit-b','m1-gen','m1-gen-b','m1-halfangle','m1-halfangle-b','m1-lab-b2','m1-code-herm'] },
     { n:'1.7', title:'The spectral theorem and functions of an operator', ids:[
-        'm1-eig','m1-spectral','m1-fofa','m1-real-spectral','m1-lab-b3','m1-code-spectral'] },
-    { n:'1.8', title:'Dirac notation',                    ids:['m1-dirac','m1-code-dirac'] },
-    { n:'1.9', title:'Functions as vectors',              ids:['m1-wavefunctions','m1-completeness','m1-real-functions','m1-code-functions'] },
+        'm1-eig','m1-eig-b','m1-spectral','m1-spectral-b','m1-fofa','m1-fofa-b','m1-real-spectral','m1-lab-b3','m1-code-spectral'] },
+    { n:'1.8', title:'Dirac notation',                    ids:['m1-dirac','m1-dirac-ex','m1-code-dirac'] },
+    { n:'1.9', title:'Functions as vectors',              ids:['m1-wavefunctions','m1-wavefunctions-b','m1-completeness','m1-completeness-b','m1-real-functions','m1-code-functions'] },
     { n:'1.10', title:'Summary and practice',             ids:['m1-quick','m1-synth','m1-projects','m1-shapes'] }
   ],
 
@@ -258,25 +258,48 @@ CONTENT.BOOK = {
      an opening and a summary, and the book has no counterpart to either. The
      two laboratories are exercises rather than exposition. */
   'm1-ket':'2.1.1',
+  'm1-ket-ex':'2.1.1',
   'm1-bra':'2.1.4',
+  'm1-bra-b':'2.1.4',
   'm1-overlap':'2.1.4',
+  'm1-overlap-b':'2.1.4',
   'm1-basis':'2.1.1',
+  'm1-basis-ex':'2.1.1',
   'm1-amp':'2.2.7',
+  'm1-amp-b':'2.2.7',
   'm1-phase':'2.2.7',
+  'm1-phase-ex':'2.2.7',
   'm1-outer':'2.1.4',
+  'm1-outer-b':'2.1.4',
   'm1-resid':'2.1.4',
+  'm1-resid-b':'2.1.4',
   'm1-gs':'2.1.4',
+  'm1-gs-ex':'2.1.4',
+  'm1-gs-ex-b':'2.1.4',
+  'm1-gs-ex-c':'2.1.4',
   'm1-tensor':'2.1.7',
+  'm1-tensor-b':'2.1.7',
   'm1-expo':'2.1.7',
+  'm1-expo-ex':'2.1.7',
   'm1-adjoint':'2.1.6',
+  'm1-adjoint-b':'2.1.6',
   'm1-herm':'2.1.6',
+  'm1-herm-ex':'2.1.6',
+  'm1-herm-ex-b':'2.1.6',
   'm1-unit':'2.1.6',
+  'm1-unit-b':'2.1.6',
   'm1-gen':'2.2.2',
+  'm1-gen-b':'2.2.2',
   'm1-halfangle':'2.2.2',
+  'm1-halfangle-b':'2.2.2',
   'm1-eig':'2.1.5',
+  'm1-eig-b':'2.1.5',
   'm1-spectral':'2.1.6',
+  'm1-spectral-b':'2.1.6',
   'm1-fofa':'2.1.8',
+  'm1-fofa-b':'2.1.8',
   'm1-dirac':'2.1',
+  'm1-dirac-ex':'2.1',
   /* The code pages take the anchor of the material their programs work: the
      inner product (2.1.4) for the vector and function pages, and the section
      of each scene they close for the rest. */

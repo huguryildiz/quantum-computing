@@ -17157,6 +17157,34 @@ const SC = [
   ]}
 ]},
 
+/* Worked example: the squared moduli of a ket, then normalising a ket that is not of length one. */
+{ id:'m1-ket-ex', module:'M1', nav:'Worked example · normalising a ket', title:'Worked example: normalising a ket',
+  objective:'Compute the squared modulus of a complex amplitude and scale a ket to length one.',
+  keywords:'worked example normalisation squared modulus complex conjugate amplitude scale unit length ket',
+  src:'L2 · vectors and dual vectors', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'title', text:'Worked Example: Normalising a Ket'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figKet(),
+      caption:'A ket is a column of two complex numbers. Normalising it changes its length, not its direction.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Squaring the amplitude instead of taking its squared modulus: $(2i)^{2}=-4$, which would give a "length" of $1-4=-3$. A squared modulus is $\\beta^{*}\\beta$, and it is never negative.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$|v\\rangle=|0\\rangle+2i|1\\rangle$, which is not of length one.<div class="nsep"></div>What is $|\\beta|^{2}$ once $|v\\rangle$ is normalised?',
+      ask:{key:'m1-ket-ex', choices:['$\\tfrac45$','$\\tfrac25$','$-\\tfrac45$'], answer:0,
+        why:'$\\|v\\|^{2}=1+4=5$, so the normalised amplitude is $2i/\\sqrt5$ and its squared modulus is $4/5$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The squared modulus of each amplitude', tex:'|1|^{2}=1,\\qquad|2i|^{2}=(2i)^{*}(2i)=(-2i)(2i)=4',
+        note:'For a complex number, $|z|^{2}=z^{*}z$. Conjugating $2i$ flips the sign of $i$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The length', tex:'\\|v\\|^{2}=1+4=5,\\qquad\\|v\\|=\\sqrt5',
+        note:'The squared length is the sum of the squared moduli, $\\langle v|v\\rangle$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Divide by the length and check', tex:'\\begin{aligned}|\\psi\\rangle&=\\tfrac{1}{\\sqrt5}|0\\rangle+\\tfrac{2i}{\\sqrt5}|1\\rangle\\\\|\\alpha|^{2}+|\\beta|^{2}&=\\tfrac15+\\tfrac45=1\\end{aligned}',
+        note:'Dividing every amplitude by $\\sqrt5$ divides every squared modulus by $5$. The two probabilities now add to one.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 1.1.2 -- */
 { id:'m1-bra', module:'M1', nav:'Bras and the Inner Product', title:'Bras and the Inner Product',
   objective:'Form the adjoint of a ket and compute an inner product with the conjugate in the right place.',
@@ -17180,6 +17208,28 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'$\\langle a|b\\rangle=2i$.<div class="nsep"></div>What is $\\langle b|a\\rangle$?',
         ask:{key:'m1-bra', choices:['$2i$','$-2i$','$2$'], answer:1,
           why:'Swapping the two arguments conjugates the answer.'}}]}
+  ]}
+]},
+
+/* Derivation: swapping the two arguments conjugates the inner product. */
+{ id:'m1-bra-b', module:'M1', nav:'Bras and the Inner Product (Derivation)', title:'Bras and the Inner Product (Derivation)',
+  objective:'Derive the conjugate symmetry of the inner product and the positivity of a squared length, and check both on numbers.',
+  keywords:'derivation inner product conjugate symmetry swap arguments squared length real positive example',
+  src:'L3 · Dirac notation', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Vectors, dual vectors and the inner product'},
+  {t:'title', text:'Bras and the Inner Product (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figShapes(),
+      caption:'A row on the left of a column gives one number. Each step here works with the sum that number is made of.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Swap the two arguments', tex:'\\langle b|a\\rangle=\\sum_{k}b_{k}^{*}a_{k}=\\sum_{k}\\left(a_{k}^{*}b_{k}\\right)^{*}=\\Big(\\sum_{k}a_{k}^{*}b_{k}\\Big)^{*}=\\langle a|b\\rangle^{*}',
+      note:'Conjugating a product conjugates each factor, and $(a_{k}^{*})^{*}=a_{k}$. The conjugate of a sum is the sum of the conjugates.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · A vector with itself', tex:'\\langle a|a\\rangle=\\sum_{k}a_{k}^{*}a_{k}=\\sum_{k}|a_{k}|^{2}\\ge0',
+        note:'Every term is a squared modulus, real and not negative. This is why the conjugate goes on the first argument: without it, $(1,i)$ would have squared length $1+i^{2}=0$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Check on numbers', tex:'\\begin{aligned}a=(1,\\,i),\\;b=(2,\\,1):\\quad\\langle a|b\\rangle&=(1)(2)+(-i)(1)=2-i\\\\\\langle b|a\\rangle&=(2)(1)+(1)(i)=2+i=\\langle a|b\\rangle^{*}\\end{aligned}',
+        note:'Conjugate the entries of the first vector only. Swapping the order changes which vector is conjugated, and the answer comes out conjugated.'}]}
   ]}
 ]},
 
@@ -17208,6 +17258,28 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: Cauchy-Schwarz by splitting one vector into a part along the other and a part at right angles. */
+{ id:'m1-overlap-b', module:'M1', nav:'Norm, Orthogonality and Overlap (Derivation)', title:'Norm, Orthogonality and Overlap (Derivation)',
+  objective:'Derive the Cauchy-Schwarz inequality by splitting a vector into a part along a unit vector and a part orthogonal to it.',
+  keywords:'derivation cauchy schwarz projection orthogonal part pythagoras squared length equality parallel',
+  src:'L2 · Cauchy-Schwarz and quantum overlaps', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Vectors, dual vectors and the inner product'},
+  {t:'title', text:'Norm, Orthogonality and Overlap (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figOverlap(),
+      caption:'The overlap never goes above one, which is the Cauchy-Schwarz bound for two unit vectors. It reaches one only where the two states are the same up to a global phase.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Split b along a unit vector a', tex:'|b\\rangle=\\langle a|b\\rangle\\,|a\\rangle+|b_{\\perp}\\rangle,\\qquad\\langle a|b_{\\perp}\\rangle=\\langle a|b\\rangle-\\langle a|b\\rangle\\langle a|a\\rangle=0',
+      note:'Take $\\|a\\|=1$. Define $|b_{\\perp}\\rangle$ as what is left after removing the part along $|a\\rangle$. It is orthogonal to $|a\\rangle$ because $\\langle a|a\\rangle=1$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Add the squared lengths', tex:'\\|b\\|^{2}=|\\langle a|b\\rangle|^{2}+\\|b_{\\perp}\\|^{2}',
+        note:'Expand $\\langle b|b\\rangle$ with the split of Step 1. The two cross terms each contain $\\langle a|b_{\\perp}\\rangle=0$, so only the two squared lengths are left. This is Pythagoras.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Drop the orthogonal part', tex:'|\\langle a|b\\rangle|^{2}\\le\\|b\\|^{2}\\;\\Longrightarrow\\;|\\langle a|b\\rangle|\\le\\|a\\|\\,\\|b\\|',
+        note:'$\\|b_{\\perp}\\|^{2}\\ge0$. For an $|a\\rangle$ that is not of unit length, apply this to $|a\\rangle/\\|a\\|$. Equality needs $|b_{\\perp}\\rangle=0$: the two vectors are parallel.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 1.1.4 -- */
 { id:'m1-basis', module:'M1', nav:'Orthonormal Bases', title:'Orthonormal Bases',
   objective:'Derive the expansion coefficient as an inner product and see that coefficients are basis dependent.',
@@ -17231,6 +17303,34 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'The state $|1\\rangle$ and the basis $|\\pm\\rangle=(|0\\rangle\\pm|1\\rangle)/\\sqrt2$.<div class="nsep"></div>What is the coefficient $\\langle -|1\\rangle$?',
         ask:{key:'m1-basis', choices:['$\\tfrac{1}{\\sqrt2}$','$-\\tfrac{1}{\\sqrt2}$','$0$'], answer:1,
           why:'The minus sign of $|-\\rangle$ sits on $|1\\rangle$, so $\\langle -|1\\rangle=-\\tfrac{1}{\\sqrt2}$.'}}]}
+  ]}
+]},
+
+/* Worked example: a state expanded in a complex basis, with the conjugate in the right place. */
+{ id:'m1-basis-ex', module:'M1', nav:'Worked example · a change of basis', title:'Worked example: a change of basis',
+  objective:'Expand a state in the Y basis by inner products, rebuild it from the coefficients, and see what a missing conjugate does.',
+  keywords:'worked example change of basis coefficients inner product Y basis circular states conjugate rebuild check',
+  src:'L2 · dimension and bases', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'title', text:'Worked Example: A Change of Basis'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figBasis(),
+      caption:'Each coefficient is the inner product of one basis vector with the state. The figure shows this in real bases; the example uses the complex $Y$ basis, where the conjugate matters.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Forgetting to conjugate the basis vector. That gives $\\langle{+}i|1\\rangle=+i/\\sqrt2$ and $\\langle{-}i|1\\rangle=-i/\\sqrt2$, and the rebuilt state is $-|1\\rangle$. Here the slip hides inside a global phase. On $|+\\rangle$ the same slip rebuilds $|-\\rangle$, a different state.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$|1\\rangle$ and the basis $|{\\pm}i\\rangle=\\tfrac{1}{\\sqrt2}\\left(|0\\rangle\\pm i|1\\rangle\\right)$.<div class="nsep"></div>What is the coefficient $\\langle{+}i|1\\rangle$?',
+      ask:{key:'m1-basis-ex', choices:['$-\\tfrac{i}{\\sqrt2}$','$\\tfrac{i}{\\sqrt2}$','$\\tfrac{1}{\\sqrt2}$'], answer:0,
+        why:'The bra of $|{+}i\\rangle$ is $\\tfrac{1}{\\sqrt2}(1,-i)$, and its second entry multiplies the $1$ of $|1\\rangle$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Write the two bras', tex:'\\langle{+}i|=\\tfrac{1}{\\sqrt2}\\begin{bmatrix}1&-i\\end{bmatrix},\\qquad\\langle{-}i|=\\tfrac{1}{\\sqrt2}\\begin{bmatrix}1&i\\end{bmatrix}',
+        note:'A bra is the conjugate transpose of its ket, so the sign of every $i$ flips.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The two coefficients', tex:'\\langle{+}i|1\\rangle=\\tfrac{1}{\\sqrt2}(-i)=-\\tfrac{i}{\\sqrt2},\\qquad\\langle{-}i|1\\rangle=\\tfrac{1}{\\sqrt2}(i)=\\tfrac{i}{\\sqrt2}',
+        note:'$|1\\rangle=(0,1)$ picks out the second entry of each bra.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Rebuild the state', tex:'\\begin{aligned}-\\tfrac{i}{\\sqrt2}\\cdot\\tfrac{1}{\\sqrt2}\\begin{bmatrix}1\\\\i\\end{bmatrix}+\\tfrac{i}{\\sqrt2}\\cdot\\tfrac{1}{\\sqrt2}\\begin{bmatrix}1\\\\-i\\end{bmatrix}&=\\tfrac12\\begin{bmatrix}-i+i\\\\1+1\\end{bmatrix}=\\begin{bmatrix}0\\\\1\\end{bmatrix}\\end{aligned}',
+        note:'Coefficient times basis vector, summed. The result is $|1\\rangle$ again, so the coefficients are right. Their squared moduli, $\\tfrac12$ each, add to one.'}]}
   ]}
 ]},
 
@@ -17269,6 +17369,28 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: polar form, the squared modulus, and multiplication in polar form. */
+{ id:'m1-amp-b', module:'M1', nav:'Complex Amplitudes (Derivation)', title:'Complex Amplitudes (Derivation)',
+  objective:'Derive the squared modulus from the conjugate, and show that multiplying complex numbers multiplies their moduli and adds their phases.',
+  keywords:'derivation complex number polar form euler formula modulus conjugate product phases add moduli multiply',
+  src:'L3 · complex numbers', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Amplitude, phase and interference'},
+  {t:'title', text:'Complex Amplitudes (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figComplex(),
+      caption:'A complex number as a point: its distance from the origin is $r$ and its angle is $\\varphi$. Step 3 turns $-1+i$ by a quarter turn.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The squared modulus', tex:'|z|^{2}=z^{*}z=(x-iy)(x+iy)=x^{2}-i^{2}y^{2}=x^{2}+y^{2}=r^{2}',
+      note:'The conjugate flips the sign of the imaginary part. The two cross terms $\\pm ixy$ cancel, and $i^{2}=-1$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Multiply in polar form', tex:'z_{1}z_{2}=r_{1}e^{i\\varphi_{1}}\\,r_{2}e^{i\\varphi_{2}}=r_{1}r_{2}\\,e^{i(\\varphi_{1}+\\varphi_{2})},\\qquad|e^{i\\gamma}|^{2}=\\cos^{2}\\gamma+\\sin^{2}\\gamma=1',
+        note:'Exponents add when exponentials multiply. Euler\u2019s formula $e^{i\\gamma}=\\cos\\gamma+i\\sin\\gamma$ shows that a pure phase has modulus one, so it changes the angle and not the length.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Check on numbers', tex:'(-1+i)\\cdot i=-i+i^{2}=-1-i:\\qquad r=\\sqrt2,\\quad\\varphi=\\tfrac{3\\pi}{4}+\\tfrac{\\pi}{2}=\\tfrac{5\\pi}{4}',
+        note:'$i=e^{i\\pi/2}$ has modulus $1$. The product keeps the modulus $\\sqrt2$ of $-1+i$ and turns its angle by a quarter turn, to the third quadrant where $-1-i$ lies.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 1.2.2 -- */
 { id:'m1-phase', module:'M1', nav:'Global and Relative Phase', title:'Global and Relative Phase',
   objective:'Show that a phase on the whole state changes no probability, and that a phase between two terms changes them all.',
@@ -17291,6 +17413,34 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac{1}{\\sqrt2}\\left(|0\\rangle+i|1\\rangle\\right)$ goes through a Hadamard.<div class="nsep"></div>What is $P(0)$?',
         ask:{key:'m1-phase', choices:['$0$','$\\tfrac12$','$1$'], answer:1,
           why:'$H|\\psi\\rangle=\\tfrac{1+i}{2}|0\\rangle+\\tfrac{1-i}{2}|1\\rangle$, and $|(1+i)/2|^{2}=\\tfrac12$.'}}]}
+  ]}
+]},
+
+/* Worked example: a relative phase changes what a Hadamard does. */
+{ id:'m1-phase-ex', module:'M1', nav:'Worked example · a relative phase through a Hadamard', title:'Worked example: a relative phase through a Hadamard',
+  objective:'Send a state with a relative phase of i through a Hadamard, compute P(0), and compare with the phases 1 and -1.',
+  keywords:'worked example relative phase hadamard linearity plus minus amplitudes probability interference i',
+  src:'L3 · global phase, relative phase and interference', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'title', text:'Worked Example: A Relative Phase Through a Hadamard'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figPhaseBars(),
+      caption:'The relative phase decides the output. A phase of $1$ gives $P(0)=1$, a phase of $-1$ gives $P(0)=0$, and $i$ gives $\\tfrac12$, worked out here.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Dropping the $i$ as "only a phase". It is a relative phase, between the two amplitudes. Without it the state is $|{+}\\rangle$ and $P(0)=1$; with it $P(0)=\\tfrac12$.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac{1}{\\sqrt2}\\left(|0\\rangle+i|1\\rangle\\right)$ goes through a Hadamard, $H|0\\rangle=|{+}\\rangle$ and $H|1\\rangle=|{-}\\rangle$.<div class="nsep"></div>What is $P(0)$ at the output?',
+      ask:{key:'m1-phase-ex', choices:['$\\tfrac12$','$1$','$0$'], answer:0,
+        why:'The output amplitude of $|0\\rangle$ is $(1+i)/2$, and $|1+i|^{2}/4=2/4$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Apply H term by term', tex:'H|\\psi\\rangle=\\tfrac{1}{\\sqrt2}\\left(H|0\\rangle+i\\,H|1\\rangle\\right)=\\tfrac{1}{\\sqrt2}\\left(|{+}\\rangle+i|{-}\\rangle\\right)',
+        note:'A gate is linear, so it acts on each term and keeps the coefficients.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Collect the amplitudes', tex:'\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{1}{\\sqrt2}\\left[(|0\\rangle+|1\\rangle)+i(|0\\rangle-|1\\rangle)\\right]=\\tfrac{1+i}{2}|0\\rangle+\\tfrac{1-i}{2}|1\\rangle',
+        note:'Write $|{\\pm}\\rangle$ in the $Z$ basis, then add the coefficients of $|0\\rangle$ and of $|1\\rangle$ separately.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · The probability', tex:'P(0)=\\left|\\tfrac{1+i}{2}\\right|^{2}=\\tfrac{1^{2}+1^{2}}{4}=\\tfrac12,\\qquad P(1)=\\left|\\tfrac{1-i}{2}\\right|^{2}=\\tfrac12',
+        note:'The squared modulus of $1\\pm i$ is $1+1=2$. The two amplitudes $1$ and $i$ are at right angles, so they neither add up fully nor cancel.'}]}
   ]}
 ]},
 
@@ -17341,6 +17491,28 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: an outer product acting on a vector, entry by entry and in the notation. */
+{ id:'m1-outer-b', module:'M1', nav:'The Outer Product (Derivation)', title:'The Outer Product (Derivation)',
+  objective:'Derive how an outer product acts on a vector, both from its entries and from the notation, and check one case.',
+  keywords:'derivation outer product acting on vector associativity number times ket entries matrix check',
+  src:'L2 · outer products are not tensor products', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Outer products and projectors'},
+  {t:'title', text:'The Outer Product (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figOuter(),
+      caption:'A column times a row is a matrix. Acting on a vector, that matrix first takes an inner product and then scales one column.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Act on a vector, entry by entry', tex:'\\left(|a\\rangle\\langle b|\\,v\\right)_{j}=\\sum_{k}a_{j}b_{k}^{*}v_{k}=a_{j}\\sum_{k}b_{k}^{*}v_{k}=a_{j}\\,\\langle b|v\\rangle',
+      note:'Use the entries $a_{j}b_{k}^{*}$ of the outer product. The factor $a_{j}$ does not depend on $k$, so it comes out of the sum, and the sum is an inner product.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The same thing in the notation', tex:'\\left(|a\\rangle\\langle b|\\right)|v\\rangle=|a\\rangle\\left(\\langle b|v\\rangle\\right)=\\langle b|v\\rangle\\,|a\\rangle',
+        note:'Matrix products can be regrouped. The bra meets the ket first and gives a number, and a number can move to the front.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Check one case', tex:'|{+}\\rangle\\langle0|\\begin{bmatrix}\\alpha\\\\\\beta\\end{bmatrix}=\\tfrac{1}{\\sqrt2}\\begin{bmatrix}1&0\\\\1&0\\end{bmatrix}\\begin{bmatrix}\\alpha\\\\\\beta\\end{bmatrix}=\\tfrac{\\alpha}{\\sqrt2}\\begin{bmatrix}1\\\\1\\end{bmatrix}=\\alpha\\,|{+}\\rangle',
+        note:'Step 2 predicts $\\langle0|v\\rangle\\,|{+}\\rangle=\\alpha|{+}\\rangle$, and the matrix product agrees.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 1.3.2 -- */
 { id:'m1-proj', module:'M1', nav:'Projectors', title:'Projectors',
   objective:'Define a rank-one projector, verify idempotence, and split a state into a kept and a discarded part.',
@@ -17366,6 +17538,28 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: the projection keeps the part along u, and what it removes is orthogonal to u. */
+{ id:'m1-proj-b', module:'M1', nav:'Projectors (Derivation)', title:'Projectors (Derivation)',
+  objective:'Derive what a projector does to a vector, show that the removed part is orthogonal, and compute one projection.',
+  keywords:'derivation projector component along u residual orthogonal length of projection example',
+  src:'L2 · projectors and the resolution of identity', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Outer products and projectors'},
+  {t:'title', text:'Projectors (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figProject(),
+      caption:'The projection drops a perpendicular onto the line of $|u\\rangle$. Step 2 shows why the dropped part meets the line at a right angle.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · What P does', tex:'P_{u}|v\\rangle=|u\\rangle\\langle u|v\\rangle=\\langle u|v\\rangle\\,|u\\rangle',
+      note:'The rule for an outer product acting on a vector. The result points along $|u\\rangle$, scaled by the overlap.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The removed part is orthogonal', tex:'\\langle u|\\left(v-P_{u}v\\right)\\rangle=\\langle u|v\\rangle-\\langle u|v\\rangle\\langle u|u\\rangle=0',
+        note:'Distribute the bra over the difference, and use $\\langle u|u\\rangle=1$. So $|v\\rangle$ splits into a part along $|u\\rangle$ and a part at right angles to it.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The length of the projection', tex:'\\|P_{u}v\\|=|\\langle u|v\\rangle|\\,\\|u\\|=|\\langle u|v\\rangle|:\\qquad P_{1}\\left(\\tfrac{\\sqrt3}{2},\\tfrac12\\right)=\\tfrac12|1\\rangle,\\quad\\|P_{1}v\\|=\\tfrac12',
+        note:'A number times a unit vector has length equal to the modulus of the number. For $P_{1}=|1\\rangle\\langle1|$ the overlap is the second entry, $\\tfrac12$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 1.3.3 -- */
 { id:'m1-resid', module:'M1', nav:'Resolution of the Identity', title:'Resolution of the Identity',
   objective:'State the completeness relation and use inserting it as a named derivation step.',
@@ -17388,6 +17582,28 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'Insert the $X$ basis into $\\langle 0|1\\rangle$: $\\langle 0|+\\rangle\\langle +|1\\rangle+\\langle 0|-\\rangle\\langle -|1\\rangle$.<div class="nsep"></div>What is the sum?',
         ask:{key:'m1-resid', choices:['$0$','$\\tfrac12$','$1$'], answer:0,
           why:'The two terms are $\\tfrac12$ and $-\\tfrac12$. Any basis gives the same number, and $\\langle 0|1\\rangle=0$.'}}]}
+  ]}
+]},
+
+/* Derivation: why the projectors of a basis add to the identity, and a check in the X basis. */
+{ id:'m1-resid-b', module:'M1', nav:'Resolution of the Identity (Derivation)', title:'Resolution of the Identity (Derivation)',
+  objective:'Derive the resolution of the identity from the basis expansion, check it in the X basis, and use it once.',
+  keywords:'derivation resolution of identity completeness basis expansion X basis matrices insert sum check',
+  src:'L2 · projectors and the resolution of identity', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Outer products and projectors'},
+  {t:'title', text:'Resolution of the Identity (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figResolve(),
+      caption:'The projectors onto the vectors of a basis add to the identity. Step 2 adds the two $X$-basis projectors as matrices.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Apply the sum to any vector', tex:'\\Big(\\sum_{k}|e_{k}\\rangle\\langle e_{k}|\\Big)|v\\rangle=\\sum_{k}\\langle e_{k}|v\\rangle\\,|e_{k}\\rangle=|v\\rangle',
+      note:'Each term is an outer product acting on $|v\\rangle$. The last sum is the expansion of $|v\\rangle$ in the basis, with coefficients $\\langle e_{k}|v\\rangle$. An operator that returns every vector unchanged is $I$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Check in the X basis', tex:'|{+}\\rangle\\langle{+}|+|{-}\\rangle\\langle{-}|=\\tfrac12\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}+\\tfrac12\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix}=\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}',
+        note:'Each outer product has entries $c_{j}c_{k}^{*}$. The off-diagonal entries $\\pm\\tfrac12$ cancel.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Insert it into an inner product', tex:'\\langle0|1\\rangle=\\langle0|{+}\\rangle\\langle{+}|1\\rangle+\\langle0|{-}\\rangle\\langle{-}|1\\rangle=\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{1}{\\sqrt2}+\\tfrac{1}{\\sqrt2}\\cdot\\left(-\\tfrac{1}{\\sqrt2}\\right)=0',
+        note:'Put $I$ between the bra and the ket and write $I$ as the $X$-basis sum. The answer is $0$, as it must be for $\\langle0|1\\rangle$.'}]}
   ]}
 ]},
 
@@ -17454,6 +17670,68 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
   ]}
 ]},
 
+/* Worked example, part 1: Gram-Schmidt in three dimensions, the first two vectors. */
+{ id:'m1-gs-ex', module:'M1', nav:'Worked example · Gram\u2013Schmidt in three dimensions (1/3)', title:'Worked example: Gram\u2013Schmidt in three dimensions (1/3)',
+  objective:'Run the first two steps of the Gram\u2013Schmidt process on three vectors in three dimensions.',
+  keywords:'worked example gram schmidt three dimensions normalise subtract projection first two vectors',
+  src:'L2 · constructing an orthonormal basis', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'title', text:'Worked Example: Gram\u2013Schmidt in Three Dimensions (1/3)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figGram(),
+      caption:'Each step removes the parts along the vectors already found, then scales what is left to length one.'}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$v_{1}=(1,1,0)$, $v_{2}=(1,0,1)$, $v_{3}=(0,1,1)$.<div class="nsep"></div>What is $\\langle e_{1}|v_{2}\\rangle$?',
+      ask:{key:'m1-gs-ex', choices:['$\\tfrac{1}{\\sqrt2}$','$1$','$\\tfrac12$'], answer:0,
+        why:'$e_{1}=\\tfrac{1}{\\sqrt2}(1,1,0)$, and its inner product with $(1,0,1)$ is $\\tfrac{1}{\\sqrt2}(1+0+0)$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Normalise the first vector', tex:'\\|v_{1}\\|=\\sqrt{1+1+0}=\\sqrt2,\\qquad e_{1}=\\tfrac{1}{\\sqrt2}(1,1,0)',
+        note:'The first vector has nothing to be orthogonal to yet. It only needs length one.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Remove the part along e1', tex:'\\langle e_{1}|v_{2}\\rangle=\\tfrac{1}{\\sqrt2},\\qquad u_{2}=(1,0,1)-\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{1}{\\sqrt2}(1,1,0)=\\left(\\tfrac12,-\\tfrac12,1\\right)',
+        note:'Subtract the projection $\\langle e_{1}|v_{2}\\rangle\\,e_{1}$. Check: $\\langle e_{1}|u_{2}\\rangle=\\tfrac{1}{\\sqrt2}\\left(\\tfrac12-\\tfrac12\\right)=0$.'}]},
+  ]}
+]},
+
+/* Worked example, part 2: the second unit vector, and the overlaps of the third vector. */
+{ id:'m1-gs-ex-b', module:'M1', nav:'Worked example · Gram\u2013Schmidt in three dimensions (2/3)', title:'Worked example: Gram\u2013Schmidt in three dimensions (2/3)',
+  objective:'Normalise the second vector and find the two overlaps of the third vector with the unit vectors found so far.',
+  keywords:'worked example gram schmidt normalise second vector overlaps third vector',
+  src:'L2 · constructing an orthonormal basis', steps:1, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'title', text:'Worked Example: Gram\u2013Schmidt in Three Dimensions (2/3)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figGram(),
+      caption:'The second vector is now orthogonal to the first. Scaling it to length one finishes it.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · Normalise it', tex:'\\|u_{2}\\|^{2}=\\tfrac14+\\tfrac14+1=\\tfrac32,\\qquad e_{2}=\\frac{u_{2}}{\\sqrt{3/2}}=\\tfrac{1}{\\sqrt6}(1,-1,2)',
+      note:'Dividing $(\\tfrac12,-\\tfrac12,1)$ by $\\sqrt{3/2}$ is the same as multiplying $(1,-1,2)$ by $\\tfrac12\\sqrt{2/3}=1/\\sqrt6$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · The two overlaps of v3', tex:'\\langle e_{1}|v_{3}\\rangle=\\tfrac{1}{\\sqrt2}(0+1+0)=\\tfrac{1}{\\sqrt2},\\qquad\\langle e_{2}|v_{3}\\rangle=\\tfrac{1}{\\sqrt6}(0-1+2)=\\tfrac{1}{\\sqrt6}',
+      note:'Here $e_{1}=\\tfrac{1}{\\sqrt2}(1,1,0)$ and $e_{2}=\\tfrac{1}{\\sqrt6}(1,-1,2)$, with $v_{3}=(0,1,1)$.'}]}
+  ]}
+]},
+
+/* Worked example, part 3: the third unit vector and the orthonormality check. */
+{ id:'m1-gs-ex-c', module:'M1', nav:'Worked example · Gram\u2013Schmidt in three dimensions (3/3)', title:'Worked example: Gram\u2013Schmidt in three dimensions (3/3)',
+  objective:'Remove both projections from the third vector, normalise it, and check that the three vectors are orthonormal.',
+  keywords:'worked example gram schmidt third vector two projections normalise orthonormal check error',
+  src:'L2 · constructing an orthonormal basis', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'title', text:'Worked Example: Gram\u2013Schmidt in Three Dimensions (3/3)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figGram(),
+      caption:'The third vector loses two parts, one along each vector already found.'}
+  ], right:[
+    {t:'eq', label:'Step 5 · Subtract both parts and normalise', tex:'\\begin{aligned}u_{3}&=(0,1,1)-\\tfrac12(1,1,0)-\\tfrac16(1,-1,2)=\\left(-\\tfrac23,\\tfrac23,\\tfrac23\\right)\\\\\\|u_{3}\\|^{2}&=3\\cdot\\tfrac49=\\tfrac43,\\qquad e_{3}=\\tfrac{1}{\\sqrt3}(-1,1,1)\\end{aligned}',
+      note:'Each projection is overlap times unit vector: $\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{1}{\\sqrt2}=\\tfrac12$ and $\\tfrac{1}{\\sqrt6}\\cdot\\tfrac{1}{\\sqrt6}=\\tfrac16$. Then divide by $\\|u_{3}\\|=2/\\sqrt3$.'},
+    {t:'reveal', at:1, items:[
+      {t:'note', kind:'ok', head:'Check', html:'$\\langle e_{1}|e_{3}\\rangle\\propto-1+1+0=0$, $\\langle e_{2}|e_{3}\\rangle\\propto-1-1+2=0$, $\\langle e_{1}|e_{2}\\rangle\\propto1-1+0=0$, and each vector has length one. The three form an orthonormal basis.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Subtracting along $v_{1}$ instead of $e_{1}$ gives $(0,-1,1)$, which is not orthogonal to $v_{1}$. Project onto the unit vector.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 1.L2 --- */
 { id:'m1-lab-b', module:'M1', nav:'Laboratory B \u2014 Gram\u2013Schmidt, Step by Step', title:'Laboratory B \u2014 Gram\u2013Schmidt, Step by Step',
   objective:'Let the reader choose three vectors, step the orthogonalisation, and drive it to failure.',
@@ -17499,6 +17777,28 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
   ]}
 ]},
 
+/* Derivation: inner products and operators factor over a tensor product. */
+{ id:'m1-tensor-b', module:'M1', nav:'The Tensor Product (Derivation)', title:'The Tensor Product (Derivation)',
+  objective:'Derive how inner products and operators act on product states, and check both on two-qubit examples.',
+  keywords:'derivation tensor product inner product factors operator on each factor block rule example X tensor I',
+  src:'L2 · tensor products', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · The tensor product'},
+  {t:'title', text:'The Tensor Product (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figTensor(),
+      caption:'Entry $(j,k)$ of a product column is $a_{j}b_{k}$. Both rules below come from writing each sum over that pair of indices.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Inner products factor', tex:'\\langle a\\otimes b|c\\otimes d\\rangle=\\sum_{j,k}(a_{j}b_{k})^{*}c_{j}d_{k}=\\Big(\\sum_{j}a_{j}^{*}c_{j}\\Big)\\Big(\\sum_{k}b_{k}^{*}d_{k}\\Big)=\\langle a|c\\rangle\\langle b|d\\rangle',
+      note:'The double sum runs over every pair $(j,k)$, and each term is a $j$ part times a $k$ part. So it splits into two single sums.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Operators act on their own factor', tex:'(A\\otimes B)\\left(|a\\rangle\\otimes|b\\rangle\\right)=A|a\\rangle\\otimes B|b\\rangle',
+        note:'$A\\otimes B$ has the block $A_{ij}B$ at block position $(i,j)$, and $|a\\rangle\\otimes|b\\rangle$ stacks the blocks $a_{j}|b\\rangle$. Block $i$ of the product is $\\sum_{j}A_{ij}a_{j}\\,B|b\\rangle=(A|a\\rangle)_{i}\\,B|b\\rangle$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Two examples', tex:'\\begin{aligned}(X\\otimes I)\\,|1\\rangle\\otimes|0\\rangle&=X|1\\rangle\\otimes|0\\rangle=|0\\rangle\\otimes|0\\rangle=|00\\rangle\\\\\\langle0{+}|0{-}\\rangle&=\\langle0|0\\rangle\\,\\langle{+}|{-}\\rangle=1\\cdot0=0\\end{aligned}',
+        note:'$X$ flips only the left qubit, $q_{1}$. Two product states are orthogonal as soon as one pair of factors is.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 1.5.2 -- */
 { id:'m1-expo', module:'M1', nav:'Exponential Growth of the State Space', title:'Exponential Growth of the State Space',
   objective:'Derive the 2^n dimension from the tensor product and separate size from advantage.',
@@ -17520,6 +17820,34 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
       {t:'note', kind:'def', head:'Given', html:'A register of $20$ qubits.<div class="nsep"></div>How many amplitudes does its column hold?',
         ask:{key:'m1-expo', choices:['$40$','$400$','$1\\,048\\,576$'], answer:2,
           why:'$2^{20}=1\\,048\\,576$. The dimensions multiply; they do not add.'}}]}
+  ]}
+]},
+
+/* Worked example: the memory a classical computer needs to store an n-qubit state. */
+{ id:'m1-expo-ex', module:'M1', nav:'Worked example · storing a register', title:'Worked example: storing a register',
+  objective:'Count the amplitudes of an n-qubit register and the memory a classical computer needs to store them.',
+  keywords:'worked example memory bytes amplitudes 2 to the n thirty qubits fifty qubits gigabytes petabytes doubling',
+  src:'L2 · tensor products', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'title', text:'Worked Example: Storing a Register'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figTree(),
+      caption:'Every qubit doubles the number of basis strings, and so the number of amplitudes to store.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Counting $2n$ amplitudes instead of $2^{n}$, as if each qubit had its own two. For $30$ qubits that gives $60$ amplitudes, or $960$ bytes. The joint state needs one amplitude per bit string.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'A program stores each complex amplitude in $16$ bytes: $8$ for the real part and $8$ for the imaginary part.<div class="nsep"></div>About how much memory does a $30$-qubit state take?',
+      ask:{key:'m1-expo-ex', choices:['about $17$ GB','$960$ bytes','about $1$ GB'], answer:0,
+        why:'$2^{30}\\approx1.07\\times10^{9}$ amplitudes times $16$ bytes is about $1.7\\times10^{10}$ bytes.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Count the amplitudes', tex:'2^{30}=\\left(2^{10}\\right)^{3}=1024^{3}=1\\,073\\,741\\,824\\approx1.07\\times10^{9}',
+        note:'One amplitude for each of the $2^{30}$ bit strings. Writing $2^{30}$ as $1024^{3}$ makes it easy to estimate.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Multiply by the bytes', tex:'1\\,073\\,741\\,824\\times16=17\\,179\\,869\\,184\\text{ bytes}\\approx1.72\\times10^{10}\\text{ bytes}\\approx17\\text{ GB}',
+        note:'A gigabyte is $10^{9}$ bytes. A laptop with $16$ GB of memory cannot hold this one state.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Add twenty more qubits', tex:'2^{50}\\times16\\approx1.13\\times10^{15}\\times16\\approx1.8\\times10^{16}\\text{ bytes}\\approx18\\text{ PB}',
+        note:'Twenty more qubits multiply the memory by $2^{20}\\approx10^{6}$. A petabyte is $10^{15}$ bytes.'}]}
   ]}
 ]},
 
@@ -17558,6 +17886,28 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
   ]}
 ]},
 
+/* Derivation: the adjoint moves an operator across an inner product, and reverses a product. */
+{ id:'m1-adjoint-b', module:'M1', nav:'The Adjoint (Derivation)', title:'The Adjoint (Derivation)',
+  objective:'Derive how the adjoint moves an operator from one side of an inner product to the other, and the adjoint of a product.',
+  keywords:'derivation adjoint inner product move operator conjugate transpose product reversed hermitian test',
+  src:'L3 · Hermitian matrices', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Hermitian and unitary operators'},
+  {t:'title', text:'The Adjoint (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figAdjoint(),
+      caption:'Conjugate every entry, then reflect across the diagonal. Both steps below work entry by entry with $(A^{\\dagger})_{jk}=A_{kj}^{*}$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Move the operator across', tex:'\\langle v|A^{\\dagger}w\\rangle=\\sum_{j,k}v_{j}^{*}A_{kj}^{*}w_{k}=\\sum_{k}\\Big(\\sum_{j}A_{kj}v_{j}\\Big)^{*}w_{k}=\\langle Av|w\\rangle',
+      note:'Write the inner product as a sum and put in $(A^{\\dagger})_{jk}=A_{kj}^{*}$. The inner sum is entry $k$ of $A|v\\rangle$, conjugated.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The adjoint of a product', tex:'\\left((AB)^{\\dagger}\\right)_{jk}=(AB)_{kj}^{*}=\\sum_{l}A_{kl}^{*}B_{lj}^{*}=\\sum_{l}(B^{\\dagger})_{jl}(A^{\\dagger})_{lk}=(B^{\\dagger}A^{\\dagger})_{jk}',
+        note:'Conjugate the entry of the product, then read each factor as an entry of an adjoint. The order reverses, as it does for a transpose.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The test on an example', tex:'A=\\begin{bmatrix}1&2i\\\\2i&3\\end{bmatrix}:\\quad A^{\\dagger}=\\begin{bmatrix}1&-2i\\\\-2i&3\\end{bmatrix}\\ne A',
+        note:'$A$ equals its own transpose, so only the conjugate changes it, and it flips both $2i$ entries. Hermitian needs each off-diagonal entry to be the conjugate of its mirror: $2i$ would need $-2i$ opposite it.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 1.6.2 -- */
 { id:'m1-herm', module:'M1', nav:'Hermitian Operators', title:'Hermitian Operators',
   objective:'Prove that Hermiticity forces real eigenvalues and say why an observable therefore has to be Hermitian.',
@@ -17584,6 +17934,53 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
   ]}
 ]},
 
+/* Worked example, part 1: the eigenvalues of a Hermitian matrix with complex entries. */
+{ id:'m1-herm-ex', module:'M1', nav:'Worked example · a Hermitian matrix diagonalised (1/2)', title:'Worked example: a Hermitian matrix diagonalised (1/2)',
+  objective:'Find the eigenvalues of a two-by-two Hermitian matrix with complex entries from its characteristic polynomial.',
+  keywords:'worked example hermitian eigenvalues characteristic polynomial determinant complex off diagonal real roots',
+  src:'L3 · Hermitian matrices', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'title', text:'Worked Example: A Hermitian Matrix Diagonalised (1/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figSpectrum(),
+      caption:'A Hermitian matrix has real eigenvalues. This example finds them, and the derivation on the previous slide says why they had to be real.'},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Writing the off-diagonal product as $(1-i)^{2}=-2i$ instead of $(1-i)(1+i)=2$. The polynomial becomes $\\lambda^{2}-5\\lambda+6+2i$, with complex roots, which a Hermitian matrix cannot have.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$A=\\begin{bmatrix}3&1-i\\\\1+i&2\\end{bmatrix}$.<div class="nsep"></div>What are its eigenvalues?',
+      ask:{key:'m1-herm-ex', choices:['$1$ and $4$','$2$ and $3$','$2\\pm i$'], answer:0,
+        why:'$\\det(A-\\lambda I)=\\lambda^{2}-5\\lambda+4=(\\lambda-1)(\\lambda-4)$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The characteristic polynomial', tex:'\\det(A-\\lambda I)=(3-\\lambda)(2-\\lambda)-(1-i)(1+i)=\\lambda^{2}-5\\lambda+6-2=\\lambda^{2}-5\\lambda+4',
+        note:'A two-by-two determinant is the product of the diagonal minus the product of the off-diagonal. $(1-i)(1+i)=1-i^{2}=2$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The roots', tex:'\\lambda^{2}-5\\lambda+4=(\\lambda-1)(\\lambda-4)=0\\;\\Longrightarrow\\;\\lambda=1,\\;4',
+        note:'Both are real. Check: they add to $5=\\operatorname{Tr}A$ and multiply to $4=\\det A$.'}]}
+  ]}
+]},
+
+/* Worked example, part 2: the two eigenvectors, normalised, and their orthogonality. */
+{ id:'m1-herm-ex-b', module:'M1', nav:'Worked example · a Hermitian matrix diagonalised (2/2)', title:'Worked example: a Hermitian matrix diagonalised (2/2)',
+  objective:'Find and normalise the eigenvectors of the Hermitian matrix of part 1 and check that they are orthogonal.',
+  keywords:'worked example hermitian eigenvectors null space normalise complex orthogonal check conjugate',
+  src:'L3 · Hermitian matrices', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'title', text:'Worked Example: A Hermitian Matrix Diagonalised (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figSpectrum(),
+      caption:'The figure compares the spectra of several matrices. The example here has two real eigenvalues, $1$ and $4$, from part 1. Because $1\\ne4$, its eigenvectors come out orthogonal, as for any Hermitian matrix with distinct eigenvalues.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · The eigenvector for 4', tex:'(A-4I)v=\\begin{bmatrix}-1&1-i\\\\1+i&-2\\end{bmatrix}v=0\\;\\Longrightarrow\\;v_{1}=(1-i)\\,v_{2},\\quad v=\\tfrac{1}{\\sqrt3}\\begin{bmatrix}1-i\\\\1\\end{bmatrix}',
+      note:'The first row gives $-v_{1}+(1-i)v_{2}=0$. Take $v_{2}=1$. The squared length is $|1-i|^{2}+1=3$. The second row agrees: $(1+i)(1-i)-2=0$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · The eigenvector for 1', tex:'(A-I)w=\\begin{bmatrix}2&1-i\\\\1+i&1\\end{bmatrix}w=0\\;\\Longrightarrow\\;w=\\tfrac{1}{\\sqrt6}\\begin{bmatrix}1-i\\\\-2\\end{bmatrix}',
+        note:'The first row gives $2w_{1}+(1-i)w_{2}=0$. Take $w_{2}=-2$, so $w_{1}=1-i$. The squared length is $2+4=6$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 5 · Check orthogonality', tex:'\\langle v|w\\rangle=\\tfrac{1}{\\sqrt{18}}\\left[(1-i)^{*}(1-i)+(1)(-2)\\right]=\\tfrac{1}{\\sqrt{18}}\\left[2-2\\right]=0',
+        note:'Conjugate the entries of $v$: $(1-i)^{*}(1-i)=|1-i|^{2}=2$. Eigenvectors of a Hermitian matrix for different eigenvalues are always orthogonal.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 1.6.3 -- */
 { id:'m1-unit', module:'M1', nav:'Unitary Operators', title:'Unitary Operators',
   objective:'Derive the unitarity condition from the requirement that overlaps are preserved.',
@@ -17606,6 +18003,28 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
       {t:'note', kind:'def', head:'Given', html:'$U=\\begin{bmatrix}0&i\\\\i&0\\end{bmatrix}$.<div class="nsep"></div>Is $U$ unitary?',
         ask:{key:'m1-unit', choices:['Yes','No: its entries are imaginary','No: it has no inverse'], answer:0,
           why:'$U^{\\dagger}=\\begin{bmatrix}0&-i\\\\-i&0\\end{bmatrix}$, and $U^{\\dagger}U=I$.'}}]}
+  ]}
+]},
+
+/* Derivation: unitary means orthonormal columns, and every eigenvalue has modulus one. */
+{ id:'m1-unit-b', module:'M1', nav:'Unitary Operators (Derivation)', title:'Unitary Operators (Derivation)',
+  objective:'Derive the column test for a unitary matrix and the modulus of its eigenvalues, and apply both to one matrix.',
+  keywords:'derivation unitary columns orthonormal U dagger U entries eigenvalues modulus one unit circle example',
+  src:'L3 · unitary operators', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Hermitian and unitary operators'},
+  {t:'title', text:'Unitary Operators (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figUnitCircle(),
+      caption:'Every eigenvalue of a unitary lies on the unit circle, as Step 3 shows. The example has eigenvalues $\\pm i$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Unitary means orthonormal columns', tex:'(U^{\\dagger}U)_{jk}=\\sum_{l}U_{lj}^{*}U_{lk}=\\langle\\text{col}_{j}|\\text{col}_{k}\\rangle\\;\\Longrightarrow\\;U^{\\dagger}U=I\\iff\\langle\\text{col}_{j}|\\text{col}_{k}\\rangle=\\delta_{jk}',
+      note:'Row $j$ of $U^{\\dagger}$ is column $j$ of $U$, conjugated. So each entry of $U^{\\dagger}U$ is an inner product of two columns.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Apply it', tex:'U=\\begin{bmatrix}0&i\\\\i&0\\end{bmatrix}:\\quad\\|\\text{col}_{0}\\|^{2}=|i|^{2}=1,\\;\\;\\|\\text{col}_{1}\\|^{2}=1,\\;\\;\\langle\\text{col}_{0}|\\text{col}_{1}\\rangle=0^{*}\\cdot i+i^{*}\\cdot0=0',
+        note:'Both columns have length one and they are orthogonal, so $U$ is unitary.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Eigenvalues have modulus one', tex:'U|v\\rangle=\\lambda|v\\rangle:\\quad|\\lambda|^{2}\\langle v|v\\rangle=\\langle Uv|Uv\\rangle=\\langle v|U^{\\dagger}U|v\\rangle=\\langle v|v\\rangle\\;\\Longrightarrow\\;|\\lambda|=1',
+        note:'For this $U$: $U(1,1)=(i,i)=i(1,1)$ and $U(1,-1)=(-i,i)=-i(1,-1)$. The eigenvalues $\\pm i$ both have modulus one.'}]}
   ]}
 ]},
 
@@ -17635,6 +18054,28 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
   ]}
 ]},
 
+/* Derivation: the closed form of exp(-i theta sigma / 2) from the power series. */
+{ id:'m1-gen-b', module:'M1', nav:'Hermitian Generators of Unitaries (Derivation)', title:'Hermitian Generators of Unitaries (Derivation)',
+  objective:'Derive the closed form of a Pauli exponential by splitting its power series into even and odd terms.',
+  keywords:'derivation pauli exponential power series sigma squared identity even odd terms cosine sine closed form',
+  src:'L3 · Hermitian generators produce unitary transformations', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Hermitian and unitary operators'},
+  {t:'title', text:'Hermitian Generators of Unitaries (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figGenerator(),
+      caption:'The exponential is defined by its power series. For a Pauli matrix the series collapses to a cosine and a sine.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · A Pauli matrix squares to I', tex:'X^{2}=\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}=I,\\qquad\\sigma^{2m}=I,\\quad\\sigma^{2m+1}=\\sigma',
+      note:'The same holds for $Y$ and $Z$. So every even power of $\\sigma$ is $I$ and every odd power is $\\sigma$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Split the series', tex:'e^{-i\\theta\\sigma/2}=\\sum_{n}\\frac{(-i\\theta/2)^{n}}{n!}\\sigma^{n}=\\Big[\\sum_{m}\\frac{(-1)^{m}(\\theta/2)^{2m}}{(2m)!}\\Big]I-i\\Big[\\sum_{m}\\frac{(-1)^{m}(\\theta/2)^{2m+1}}{(2m+1)!}\\Big]\\sigma',
+        note:'Put the even powers $n=2m$ together and the odd powers $n=2m+1$ together. $(-i)^{2m}=(-1)^{m}$ and $(-i)^{2m+1}=-i(-1)^{m}$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Recognise cosine and sine', tex:'e^{-i\\theta\\sigma/2}=\\cos\\!\\left(\\tfrac{\\theta}{2}\\right)I-i\\sin\\!\\left(\\tfrac{\\theta}{2}\\right)\\sigma;\\qquad\\theta=\\pi,\\;\\sigma=X:\\;\\;-iX',
+        note:'The two brackets are the power series of $\\cos(\\theta/2)$ and $\\sin(\\theta/2)$. At $\\theta=\\pi$ the cosine is $0$ and the sine is $1$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 1.6.5 -- */
 { id:'m1-halfangle', module:'M1', nav:'The Half Angle', title:'The Half Angle',
   objective:'Evaluate a Pauli rotation at a given angle and read the sign a full turn produces.',
@@ -17657,6 +18098,28 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
       {t:'note', kind:'def', head:'Given', html:'$\\sigma=Z$ and $\\theta=4\\pi$.<div class="nsep"></div>What is $e^{-i(4\\pi)Z/2}$?',
         ask:{key:'m1-halfangle', choices:['$-I$','$I$','$iZ$'], answer:1,
           why:'$\\cos(2\\pi)=1$ and $\\sin(2\\pi)=0$. Two full turns bring the matrix home.'}}]}
+  ]}
+]},
+
+/* Derivation: the Z rotation as a diagonal matrix, and what one and two full turns give. */
+{ id:'m1-halfangle-b', module:'M1', nav:'The Half Angle (Derivation)', title:'The Half Angle (Derivation)',
+  objective:'Derive the matrix of a Z rotation from the closed form and show why a full turn gives minus the identity.',
+  keywords:'derivation half angle Rz diagonal matrix euler formula full turn minus identity four pi relative phase',
+  src:'L3 · Hermitian generators produce unitary transformations', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Hermitian and unitary operators'},
+  {t:'title', text:'The Half Angle (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figHalfAngle(),
+      caption:'The coefficients $\\cos(\\theta/2)$ and $\\sin(\\theta/2)$ turn at half the rotation angle. At $2\\pi$ they are $(-1,0)$, so $R_{z}=-I$. Only at $4\\pi$ are they $(1,0)$, so $R_{z}=I$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Put Z into the closed form', tex:'R_{z}(\\theta)=\\cos\\tfrac{\\theta}{2}\\,I-i\\sin\\tfrac{\\theta}{2}\\,Z=\\begin{bmatrix}\\cos\\tfrac{\\theta}{2}-i\\sin\\tfrac{\\theta}{2}&0\\\\0&\\cos\\tfrac{\\theta}{2}+i\\sin\\tfrac{\\theta}{2}\\end{bmatrix}=\\begin{bmatrix}e^{-i\\theta/2}&0\\\\0&e^{i\\theta/2}\\end{bmatrix}',
+      note:'$Z=\\operatorname{diag}(1,-1)$, so the sine term enters the two diagonal entries with opposite signs. Euler\u2019s formula turns each entry into a phase.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The example angle', tex:'R_{z}(\\pi/3)=\\begin{bmatrix}e^{-i\\pi/6}&0\\\\0&e^{i\\pi/6}\\end{bmatrix},\\qquad\\frac{e^{i\\pi/6}}{e^{-i\\pi/6}}=e^{i\\pi/3}',
+        note:'Each entry turns by half the angle. The relative phase between them is the whole angle $\\theta$, and only that relative phase changes predictions.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · One and two full turns', tex:'R_{z}(2\\pi)=\\begin{bmatrix}e^{-i\\pi}&0\\\\0&e^{i\\pi}\\end{bmatrix}=-I,\\qquad R_{z}(4\\pi)=\\begin{bmatrix}e^{-2\\pi i}&0\\\\0&e^{2\\pi i}\\end{bmatrix}=I',
+        note:'$e^{\\pm i\\pi}=-1$ and $e^{\\pm2\\pi i}=1$. The sign $-1$ is a global phase on one qubit, so no measurement sees it.'}]}
   ]}
 ]},
 
@@ -17707,6 +18170,28 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
   ]}
 ]},
 
+/* Derivation: eigenvalues from the determinant, then the eigenvectors of the example. */
+{ id:'m1-eig-b', module:'M1', nav:'Eigenvalues and Eigenvectors (Derivation)', title:'Eigenvalues and Eigenvectors (Derivation)',
+  objective:'Derive the determinant condition for an eigenvalue, and find and normalise the eigenvectors of the example matrix.',
+  keywords:'derivation eigenvalue determinant singular null space characteristic equation eigenvectors normalise example',
+  src:'L3 · eigenvectors and eigenvalues', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · The spectral theorem and functions of an operator'},
+  {t:'title', text:'Eigenvalues and Eigenvectors (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figEigen(),
+      caption:'An eigenvector keeps its direction and is only stretched. For $\\begin{bmatrix}2&1\\\\1&2\\end{bmatrix}$ the two directions are $(1,1)$ and $(1,-1)$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Why the determinant', tex:'A|v\\rangle=\\lambda|v\\rangle\\iff(A-\\lambda I)|v\\rangle=0,\\quad\\exists\\,|v\\rangle\\ne0\\iff\\det(A-\\lambda I)=0',
+      note:'A matrix that sends a non-zero vector to zero cannot be inverted, and a matrix that cannot be inverted has determinant zero.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The eigenvalues of the example', tex:'\\det\\begin{bmatrix}2-\\lambda&1\\\\1&2-\\lambda\\end{bmatrix}=(2-\\lambda)^{2}-1=0\\;\\Longrightarrow\\;2-\\lambda=\\pm1\\;\\Longrightarrow\\;\\lambda=1,\\;3',
+        note:'Take the square root of both sides of $(2-\\lambda)^{2}=1$, keeping both signs.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The eigenvectors', tex:'\\begin{aligned}\\lambda=3:&\\quad\\begin{bmatrix}-1&1\\\\1&-1\\end{bmatrix}v=0\\Rightarrow v_{1}=v_{2},\\quad v=\\tfrac{1}{\\sqrt2}(1,1)\\\\\\lambda=1:&\\quad\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}v=0\\Rightarrow v_{1}=-v_{2},\\quad v=\\tfrac{1}{\\sqrt2}(1,-1)\\end{aligned}',
+        note:'Put each eigenvalue into $A-\\lambda I$ and solve one row. Check: $A(1,1)=(3,3)=3(1,1)$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 1.7.2 -- */
 { id:'m1-spectral', module:'M1', nav:'The Spectral Theorem', title:'The Spectral Theorem',
   objective:'Write a Hermitian operator as a weighted sum of projectors and verify the two properties they satisfy.',
@@ -17733,6 +18218,28 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
   ]}
 ]},
 
+/* Derivation: the spectral decomposition from the resolution of the identity, then a check. */
+{ id:'m1-spectral-b', module:'M1', nav:'The Spectral Theorem (Derivation)', title:'The Spectral Theorem (Derivation)',
+  objective:'Derive the spectral decomposition from an orthonormal eigenbasis, and rebuild a matrix from its projectors.',
+  keywords:'derivation spectral decomposition resolution of identity eigenbasis projectors products rebuild matrix check',
+  src:'L3 · the finite-dimensional spectral theorem', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · The spectral theorem and functions of an operator'},
+  {t:'title', text:'The Spectral Theorem (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figSpectral(),
+      caption:'A Hermitian matrix is a weighted sum of projectors onto its eigenvectors. Step 1 shows where the weights come from.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Insert the eigenbasis', tex:'A=A\\,I=A\\sum_{k}|v_{k}\\rangle\\langle v_{k}|=\\sum_{k}\\left(A|v_{k}\\rangle\\right)\\langle v_{k}|=\\sum_{k}\\lambda_{k}|v_{k}\\rangle\\langle v_{k}|',
+      note:'A Hermitian matrix has an orthonormal basis of eigenvectors, so its projectors resolve the identity. Then $A|v_{k}\\rangle=\\lambda_{k}|v_{k}\\rangle$ term by term.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Products of the projectors', tex:'P_{j}P_{k}=|v_{j}\\rangle\\langle v_{j}|v_{k}\\rangle\\langle v_{k}|=\\delta_{jk}\\,P_{k}',
+        note:'The middle factor is the inner product of two eigenvectors: $1$ when $j=k$ and $0$ otherwise.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Rebuild a matrix', tex:'4P_{+}-P_{-}=4\\cdot\\tfrac12\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}-\\tfrac12\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix}=\\begin{bmatrix}\\tfrac32&\\tfrac52\\\\\\tfrac52&\\tfrac32\\end{bmatrix}',
+        note:'Its eigenvalues are $4$ and $-1$, read off the weights. Check: the trace is $3=4-1$ and the determinant is $\\tfrac94-\\tfrac{25}{4}=-4=4\\cdot(-1)$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 1.7.3 -- */
 { id:'m1-fofa', module:'M1', nav:'Functions of an Operator', title:'Functions of an Operator',
   objective:'Evaluate a function of a Hermitian operator through its spectral decomposition.',
@@ -17755,6 +18262,28 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
       {t:'note', kind:'def', head:'Given', html:'$A=4P_{+}+9P_{-}$.<div class="nsep"></div>What is $\\sqrt{A}$?',
         ask:{key:'m1-fofa', choices:['$2P_{+}+3P_{-}$','$\\sqrt{13}\\,I$','$4P_{+}+9P_{-}$'], answer:0,
           why:'The square root acts on the eigenvalues $4$ and $9$ and keeps the projectors.'}}]}
+  ]}
+]},
+
+/* Derivation: a function of an operator acts on each eigenvalue, then a square root by hand. */
+{ id:'m1-fofa-b', module:'M1', nav:'Functions of an Operator (Derivation)', title:'Functions of an Operator (Derivation)',
+  objective:'Derive the rule for a function of an operator from powers of its spectral form, and compute a square root with it.',
+  keywords:'derivation function of operator powers power series projectors square root example check',
+  src:'L3 · spectral projectors and functions of an operator', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · The spectral theorem and functions of an operator'},
+  {t:'title', text:'Functions of an Operator (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figFunction(),
+      caption:'The function acts on each eigenvalue and leaves each projector alone. Step 3 takes the square root of $4$ and of $9$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Square the spectral form', tex:'A^{2}=\\sum_{j,k}\\lambda_{j}\\lambda_{k}\\,P_{j}P_{k}=\\sum_{k}\\lambda_{k}^{2}P_{k}',
+      note:'Multiply the two sums out and use $P_{j}P_{k}=\\delta_{jk}P_{k}$: only the terms with $j=k$ survive.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Any power, then any series', tex:'A^{n}=\\sum_{k}\\lambda_{k}^{n}P_{k}\\;\\Longrightarrow\\;f(A)=\\sum_{n}c_{n}A^{n}=\\sum_{k}\\Big(\\sum_{n}c_{n}\\lambda_{k}^{n}\\Big)P_{k}=\\sum_{k}f(\\lambda_{k})P_{k}',
+        note:'Repeat Step 1 for each power. A function given by a power series $\\sum c_{n}x^{n}$ that converges at every eigenvalue then acts on each eigenvalue separately. A function such as the square root is defined by the same rule.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · A square root by hand', tex:'\\begin{aligned}\\sqrt{4P_{+}+9P_{-}}&=2P_{+}+3P_{-}=\\begin{bmatrix}\\tfrac52&-\\tfrac12\\\\-\\tfrac12&\\tfrac52\\end{bmatrix}\\\\\\begin{bmatrix}\\tfrac52&-\\tfrac12\\\\-\\tfrac12&\\tfrac52\\end{bmatrix}^{2}&=\\begin{bmatrix}\\tfrac{13}{2}&-\\tfrac52\\\\-\\tfrac52&\\tfrac{13}{2}\\end{bmatrix}=4P_{+}+9P_{-}\\end{aligned}',
+        note:'Take the positive root of each eigenvalue. The check squares the answer: $\\tfrac{25}{4}+\\tfrac14=\\tfrac{13}{2}$ on the diagonal and $-\\tfrac54-\\tfrac54=-\\tfrac52$ off it.'}]}
   ]}
 ]},
 
@@ -17821,6 +18350,34 @@ realGallery({ id:'m1-real-spectral', nav:'The Spectral Theorem Around Us', title
   ]}
 ]},
 
+/* Worked example: X written in Dirac notation and used without matrices. */
+{ id:'m1-dirac-ex', module:'M1', nav:'Worked example · an operator in Dirac notation', title:'Worked example: an operator in Dirac notation',
+  objective:'Write the Pauli X matrix in Dirac notation from its matrix elements and compute an expectation value without matrices.',
+  keywords:'worked example dirac notation matrix elements outer products X operator expectation value plus state',
+  src:'L3 · Dirac notation', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'title', text:'Worked Example: An Operator in Dirac Notation'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figShapes(),
+      caption:'A ket times a bra is an operator. Each outer product in $X$ moves one basis state to the other.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Reading $|0\\rangle\\langle1|$ as sending $|0\\rangle$ to $|1\\rangle$. The bra $\\langle1|$ meets the input first, so $|0\\rangle\\langle1|$ sends $|1\\rangle$ to $|0\\rangle$ and $|0\\rangle$ to zero.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$X=\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}$ and $|{+}\\rangle=\\tfrac{1}{\\sqrt2}(|0\\rangle+|1\\rangle)$.<div class="nsep"></div>What is $\\langle{+}|X|{+}\\rangle$?',
+      ask:{key:'m1-dirac-ex', choices:['$1$','$0$','$-1$'], answer:0,
+        why:'$X$ swaps $|0\\rangle$ and $|1\\rangle$, so $X|{+}\\rangle=|{+}\\rangle$, and $\\langle{+}|{+}\\rangle=1$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The matrix elements', tex:'\\langle0|X|0\\rangle=0,\\quad\\langle0|X|1\\rangle=1,\\quad\\langle1|X|0\\rangle=1,\\quad\\langle1|X|1\\rangle=0',
+        note:'$\\langle e_{j}|X|e_{k}\\rangle$ is the entry in row $j$ and column $k$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Write X as outer products', tex:'X=\\sum_{j,k}|e_{j}\\rangle\\langle e_{j}|X|e_{k}\\rangle\\langle e_{k}|=|0\\rangle\\langle1|+|1\\rangle\\langle0|',
+        note:'Only the two non-zero elements leave a term. Each term is the element times $|e_{j}\\rangle\\langle e_{k}|$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Act on the plus state', tex:'X|{+}\\rangle=\\tfrac{1}{\\sqrt2}\\left(|0\\rangle\\langle1|1\\rangle+|1\\rangle\\langle0|0\\rangle\\right)=\\tfrac{1}{\\sqrt2}(|0\\rangle+|1\\rangle)=|{+}\\rangle,\\qquad\\langle{+}|X|{+}\\rangle=1',
+        note:'Of the four products, the two with $\\langle1|0\\rangle$ or $\\langle0|1\\rangle$ are zero. $|{+}\\rangle$ is an eigenvector of $X$ with eigenvalue $1$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- code --- */
 { id:'m1-code-dirac', module:'M1', nav:'Dirac Notation in Code', title:'Dirac Notation in Code',
   objective:'Compute expectation values and matrix elements, and read a circuit as a matrix product right to left.',
@@ -17856,6 +18413,28 @@ realGallery({ id:'m1-real-spectral', nav:'The Spectral Theorem Around Us', title
   ]}
 ]},
 
+/* Derivation: the two example integrals, then the norm of a constant function. */
+{ id:'m1-wavefunctions-b', module:'M1', nav:'Wavefunctions as Vectors (Derivation)', title:'Wavefunctions as Vectors (Derivation)',
+  objective:'Evaluate the example inner products of functions step by step and find the norm of a constant function.',
+  keywords:'derivation inner product functions integral odd function sine squared double angle norm constant function',
+  src:'L4 · square-integrable functions as vectors', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Functions as vectors'},
+  {t:'title', text:'Wavefunctions as Vectors (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figFunctionVector(),
+      caption:'A function is a vector with one entry for each point, and the sum of the inner product becomes an integral.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Sine and cosine are orthogonal', tex:'\\langle u|v\\rangle=\\tfrac{1}{\\pi}\\int_{-\\pi}^{\\pi}\\sin x\\cos x\\,\\mathrm{d}x=0',
+      note:'Both functions are real, so the conjugate does nothing. $\\sin x\\cos x$ is odd: it changes sign when $x$ does. Over an interval centred on $0$ the two halves cancel.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The sine has length one', tex:'\\|u\\|^{2}=\\tfrac{1}{\\pi}\\int_{-\\pi}^{\\pi}\\tfrac12\\left(1-\\cos2x\\right)\\mathrm{d}x=\\tfrac{1}{\\pi}\\left(\\tfrac12\\cdot2\\pi-0\\right)=1',
+        note:'Use $\\sin^{2}x=\\tfrac12(1-\\cos2x)$. The cosine runs over two full periods and integrates to $0$. The factor $\\tfrac{1}{\\pi}$ was chosen to make this $1$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · A constant function', tex:'f(x)=1\\text{ on }[0,4]:\\quad\\|f\\|^{2}=\\int_{0}^{4}1^{2}\\,\\mathrm{d}x=4,\\qquad\\|f\\|=2',
+        note:'The squared norm is the area under $|f|^{2}$. To normalise, divide by $2$: $f(x)/2=\\tfrac12$ has length one.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 1.9.2 -- */
 { id:'m1-completeness', module:'M1', nav:'Completeness and Truncation', title:'Completeness and Truncation',
   objective:'Use a complete orthonormal basis, Parseval identity and the coefficient tail to quantify a truncated expansion.',
@@ -17878,6 +18457,28 @@ realGallery({ id:'m1-real-spectral', nav:'The Spectral Theorem Around Us', title
       {t:'note', kind:'def', head:'Given', html:'$|c_{1}|^{2}=0.5$, $|c_{2}|^{2}=0.3$, $|c_{3}|^{2}=0.2$, and every other $c_{n}$ is $0$. Keep the first two terms.<div class="nsep"></div>What is the squared error?',
         ask:{key:'m1-completeness', choices:['$0.2$','$0.8$','$0.5$'], answer:0,
           why:'The squared error is the sum of the omitted $|c_{n}|^{2}$, here only $|c_{3}|^{2}$.'}}]}
+  ]}
+]},
+
+/* Derivation: Parseval and the truncation error, then the example. */
+{ id:'m1-completeness-b', module:'M1', nav:'Completeness and Truncation (Derivation)', title:'Completeness and Truncation (Derivation)',
+  objective:'Derive Parseval\u2019s relation and the truncation error from orthonormality, and apply them to the example.',
+  keywords:'derivation parseval squared norm expansion orthonormal double sum truncation error tail example',
+  src:'L4 · completeness and Parseval; Fourier expansion as a change of basis', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 1 · Functions as vectors'},
+  {t:'title', text:'Completeness and Truncation (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figParseval(),
+      caption:'The squared coefficients add up to the squared norm. What a truncated sum leaves out is exactly the tail of that sum.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The squared norm of an expansion', tex:'\\|f\\|^{2}=\\Big\\langle\\sum_{m}c_{m}u_{m}\\Big|\\sum_{n}c_{n}u_{n}\\Big\\rangle=\\sum_{m,n}c_{m}^{*}c_{n}\\langle u_{m}|u_{n}\\rangle=\\sum_{n}|c_{n}|^{2}',
+      note:'The coefficients of the first argument are conjugated. Orthonormality, $\\langle u_{m}|u_{n}\\rangle=\\delta_{mn}$, keeps only the terms with $m=n$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The error of a truncated sum', tex:'f-\\sum_{n=1}^{N}c_{n}u_{n}=\\sum_{n>N}c_{n}u_{n}\\;\\Longrightarrow\\;\\Big\\|f-\\sum_{n=1}^{N}c_{n}u_{n}\\Big\\|^{2}=\\sum_{n>N}|c_{n}|^{2}',
+        note:'The error is itself an expansion, in the terms that were left out. Step 1 applies to it unchanged.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The example', tex:'|c_{n}|^{2}=0.5,\\;0.3,\\;0.2:\\quad\\|f\\|^{2}=1,\\qquad\\text{error with }N=2:\\;0.2=20\\%\\text{ of }\\|f\\|^{2}',
+        note:'Only the third coefficient is outside the first two terms.'}]}
   ]}
 ]},
 
@@ -26825,19 +27426,19 @@ CONTENT.SECTIONS = {
   M1: [
     { n:'1.0', title:'Opening',                          ids:['m1-open'] },
     { n:'1.1', title:'Vectors, dual vectors and the inner product', ids:[
-        'm1-ket','m1-bra','m1-overlap','m1-basis','m1-code-inner'] },
+        'm1-ket','m1-ket-ex','m1-bra','m1-bra-b','m1-overlap','m1-overlap-b','m1-basis','m1-basis-ex','m1-code-inner'] },
     { n:'1.2', title:'Amplitude, phase and interference', ids:[
-        'm1-amp','m1-phase','m1-lab-a','m1-code-phase'] },
+        'm1-amp','m1-amp-b','m1-phase','m1-phase-ex','m1-lab-a','m1-code-phase'] },
     { n:'1.3', title:'Outer products and projectors',     ids:[
-        'm1-outer','m1-proj','m1-resid','m1-real-projector','m1-lab-b1','m1-code-proj'] },
-    { n:'1.4', title:'Building an orthonormal basis',     ids:['m1-gs','m1-lab-b','m1-code-gs'] },
-    { n:'1.5', title:'The tensor product',                ids:['m1-tensor','m1-expo','m1-code-tensor'] },
+        'm1-outer','m1-outer-b','m1-proj','m1-proj-b','m1-resid','m1-resid-b','m1-real-projector','m1-lab-b1','m1-code-proj'] },
+    { n:'1.4', title:'Building an orthonormal basis',     ids:['m1-gs','m1-gs-ex','m1-gs-ex-b','m1-gs-ex-c','m1-lab-b','m1-code-gs'] },
+    { n:'1.5', title:'The tensor product',                ids:['m1-tensor','m1-tensor-b','m1-expo','m1-expo-ex','m1-code-tensor'] },
     { n:'1.6', title:'Hermitian and unitary operators',   ids:[
-        'm1-adjoint','m1-herm','m1-unit','m1-gen','m1-halfangle','m1-lab-b2','m1-code-herm'] },
+        'm1-adjoint','m1-adjoint-b','m1-herm','m1-herm-ex','m1-herm-ex-b','m1-unit','m1-unit-b','m1-gen','m1-gen-b','m1-halfangle','m1-halfangle-b','m1-lab-b2','m1-code-herm'] },
     { n:'1.7', title:'The spectral theorem and functions of an operator', ids:[
-        'm1-eig','m1-spectral','m1-fofa','m1-real-spectral','m1-lab-b3','m1-code-spectral'] },
-    { n:'1.8', title:'Dirac notation',                    ids:['m1-dirac','m1-code-dirac'] },
-    { n:'1.9', title:'Functions as vectors',              ids:['m1-wavefunctions','m1-completeness','m1-real-functions','m1-code-functions'] },
+        'm1-eig','m1-eig-b','m1-spectral','m1-spectral-b','m1-fofa','m1-fofa-b','m1-real-spectral','m1-lab-b3','m1-code-spectral'] },
+    { n:'1.8', title:'Dirac notation',                    ids:['m1-dirac','m1-dirac-ex','m1-code-dirac'] },
+    { n:'1.9', title:'Functions as vectors',              ids:['m1-wavefunctions','m1-wavefunctions-b','m1-completeness','m1-completeness-b','m1-real-functions','m1-code-functions'] },
     { n:'1.10', title:'Summary and practice',             ids:['m1-quick','m1-synth','m1-projects','m1-shapes'] }
   ],
 
@@ -27018,25 +27619,48 @@ CONTENT.BOOK = {
      an opening and a summary, and the book has no counterpart to either. The
      two laboratories are exercises rather than exposition. */
   'm1-ket':'2.1.1',
+  'm1-ket-ex':'2.1.1',
   'm1-bra':'2.1.4',
+  'm1-bra-b':'2.1.4',
   'm1-overlap':'2.1.4',
+  'm1-overlap-b':'2.1.4',
   'm1-basis':'2.1.1',
+  'm1-basis-ex':'2.1.1',
   'm1-amp':'2.2.7',
+  'm1-amp-b':'2.2.7',
   'm1-phase':'2.2.7',
+  'm1-phase-ex':'2.2.7',
   'm1-outer':'2.1.4',
+  'm1-outer-b':'2.1.4',
   'm1-resid':'2.1.4',
+  'm1-resid-b':'2.1.4',
   'm1-gs':'2.1.4',
+  'm1-gs-ex':'2.1.4',
+  'm1-gs-ex-b':'2.1.4',
+  'm1-gs-ex-c':'2.1.4',
   'm1-tensor':'2.1.7',
+  'm1-tensor-b':'2.1.7',
   'm1-expo':'2.1.7',
+  'm1-expo-ex':'2.1.7',
   'm1-adjoint':'2.1.6',
+  'm1-adjoint-b':'2.1.6',
   'm1-herm':'2.1.6',
+  'm1-herm-ex':'2.1.6',
+  'm1-herm-ex-b':'2.1.6',
   'm1-unit':'2.1.6',
+  'm1-unit-b':'2.1.6',
   'm1-gen':'2.2.2',
+  'm1-gen-b':'2.2.2',
   'm1-halfangle':'2.2.2',
+  'm1-halfangle-b':'2.2.2',
   'm1-eig':'2.1.5',
+  'm1-eig-b':'2.1.5',
   'm1-spectral':'2.1.6',
+  'm1-spectral-b':'2.1.6',
   'm1-fofa':'2.1.8',
+  'm1-fofa-b':'2.1.8',
   'm1-dirac':'2.1',
+  'm1-dirac-ex':'2.1',
   /* The code pages take the anchor of the material their programs work: the
      inner product (2.1.4) for the vector and function pages, and the section
      of each scene they close for the rest. */
