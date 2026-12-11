@@ -2,10 +2,12 @@
 that verify_scenes.py does not already check under an identical claim.
 
 Chapter 6 restates Module 6's algorithms with its own worked examples and
-figures: Example 6.1's classical/quantum/randomised query counts for a
-promised function on ten bits, Example 6.2's phase-estimation readout at
-phi=0.3, Example 6.3's order-finding run for N=21, a=2, and Example 6.4's
-factoring of 15 with two different bases. It also states the QFT gate count
+figures: Example 6.3's classical/quantum/randomised query counts for a
+promised function on ten bits, Example 6.6's phase-estimation readout at
+phi=0.3, Example 6.8's order-finding run for N=21, a=2, and Example 6.10's
+factoring of 15 with two different bases, and every number in the
+step-by-step derivations and worked examples that follow the scenes
+(Examples 6.1, 6.2, 6.4, 6.5, 6.7 and 6.9, Derivations 6.2 to 6.7). It also states the QFT gate count
 for n=10, the phase-estimation error bounds 4/pi^2 and 8/pi^2, and the
 counting-register formula t=n+ceil(log2(2+1/2eps)). Every check re-derives its
 number from the chapter's own definition — a circuit built from oracle,
@@ -49,7 +51,7 @@ def _kickback_gap():
 
 
 # ---------------------------------------------------------------------------
-# 6.3 Deutsch-Jozsa — Example 6.1
+# 6.3 Deutsch-Jozsa — Example 6.3
 # ---------------------------------------------------------------------------
 
 
@@ -78,7 +80,7 @@ def _dj_randomised_count(eps):
     return float(k)
 
 
-def _ex61_check_n30():
+def _ex63_check_n30():
     return float(2 ** 29)
 
 
@@ -137,16 +139,16 @@ def _qft_smallest_angle_n10():
 
 
 # ---------------------------------------------------------------------------
-# 6.5 Phase estimation — Example 6.2
+# 6.5 Phase estimation — Example 6.6
 # ---------------------------------------------------------------------------
 
 
-def _ex62_p2_p3():
+def _ex66_p2_p3():
     dist = qpe_distribution(0.3, 3)
     return dist[2], dist[3]
 
 
-def _ex62_sum_above_bound():
+def _ex66_sum_above_bound():
     """P(2)+P(3) exceeds the guaranteed floor 8/pi^2, from the distribution."""
     dist = qpe_distribution(0.3, 3)
     return float(dist[2] + dist[3])
@@ -174,7 +176,7 @@ def _controlled_power_applications(t):
 
 
 # ---------------------------------------------------------------------------
-# 6.6 Order finding — Example 6.3
+# 6.6 Order finding — Example 6.8
 # ---------------------------------------------------------------------------
 
 
@@ -182,7 +184,7 @@ def _order_of_2_mod_21():
     return float(mod_order(2, 21))
 
 
-def _ex63_convergents():
+def _ex68_convergents():
     """427/512's continued-fraction convergents, computed independently with
     Python's Fraction.limit_denominator rather than with qops.convergents,
     which is what the artifact itself uses."""
@@ -204,45 +206,45 @@ def _ex63_convergents():
     return cf, convs
 
 
-def _ex63_order_from_reading():
+def _ex68_order_from_reading():
     """The order recovered from y=427, Q=512, a=2, N=21, using qops's own
     convergents/order_from_reading, cross-checked against the independent
     continued-fraction expansion above."""
     return float(order_from_reading(427, 512, 2, 21))
 
 
-def _ex63_cf_matches_qops():
+def _ex68_cf_matches_qops():
     """The continued fraction built from first principles above agrees with
     qops.convergents on the same input."""
-    cf, convs = _ex63_convergents()
+    cf, convs = _ex68_convergents()
     qops_convs = convergents(427, 512)
     return float(convs != qops_convs)
 
 
-def _ex63_confirm_r6():
+def _ex68_confirm_r6():
     """2^6 mod 21 == 1, confirming the candidate order."""
     return float(pow(2, 6, 21))
 
 
-def _ex63_true_fraction_gap():
+def _ex68_true_fraction_gap():
     """|427/512 - 5/6| against the bound 1/(2*512)."""
     return abs(427 / 512 - 5 / 6)
 
 
-def _ex63_bound():
+def _ex68_bound():
     return 1 / (2 * 512)
 
 
 # ---------------------------------------------------------------------------
-# 6.7 Factoring — Example 6.4
+# 6.7 Factoring — Example 6.10
 # ---------------------------------------------------------------------------
 
 
-def _ex64_order_a2_n15():
+def _ex610_order_a2_n15():
     return float(mod_order(2, 15))
 
 
-def _ex64_factors_a2():
+def _ex610_factors_a2():
     r = mod_order(2, 15)
     half = pow(2, r // 2, 15)
     g1 = math.gcd(half - 1, 15)
@@ -250,16 +252,16 @@ def _ex64_factors_a2():
     return g1, g2
 
 
-def _ex64_order_a14_n15():
+def _ex610_order_a14_n15():
     return float(mod_order(14, 15))
 
 
-def _ex64_a14_is_minus_one():
+def _ex610_a14_is_minus_one():
     """14 mod 15 == -1 mod 15, i.e. 14 == 14."""
     return float((14 % 15) == (-1 % 15))
 
 
-def _ex64_bases_that_fail():
+def _ex610_bases_that_fail():
     """Of the 8 numbers below 15 coprime to it, count how many give a
     trivial or odd-order failure, from a direct scan rather than from the
     chapter's own count of two. The count of eight includes 1, whose order
@@ -279,24 +281,189 @@ def _ex64_bases_that_fail():
     return float(useless), float(len(coprime))
 
 
+# ---------------------------------------------------------------------------
+# The step-by-step derivations and worked examples added beside the scenes
+# ---------------------------------------------------------------------------
+
+
+def _bisect(fn, lo, hi, it=200):
+    """A root of fn between lo and hi, by halving the bracket."""
+    flo = fn(lo)
+    for _ in range(it):
+        mid = 0.5 * (lo + hi)
+        fm = fn(mid)
+        if (fm > 0) == (flo > 0):
+            lo, flo = mid, fm
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+def _ex61_work(N):
+    """Quantum and classical work: queries times work per query."""
+    return (math.pi / 4) * math.sqrt(N) * 4000, (N / 2) * 30
+
+
+def _ex61_cross_root():
+    """sqrt(N) where the two totals are equal, by bisection on sqrt(N)."""
+    return _bisect(lambda s: _ex61_work(s * s)[0] - _ex61_work(s * s)[1], 1.0, 1e6)
+
+
+def _eigen_kickback_p0(phi):
+    """Controlled U on |+>|u>, U = diag(1, e^{2 pi i phi}), |u> = |1>, then H on
+    the control; returns P(control = 0). Register |control, u>."""
+    from qops import kron_state
+    U = np.diag([1, np.exp(2j * math.pi * phi)]).astype(complex)
+    I2 = np.eye(2, dtype=complex)
+    cU = np.kron(np.diag([1, 0]), I2) + np.kron(np.diag([0, 1]), U)
+    v = cU @ kron_state(KETP, KET1)
+    v = np.kron(H, I2) @ v
+    return float(abs(v[0]) ** 2 + abs(v[1]) ** 2)
+
+
+def _eigen_kickback_gap():
+    """P(0) against cos^2(pi phi) over a spread of phases."""
+    return max(abs(_eigen_kickback_p0(p) - math.cos(math.pi * p) ** 2)
+               for p in np.linspace(0, 1, 37))
+
+
+def _deutsch_gap():
+    """All four one-bit functions: the reading is f(0) xor f(1) with certainty."""
+    gap = 0.0
+    for f0 in (0, 1):
+        for f1 in (0, 1):
+            dist = deutsch_jozsa(lambda x: f1 if x else f0, 1)
+            gap = max(gap, abs(dist[f0 ^ f1] - 1.0))
+    return gap
+
+
+def _dj3_dist(bits_used):
+    """Deutsch-Jozsa on three qubits for f = xor of the named bits, bit 0 the
+    least significant (q0)."""
+    return deutsch_jozsa(lambda x: sum((x >> b) & 1 for b in bits_used) % 2, 3)
+
+
+def _qft4_column(x):
+    return qft_matrix(2)[:, x]
+
+
+def _qft_circuit(n):
+    """The transform built from Hadamards, controlled R_k and swaps, under
+    |q_{n-1} ... q_0>; returns the matrix and the count of H and R_k gates."""
+    from qops import on_qubit, cnot
+    d = 2 ** n
+    U = np.eye(d, dtype=complex)
+    count = 0
+    for i in range(n - 1, -1, -1):
+        U = on_qubit(H, i, n) @ U
+        count += 1
+        for m in range(i - 1, -1, -1):
+            k = i - m + 1
+            ph = np.exp(2j * math.pi / 2 ** k)
+            CR = np.eye(d, dtype=complex)
+            for idx in range(d):
+                if (idx >> i) & 1 and (idx >> m) & 1:
+                    CR[idx, idx] = ph
+            U = CR @ U
+            count += 1
+    for i in range(n // 2):
+        j = n - 1 - i
+        S = cnot(i, j, n) @ cnot(j, i, n) @ cnot(i, j, n)
+        U = S @ U
+    return U, count
+
+
+def _periodic_qft_probs():
+    v = np.zeros(8, dtype=complex)
+    v[1] = v[5] = 1 / math.sqrt(2)
+    return np.abs(qft_matrix(3) @ v) ** 2
+
+
+def _product_register(phi, t):
+    """The kron product of the t one-qubit factors, q_{t-1} leftmost."""
+    out = np.array([1], dtype=complex)
+    for j in range(t - 1, -1, -1):
+        out = np.kron(out, np.array([1, np.exp(2j * math.pi * 2 ** j * phi)]) / math.sqrt(2))
+    return out
+
+
+def _worst_nearest(t):
+    """The smallest probability of the nearest reading over a fine grid of
+    phases, from the simulated distribution."""
+    worst = 1.0
+    for phi in np.linspace(0, 1, 2001):
+        dist = qpe_distribution(float(phi), t)
+        worst = min(worst, float(dist[int(round(2 ** t * phi)) % 2 ** t]))
+    return worst
+
+
+def _grover_vector(N, M, r):
+    """Grover by vector operations: sign the first M entries, then reflect
+    every amplitude about the mean. Returns the marked probability and the
+    angle from the unmarked direction in degrees."""
+    v = np.ones(N) / math.sqrt(N)
+    for _ in range(r):
+        v[:M] *= -1
+        v = 2 * v.mean() - v
+    g = math.sqrt(float(np.sum(v[:M] ** 2)))
+    b = float(np.sum(v[M:])) / math.sqrt(N - M)
+    return g * g, math.degrees(math.atan2(np.sum(v[:M]) / math.sqrt(M), b))
+
+
+def _modmul_matrix(a, N, m):
+    d = 2 ** m
+    U = np.zeros((d, d), dtype=complex)
+    for y in range(d):
+        U[(a * y) % N if y < N else y, y] = 1.0
+    return U
+
+
+def _eigvec(a, N, m, s, r):
+    v = np.zeros(2 ** m, dtype=complex)
+    for k in range(r):
+        v[pow(a, k, N)] += np.exp(-2j * math.pi * s * k / r) / math.sqrt(r)
+    return v
+
+
+def _modmul_eigen_gap():
+    a, N, m = 2, 15, 4
+    r = mod_order(a, N)
+    U = _modmul_matrix(a, N, m)
+    return max(dev(U @ _eigvec(a, N, m, s, r), np.exp(2j * math.pi * s / r) * _eigvec(a, N, m, s, r))
+               for s in range(r))
+
+
+def _modmul_sum_gap():
+    a, N, m = 2, 15, 4
+    r = mod_order(a, N)
+    tot = sum(_eigvec(a, N, m, s, r) for s in range(r)) / math.sqrt(r)
+    one = np.zeros(2 ** m, dtype=complex)
+    one[1] = 1
+    return dev(tot, one)
+
+
+def _ex69_halfpower():
+    return pow(2, mod_order(2, 35) // 2, 35)
+
+
 CHECKS = [
     # ---- 6.2 phase kickback -------------------------------------------------
     {"name": "6.2 U_f|x>|-> = (-1)^f(x) |x>|-> for f(x)=x", "stated": 0.0,
      "derive": _kickback_gap, "atol": 1e-9},
 
-    # ---- 6.3 Example 6.1 ----------------------------------------------------
-    {"name": "Ex 6.1 exact classical count for n=10 is 513", "stated": 513.0,
+    # ---- 6.3 Example 6.3 ----------------------------------------------------
+    {"name": "Ex 6.3 exact classical count for n=10 is 513", "stated": 513.0,
      "derive": lambda: _dj_exact_classical_count(10), "atol": 1e-9},
-    {"name": "Ex 6.1 quantum count is 1 (a balanced parity function reads "
+    {"name": "Ex 6.3 quantum count is 1 (a balanced parity function reads "
              "amplitude exactly 0 at 0^n)", "stated": 0.0,
      "derive": lambda: _dj_promised_10bit(
          set(x for x in range(1024) if bin(x).count('1') % 2 == 1)),
      "atol": 1e-9},
-    {"name": "Ex 6.1 randomised count at eps=1e-6 is 21", "stated": 21.0,
+    {"name": "Ex 6.3 randomised count at eps=1e-6 is 21", "stated": 21.0,
      "derive": lambda: _dj_randomised_count(1e-6), "atol": 1e-9},
-    {"name": "Ex 6.1 check: n=30 exact count is 5.4e8", "stated": 5.4e8,
-     "derive": _ex61_check_n30, "rtol": 1e-2},
-    {"name": "Ex 6.1 check: randomised count unchanged by n=30", "stated": 21.0,
+    {"name": "Ex 6.3 check: n=30 exact count is 5.4e8", "stated": 5.4e8,
+     "derive": _ex63_check_n30, "rtol": 1e-2},
+    {"name": "Ex 6.3 check: randomised count unchanged by n=30", "stated": 21.0,
      "derive": lambda: _dj_randomised_count(1e-6), "atol": 1e-9},
 
     # ---- 6.4 the transform ---------------------------------------------------
@@ -313,52 +480,181 @@ CHECKS = [
     {"name": "6.4 the smallest rotation at n=10 is about a third of a degree",
      "stated": 0.3516, "derive": _qft_smallest_angle_n10, "rtol": 1e-3},
 
-    # ---- 6.5 Example 6.2 and the error bounds --------------------------------
-    {"name": "Ex 6.2 P(2) = 0.577", "stated": 0.577,
-     "derive": lambda: _ex62_p2_p3()[0], "rtol": 2e-3},
-    {"name": "Ex 6.2 P(3) = 0.259", "stated": 0.259,
-     "derive": lambda: _ex62_p2_p3()[1], "rtol": 2e-3},
-    {"name": "Ex 6.2 P(2)+P(3) = 0.836", "stated": 0.836,
-     "derive": _ex62_sum_above_bound, "rtol": 2e-3},
+    # ---- 6.5 Example 6.6 and the error bounds --------------------------------
+    {"name": "Ex 6.6 P(2) = 0.578", "stated": 0.578,
+     "derive": lambda: _ex66_p2_p3()[0], "rtol": 8.7e-4},
+    {"name": "Ex 6.6 P(3) = 0.259", "stated": 0.259,
+     "derive": lambda: _ex66_p2_p3()[1], "rtol": 2e-3},
+    {"name": "Ex 6.6 P(2)+P(3) = 0.837", "stated": 0.837,
+     "derive": _ex66_sum_above_bound, "rtol": 6e-4},
     {"name": "6.5 the single-outcome floor is 4/pi^2 = 0.405", "stated": 0.405,
      "derive": _qpe_single_floor, "rtol": 2e-3},
     {"name": "6.5 the two-outcome floor is 8/pi^2 = 0.811", "stated": 0.811,
      "derive": _qpe_double_floor, "rtol": 2e-3},
-    {"name": "6.5 Ex 6.2's sum 0.836 exceeds the 0.811 floor", "stated": 1.0,
-     "derive": lambda: float(_ex62_sum_above_bound() > _qpe_double_floor()),
+    {"name": "6.5 Ex 6.6's sum 0.837 exceeds the 0.811 floor", "stated": 1.0,
+     "derive": lambda: float(_ex66_sum_above_bound() > _qpe_double_floor()),
      "atol": 1e-9},
     {"name": "6.5 at ten counting qubits, the controlled powers sum to 1023 "
              "applications", "stated": 1023.0,
      "derive": lambda: _controlled_power_applications(10), "atol": 1e-9},
 
-    # ---- 6.6 Example 6.3 -----------------------------------------------------
-    {"name": "Ex 6.3 the continued fraction of 427/512 matches qops.convergents",
-     "stated": 0.0, "derive": _ex63_cf_matches_qops, "atol": 1e-9},
-    {"name": "Ex 6.3 the accepted order is r=6", "stated": 6.0,
-     "derive": _ex63_order_from_reading, "atol": 1e-9},
-    {"name": "Ex 6.3 2^6 mod 21 = 1 confirms it", "stated": 1.0,
-     "derive": _ex63_confirm_r6, "atol": 1e-9},
-    {"name": "Ex 6.3 |427/512 - 5/6| = 0.00065", "stated": 0.00065,
-     "derive": _ex63_true_fraction_gap, "rtol": 2e-2},
-    {"name": "Ex 6.3 the bound 1/(2Q) = 0.00098", "stated": 0.00098,
-     "derive": _ex63_bound, "rtol": 5e-3},
+    # ---- 6.6 Example 6.8 -----------------------------------------------------
+    {"name": "Ex 6.8 the continued fraction of 427/512 matches qops.convergents",
+     "stated": 0.0, "derive": _ex68_cf_matches_qops, "atol": 1e-9},
+    {"name": "Ex 6.8 the accepted order is r=6", "stated": 6.0,
+     "derive": _ex68_order_from_reading, "atol": 1e-9},
+    {"name": "Ex 6.8 2^6 mod 21 = 1 confirms it", "stated": 1.0,
+     "derive": _ex68_confirm_r6, "atol": 1e-9},
+    {"name": "Ex 6.8 |427/512 - 5/6| = 0.00065", "stated": 0.00065,
+     "derive": _ex68_true_fraction_gap, "rtol": 2e-2},
+    {"name": "Ex 6.8 the bound 1/(2Q) = 0.00098", "stated": 0.00098,
+     "derive": _ex68_bound, "rtol": 5e-3},
 
-    # ---- 6.7 Example 6.4 ------------------------------------------------------
-    {"name": "Ex 6.4 order of 2 mod 15 is 4", "stated": 4.0,
-     "derive": _ex64_order_a2_n15, "atol": 1e-9},
-    {"name": "Ex 6.4 gcd(3,15)=3 and gcd(5,15)=5 for a=2", "stated": 0.0,
-     "derive": lambda: float(_ex64_factors_a2() != (3, 5)), "atol": 1e-9},
-    {"name": "Ex 6.4 3 x 5 = 15", "stated": 15.0,
-     "derive": lambda: float(_ex64_factors_a2()[0] * _ex64_factors_a2()[1]),
+    # ---- 6.7 Example 6.10 ------------------------------------------------------
+    {"name": "Ex 6.10 order of 2 mod 15 is 4", "stated": 4.0,
+     "derive": _ex610_order_a2_n15, "atol": 1e-9},
+    {"name": "Ex 6.10 gcd(3,15)=3 and gcd(5,15)=5 for a=2", "stated": 0.0,
+     "derive": lambda: float(_ex610_factors_a2() != (3, 5)), "atol": 1e-9},
+    {"name": "Ex 6.10 3 x 5 = 15", "stated": 15.0,
+     "derive": lambda: float(_ex610_factors_a2()[0] * _ex610_factors_a2()[1]),
      "atol": 1e-9},
-    {"name": "Ex 6.4 order of 14 mod 15 is 2", "stated": 2.0,
-     "derive": _ex64_order_a14_n15, "atol": 1e-9},
-    {"name": "Ex 6.4 14 is -1 mod 15", "stated": 1.0,
-     "derive": _ex64_a14_is_minus_one, "atol": 1e-9},
-    {"name": "Ex 6.4 two of the eight coprime bases below 15 are useless",
-     "stated": 2.0, "derive": lambda: _ex64_bases_that_fail()[0], "atol": 1e-9},
-    {"name": "Ex 6.4 there are eight numbers below 15 coprime to it",
-     "stated": 8.0, "derive": lambda: _ex64_bases_that_fail()[1], "atol": 1e-9},
+    {"name": "Ex 6.10 order of 14 mod 15 is 2", "stated": 2.0,
+     "derive": _ex610_order_a14_n15, "atol": 1e-9},
+    {"name": "Ex 6.10 14 is -1 mod 15", "stated": 1.0,
+     "derive": _ex610_a14_is_minus_one, "atol": 1e-9},
+    {"name": "Ex 6.10 two of the eight coprime bases below 15 are useless",
+     "stated": 2.0, "derive": lambda: _ex610_bases_that_fail()[0], "atol": 1e-9},
+    {"name": "Ex 6.10 there are eight numbers below 15 coprime to it",
+     "stated": 8.0, "derive": lambda: _ex610_bases_that_fail()[1], "atol": 1e-9},
+
+    # ---- 6.1 Example 6.1 -----------------------------------------------------
+    {"name": "Ex 6.1 the quantum work is about 3142 sqrt(N)", "stated": 3142.0,
+     "derive": lambda: _ex61_work(1.0)[0], "rtol": 1.6e-4},
+    {"name": "Ex 6.1 the classical work is 15 N", "stated": 15.0,
+     "derive": lambda: _ex61_work(1.0)[1], "rtol": 1e-12},
+    {"name": "Ex 6.1 the totals cross at sqrt(N) of about 209.4", "stated": 209.4,
+     "derive": _ex61_cross_root, "rtol": 2.4e-4},
+    {"name": "Ex 6.1 that is N of about 4.4e4", "stated": 4.4e4,
+     "derive": lambda: _ex61_cross_root() ** 2, "rtol": 1.1e-2},
+    {"name": "Ex 6.1 at N=1024 the quantum work is about 1.0e5", "stated": 1.0e5,
+     "derive": lambda: _ex61_work(1024)[0], "rtol": 5e-2},
+    {"name": "Ex 6.1 at N=1024 the classical work is about 1.5e4", "stated": 1.5e4,
+     "derive": lambda: _ex61_work(1024)[1], "rtol": 3.3e-2},
+    {"name": "Ex 6.1 the ratio at N=1024 is about 6.5", "stated": 6.5,
+     "derive": lambda: _ex61_work(1024)[0] / _ex61_work(1024)[1], "rtol": 7.7e-3},
+    {"name": "Ex 6.1 one quantum query costs more than 100 classical ones", "stated": 1.0,
+     "derive": lambda: float(4000 / 30 > 100), "atol": 1e-12},
+
+    # ---- 6.2 the two derivations ---------------------------------------------
+    {"name": "Der 6.2 P(0) = cos^2(pi phi) after kickback and a Hadamard", "stated": 0.0,
+     "derive": _eigen_kickback_gap, "atol": 1e-12},
+    {"name": "Der 6.2 phi = 1/8 gives P(0) of about 0.854", "stated": 0.854,
+     "derive": lambda: _eigen_kickback_p0(1 / 8), "rtol": 5.9e-4},
+
+    # ---- 6.3 the derivations and Example 6.2 ----------------------------------
+    {"name": "Der 6.3 Deutsch reads f(0) xor f(1) with certainty, all four f", "stated": 0.0,
+     "derive": _deutsch_gap, "atol": 1e-12},
+    {"name": "Ex 6.2 f = x0 xor x2 reads 101 with probability 1", "stated": 1.0,
+     "derive": lambda: _dj3_dist([0, 2])[0b101], "rtol": 1e-12},
+    {"name": "Ex 6.2 the amplitude of 000 is 0", "stated": 0.0,
+     "derive": lambda: _dj3_dist([0, 2])[0], "atol": 1e-12},
+    {"name": "Ex 6.2 common error: f = x0 xor x1 reads 011", "stated": 1.0,
+     "derive": lambda: _dj3_dist([0, 1])[0b011], "rtol": 1e-12},
+    {"name": "Der 6.3 1 + log2(1e6) is about 20.93", "stated": 20.93,
+     "derive": lambda: 1 + math.log2(1e6), "rtol": 2.4e-4},
+    {"name": "Ex 6.3 2^-20 is about 9.5e-7, below 1e-6", "stated": 9.5e-7,
+     "derive": lambda: 2.0 ** -20, "rtol": 5.3e-3},
+
+    # ---- 6.4 Example 6.4, Derivation 6.4, Example 6.5 -------------------------
+    {"name": "Ex 6.4 F_4|1> = (1, i, -1, -i)/2", "stated": 0.0,
+     "derive": lambda: dev(_qft4_column(1), np.array([1, 1j, -1, -1j]) / 2), "atol": 1e-12},
+    {"name": "Ex 6.4 F_4|3> = (1, -i, -1, i)/2", "stated": 0.0,
+     "derive": lambda: dev(_qft4_column(3), np.array([1, -1j, -1, 1j]) / 2), "atol": 1e-12},
+    {"name": "Ex 6.4 <F_4 1|F_4 3> = 0", "stated": 0.0,
+     "derive": lambda: abs(inner(_qft4_column(1), _qft4_column(3))), "atol": 1e-12},
+    {"name": "Ex 6.4 without the conjugate the sum is 4", "stated": 4.0,
+     "derive": lambda: float(np.real(np.dot(2 * _qft4_column(1), 2 * _qft4_column(3)))), "rtol": 1e-12},
+    {"name": "Ex 6.4 F_4|0> = (1,1,1,1)/2 and F_4|2> = (1,-1,1,-1)/2", "stated": 0.0,
+     "derive": lambda: max(dev(_qft4_column(0), np.ones(4) / 2),
+                           dev(_qft4_column(2), np.array([1, -1, 1, -1]) / 2)), "atol": 1e-12},
+    {"name": "Der 6.4 the H, R_k and swap circuit equals F on three qubits", "stated": 0.0,
+     "derive": lambda: dev(_qft_circuit(3)[0], qft_matrix(3)), "atol": 1e-12},
+    {"name": "Der 6.4 that circuit has 6 gates before the swap", "stated": 6.0,
+     "derive": lambda: float(_qft_circuit(3)[1]), "rtol": 1e-12},
+    {"name": "Ex 6.5 each even reading has probability 1/4", "stated": 0.0,
+     "derive": lambda: float(np.max(np.abs(_periodic_qft_probs()[0::2] - 0.25))), "atol": 1e-12},
+    {"name": "Ex 6.5 each odd reading has probability 0 (k = 3 included)", "stated": 0.0,
+     "derive": lambda: float(np.max(_periodic_qft_probs()[1::2])), "atol": 1e-12},
+
+    # ---- 6.5 the derivations, Example 6.6, Example 6.7 ------------------------
+    {"name": "Der 6.5 the product of the controls is F|m> for phi = 3/8, t = 3", "stated": 0.0,
+     "derive": lambda: dev(_product_register(3 / 8, 3), qft_matrix(3)[:, 3]), "atol": 1e-12},
+    {"name": "Der 6.5 phi = 3/8 reads 3 with probability 1", "stated": 1.0,
+     "derive": lambda: float(qpe_distribution(3 / 8, 3)[3]), "rtol": 1e-12},
+    {"name": "Der 6.5 the other seven readings have probability 0", "stated": 0.0,
+     "derive": lambda: float(np.sum(np.delete(qpe_distribution(3 / 8, 3), 3))), "atol": 1e-12},
+    {"name": "Der 6.5 the nearest reading never falls below 4/pi^2 (t=3, grid)", "stated": 1.0,
+     "derive": lambda: float(_worst_nearest(3) >= 4 / math.pi ** 2), "atol": 1e-12},
+    {"name": "Ex 6.6 sin(0.4 pi) is about 0.9511", "stated": 0.9511,
+     "derive": lambda: math.sin(0.4 * math.pi), "rtol": 5.3e-5},
+    {"name": "Ex 6.6 sin(0.05 pi) is about 0.1564", "stated": 0.1564,
+     "derive": lambda: math.sin(0.05 * math.pi), "rtol": 3.2e-4},
+    {"name": "Ex 6.6 sin(0.075 pi) is about 0.2334", "stated": 0.2334,
+     "derive": lambda: math.sin(0.075 * math.pi), "rtol": 2.1e-4},
+    {"name": "Ex 6.6 64 P(2) is about 36.96", "stated": 36.96,
+     "derive": lambda: 64 * _ex66_p2_p3()[0], "rtol": 1.4e-4},
+    {"name": "Ex 6.6 the other six readings carry 0.163", "stated": 0.163,
+     "derive": lambda: 1.0 - _ex66_sum_above_bound(), "rtol": 3.1e-3},
+    {"name": "Ex 6.6 that is about one run in six", "stated": 1 / 6,
+     "derive": lambda: 1.0 - _ex66_sum_above_bound(), "rtol": 3e-2},
+    {"name": "Ex 6.7 sin^2(7.2 deg) is about 0.01571", "stated": 0.01571,
+     "derive": lambda: math.sin(math.radians(7.2)) ** 2, "rtol": 3.2e-4},
+    {"name": "Ex 6.7 N sin^2 theta is about 32.2", "stated": 32.2,
+     "derive": lambda: 2048 * math.sin(math.radians(7.2)) ** 2, "rtol": 1.6e-3},
+    {"name": "Ex 6.7 theta for M=32 is about 7.18 degrees", "stated": 7.18,
+     "derive": lambda: _grover_vector(2048, 32, 0)[1], "rtol": 7e-4},
+    {"name": "Ex 6.7 2 theta is about 14.36 degrees", "stated": 14.36,
+     "derive": lambda: 2 * _grover_vector(2048, 32, 0)[1], "rtol": 3.5e-4},
+    {"name": "Ex 6.7 r* is about 5.77", "stated": 5.77,
+     "derive": lambda: 90 / (2 * _grover_vector(2048, 32, 0)[1]) - 0.5, "rtol": 8.7e-4},
+    {"name": "Ex 6.7 after 6 iterations the angle is about 93.3 degrees", "stated": 93.3,
+     "derive": lambda: _grover_vector(2048, 32, 6)[1], "rtol": 5.4e-4},
+    {"name": "Ex 6.7 P(6) is about 0.997", "stated": 0.997,
+     "derive": lambda: _grover_vector(2048, 32, 6)[0], "rtol": 5.1e-4},
+    {"name": "Ex 6.7 the one-marked count pi/4 sqrt(2048) is about 36", "stated": 36.0,
+     "derive": lambda: math.pi / 4 * math.sqrt(2048), "rtol": 1.4e-2},
+
+    # ---- 6.6 Derivation 6.6, Example 6.8 ---------------------------------------
+    {"name": "Der 6.6 U_a|u_s> = e^{2 pi i s/r}|u_s> for a=2, N=15", "stated": 0.0,
+     "derive": _modmul_eigen_gap, "atol": 1e-12},
+    {"name": "Der 6.6 the equal superposition of the u_s is |1>", "stated": 0.0,
+     "derive": _modmul_sum_gap, "atol": 1e-12},
+    {"name": "Der 6.6 the order of 2 mod 15 is 4, so the phases are s/4", "stated": 4.0,
+     "derive": lambda: float(mod_order(2, 15)), "rtol": 1e-12},
+    {"name": "Ex 6.8 427/512 = 0.833984", "stated": 0.833984,
+     "derive": lambda: 427 / 512, "rtol": 6e-7},
+    {"name": "Ex 6.8 no proper divisor of 6 gives 2^d = 1 mod 21", "stated": 0.0,
+     "derive": lambda: float(sum(pow(2, d, 21) == 1 for d in (1, 2, 3))), "atol": 1e-12},
+
+    # ---- 6.7 Example 6.9 -------------------------------------------------------
+    {"name": "Ex 6.9 gcd(2, 35) = 1", "stated": 1.0,
+     "derive": lambda: float(math.gcd(2, 35)), "rtol": 1e-12},
+    {"name": "Ex 6.9 the order of 2 mod 35 is 12", "stated": 12.0,
+     "derive": lambda: float(mod_order(2, 35)), "rtol": 1e-12},
+    {"name": "Ex 6.9 2^6 mod 35 = 29", "stated": 29.0,
+     "derive": lambda: float(_ex69_halfpower()), "rtol": 1e-12},
+    {"name": "Ex 6.9 gcd(28, 35) = 7", "stated": 7.0,
+     "derive": lambda: float(math.gcd(_ex69_halfpower() - 1, 35)), "rtol": 1e-12},
+    {"name": "Ex 6.9 gcd(30, 35) = 5", "stated": 5.0,
+     "derive": lambda: float(math.gcd(_ex69_halfpower() + 1, 35)), "rtol": 1e-12},
+    {"name": "Ex 6.9 2^12 - 1 = 4095 = 117 x 35", "stated": 117.0,
+     "derive": lambda: (2 ** 12 - 1) / 35, "rtol": 1e-12},
+    {"name": "Ex 6.9 gcd(4095, 35) = 35 gives nothing", "stated": 35.0,
+     "derive": lambda: float(math.gcd(2 ** 12 - 1, 35)), "rtol": 1e-12},
+    {"name": "Ex 6.10 common error: gcd(13, 15) = 1 and gcd(15, 15) = 15 for a=14", "stated": 0.0,
+     "derive": lambda: float((math.gcd(pow(14, mod_order(14, 15) // 2, 15) - 1, 15),
+                              math.gcd(pow(14, mod_order(14, 15) // 2, 15) + 1, 15)) != (1, 15)),
+     "atol": 1e-12},
 ]
 
 
