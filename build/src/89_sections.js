@@ -141,16 +141,16 @@ CONTENT.SECTIONS = {
   M4: [
     { n:'4.0', title:'Opening',                           ids:['m4-open'] },
     { n:'4.1', title:'The Bloch sphere',                  ids:[
-        'm4-sphere','m4-cardinal','m4-overlap','m4-glob','m4-cover','m4-real-nmr','m4-lab-h1','m4-code-sphere'] },
+        'm4-sphere','m4-sphere-b','m4-sphere-ex','m4-cardinal','m4-overlap','m4-overlap-b','m4-glob','m4-glob-b','m4-cover','m4-cover-ex','m4-real-nmr','m4-lab-h1','m4-code-sphere'] },
     { n:'4.2', title:'Single-qubit gates as rotations',   ids:[
-        'm4-rot','m4-pauli','m4-had','m4-phase','m4-real-iontrap','m4-lab-h2','m4-code-rotations'] },
+        'm4-rot','m4-rot-ex','m4-pauli','m4-had','m4-had-b','m4-had-ex','m4-phase','m4-phase-b','m4-real-iontrap','m4-lab-h2','m4-code-rotations'] },
     { n:'4.3', title:'Composing gates',                   ids:[
-        'm4-time','m4-euler','m4-ugate','m4-lab-g','m4-code-compose'] },
-    { n:'4.4', title:'Reversible embeddings',             ids:['m4-rev','m4-toffoli','m4-code-reversible'] },
+        'm4-time','m4-time-ex','m4-euler','m4-euler-b','m4-ugate','m4-ugate-ex','m4-lab-g','m4-code-compose'] },
+    { n:'4.4', title:'Reversible embeddings',             ids:['m4-rev','m4-rev-ex','m4-toffoli','m4-toffoli-ex','m4-code-reversible'] },
     { n:'4.5', title:'Two-qubit gates',                   ids:[
-        'm4-order','m4-cnot','m4-cz','m4-swap','m4-real-chip','m4-lab-h3','m4-code-twoqubit'] },
-    { n:'4.6', title:'Entanglement from a gate',          ids:['m4-entangle','m4-lab-h','m4-code-entangle'] },
-    { n:'4.7', title:'Universality',                      ids:['m4-univ','m4-lab-h4','m4-code-univ'] },
+        'm4-order','m4-cnot','m4-cnot-b','m4-cz','m4-cz-b','m4-swap','m4-swap-b','m4-real-chip','m4-lab-h3','m4-code-twoqubit'] },
+    { n:'4.6', title:'Entanglement from a gate',          ids:['m4-entangle','m4-entangle-ex','m4-lab-h','m4-code-entangle'] },
+    { n:'4.7', title:'Universality',                      ids:['m4-univ','m4-univ-b','m4-lab-h4','m4-code-univ'] },
     { n:'4.8', title:'Summary and practice',              ids:['m4-quick','m4-synth','m4-projects','m4-shapes'] }
   ],
 
@@ -457,24 +457,42 @@ CONTENT.BOOK = {
      three-parameter gate matrix is a software convention rather than anything
      the book states. */
   'm4-sphere':'1.2',
+  'm4-sphere-b':'1.2',
+  'm4-sphere-ex':'1.2',
   'm4-cardinal':'1.2',
   'm4-overlap':'1.2',
+  'm4-overlap-b':'1.2',
   'm4-glob':'2.2.7',
+  'm4-glob-b':'2.2.7',
   'm4-cover':'4.2',
+  'm4-cover-ex':'4.2',
   'm4-rot':'4.2',
+  'm4-rot-ex':'4.2',
   'm4-pauli':'4.2',
   'm4-had':'1.3.1',
+  'm4-had-b':'1.3.1',
+  'm4-had-ex':'1.3.1',
   'm4-phase':'4.2',
+  'm4-phase-b':'4.2',
   'm4-time':'1.3.4',
+  'm4-time-ex':'1.3.4',
   'm4-euler':'4.2',
+  'm4-euler-b':'4.2',
   'm4-rev':'3.2.5',
+  'm4-rev-ex':'3.2.5',
   'm4-toffoli':'3.2.5',
+  'm4-toffoli-ex':'3.2.5',
   'm4-order':'2.2.8',
   'm4-cnot':'1.3.2',
+  'm4-cnot-b':'1.3.2',
   'm4-cz':'4.3',
+  'm4-cz-b':'4.3',
   'm4-swap':'1.3.4',
+  'm4-swap-b':'1.3.4',
   'm4-entangle':'1.3.6',
+  'm4-entangle-ex':'1.3.6',
   'm4-univ':'4.5',
+  'm4-univ-b':'4.5',
   /* The code pages take the anchor most scenes of their section carry. 4.3
      takes 4.2 from `m4-euler`, since `m4-time` has 1.3.4 and `m4-ugate` has
      none. 4.5 carries four different anchors, one a scene; its code page

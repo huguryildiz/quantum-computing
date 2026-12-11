@@ -802,6 +802,56 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: the three Pauli means of the two-angle state give the Bloch vector. */
+{ id:'m4-sphere-b', module:'M4', nav:'The Bloch Sphere (Derivation)', title:'The Bloch Sphere (Derivation)',
+  objective:'Derive the Bloch vector of a pure state from its two angles by computing the three Pauli means.',
+  keywords:'derivation bloch vector pauli means half angle double angle identity polar azimuthal',
+  src:'L7 · pure qubit states and the Bloch sphere', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · The Bloch sphere'},
+  {t:'title', text:'The Bloch Sphere (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figSphere(),
+      caption:'One state on the sphere. The steps beside it show why the point sits at the full angle $\\theta$ although the amplitudes use $\\theta/2$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The Z mean', tex:'\\langle Z\\rangle=|\\alpha|^{2}-|\\beta|^{2}=\\cos^{2}\\tfrac{\\theta}{2}-\\sin^{2}\\tfrac{\\theta}{2}=\\cos\\theta',
+      note:'Here $\\alpha=\\cos\\frac{\\theta}{2}$ and $\\beta=e^{i\\varphi}\\sin\\frac{\\theta}{2}$. The double-angle rule turns the half angle into the full angle.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The cross term', tex:'\\alpha^{*}\\beta=e^{i\\varphi}\\cos\\tfrac{\\theta}{2}\\sin\\tfrac{\\theta}{2}=\\tfrac12e^{i\\varphi}\\sin\\theta',
+        note:'$X$ and $Y$ only swap or mix the two amplitudes, so their means come from this one product. $2\\sin u\\cos u=\\sin2u$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The X and Y means', tex:'\\langle X\\rangle=2\\operatorname{Re}(\\alpha^{*}\\beta)=\\sin\\theta\\cos\\varphi,\\qquad\\langle Y\\rangle=2\\operatorname{Im}(\\alpha^{*}\\beta)=\\sin\\theta\\sin\\varphi',
+        note:'$\\langle X\\rangle=\\alpha^{*}\\beta+\\beta^{*}\\alpha$ and $\\langle Y\\rangle=-i\\alpha^{*}\\beta+i\\beta^{*}\\alpha$. The three means are the spherical coordinates of a point at polar angle $\\theta$ and azimuth $\\varphi$.'}]}
+  ]}
+]},
+
+/* Worked example: the two angles and the Bloch vector of a state with a complex amplitude. */
+{ id:'m4-sphere-ex', module:'M4', nav:'Worked example · placing a state on the sphere', title:'Worked Example: Placing a State on the Sphere',
+  objective:'Read the two Bloch angles off a state with a complex amplitude and compute its Bloch vector.',
+  keywords:'worked example bloch angles polar azimuthal half angle complex amplitude bloch vector y z plane',
+  src:'L7 · pure qubit states and the Bloch sphere', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked Example: Placing a State on the Sphere'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figSphere(),
+      caption:'The figure draws the state at $\\theta=60^{\\circ}$, $\\varphi=135^{\\circ}$. The state of the example has $\\varphi=90^{\\circ}$, and its polar angle is read the same way, from the north pole.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Taking $\\cos\\theta=\\tfrac{2}{\\sqrt5}$ instead of $\\cos\\frac{\\theta}{2}$. That gives $\\theta\\approx26.6^{\\circ}$, half the true angle, and a point that is too close to the north pole.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac{1}{\\sqrt5}\\left(2|0\\rangle+i|1\\rangle\\right)$.<div class="nsep"></div>What is $r_{y}$?',
+      ask:{key:'m4-sphere-ex', choices:['$0.8$','$0.6$','$0.4$'], answer:0,
+        why:'$\\varphi=90^{\\circ}$, so $r_{y}=\\sin\\theta=2\\cdot\\tfrac{2}{\\sqrt5}\\cdot\\tfrac{1}{\\sqrt5}=0.8$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Match the two-angle form', tex:'\\cos\\tfrac{\\theta}{2}=\\tfrac{2}{\\sqrt5},\\qquad e^{i\\varphi}\\sin\\tfrac{\\theta}{2}=\\tfrac{i}{\\sqrt5}\\;\\Longrightarrow\\;\\varphi=\\tfrac{\\pi}{2}',
+        note:'The first amplitude is already real and positive, so no global phase has to be removed. $i=e^{i\\pi/2}$ gives the azimuth.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The full angle', tex:'\\cos\\theta=2\\cos^{2}\\tfrac{\\theta}{2}-1=\\tfrac85-1=\\tfrac35,\\qquad\\sin\\theta=2\\cdot\\tfrac{2}{\\sqrt5}\\cdot\\tfrac{1}{\\sqrt5}=\\tfrac45',
+        note:'Use the double-angle rules, not the half angle itself. $\\theta\\approx53.1^{\\circ}$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · The Bloch vector', tex:'\\mathbf{r}=(\\sin\\theta\\cos\\varphi,\\;\\sin\\theta\\sin\\varphi,\\;\\cos\\theta)=\\left(0,\\;\\tfrac45,\\;\\tfrac35\\right)',
+        note:'Check: $0+\\tfrac{16}{25}+\\tfrac{9}{25}=1$, so the point is on the surface. And $p(0)=\\tfrac45=\\tfrac12(1+r_{z})$.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 4.1.2 -- */
 { id:'m4-cardinal', module:'M4', nav:'The Six Cardinal States', title:'The Six Cardinal States',
   objective:'Place the six eigenstates of the Pauli operators on the sphere and read a Bloch vector back into a state.',
@@ -852,6 +902,28 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: the overlap of two pure states from the trace of their two density operators. */
+{ id:'m4-overlap-b', module:'M4', nav:'Angles and Overlaps on the Sphere (Derivation)', title:'Angles and Overlaps on the Sphere (Derivation)',
+  objective:'Derive the overlap of two pure states from the trace of their density operators, and turn it into a half angle.',
+  keywords:'derivation overlap trace density operator pauli trace orthogonality dot product half angle',
+  src:'L7 · pure qubit states and the Bloch sphere', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · The Bloch sphere'},
+  {t:'title', text:'Angles and Overlaps on the Sphere (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figHalf(),
+      caption:'The overlap against the angle on the sphere. Step 3 is where the half angle in this curve comes from.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Write the overlap as a trace', tex:'\\left|\\langle\\chi|\\psi\\rangle\\right|^{2}=\\langle\\chi|\\psi\\rangle\\langle\\psi|\\chi\\rangle=\\operatorname{Tr}\\left(\\rho_{\\psi}\\,\\rho_{\\chi}\\right),\\qquad\\rho=\\tfrac12(I+\\mathbf{r}\\cdot\\boldsymbol\\sigma)',
+      note:'A number $\\langle\\chi|M|\\chi\\rangle$ is the trace of $M|\\chi\\rangle\\langle\\chi|$. Each pure state is written in its Bloch form from Chapter 3.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Multiply out and take traces', tex:'\\operatorname{Tr}\\left(\\rho_{\\psi}\\rho_{\\chi}\\right)=\\tfrac14\\operatorname{Tr}\\Big(I+\\mathbf{r}\\cdot\\boldsymbol\\sigma+\\mathbf{s}\\cdot\\boldsymbol\\sigma+\\sum_{i,j}r_{i}s_{j}\\sigma_{i}\\sigma_{j}\\Big)=\\tfrac14\\left(2+2\\,\\mathbf{r}\\cdot\\mathbf{s}\\right)',
+        note:'$\\operatorname{Tr}I=2$, every Pauli has trace $0$, and $\\operatorname{Tr}(\\sigma_{i}\\sigma_{j})=2\\delta_{ij}$. Only the matching pairs survive.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Use the angle between the vectors', tex:'\\left|\\langle\\chi|\\psi\\rangle\\right|^{2}=\\frac{1+\\mathbf{r}\\cdot\\mathbf{s}}{2}=\\frac{1+\\cos\\Theta}{2}=\\cos^{2}\\frac{\\Theta}{2}',
+        note:'Both vectors have length one, so $\\mathbf{r}\\cdot\\mathbf{s}=\\cos\\Theta$. At $\\Theta=\\pi$ the overlap is $0$: orthogonal states are opposite points.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 4.1.4 -- */
 { id:'m4-glob', module:'M4', nav:'Global and Relative Phase on the Sphere', title:'Global and Relative Phase on the Sphere',
   objective:'Say which phase changes the Bloch vector and demonstrate it on a pair of states.',
@@ -877,6 +949,28 @@ const SC = [
   ]}
 ]},
 
+/* Derivation: a global phase cancels in the density operator; a relative phase turns the point about z. */
+{ id:'m4-glob-b', module:'M4', nav:'Global and Relative Phase on the Sphere (Derivation)', title:'Global and Relative Phase on the Sphere (Derivation)',
+  objective:'Derive that a global phase leaves the density operator unchanged and that a relative phase turns the Bloch vector about z.',
+  keywords:'derivation global phase density operator cancel relative phase cross term rotation about z azimuth',
+  src:'L7 · global phase, relative phase and the double cover', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · The Bloch sphere'},
+  {t:'title', text:'Global and Relative Phase on the Sphere (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figGlobal(),
+      caption:'The equator seen from above. Step 1 is why the global phase leaves the point fixed; Step 2 is why the relative phase carries it round.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · A global phase cancels', tex:'\\left(e^{i\\gamma}|\\psi\\rangle\\right)\\left(e^{i\\gamma}|\\psi\\rangle\\right)^{\\dagger}=e^{i\\gamma}e^{-i\\gamma}\\,|\\psi\\rangle\\langle\\psi|=|\\psi\\rangle\\langle\\psi|',
+      note:'The bra carries the conjugate phase. The density operator, and so every Pauli mean and the Bloch vector, is unchanged.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · A relative phase multiplies the cross term', tex:'\\beta\\to e^{i\\chi}\\beta:\\qquad r_{x}+i\\,r_{y}=2\\,\\alpha^{*}\\beta\\;\\longrightarrow\\;e^{i\\chi}\\left(r_{x}+i\\,r_{y}\\right),\\qquad r_{z}=|\\alpha|^{2}-|\\beta|^{2}\\text{ unchanged}',
+        note:'Read $r_{x}+ir_{y}$ as a point in the plane. Multiplying it by $e^{i\\chi}$ turns it by $\\chi$, and the moduli in $r_{z}$ do not see the phase.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Check on the plus state', tex:'\\chi=\\pi:\\quad r_{x}+i\\,r_{y}=1\\;\\longrightarrow\\;e^{i\\pi}\\cdot1=-1,\\qquad|{+}\\rangle\\;\\longrightarrow\\;|{-}\\rangle',
+        note:'A half turn about $z$ carries $+\\hat{x}$ to $-\\hat{x}$. The figure shows a smaller turn of the same kind.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 4.1.5 -- */
 { id:'m4-cover', module:'M4', nav:'The Double Cover', title:'The Double Cover',
   objective:'Show that a full rotation returns minus the identity and say when that sign is observable.',
@@ -899,6 +993,34 @@ const SC = [
       {t:'note', kind:'def', head:'Given', html:'The gate $R_{x}(6\\pi)$.<div class="nsep"></div>What is it?',
         ask:{key:'m4-cover', choices:['$-I$','$I$','$-iX$'], answer:0,
           why:'$\\cos 3\\pi=-1$ and $\\sin 3\\pi=0$. Three full turns are an odd number of turns, so the sign is $-1$.'}}]}
+  ]}
+]},
+
+/* Worked example: a controlled full turn writes a minus sign onto the control. */
+{ id:'m4-cover-ex', module:'M4', nav:'Worked example · a controlled full turn', title:'Worked Example: A Controlled Full Turn',
+  objective:'Follow a full turn about z applied only in one branch of a control, and show that the control changes.',
+  keywords:'worked example controlled rotation full turn minus identity double cover relative phase control kickback',
+  src:'L7 · global phase, relative phase and the double cover', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked Example: A Controlled Full Turn'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figCover(),
+      caption:'After one full turn the state carries the sign $-1$. Alone that sign is a global phase; in one branch of a control it is not.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Reasoning that a $2\\pi$ turn "does nothing", so the controlled version does nothing too. The $-1$ lands on one branch only, and the control flips from $|{+}\\rangle$ to $|{-}\\rangle$.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'A control $c$ in $|{+}\\rangle$ and a target $t$ in $|{+}\\rangle$. $R_{z}(2\\pi)$ acts on $t$ only when $c$ is $|1\\rangle$. Then $c$ is measured in the $X$ basis.<div class="nsep"></div>What is $p(-)$?',
+      ask:{key:'m4-cover-ex', choices:['$1$','$\\tfrac12$','$0$'], answer:0,
+        why:'The control ends in $|{-}\\rangle$, so the $X$ reading is $-$ every time.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The full turn as a matrix', tex:'R_{z}(2\\pi)=\\begin{bmatrix}e^{-i\\pi}&0\\\\0&e^{i\\pi}\\end{bmatrix}=-I',
+        note:'$R_{z}(\\alpha)=\\operatorname{diag}(e^{-i\\alpha/2},e^{i\\alpha/2})$, and $e^{\\pm i\\pi}=-1$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Split by the control', tex:'\\tfrac{1}{\\sqrt2}\\left(|0\\rangle_{c}|{+}\\rangle_{t}+|1\\rangle_{c}\\,R_{z}(2\\pi)|{+}\\rangle_{t}\\right)=\\tfrac{1}{\\sqrt2}\\left(|0\\rangle_{c}-|1\\rangle_{c}\\right)|{+}\\rangle_{t}',
+        note:'The gate acts only in the branch where the control is $|1\\rangle$, and there it multiplies by $-1$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Read the control', tex:'|{-}\\rangle_{c}\\,|{+}\\rangle_{t},\\qquad p(-)=\\left|\\langle -|{-}\\rangle\\right|^{2}=1',
+        note:'The sign moved to the control as a relative phase. The target is untouched, as a full turn requires.'}]}
   ]}
 ]},
 
@@ -948,6 +1070,34 @@ REAL_NMR,
       {t:'note', kind:'def', head:'Given', html:'$R_{z}(90^{\\circ})$ is applied to $|{+}i\\rangle$.<div class="nsep"></div>Which state comes out?',
         ask:{key:'m4-rot', choices:['$|{-}\\rangle$','$|{-}i\\rangle$','$|{+}\\rangle$'], answer:0,
           why:'A quarter turn about $z$ carries $+\\hat{y}$ to $-\\hat{x}$, which is $|{-}\\rangle$.'}}]}
+  ]}
+]},
+
+/* Worked example: a quarter turn about x on the ground state, by matrix and on the sphere. */
+{ id:'m4-rot-ex', module:'M4', nav:'Worked example · a quarter turn about x', title:'Worked Example: A Quarter Turn About X',
+  objective:'Apply a quarter turn about x to the ground state by its matrix, and check the result on the sphere.',
+  keywords:'worked example rotation about x quarter turn half angle matrix bloch vector minus i state',
+  src:'L7 · single-qubit gates as rotations', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked Example: A Quarter Turn About X'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figRot(),
+      caption:'A rotation keeps the angle between the vector and the axis. In the example the axis is $x$ and the vector starts at the north pole, a right angle away.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Putting the full angle in the cosine: $\\cos\\frac{\\pi}{2}I-i\\sin\\frac{\\pi}{2}X=-iX$. That is a half turn, and it sends $|0\\rangle$ to $|1\\rangle$ instead of to the equator.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$R_{x}(\\pi/2)$ acts on $|0\\rangle$.<div class="nsep"></div>Which state comes out?',
+      ask:{key:'m4-rot-ex', choices:['$|{-}i\\rangle$','$|{+}i\\rangle$','$|1\\rangle$'], answer:0,
+        why:'$R_{x}(\\pi/2)|0\\rangle=\\tfrac{1}{\\sqrt2}(|0\\rangle-i|1\\rangle)$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Halve the angle', tex:'R_{x}\\!\\left(\\tfrac{\\pi}{2}\\right)=\\cos\\tfrac{\\pi}{4}\\,I-i\\sin\\tfrac{\\pi}{4}\\,X=\\tfrac{1}{\\sqrt2}\\begin{bmatrix}1&-i\\\\-i&1\\end{bmatrix}',
+        note:'The cosine and sine take $\\alpha/2=\\pi/4$, and both equal $1/\\sqrt2$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Act on the ground state', tex:'R_{x}\\!\\left(\\tfrac{\\pi}{2}\\right)|0\\rangle=\\tfrac{1}{\\sqrt2}\\begin{bmatrix}1\\\\-i\\end{bmatrix}=\\tfrac{1}{\\sqrt2}\\left(|0\\rangle-i|1\\rangle\\right)=|{-}i\\rangle',
+        note:'Acting on $|0\\rangle$ picks out the first column.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Check on the sphere', tex:'(0,0,1)\\;\\xrightarrow{\\;90^{\\circ}\\text{ about }x\\;}\\;(0,-1,0)',
+        note:'Turning about $+\\hat{x}$ by the right-hand rule carries $+\\hat{z}$ to $-\\hat{y}$, which is the point of $|{-}i\\rangle$.'}]}
   ]}
 ]},
 
@@ -1001,6 +1151,56 @@ REAL_NMR,
   ]}
 ]},
 
+/* Derivation: HXH = Z by matrices, HZH = X from H squared, HYH = -Y from the product rule. */
+{ id:'m4-had-b', module:'M4', nav:'The Hadamard Gate (Derivation)', title:'The Hadamard Gate (Derivation)',
+  objective:'Derive how the Hadamard exchanges X and Z and reverses Y, from matrices and from the Pauli product rule.',
+  keywords:'derivation hadamard conjugation HXH HZH HYH product rule self inverse basis change',
+  src:'L7 · the Hadamard gate', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · Single-qubit gates as rotations'},
+  {t:'title', text:'The Hadamard Gate (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figHad(),
+      caption:'A half turn about the axis halfway between $x$ and $z$. It swaps those two axes and reverses the third, as the steps beside it show by algebra.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · HXH by matrices', tex:'HX=\\tfrac{1}{\\sqrt2}\\begin{bmatrix}1&1\\\\-1&1\\end{bmatrix},\\qquad HXH=\\tfrac12\\begin{bmatrix}1&1\\\\-1&1\\end{bmatrix}\\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix}=\\tfrac12\\begin{bmatrix}2&0\\\\0&-2\\end{bmatrix}=Z',
+      note:'$X$ on the right swaps the two columns of $H$. Then multiply row by column.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · HZH from H squared', tex:'H^{2}=I\\;\\Longrightarrow\\;HZH=H\\left(HXH\\right)H=H^{2}XH^{2}=X',
+        note:'Put Step 1 in place of $Z$. A gate that is its own inverse undoes its own conjugation.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · HYH from the product rule', tex:'\\begin{aligned}HYH&=\\tfrac12(X+Z)\\,Y\\,(X+Z)=\\tfrac12\\left(XYX+XYZ+ZYX+ZYZ\\right)\\\\&=\\tfrac12\\left(-Y+iI-iI-Y\\right)=-Y\\end{aligned}',
+        note:'$Y$ anticommutes with $X$ and with $Z$, so $XYX=-Y$ and $ZYZ=-Y$. $XYZ=iI$ and $ZYX$ is its adjoint, $-iI$.'}]}
+  ]}
+]},
+
+/* Worked example: the Hadamard on the plus-i state, by matrices, with the global phase taken out. */
+{ id:'m4-had-ex', module:'M4', nav:'Worked example · a Hadamard on a Y state', title:'Worked Example: A Hadamard on a Y State',
+  objective:'Apply the Hadamard to the plus-i state by matrices and recognise the result up to a global phase.',
+  keywords:'worked example hadamard plus i state global phase factor minus i state bloch y axis reversed',
+  src:'L7 · the Hadamard gate', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked Example: A Hadamard on a Y State'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figHad(),
+      caption:'The axis of the Hadamard lies in the $x$&#8211;$z$ plane, at a right angle to $y$. A half turn about it sends $+\\hat{y}$ to $-\\hat{y}$.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Seeing $\\tfrac12(1+i,\\,1-i)$ and calling it a new state that is not on the list. Take out the phase of the first entry first; what is left is a cardinal state.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$H$ acts on $|{+}i\\rangle=\\tfrac{1}{\\sqrt2}\\left(|0\\rangle+i|1\\rangle\\right)$.<div class="nsep"></div>Which state comes out, up to a global phase?',
+      ask:{key:'m4-had-ex', choices:['$|{-}i\\rangle$','$|{+}i\\rangle$','$|{+}\\rangle$'], answer:0,
+        why:'$H|{+}i\\rangle=e^{i\\pi/4}\\tfrac{1}{\\sqrt2}(|0\\rangle-i|1\\rangle)$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Multiply', tex:'H|{+}i\\rangle=\\tfrac12\\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix}\\begin{bmatrix}1\\\\i\\end{bmatrix}=\\tfrac12\\begin{bmatrix}1+i\\\\1-i\\end{bmatrix}',
+        note:'The two factors $1/\\sqrt2$ give $\\tfrac12$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Take out the phase of the first entry', tex:'1+i=\\sqrt2\\,e^{i\\pi/4},\\qquad\\frac{1-i}{1+i}=\\frac{(1-i)^{2}}{2}=-i\\;\\Longrightarrow\\;H|{+}i\\rangle=e^{i\\pi/4}\\,\\tfrac{1}{\\sqrt2}\\begin{bmatrix}1\\\\-i\\end{bmatrix}',
+        note:'Divide the second entry by the first to see the relative phase. $(1-i)^{2}=-2i$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Name the state', tex:'H|{+}i\\rangle=e^{i\\pi/4}\\,|{-}i\\rangle\\;\\equiv\\;|{-}i\\rangle',
+        note:'$e^{i\\pi/4}$ is a global phase. On the sphere, $(0,1,0)$ went to $(0,-1,0)$, as the rule $y\\to-y$ says.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 4.2.4 -- */
 { id:'m4-phase', module:'M4', nav:'Phase Gates', title:'Phase Gates',
   objective:'Write the phase gate family and place S and T inside it.',
@@ -1023,6 +1223,28 @@ REAL_NMR,
       {t:'note', kind:'def', head:'Given', html:'$S$ is applied three times to $|{+}\\rangle$.<div class="nsep"></div>Which state comes out?',
         ask:{key:'m4-phase', choices:['$|{-}i\\rangle$','$|{+}i\\rangle$','$|{-}\\rangle$'], answer:0,
           why:'Three quarter turns are $270^{\\circ}$, which carries $+\\hat{x}$ to $-\\hat{y}$. By matrices, $S^{3}=\\operatorname{diag}(1,-i)$.'}}]}
+  ]}
+]},
+
+/* Derivation: the phase gate is a z rotation up to a phase, and S and T square to Z and S. */
+{ id:'m4-phase-b', module:'M4', nav:'Phase Gates (Derivation)', title:'Phase Gates (Derivation)',
+  objective:'Derive that a phase gate is a z rotation times a global phase, and that S squares to Z and T squares to S.',
+  keywords:'derivation phase gate rz global phase factor S squared Z T squared S diagonal',
+  src:'L7 · the phase, S and T gates', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · Single-qubit gates as rotations'},
+  {t:'title', text:'Phase Gates (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, svg:()=>figPhaseGate(),
+      caption:'$T$, $S$ and $Z$ carry $|{+}\\rangle$ round the equator by an eighth, a quarter and a half turn. Step 3 shows why two eighths make a quarter.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Factor out a phase', tex:'e^{i\\varphi/2}R_{z}(\\varphi)=e^{i\\varphi/2}\\begin{bmatrix}e^{-i\\varphi/2}&0\\\\0&e^{i\\varphi/2}\\end{bmatrix}=\\begin{bmatrix}1&0\\\\0&e^{i\\varphi}\\end{bmatrix}=P(\\varphi)',
+      note:'Multiply each diagonal entry by $e^{i\\varphi/2}$. The factor is a global phase, so $P(\\varphi)$ turns the sphere exactly as $R_{z}(\\varphi)$ does.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Two phase gates add their angles', tex:'P(\\varphi_{1})\\,P(\\varphi_{2})=\\begin{bmatrix}1&0\\\\0&e^{i\\varphi_{1}}e^{i\\varphi_{2}}\\end{bmatrix}=P(\\varphi_{1}+\\varphi_{2})',
+        note:'Diagonal matrices multiply entry by entry.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · S and T', tex:'S^{2}=P(\\pi)=\\operatorname{diag}(1,-1)=Z,\\qquad T^{2}=P\\!\\left(\\tfrac{\\pi}{2}\\right)=S',
+        note:'$S=P(\\pi/2)$ and $T=P(\\pi/4)$, so by Step 2 their squares double the angle.'}]}
   ]}
 ]},
 
@@ -1075,6 +1297,34 @@ REAL_IONTRAP,
   ]}
 ]},
 
+/* Worked example: H, then T, then H on the ground state, written as a product and run in order. */
+{ id:'m4-time-ex', module:'M4', nav:'Worked example · three gates in a row', title:'Worked Example: Three Gates in a Row',
+  objective:'Write three drawn gates as one matrix product in the right order and follow the state through them.',
+  keywords:'worked example gate order matrix product hadamard T gate interference probability right to left',
+  src:'L7 · the quantum circuit model', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked Example: Three Gates in a Row'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figTime(),
+      caption:'The order on the wire and the order in the product are opposite. Step 1 writes the example in product order.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Moving $T$ outside the two Hadamards, as $T\\,H\\,H|0\\rangle$. Then $H^{2}=I$, $T|0\\rangle=|0\\rangle$, and $P(0)=1$: the interference has disappeared. Gates that do not commute cannot change places.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'On $|0\\rangle$ the circuit applies $H$, then $T$, then $H$, and measures in $Z$.<div class="nsep"></div>What is $P(0)$?',
+      ask:{key:'m4-time-ex', choices:['$\\cos^{2}\\tfrac{\\pi}{8}\\approx0.854$','$1$','$\\tfrac12$'], answer:0,
+        why:'$P(0)=\\tfrac14\\left|1+e^{i\\pi/4}\\right|^{2}=\\cos^{2}(\\pi/8)$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The first gate goes on the right', tex:'U=H\\,T\\,H,\\qquad H|0\\rangle=|{+}\\rangle,\\qquad T|{+}\\rangle=\\tfrac{1}{\\sqrt2}\\left(|0\\rangle+e^{i\\pi/4}|1\\rangle\\right)',
+        note:'Apply the gates one at a time from the ket outwards. $T$ multiplies only the $|1\\rangle$ amplitude.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The last Hadamard', tex:'H\\,T|{+}\\rangle=\\tfrac12\\left[\\left(1+e^{i\\pi/4}\\right)|0\\rangle+\\left(1-e^{i\\pi/4}\\right)|1\\rangle\\right]',
+        note:'$H|0\\rangle=|{+}\\rangle$ and $H|1\\rangle=|{-}\\rangle$. Collect the $|0\\rangle$ and $|1\\rangle$ parts.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · The probability', tex:'P(0)=\\tfrac14\\left|1+e^{i\\pi/4}\\right|^{2}=\\tfrac14\\left(2+2\\cos\\tfrac{\\pi}{4}\\right)=\\cos^{2}\\tfrac{\\pi}{8}\\approx0.854',
+        note:'$|1+e^{iu}|^{2}=2+2\\cos u$, and $\\tfrac12(1+\\cos u)=\\cos^{2}(u/2)$. The phase of $T$ became a change in probability.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 4.3.2 -- */
 { id:'m4-euler', module:'M4', nav:'The Euler Decomposition', title:'The Euler Decomposition',
   objective:'Decompose a one-qubit unitary into two z rotations and one y rotation.',
@@ -1100,6 +1350,28 @@ REAL_IONTRAP,
   ]}
 ]},
 
+/* Derivation: multiplying out the ZYZ product gives the three-parameter gate up to a phase. */
+{ id:'m4-euler-b', module:'M4', nav:'The Euler Decomposition (Derivation)', title:'The Euler Decomposition (Derivation)',
+  objective:'Multiply out the ZYZ product and show that it equals the three-parameter gate matrix up to a global phase.',
+  keywords:'derivation euler zyz product rotation matrices row phases global phase three parameter gate',
+  src:'L7 · arbitrary single-qubit gates and Euler angles', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · Composing gates'},
+  {t:'title', text:'The Euler Decomposition (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figEuler(),
+      caption:'The three turns in the order they run. The steps beside it multiply them out, right to left.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The tilt after the first spin', tex:'R_{y}(\\theta)R_{z}(\\lambda)=\\begin{bmatrix}c&-s\\\\s&c\\end{bmatrix}\\begin{bmatrix}e^{-i\\lambda/2}&0\\\\0&e^{i\\lambda/2}\\end{bmatrix}=\\begin{bmatrix}c\\,e^{-i\\lambda/2}&-s\\,e^{i\\lambda/2}\\\\s\\,e^{-i\\lambda/2}&c\\,e^{i\\lambda/2}\\end{bmatrix}',
+      note:'Here $c=\\cos\\frac{\\theta}{2}$ and $s=\\sin\\frac{\\theta}{2}$. A diagonal matrix on the right multiplies the columns.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The second spin', tex:'R_{z}(\\phi)R_{y}(\\theta)R_{z}(\\lambda)=\\begin{bmatrix}c\\,e^{-i(\\phi+\\lambda)/2}&-s\\,e^{-i(\\phi-\\lambda)/2}\\\\s\\,e^{i(\\phi-\\lambda)/2}&c\\,e^{i(\\phi+\\lambda)/2}\\end{bmatrix}',
+        note:'A diagonal matrix on the left multiplies the rows: the first by $e^{-i\\phi/2}$, the second by $e^{i\\phi/2}$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Choose the global phase', tex:'e^{i(\\phi+\\lambda)/2}\\,R_{z}(\\phi)R_{y}(\\theta)R_{z}(\\lambda)=\\begin{bmatrix}c&-e^{i\\lambda}s\\\\e^{i\\phi}s&e^{i(\\phi+\\lambda)}c\\end{bmatrix}=U(\\theta,\\phi,\\lambda)',
+        note:'This phase makes the top-left entry real and not negative, so $|U_{00}|=\\cos\\frac{\\theta}{2}$ fixes $\\theta$. For $0<\\theta<\\pi$ the other phases fix $\\phi$ and $\\lambda$; at $\\theta=0$ or $\\pi$ only a combination of the two is fixed.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 4.3.3 -- */
 { id:'m4-ugate', module:'M4', nav:'The U Gate', title:'The U Gate',
   objective:'Read the standard three-parameter gate matrix and recover the named gates from it.',
@@ -1122,6 +1394,34 @@ REAL_IONTRAP,
       {t:'note', kind:'def', head:'Given', html:'$U(\\pi/2,\\,\\pi/2,\\,0)$ is applied to $|0\\rangle$.<div class="nsep"></div>Which state comes out?',
         ask:{key:'m4-ugate', choices:['$|{+}i\\rangle$','$|{+}\\rangle$','$|{-}i\\rangle$'], answer:0,
           why:'The first column is $\\cos\\frac{\\pi}{4}|0\\rangle+e^{i\\pi/2}\\sin\\frac{\\pi}{4}|1\\rangle=\\tfrac{1}{\\sqrt2}(|0\\rangle+i|1\\rangle)$.'}}]}
+  ]}
+]},
+
+/* Worked example: finding the three parameters and the global phase of the Y gate. */
+{ id:'m4-ugate-ex', module:'M4', nav:'Worked example · the Y gate as a U gate', title:'Worked Example: The Y Gate as a U Gate',
+  objective:'Find the three parameters and the global phase that write the Y gate as a three-parameter gate.',
+  keywords:'worked example u gate parameters Y gate global phase matching entries theta phi lambda',
+  src:'L7 · arbitrary single-qubit gates and Euler angles', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked Example: The Y Gate as a U Gate'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figU(),
+      caption:'The four entries of the three-parameter gate. The example matches them to the entries of $Y$, one at a time.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Concluding that $Y$ is not a $U$ gate because $U_{10}=e^{i\\phi}$ can never equal $i$ with $\\phi=0$. Allow the global phase first: only the gate up to $e^{i\\alpha}$ has to match.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$Y=\\begin{bmatrix}0&-i\\\\i&0\\end{bmatrix}$ is to be written as $e^{i\\alpha}U(\\theta,\\phi,\\lambda)$.<div class="nsep"></div>What is $\\theta$?',
+      ask:{key:'m4-ugate-ex', choices:['$\\pi$','$\\pi/2$','$0$'], answer:0,
+        why:'$|Y_{00}|=0=\\cos(\\theta/2)$, so $\\theta=\\pi$.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The polar parameter', tex:'|Y_{00}|=0=\\cos\\tfrac{\\theta}{2}\\;\\Longrightarrow\\;\\theta=\\pi,\\qquad U(\\pi,\\phi,\\lambda)=\\begin{bmatrix}0&-e^{i\\lambda}\\\\e^{i\\phi}&0\\end{bmatrix}',
+        note:'A global phase cannot change a modulus, so the top-left entry fixes $\\theta$ alone.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Match the two phases', tex:'e^{i\\alpha}e^{i\\phi}=i,\\qquad e^{i\\alpha}e^{i\\lambda}=i\\;\\Longrightarrow\\;\\alpha=\\tfrac{\\pi}{2},\\;\\phi=\\lambda=0',
+        note:'The bottom-left entry gives the first equation and the top-right entry, minus sign included, the second. Only $\\alpha+\\phi$ and $\\alpha+\\lambda$ are fixed, so pick $\\alpha=\\pi/2$.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Check', tex:'i\\,U(\\pi,0,0)=i\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}=\\begin{bmatrix}0&-i\\\\i&0\\end{bmatrix}=Y',
+        note:'On one qubit the factor $i$ is invisible, so $U(\\pi,0,0)$ and $Y$ are the same gate. Under a control they are not.'}]}
   ]}
 ]},
 
@@ -1171,6 +1471,34 @@ REAL_IONTRAP,
   ]}
 ]},
 
+/* Worked example: the reversible half adder on the input 1, 1, and its undoing. */
+{ id:'m4-rev-ex', module:'M4', nav:'Worked example · a reversible half adder', title:'Worked Example: A Reversible Half Adder',
+  objective:'Run a reversible half adder gate by gate on one input and then run it backwards to clear the outputs.',
+  keywords:'worked example half adder CNOT Toffoli sum carry reversible run backwards XOR AND',
+  src:'L7 · classical logic, information loss and reversible embeddings', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked Example: A Reversible Half Adder'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figRev(),
+      caption:'AND loses information and CNOT does not. The adder keeps both inputs, so each gate in it is reversible.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Writing the sum onto $b$ itself with a CNOT from $a$. Then $b$ holds $a\\oplus b=0$ when the Toffoli reads it, and the carry comes out $1\\cdot0=0$ instead of $1$.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'The wires $(a,b,s,c)$ start as $(1,1,0,0)$. CNOTs from $a$ and from $b$ write into $s$; a Toffoli on $a,b$ writes into $c$.<div class="nsep"></div>What are $(s,c)$ at the end?',
+      ask:{key:'m4-rev-ex', choices:['$(0,1)$','$(1,1)$','$(0,0)$'], answer:0,
+        why:'$s=1\\oplus1=0$ and $c=1\\cdot1=1$: one plus one is $10$ in binary.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · The two CNOTs write the sum', tex:'(1,1,0,0)\\;\\xrightarrow{\\;a\\to s\\;}\\;(1,1,1,0)\\;\\xrightarrow{\\;b\\to s\\;}\\;(1,1,0,0)',
+        note:'Each CNOT adds its control into $s$. After both, $s=0\\oplus1\\oplus1=a\\oplus b=0$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The Toffoli writes the carry', tex:'(1,1,0,0)\\;\\xrightarrow{\\;ab\\to c\\;}\\;(1,1,0,1)',
+        note:'The Toffoli adds $ab=1$ into $c$. The inputs are still there, so the output names the input.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Run it backwards', tex:'(1,1,0,1)\\;\\xrightarrow{\\;ab\\to c\\;}\\;(1,1,0,0)\\;\\xrightarrow{\\;b\\to s\\;}\\;(1,1,1,0)\\;\\xrightarrow{\\;a\\to s\\;}\\;(1,1,0,0)',
+        note:'Each of these gates is its own inverse, so the reverse circuit is the same gates in reverse order. All four wires return to the start.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 4.4.2 -- */
 { id:'m4-toffoli', module:'M4', nav:'The Toffoli Gate, Ancillas and Uncomputing', title:'The Toffoli Gate, Ancillas and Uncomputing',
   objective:'Explain uncomputation and say what goes wrong when a workspace is left dirty.',
@@ -1193,6 +1521,34 @@ REAL_IONTRAP,
       {t:'note', kind:'def', head:'Given', html:'The register is $\\tfrac{1}{\\sqrt2}(|0\\rangle+|1\\rangle)$ and the ancilla holds $g(x)=0$ for both $x$. Then $H$ is applied to the register.<div class="nsep"></div>What is $p(0)$?',
         ask:{key:'m4-toffoli', choices:['$1$','$0.5$','$0$'], answer:0,
           why:'The ancilla is $|0\\rangle$ in both branches, so the two are not entangled. The register is still $|{+}\\rangle$, and $H|{+}\\rangle=|0\\rangle$.'}}]}
+  ]}
+]},
+
+/* Worked example: a dirty ancilla ruins the interference, and uncomputing restores it. */
+{ id:'m4-toffoli-ex', module:'M4', nav:'Worked example · a dirty ancilla', title:'Worked Example: A Dirty Ancilla',
+  objective:'Follow a register with a dirty ancilla through a Hadamard, then uncompute first and compare the two readings.',
+  keywords:'worked example ancilla uncompute entanglement interference hadamard probability register clean dirty',
+  src:'L7 · classical logic, information loss and reversible embeddings', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked Example: A Dirty Ancilla'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figUncompute(),
+      caption:'The full pattern: compute, copy out, uncompute. The example has no copy wire, and Step 2 leaves out the uncompute stage to show what goes wrong.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Treating the ancilla as scratch that can be ignored. It is entangled with the register, and ignoring it is the same as tracing it out: the register becomes $I/2$.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'The register is $|{+}\\rangle_{r}$ and the ancilla $|0\\rangle_{a}$. A CNOT from $r$ to $a$ writes $g(x)=x$. Then $H$ acts on $r$, and $r$ is read.<div class="nsep"></div>What is $p(0)$?',
+      ask:{key:'m4-toffoli-ex', choices:['$\\tfrac12$','$1$','$0$'], answer:0,
+        why:'The two branches carry different ancilla values, so they no longer interfere.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Compute', tex:'\\tfrac{1}{\\sqrt2}\\left(|0\\rangle_{r}+|1\\rangle_{r}\\right)|0\\rangle_{a}\\;\\longmapsto\\;\\tfrac{1}{\\sqrt2}\\left(|0\\rangle_{r}|0\\rangle_{a}+|1\\rangle_{r}|1\\rangle_{a}\\right)',
+        note:'The CNOT flips the ancilla only in the branch $x=1$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Hadamard with the ancilla dirty', tex:'\\tfrac12\\left[|0\\rangle_{r}\\left(|0\\rangle_{a}+|1\\rangle_{a}\\right)+|1\\rangle_{r}\\left(|0\\rangle_{a}-|1\\rangle_{a}\\right)\\right],\\qquad p(0)=\\left\\|\\tfrac12\\left(|0\\rangle_{a}+|1\\rangle_{a}\\right)\\right\\|^{2}=\\tfrac12',
+        note:'Expand $H|0\\rangle$ and $H|1\\rangle$ and group by the register. The two $|0\\rangle_{r}$ terms sit beside different ancilla states, so they cannot cancel or add.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · Restart from Step 1 and uncompute first', tex:'\\tfrac{1}{\\sqrt2}\\left(|00\\rangle+|11\\rangle\\right)\\;\\xrightarrow{\\;\\text{CNOT}\\;}\\;|{+}\\rangle_{r}|0\\rangle_{a}\\;\\xrightarrow{\\;H\\;}\\;|0\\rangle_{r}|0\\rangle_{a},\\qquad p(0)=1',
+        note:'Take the state after Step 1, not the one after Step 2. The second CNOT clears the ancilla in both branches. The register is a product with it again, and the interference is back.'}]}
   ]}
 ]},
 
@@ -1256,6 +1612,28 @@ REAL_IONTRAP,
   ]}
 ]},
 
+/* Derivation: the CNOT as a sum of two branches, its columns, and phase kickback. */
+{ id:'m4-cnot-b', module:'M4', nav:'The Controlled-NOT Gate (Derivation)', title:'The Controlled-NOT Gate (Derivation)',
+  objective:'Write the CNOT as a sum over the two control branches, rebuild its matrix from that form, and derive phase kickback.',
+  keywords:'derivation CNOT projector form branches columns matrix phase kickback minus state control target',
+  src:'L7 · the CNOT gate', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · Two-qubit gates'},
+  {t:'title', text:'The Controlled-NOT Gate (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figCnot(),
+      caption:'Control $q_{0}$ at the top, target $q_{1}$ below. Step 1 writes this picture as two branches, one for each value of the control.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · One term for each control value', tex:'\\mathrm{CNOT}_{0\\to1}=I\\otimes|0\\rangle\\langle0|+X\\otimes|1\\rangle\\langle1|',
+      note:'The right factor acts on $q_{0}$, the control. When it is $|0\\rangle$ the target gets $I$; when it is $|1\\rangle$ the target gets $X$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Rebuild the columns', tex:'|00\\rangle\\mapsto|00\\rangle,\\quad|01\\rangle\\mapsto|11\\rangle,\\quad|10\\rangle\\mapsto|10\\rangle,\\quad|11\\rangle\\mapsto|01\\rangle',
+        note:'Write $|q_{1}q_{0}\\rangle$. The two strings with $q_{0}=1$ swap, which is the exchange of entries $1$ and $3$ in the matrix.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Phase kickback', tex:'\\mathrm{CNOT}_{0\\to1}\\,|{-}\\rangle\\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)=\\alpha|{-}\\rangle|0\\rangle+\\beta\\left(X|{-}\\rangle\\right)|1\\rangle=|{-}\\rangle\\left(\\alpha|0\\rangle-\\beta|1\\rangle\\right)',
+        note:'Apply each term of Step 1 to its branch. $X|{-}\\rangle=-|{-}\\rangle$, and the sign is moved onto the $|1\\rangle$ branch of the control.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 4.5.3 -- */
 { id:'m4-cz', module:'M4', nav:'The Controlled-Z Gate', title:'The Controlled-Z Gate',
   objective:'Write CZ and convert between it and CNOT with one Hadamard.',
@@ -1281,6 +1659,28 @@ REAL_IONTRAP,
   ]}
 ]},
 
+/* Derivation: conjugating the target of a CNOT by Hadamards gives CZ, which is symmetric. */
+{ id:'m4-cz-b', module:'M4', nav:'The Controlled-Z Gate (Derivation)', title:'The Controlled-Z Gate (Derivation)',
+  objective:'Derive the controlled-Z from a CNOT and two Hadamards, and show that it does not depend on which qubit is the control.',
+  keywords:'derivation controlled Z CNOT hadamard conjugation projector form symmetric diagonal',
+  src:'L7 · the controlled-Z gate', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · Two-qubit gates'},
+  {t:'title', text:'The Controlled-Z Gate (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figCz(),
+      caption:'Two dots and no target. Step 3 is the algebra behind drawing it that way.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Conjugate the branch form', tex:'(H\\otimes I)\\left(I\\otimes|0\\rangle\\langle0|+X\\otimes|1\\rangle\\langle1|\\right)(H\\otimes I)=H^{2}\\otimes|0\\rangle\\langle0|+HXH\\otimes|1\\rangle\\langle1|',
+      note:'The Hadamards act on $q_{1}$, the left factor, and pass through the right factor untouched.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Simplify', tex:'=I\\otimes|0\\rangle\\langle0|+Z\\otimes|1\\rangle\\langle1|=\\operatorname{diag}(1,1,1,-1)',
+        note:'$H^{2}=I$ and $HXH=Z$. Only $|11\\rangle$ meets a $-1$: $q_{0}=1$ applies $Z$ to $q_{1}=1$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The roles can swap', tex:'\\mathrm{CZ}=|0\\rangle\\langle0|\\otimes I+|1\\rangle\\langle1|\\otimes Z',
+        note:'This form puts the control on $q_{1}$. It gives the same diagonal: the sign appears only when both bits are $1$. So the gate has no preferred control.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 4.5.4 -- */
 { id:'m4-swap', module:'M4', nav:'The SWAP Gate', title:'The SWAP Gate',
   objective:'Write the SWAP gate and build it from three CNOTs.',
@@ -1303,6 +1703,28 @@ REAL_IONTRAP,
       {t:'note', kind:'def', head:'Given', html:'SWAP acts on $|{+}\\rangle\\otimes|0\\rangle$, with $q_{1}$ in $|{+}\\rangle$.<div class="nsep"></div>What comes out?',
         ask:{key:'m4-swap', choices:['$\\tfrac{1}{\\sqrt2}\\left(|00\\rangle+|01\\rangle\\right)$','$\\tfrac{1}{\\sqrt2}\\left(|00\\rangle+|10\\rangle\\right)$','$\\tfrac{1}{\\sqrt2}\\left(|00\\rangle+|11\\rangle\\right)$'], answer:0,
           why:'The two qubits change places: $|0\\rangle\\otimes|{+}\\rangle$, which has $q_{1}=0$ in both terms. The input was $\\tfrac{1}{\\sqrt2}(|00\\rangle+|10\\rangle)$.'}}]}
+  ]}
+]},
+
+/* Derivation: three CNOTs exchange two bits, shown with XOR algebra. */
+{ id:'m4-swap-b', module:'M4', nav:'The SWAP Gate (Derivation)', title:'The SWAP Gate (Derivation)',
+  objective:'Derive that three alternating CNOTs exchange two qubits, using the algebra of XOR on the basis strings.',
+  keywords:'derivation swap three CNOTs XOR algebra exchange bits linear superposition',
+  src:'L7 · the SWAP gate', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · Two-qubit gates'},
+  {t:'title', text:'The SWAP Gate (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figSwap(),
+      caption:'Three CNOTs with the middle one reversed. The steps beside it follow two general bits through them.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · The first CNOT', tex:'|a\\,b\\rangle\\;\\xrightarrow{\\;0\\to1\\;}\\;|a\\oplus b,\\;b\\rangle',
+      note:'Write $|q_{1}q_{0}\\rangle=|a\\,b\\rangle$. The control $q_{0}=b$ is added into $q_{1}$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · The middle CNOT', tex:'|a\\oplus b,\\;b\\rangle\\;\\xrightarrow{\\;1\\to0\\;}\\;|a\\oplus b,\\;b\\oplus a\\oplus b\\rangle=|a\\oplus b,\\;a\\rangle',
+        note:'Now $q_{1}$ is the control. $b\\oplus b=0$, so $q_{0}$ is left holding $a$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · The last CNOT', tex:'|a\\oplus b,\\;a\\rangle\\;\\xrightarrow{\\;0\\to1\\;}\\;|a\\oplus b\\oplus a,\\;a\\rangle=|b\\,a\\rangle',
+        note:'Every basis string is exchanged. The gates are linear, so every superposition of strings is exchanged too.'}]}
   ]}
 ]},
 
@@ -1355,6 +1777,34 @@ REAL_CHIP,
   ]}
 ]},
 
+/* Worked example: the entanglement made by one CNOT on a tilted control. */
+{ id:'m4-entangle-ex', module:'M4', nav:'Worked example · entanglement from a tilted control', title:'Worked Example: Entanglement From a Tilted Control',
+  objective:'Follow a tilt and a CNOT on two qubits, find the reduced state, and compute its entropy.',
+  keywords:'worked example entangling gate CNOT tilt Ry reduced state schmidt coefficients entropy bits',
+  src:'L7 · local gates, entangling gates and universality', steps:3, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'title', text:'Worked Example: Entanglement From a Tilted Control'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figEntangle(),
+      caption:'Entanglement made by one CNOT against the tilt. The example is the point $\\theta=60^{\\circ}$.'},
+    {t:'reveal', at:3, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Putting the amplitudes $0.866$ and $0.5$ into the entropy formula. The entropy takes the eigenvalues of $\\rho$, which are their squares.'}]}
+  ], right:[
+    {t:'note', kind:'def', head:'Given', html:'$|00\\rangle$, then $R_{y}(60^{\\circ})$ on $q_{0}$, then $\\mathrm{CNOT}_{0\\to1}$.<div class="nsep"></div>What is the entropy of either qubit?',
+      ask:{key:'m4-entangle-ex', choices:['$\\approx0.811$ bits','$1$ bit','$0$ bits'], answer:0,
+        why:'The reduced state is $\\operatorname{diag}(0.75,0.25)$, whose entropy is about $0.811$ bits.'}},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Tilt, then entangle', tex:'|00\\rangle\\;\\to\\;\\cos30^{\\circ}|00\\rangle+\\sin30^{\\circ}|01\\rangle\\;\\to\\;\\tfrac{\\sqrt3}{2}|00\\rangle+\\tfrac12|11\\rangle',
+        note:'$R_{y}(60^{\\circ})$ uses half the angle. The CNOT flips $q_{1}$ in the branch where $q_{0}=1$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · The reduced state', tex:'\\rho=\\operatorname{diag}\\left(\\tfrac34,\\;\\tfrac14\\right)',
+        note:'The state is already in Schmidt form, so tracing out one qubit leaves the squared coefficients on the diagonal.'}]},
+    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 3 · The entropy', tex:'S=-\\tfrac34\\log_{2}\\tfrac34-\\tfrac14\\log_{2}\\tfrac14\\approx0.311+0.5=0.811\\text{ bits}',
+        note:'$-\\tfrac14\\log_{2}\\tfrac14=\\tfrac12$ exactly, and $-\\tfrac34\\log_{2}\\tfrac34\\approx0.311$. Less than one bit: the pair is entangled, but not maximally.'}]}
+  ]}
+]},
+
 /* ---------------------------------------------------------------- 4.L2 --- */
 { id:'m4-lab-h', module:'M4', nav:'Laboratory H \u2014 The Bell Circuit', title:'Laboratory H \u2014 The Bell Circuit',
   objective:'Let the reader run the Bell circuit and watch the joint state and both reduced states.',
@@ -1398,6 +1848,28 @@ REAL_CHIP,
       {t:'note', kind:'def', head:'Given', html:'A machine offers only $H$, $S$ and CNOT.<div class="nsep"></div>Is its gate set universal?',
         ask:{key:'m4-univ', choices:['No: every circuit is a Clifford circuit','Yes, exactly','Yes, to any accuracy'], answer:0,
           why:'Every product of these gates sends Paulis to Paulis, so no circuit can come close to $T$. Adding $T$ is what makes the set universal.'}}]}
+  ]}
+]},
+
+/* Derivation: conjugating X by a phase gate turns it about z; S keeps it a Pauli, T does not. */
+{ id:'m4-univ-b', module:'M4', nav:'Universal Gate Sets (Derivation)', title:'Universal Gate Sets (Derivation)',
+  objective:'Derive what a phase gate does to X under conjugation, and show that S keeps it a Pauli while T does not.',
+  keywords:'derivation clifford conjugation phase gate S T X Y rotation about z non clifford universality',
+  src:'L7 · local gates, entangling gates and universality', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 4 · Universality'},
+  {t:'title', text:'Universal Gate Sets (Derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figUniv(),
+      caption:'Exact and approximate universality. Step 3 shows the one property that puts $T$ outside the Clifford gates.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Conjugate X by a phase gate', tex:'P(\\varphi)\\,X\\,P(\\varphi)^{\\dagger}=\\begin{bmatrix}1&0\\\\0&e^{i\\varphi}\\end{bmatrix}\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}\\begin{bmatrix}1&0\\\\0&e^{-i\\varphi}\\end{bmatrix}=\\begin{bmatrix}0&e^{-i\\varphi}\\\\e^{i\\varphi}&0\\end{bmatrix}',
+      note:'The left factor multiplies the second row by $e^{i\\varphi}$; the right factor multiplies the second column by $e^{-i\\varphi}$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Write it in Paulis', tex:'\\begin{bmatrix}0&e^{-i\\varphi}\\\\e^{i\\varphi}&0\\end{bmatrix}=\\cos\\varphi\\,X+\\sin\\varphi\\,Y',
+        note:'$\\cos\\varphi X+\\sin\\varphi Y$ has off-diagonal entries $\\cos\\varphi\\mp i\\sin\\varphi$. The axis of $X$ has turned by $\\varphi$ about $z$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · S and T', tex:'S\\,X\\,S^{\\dagger}=Y,\\qquad T\\,X\\,T^{\\dagger}=\\tfrac{1}{\\sqrt2}\\left(X+Y\\right)',
+        note:'$\\varphi=\\pi/2$ lands on a Pauli. $\\varphi=\\pi/4$ lands between two, so $T$ is not a Clifford gate.'}]}
   ]}
 ]},
 
