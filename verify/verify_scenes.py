@@ -1379,6 +1379,10 @@ CHECKS = [
     # ---- 3.5 -----------------------------------------------------------
     {"name": "3.5.2 the reduced state of a Bell pair is I/2", "stated": 0.0,
      "derive": lambda: dev(_m3_reduced(BELL_PHI_P), I2 / 2), "atol": 1e-15},
+    {"name": "3.5.5 block traces of the Bell pair are 1/2, 0, 0, 1/2", "stated": 0.0,
+     "derive": lambda: dev(np.array([[np.trace(proj(BELL_PHI_P)[2*r:2*r+2, 2*c:2*c+2])
+                                      for c in range(2)] for r in range(2)]),
+                           I2 / 2), "atol": 1e-15},
     {"name": "3.5.3 the Bell pair itself is pure", "stated": 1.0,
      "derive": lambda: purity(proj(BELL_PHI_P)), "rtol": 1e-12},
     {"name": "3.5.3 each half has purity one half", "stated": 0.5,

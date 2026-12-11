@@ -121,7 +121,7 @@ CONTENT.SECTIONS = {
         'm3-kraus','m3-damp','m3-dephase','m3-lab-e','m3-code-channels'] },
     { n:'3.4', title:'Relaxation and dephasing',          ids:['m3-t1t2','m3-real-cryostat','m3-code-t1t2'] },
     { n:'3.5', title:'Composite systems and the partial trace', ids:[
-        'm3-order','m3-ptrace','m3-local','m3-lab-f2','m3-code-ptrace'] },
+        'm3-order','m3-ptrace','m3-ptrace-ex','m3-ptrace-ex-b','m3-ptrace-ex-c','m3-local','m3-lab-f2','m3-code-ptrace'] },
     { n:'3.6', title:'Separability and the Schmidt decomposition', ids:[
         'm3-sep','m3-schmidt','m3-svd','m3-real-crystal','m3-lab-f3','m3-code-schmidt'] },
     { n:'3.7', title:'Entropy',                           ids:['m3-entropy','m3-lab-f4','m3-code-entropy'] },
@@ -348,6 +348,9 @@ CONTENT.BOOK = {
   'm3-t1t2':'8.4.1',
   'm3-order':'2.2.8',
   'm3-ptrace':'2.4.3',
+  'm3-ptrace-ex':'2.4.3',
+  'm3-ptrace-ex-b':'2.4.3',
+  'm3-ptrace-ex-c':'2.4.3',
   'm3-local':'2.4.3',
   'm3-sep':'2.5',
   'm3-schmidt':'2.5',

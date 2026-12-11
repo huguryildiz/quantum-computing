@@ -20479,6 +20479,72 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
 ]},
 
 /* ---------------------------------------------------------------- 3.5.3 -- */
+/* Worked example, part 1: the joint operator of a Bell pair, written so the
+   partial trace can act on B's factor alone. */
+{ id:'m3-ptrace-ex', module:'M3', nav:'Worked example · one qubit of a Bell pair (1/3)', title:'Worked example: one qubit of a Bell pair (1/3)',
+  objective:'Write the density operator of a Bell pair and split each of its terms into a factor for A and a factor for B.',
+  keywords:'worked example partial trace bell pair density operator outer product tensor factor set up',
+  src:'L6 · partial trace: the state of a subsystem', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'title', text:'Worked Example: One Qubit of a Bell Pair (1/3)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'note', kind:'def', head:'Given', html:'Two qubits in the Bell state $|\\Phi^{+}\\rangle=\\tfrac{1}{\\sqrt2}\\left(|00\\rangle+|11\\rangle\\right)$.<div class="nsep"></div>Find $\\rho_{A}=\\operatorname{Tr}_{B}\\,|\\Phi^{+}\\rangle\\langle\\Phi^{+}|$. What is its off-diagonal entry $\\langle 0|\\rho_{A}|1\\rangle$?',
+      ask:{key:'m3-ptrace-ex', choices:['$\\tfrac12$','$0$','$\\tfrac14$'], answer:1,
+        why:'The term $|00\\rangle\\langle 11|$ would give it, but its $B$ factor $|0\\rangle\\langle 1|$ has trace $\\langle 1|0\\rangle=0$.'}},
+    {t:'note', kind:'ok', head:'The plan', html:'Form $\\rho_{AB}$. Split every term into an $A$ factor and a $B$ factor. Then take the trace of the $B$ factor only, term by term.'}
+  ], right:[
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 1 · Form the joint density operator', tex:'\\begin{aligned}\\rho_{AB}&=|\\Phi^{+}\\rangle\\langle\\Phi^{+}|=\\tfrac12\\left(|00\\rangle+|11\\rangle\\right)\\left(\\langle 00|+\\langle 11|\\right)\\\\&=\\tfrac12\\left(|00\\rangle\\langle 00|+|00\\rangle\\langle 11|+|11\\rangle\\langle 00|+|11\\rangle\\langle 11|\\right)\\end{aligned}',
+        note:'A pure state gives $\\rho=|\\psi\\rangle\\langle\\psi|$. Multiply out the two brackets: two terms times two terms gives four, and the two factors of $\\tfrac{1}{\\sqrt2}$ give $\\tfrac12$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 2 · Split each term into A and B', tex:'\\begin{aligned}|ab\\rangle\\langle cd|&=|a\\rangle\\langle c|\\otimes|b\\rangle\\langle d|\\\\\\rho_{AB}&=\\tfrac12\\big(|0\\rangle\\langle 0|\\otimes|0\\rangle\\langle 0|+|0\\rangle\\langle 1|\\otimes|0\\rangle\\langle 1|\\\\&\\qquad+|1\\rangle\\langle 0|\\otimes|1\\rangle\\langle 0|+|1\\rangle\\langle 1|\\otimes|1\\rangle\\langle 1|\\big)\\end{aligned}',
+        note:'The first letter of each string belongs to $A$, the second to $B$. So $|00\\rangle\\langle 11|$ becomes $|0\\rangle\\langle 1|\\otimes|0\\rangle\\langle 1|$. The partial trace will act on the right-hand factor only.'}]}
+  ]}
+]},
+
+/* Worked example, part 2: the partial trace of one product term, then of all
+   four. */
+{ id:'m3-ptrace-ex-b', module:'M3', nav:'Worked example · one qubit of a Bell pair (2/3)', title:'Worked example: one qubit of a Bell pair (2/3)',
+  objective:'Take the partial trace of one product term from the definition, then apply it to the four terms of the Bell pair.',
+  keywords:'worked example partial trace product term completeness trace of outer product cross terms vanish maximally mixed',
+  src:'L6 · partial trace: the state of a subsystem', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'title', text:'Worked Example: One Qubit of a Bell Pair (2/3)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'note', kind:'def', head:'Where we are', html:'From part 1, $\\rho_{AB}$ is a sum of four terms of the form $|a\\rangle\\langle c|\\otimes|b\\rangle\\langle d|$. The definition is $\\operatorname{Tr}_{B}\\,X=\\sum_{j}\\left(I\\otimes\\langle j|\\right)X\\left(I\\otimes|j\\rangle\\right)$.'},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'err', head:'Common error', html:'Taking the trace of the left factor, $\\langle c|a\\rangle$, instead of the right one. That traces out $A$ and gives $\\rho_{B}$. For $|\\Phi^{+}\\rangle$ the two are equal, so the slip stays hidden until the state is not symmetric.'}]}
+  ], right:[
+    {t:'eq', label:'Step 3 · The partial trace of one term', tex:'\\begin{aligned}\\operatorname{Tr}_{B}\\left(|a\\rangle\\langle c|\\otimes|b\\rangle\\langle d|\\right)&=\\sum_{j}|a\\rangle\\langle c|\\,\\langle j|b\\rangle\\langle d|j\\rangle\\\\&=|a\\rangle\\langle c|\\,\\langle d|\\Big(\\sum_{j}|j\\rangle\\langle j|\\Big)|b\\rangle=|a\\rangle\\langle c|\\,\\langle d|b\\rangle\\end{aligned}',
+      note:'The bra $\\langle j|$ and the ket $|j\\rangle$ reach only the $B$ factor, and leave two numbers. Reorder them, then use completeness, $\\sum_{j}|j\\rangle\\langle j|=I$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · Apply it to the four terms', tex:'\\begin{aligned}\\rho_{A}&=\\tfrac12\\left(|0\\rangle\\langle 0|\\,\\langle 0|0\\rangle+|0\\rangle\\langle 1|\\,\\langle 1|0\\rangle+|1\\rangle\\langle 0|\\,\\langle 0|1\\rangle+|1\\rangle\\langle 1|\\,\\langle 1|1\\rangle\\right)\\\\&=\\tfrac12\\left(|0\\rangle\\langle 0|+|1\\rangle\\langle 1|\\right)=\\tfrac12 I\\end{aligned}',
+        note:'Each term keeps its $A$ factor and is weighted by $\\langle d|b\\rangle$ from its $B$ factor. The two cross terms get $\\langle 1|0\\rangle=\\langle 0|1\\rangle=0$ and drop out.'}]}
+  ]}
+]},
+
+/* Worked example, part 3: the same answer by the block rule, and what the
+   answer does not tell you. */
+{ id:'m3-ptrace-ex-c', module:'M3', nav:'Worked example · one qubit of a Bell pair (3/3)', title:'Worked example: one qubit of a Bell pair (3/3)',
+  objective:'Check the reduced state of a Bell pair by the block rule and by its trace, and see what the partial trace has thrown away.',
+  keywords:'worked example check block rule four by four matrix trace one classical mixture same reduced state correlations lost',
+  src:'L6 · partial trace: the state of a subsystem', steps:2, slide:true, blocks:[
+  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'title', text:'Worked Example: One Qubit of a Bell Pair (3/3)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:()=>figPtrace(),
+      caption:'The block rule. In the basis $|00\\rangle,|01\\rangle,|10\\rangle,|11\\rangle$, cut $\\rho_{AB}$ into two-by-two blocks. The trace of each block is one entry of $\\rho_{A}$.'}
+  ], right:[
+    {t:'eq', label:'Step 5 · Check by the block rule', tex:'\\begin{aligned}\\rho_{AB}&=\\tfrac12\\begin{bmatrix}1&0&0&1\\\\0&0&0&0\\\\0&0&0&0\\\\1&0&0&1\\end{bmatrix}\\\\\\rho_{A}&=\\begin{bmatrix}\\operatorname{Tr}M_{00}&\\operatorname{Tr}M_{01}\\\\\\operatorname{Tr}M_{10}&\\operatorname{Tr}M_{11}\\end{bmatrix}=\\begin{bmatrix}\\tfrac12&0\\\\0&\\tfrac12\\end{bmatrix}\\end{aligned}',
+      note:'The $1$s sit at rows and columns $00$ and $11$. So $M_{00}=\\tfrac12\\operatorname{diag}(1,0)$, $M_{11}=\\tfrac12\\operatorname{diag}(0,1)$, and $M_{01}$, $M_{10}$ each hold their $\\tfrac12$ off the diagonal, so their trace is $0$.'},
+    {t:'reveal', at:1, items:[
+      {t:'note', kind:'ok', head:'Check', html:'The two routes agree. Also $\\operatorname{Tr}\\rho_{A}=\\tfrac12+\\tfrac12=1$, as every density operator needs.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'note', kind:'warn', head:'What the answer does not say', html:'The classical mixture $\\tfrac12\\left(|00\\rangle\\langle 00|+|11\\rangle\\langle 11|\\right)$ gives the same $\\rho_{A}=\\tfrac12 I$. It lacks only the two cross terms, and Step 4 sent exactly those to zero.'}]}
+  ]}
+]},
+
+/* ---------------------------------------------------------------- 3.5.6 -- */
 { id:'m3-local', module:'M3', nav:'Reduced States of a Pure Pair', title:'Reduced States of a Pure Pair',
   objective:'Show that a maximally entangled pair has maximally mixed parts and say what that rules out.',
   keywords:'entanglement local mixedness reduced state maximally mixed pure joint state purity contrast product',
@@ -26288,7 +26354,7 @@ CONTENT.SECTIONS = {
         'm3-kraus','m3-damp','m3-dephase','m3-lab-e','m3-code-channels'] },
     { n:'3.4', title:'Relaxation and dephasing',          ids:['m3-t1t2','m3-real-cryostat','m3-code-t1t2'] },
     { n:'3.5', title:'Composite systems and the partial trace', ids:[
-        'm3-order','m3-ptrace','m3-local','m3-lab-f2','m3-code-ptrace'] },
+        'm3-order','m3-ptrace','m3-ptrace-ex','m3-ptrace-ex-b','m3-ptrace-ex-c','m3-local','m3-lab-f2','m3-code-ptrace'] },
     { n:'3.6', title:'Separability and the Schmidt decomposition', ids:[
         'm3-sep','m3-schmidt','m3-svd','m3-real-crystal','m3-lab-f3','m3-code-schmidt'] },
     { n:'3.7', title:'Entropy',                           ids:['m3-entropy','m3-lab-f4','m3-code-entropy'] },
@@ -26515,6 +26581,9 @@ CONTENT.BOOK = {
   'm3-t1t2':'8.4.1',
   'm3-order':'2.2.8',
   'm3-ptrace':'2.4.3',
+  'm3-ptrace-ex':'2.4.3',
+  'm3-ptrace-ex-b':'2.4.3',
+  'm3-ptrace-ex-c':'2.4.3',
   'm3-local':'2.4.3',
   'm3-sep':'2.5',
   'm3-schmidt':'2.5',
