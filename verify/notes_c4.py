@@ -4,9 +4,9 @@ that verify_scenes.py does not already check under an identical claim.
 Chapter 4 is the reading edition of Module 4 of the artifact, so most of its
 numbers already have a scene check under a section number like "4.1.1". This
 file exists for the worked examples the notes state with their own numbers
-(Example 4.1's angles, Example 4.2's phase readout, Example 4.3's Euler
-angles, Example 4.4's half-adder truth table, Example 4.5's two CNOT
-directions) and for the handful of summary-box numbers a scene never states
+(the step-form derivations and Examples 4.1 to 4.12: angles, phase
+readouts, Euler and U-gate parameters, the half adder, ancillas and
+the entanglement of one CNOT) and for the handful of summary-box numbers a scene never states
 in exactly that form (the double-cover angles, the parameter count, the
 Solovay-Kitaev scaling factor). Every check re-derives its number from the
 chapter's own definition, never from the chapter's own arithmetic, following
@@ -73,7 +73,7 @@ def _double_turn_identity():
 
 
 # ---------------------------------------------------------------------------
-# 4.2 Example 4.2: a phase revealed by a Hadamard
+# 4.4 Example 4.6: three gates in a row (H, T, H on |0>)
 # ---------------------------------------------------------------------------
 
 
@@ -102,7 +102,7 @@ def _ex42_direct_check():
 
 
 # ---------------------------------------------------------------------------
-# 4.3 Composing gates — Example 4.3, the Euler form of H
+# 4.4 Composing gates — Example 4.7, the Euler form of H
 # ---------------------------------------------------------------------------
 
 
@@ -145,7 +145,7 @@ def _euler_parameter_count():
 
 
 # ---------------------------------------------------------------------------
-# 4.4 Reversible embeddings — Example 4.4, the half adder
+# 4.5 Reversible embeddings — Example 4.9, the half adder
 # ---------------------------------------------------------------------------
 
 
@@ -264,7 +264,7 @@ def _cz_diagonal_entangles():
 
 
 # ---------------------------------------------------------------------------
-# 4.7 Entangling gates and universality — Example 4.5
+# 4.7 Entangling gates and universality — Example 4.12
 # ---------------------------------------------------------------------------
 
 
@@ -317,6 +317,201 @@ def _s_t_squared():
     return worst
 
 
+# ---------------------------------------------------------------------------
+# Derivations and examples written in step form
+# ---------------------------------------------------------------------------
+
+
+def _ex41_wrong_p0():
+    """p(0) if the full 60 degrees went into the amplitude: cos^2(60)."""
+    return math.cos(DEG(60.0)) ** 2
+
+
+EX42 = (2 * KET0 + 1j * KET1) / math.sqrt(5)
+
+
+def _ex42b_bloch(k):
+    """Bloch vector of (2|0> + i|1>)/sqrt5 from Pauli means (bloch_of)."""
+    return float(bloch_of(EX42)[k])
+
+
+def _ex42b_theta_deg():
+    r = bloch_of(EX42)
+    return math.degrees(math.acos(r[2]))
+
+
+def _ex42b_azimuth_deg():
+    r = bloch_of(EX42)
+    return math.degrees(math.atan2(r[1], r[0]))
+
+
+def _ex42b_wrong_theta_deg():
+    """The common error: arccos(2/sqrt5) taken as theta."""
+    return math.degrees(math.acos(2 / math.sqrt(5)))
+
+
+def _d41_overlap_formula_gap():
+    """|<chi|psi>|^2 against (1 + r.s)/2 for two generic pure states."""
+    a = np.array([0.6, 0.8 * np.exp(0.7j)], dtype=complex)
+    b = np.array([0.28, 0.96 * np.exp(-1.1j)], dtype=complex)
+    lhs = abs(inner(b, a)) ** 2
+    rhs = 0.5 * (1 + float(np.dot(bloch_of(a), bloch_of(b))))
+    return lhs - rhs
+
+
+def _d42_relative_phase_turn():
+    """A relative phase pi on |+> gives r_x = -1 (the |-> point)."""
+    return float(bloch_of(np.array([1, np.exp(1j * math.pi)]) / math.sqrt(2))[0])
+
+
+def _ex43_control_minus():
+    """Control |+>, target |+>, controlled R_z(2 pi) on the target, then
+    the probability that the control reads - in X. Order |c t>, control on
+    the left factor."""
+    cu = np.kron(proj(KET0), I2) + np.kron(proj(KET1), rz(2 * math.pi))
+    out = cu @ np.kron(KETP, KETP)
+    proj_minus = np.kron(proj(KETM), I2)
+    return float(np.real(np.vdot(out, proj_minus @ out)))
+
+
+def _ex44_rx_quarter_gap():
+    """R_x(pi/2)|0> against |-i>, up to global phase."""
+    return same_state(rx(math.pi / 2) @ KET0, (KET0 - 1j * KET1) / math.sqrt(2))
+
+
+def _ex44_rx_quarter_ry():
+    return float(bloch_of(rx(math.pi / 2) @ KET0)[1])
+
+
+def _ex44_wrong_half_turn():
+    """The common error -iX sends |0> to |1>: probability of 1."""
+    return abs(inner(KET1, (-1j * X) @ KET0)) ** 2
+
+
+def _d43_conjugations():
+    """HXH = Z, HZH = X, HYH = -Y in one gap."""
+    return dev(H @ X @ H, Z) + dev(H @ Z @ H, X) + dev(H @ Y @ H, -Y)
+
+
+def _ex45_h_on_plus_i_gap():
+    """H|+i> against |-i>, up to global phase."""
+    plus_i = (KET0 + 1j * KET1) / math.sqrt(2)
+    minus_i = (KET0 - 1j * KET1) / math.sqrt(2)
+    return same_state(H @ plus_i, minus_i)
+
+
+def _ex45_global_phase():
+    """The phase H|+i> carries relative to |-i>, in units of pi."""
+    plus_i = (KET0 + 1j * KET1) / math.sqrt(2)
+    minus_i = (KET0 - 1j * KET1) / math.sqrt(2)
+    return float(np.angle(np.vdot(minus_i, H @ plus_i)) / math.pi)
+
+
+def _d43_phase_gate_is_rz():
+    """P(phi) = e^{i phi/2} R_z(phi) at phi = 0.9."""
+    phi = 0.9
+    P = np.array([[1, 0], [0, np.exp(1j * phi)]], dtype=complex)
+    return dev(P, np.exp(1j * phi / 2) * rz(phi))
+
+
+def _ex46_wrong_order_p0():
+    """The common error T H H |0>: P(0) = 1."""
+    return abs(inner(KET0, T_GATE @ H @ H @ KET0)) ** 2
+
+
+def _d44_u_from_zyz():
+    """e^{i(phi+lam)/2} R_z(phi) R_y(theta) R_z(lam) against U(theta,phi,lam)."""
+    t, ph, la = 1.1, 0.4, -0.8
+    return dev(np.exp(1j * (ph + la) / 2) * rz(ph) @ ry(t) @ rz(la), u_gate(t, ph, la))
+
+
+def _ex47_wrong_order_gap():
+    """e^{i pi/2} R_z(pi) R_y(pi/2) against the printed (1,-1;-1,-1)/sqrt2."""
+    printed = np.array([[1, -1], [-1, -1]], dtype=complex) / math.sqrt(2)
+    return dev(np.exp(1j * math.pi / 2) * rz(math.pi) @ ry(math.pi / 2), printed)
+
+
+def _ex48_y_as_u():
+    """i U(pi, 0, 0) against Y."""
+    return dev(1j * u_gate(math.pi, 0.0, 0.0), Y)
+
+
+def _ex49_one_plus_one():
+    """The half-adder circuit on (1,1,0,0) against (1,1,0,1)."""
+    return dev(_half_adder_circuit() @ ket(1, 1, 0, 0), ket(1, 1, 0, 1))
+
+
+def _ex49_wrong_carry():
+    """Common error: CNOT a->b, then Toffoli (a,b->c): the carry wire value."""
+    from qops import permutation
+
+    def wrong(bits_):
+        a, b, s_, c = bits_
+        b ^= a
+        c ^= a & b
+        return (a, b, s_, c)
+    out = permutation(wrong, 4) @ ket(1, 1, 0, 0)
+    # probability that the carry wire (last bit) is 1
+    return sum(abs(out[x]) ** 2 for x in range(16) if x & 1)
+
+
+def _ex410_register_p0(clean):
+    """Register |+>_r, ancilla |0>_a, CNOT r->a, optionally a second CNOT,
+    then H on r; probability that r reads 0. Order |r a>, r on the left."""
+    cn = cnot(1, 0)          # control q1 = r (left), target q0 = a
+    state = cn @ np.kron(KETP, KET0)
+    if clean:
+        state = cn @ state
+    state = np.kron(H, I2) @ state
+    p0 = np.kron(proj(KET0), I2)
+    return float(np.real(np.vdot(state, p0 @ state)))
+
+
+def _d46_cnot_branch_form():
+    """I (x) |0><0| + X (x) |1><1| against CNOT_{0->1}."""
+    return dev(np.kron(I2, proj(KET0)) + np.kron(X, proj(KET1)), cnot(0, 1))
+
+
+def _d46_kickback_gap():
+    """CNOT_{0->1} on |->(a|0>+b|1>) against |->(a|0>-b|1>)."""
+    a, b = 0.6, 0.8j
+    ctrl = a * KET0 + b * KET1
+    out = cnot(0, 1) @ np.kron(KETM, ctrl)
+    return dev(out, np.kron(KETM, a * KET0 - b * KET1))
+
+
+def _d46_cz_both_forms():
+    """Both branch forms of CZ against diag(1,1,1,-1)."""
+    f1 = np.kron(I2, proj(KET0)) + np.kron(Z, proj(KET1))
+    f2 = np.kron(proj(KET0), I2) + np.kron(proj(KET1), Z)
+    return dev(f1, cz_gate()) + dev(f2, cz_gate())
+
+
+def _ex411_entropy():
+    """|00>, R_y(60 deg) on q0, CNOT_{0->1}: entropy of one qubit."""
+    psi = cnot(0, 1) @ on_qubit(ry(DEG(60.0)), 0, 2) @ ket(0, 0)
+    return von_neumann(partial_trace(proj(psi), keep=0))
+
+
+def _ex411_lambda():
+    psi = cnot(0, 1) @ on_qubit(ry(DEG(60.0)), 0, 2) @ ket(0, 0)
+    return float(max(np.linalg.eigvalsh(partial_trace(proj(psi), keep=0))))
+
+
+def _ex411_local_h_entropy():
+    """The same state after H (x) H: entropy unchanged."""
+    psi = cnot(0, 1) @ on_qubit(ry(DEG(60.0)), 0, 2) @ ket(0, 0)
+    psi = kron(H, H) @ psi
+    return von_neumann(partial_trace(proj(psi), keep=0))
+
+
+def _d47_conjugations():
+    """S X S^dag = Y and T X T^dag = (X + Y)/sqrt2."""
+    return (dev(S_GATE @ X @ S_GATE.conj().T, Y)
+            + dev(T_GATE @ X @ T_GATE.conj().T, (X + Y) / math.sqrt(2)))
+
+
+
 CHECKS = [
     # ---- 4.1 Example 4.1 --------------------------------------------------
     {"name": "Ex 4.1 r_x = -0.6124 at (theta=60, phi=135)", "stated": -0.6124,
@@ -336,20 +531,20 @@ CHECKS = [
     {"name": "4.2 R_n(4 pi) = +I", "stated": 0.0,
      "derive": _double_turn_identity, "atol": 1e-9},
 
-    # ---- 4.2 Example 4.2 ---------------------------------------------------
-    {"name": "Ex 4.2 T|+> has r_z = 0 (blind reading)", "stated": 0.0,
+    # ---- 4.4 Example 4.6 ---------------------------------------------------
+    {"name": "Ex 4.6 T|+> has r_z = 0 (blind reading)", "stated": 0.0,
      "derive": lambda: _ex42_after_t()[2], "atol": 1e-9},
-    {"name": "Ex 4.2 p(0) after T alone is 0.5", "stated": 0.5,
+    {"name": "Ex 4.6 p(0) after T alone is 0.5", "stated": 0.5,
      "derive": _ex42_p0_no_hadamard, "rtol": 1e-9},
-    {"name": "Ex 4.2 H T |+> has r_z = 0.7071", "stated": 0.7071,
+    {"name": "Ex 4.6 H T |+> has r_z = 0.7071", "stated": 0.7071,
      "derive": lambda: _ex42_after_ht()[2], "rtol": 2e-4},
-    {"name": "Ex 4.2 p(0) after H T |+> is 0.8536", "stated": 0.8536,
-     "derive": _ex42_p0_with_hadamard, "rtol": 2e-4},
-    {"name": "Ex 4.2 |<0|HT|+>|^2 = cos^2(pi/8)", "stated": math.cos(math.pi / 8) ** 2,
+    {"name": "Ex 4.6 p(0) after H T |+> is 0.854", "stated": 0.854,
+     "derive": _ex42_p0_with_hadamard, "rtol": 1e-3},
+    {"name": "Ex 4.6 |<0|HT|+>|^2 = cos^2(pi/8)", "stated": math.cos(math.pi / 8) ** 2,
      "derive": _ex42_direct_check, "rtol": 1e-9},
 
-    # ---- 4.3 Example 4.3 and composition claims ----------------------------
-    {"name": "Ex 4.3 H = e^{i pi/2} R_y(pi/2) R_z(pi)", "stated": 0.0,
+    # ---- 4.4 Example 4.7 and composition claims ----------------------------
+    {"name": "Ex 4.7 H = e^{i pi/2} R_y(pi/2) R_z(pi)", "stated": 0.0,
      "derive": _ex43_product, "atol": 1e-9},
     {"name": "4.3 SH|0> and HS|0> are at right angles", "stated": 0.5,
      "derive": _sh_vs_hs_angle, "rtol": 1e-9},
@@ -357,9 +552,9 @@ CHECKS = [
      "derive": _named_gate_forms, "atol": 1e-9},
 
     # ---- 4.4 half adder -----------------------------------------------------
-    {"name": "Ex 4.4 the half-adder circuit matches the truth table",
+    {"name": "Ex 4.9 the half-adder circuit matches the truth table",
      "stated": 0.0, "derive": _half_adder_truth_table_gap, "atol": 1e-9},
-    {"name": "Ex 4.4 running the three gates backwards restores (a,b,0,0)",
+    {"name": "Ex 4.9 running the three gates backwards restores (a,b,0,0)",
      "stated": 0.0, "derive": _half_adder_reversible, "atol": 1e-9},
 
     # ---- 4.5 dirty ancilla ---------------------------------------------------
@@ -380,15 +575,77 @@ CHECKS = [
     {"name": "4.6 CZ on |++> produces one full ebit", "stated": 1.0,
      "derive": _cz_diagonal_entangles, "rtol": 1e-9},
 
-    # ---- 4.7 Example 4.5 and universality claims -----------------------------
-    {"name": "Ex 4.5 CNOT with q0 as control leaves S = 0", "stated": 0.0,
+    # ---- 4.7 Example 4.12 and universality claims -----------------------------
+    {"name": "Ex 4.12 CNOT with q0 as control leaves S = 0", "stated": 0.0,
      "derive": _ex45_control_q0_product, "atol": 1e-9},
-    {"name": "Ex 4.5 CNOT with q1 as control gives Phi+ and S = 1 bit",
+    {"name": "Ex 4.12 CNOT with q1 as control gives Phi+ and S = 1 bit",
      "stated": 0.0, "derive": _ex45_control_q1_bell, "atol": 1e-9},
-    {"name": "Ex 4.5 the two reduced-state purities are 1 and 0.5",
+    {"name": "Ex 4.12 the two reduced-state purities are 1 and 0.5",
      "stated": 0.0, "derive": _ex45_purity_check, "atol": 1e-9},
     {"name": "4.7 S^2 = Z, T^2 = S, T^8 = I", "stated": 0.0,
      "derive": _s_t_squared, "atol": 1e-9},
+    # ---- derivations and examples in step form ------------------------------
+    {"name": "Ex 4.1 common error: full angle in the amplitude gives p(0) = 0.25",
+     "stated": 0.25, "derive": _ex41_wrong_p0},
+    {"name": "Ex 4.2 r_x = 0", "stated": 0.0,
+     "derive": lambda: _ex42b_bloch(0), "atol": 1e-12},
+    {"name": "Ex 4.2 r_y = 4/5", "stated": 0.8, "derive": lambda: _ex42b_bloch(1)},
+    {"name": "Ex 4.2 r_z = 3/5", "stated": 0.6, "derive": lambda: _ex42b_bloch(2)},
+    {"name": "Ex 4.2 theta approx 53.1 deg", "stated": 53.1,
+     "derive": _ex42b_theta_deg, "rtol": 1e-3},
+    {"name": "Ex 4.2 azimuth 90 deg", "stated": 90.0, "derive": _ex42b_azimuth_deg},
+    {"name": "Ex 4.2 common error: theta approx 26.6 deg", "stated": 26.6,
+     "derive": _ex42b_wrong_theta_deg, "rtol": 2e-3},
+    {"name": "4.1 Derivation: overlap = (1 + r.s)/2", "stated": 0.0,
+     "derive": _d41_overlap_formula_gap, "atol": 1e-12},
+    {"name": "4.2 Derivation: relative phase pi takes |+> to r_x = -1",
+     "stated": -1.0, "derive": _d42_relative_phase_turn},
+    {"name": "Ex 4.3 the control reads - with probability 1", "stated": 1.0,
+     "derive": _ex43_control_minus},
+    {"name": "Ex 4.4 R_x(pi/2)|0> = |-i>", "stated": 0.0,
+     "derive": _ex44_rx_quarter_gap, "atol": 1e-12},
+    {"name": "Ex 4.4 its Bloch vector has r_y = -1", "stated": -1.0,
+     "derive": _ex44_rx_quarter_ry},
+    {"name": "Ex 4.4 common error: -iX sends |0> to |1>", "stated": 1.0,
+     "derive": _ex44_wrong_half_turn},
+    {"name": "4.3 Derivation: HXH = Z, HZH = X, HYH = -Y", "stated": 0.0,
+     "derive": _d43_conjugations, "atol": 1e-12},
+    {"name": "Ex 4.5 H|+i> = |-i> up to phase", "stated": 0.0,
+     "derive": _ex45_h_on_plus_i_gap, "atol": 1e-12},
+    {"name": "Ex 4.5 the global phase is pi/4", "stated": 0.25,
+     "derive": _ex45_global_phase},
+    {"name": "4.3 Derivation: P(phi) = e^{i phi/2} R_z(phi)", "stated": 0.0,
+     "derive": _d43_phase_gate_is_rz, "atol": 1e-12},
+    {"name": "Ex 4.6 common error: T H H |0> gives P(0) = 1", "stated": 1.0,
+     "derive": _ex46_wrong_order_p0},
+    {"name": "4.4 Derivation: U(theta,phi,lam) from the ZYZ product", "stated": 0.0,
+     "derive": _d44_u_from_zyz, "atol": 1e-12},
+    {"name": "Ex 4.7 common error: R_z(pi) R_y(pi/2) gives (1,-1;-1,-1)/sqrt2",
+     "stated": 0.0, "derive": _ex47_wrong_order_gap, "atol": 1e-12},
+    {"name": "Ex 4.8 Y = i U(pi, 0, 0)", "stated": 0.0,
+     "derive": _ex48_y_as_u, "atol": 1e-12},
+    {"name": "Ex 4.9 (1,1,0,0) -> (1,1,0,1)", "stated": 0.0,
+     "derive": _ex49_one_plus_one, "atol": 1e-12},
+    {"name": "Ex 4.9 common error: the carry comes out 0", "stated": 0.0,
+     "derive": _ex49_wrong_carry, "atol": 1e-12},
+    {"name": "Ex 4.10 dirty ancilla: p(0) = 1/2", "stated": 0.5,
+     "derive": lambda: _ex410_register_p0(False)},
+    {"name": "Ex 4.10 uncomputed ancilla: p(0) = 1", "stated": 1.0,
+     "derive": lambda: _ex410_register_p0(True)},
+    {"name": "4.6 Derivation: CNOT branch form", "stated": 0.0,
+     "derive": _d46_cnot_branch_form, "atol": 1e-12},
+    {"name": "4.6 Derivation: phase kickback onto the control", "stated": 0.0,
+     "derive": _d46_kickback_gap, "atol": 1e-12},
+    {"name": "4.6 Derivation: both branch forms of CZ", "stated": 0.0,
+     "derive": _d46_cz_both_forms, "atol": 1e-12},
+    {"name": "Ex 4.11 largest Schmidt weight 3/4", "stated": 0.75,
+     "derive": _ex411_lambda},
+    {"name": "Ex 4.11 entropy approx 0.811 bits", "stated": 0.811,
+     "derive": _ex411_entropy, "rtol": 1e-3},
+    {"name": "Ex 4.11 H (x) H leaves 0.811 bits", "stated": 0.811,
+     "derive": _ex411_local_h_entropy, "rtol": 1e-3},
+    {"name": "4.7 Derivation: S X S^dag = Y, T X T^dag = (X+Y)/sqrt2",
+     "stated": 0.0, "derive": _d47_conjugations, "atol": 1e-12},
 ]
 
 
