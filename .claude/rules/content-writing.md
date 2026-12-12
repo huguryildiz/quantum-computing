@@ -28,6 +28,11 @@ decides every writing question, and it outranks completeness, elegance and rigou
   ideas. `qa.js` prints those under `dense`; split them. Module 0 already lost a scene this way:
   the interferometer derivation and the fringe reading are `m0-phase` and `m0-fringe` because
   together they measured 0.82.
+- **Teach, do not summarise.** A scene reads like the lecture, not like a summary slide. Every result
+  is derived step by step, each step on its own line with the reason for it. Every worked example is
+  solved from the given data to the final number, with no step skipped. When an example does not fit
+  one scene, split it over two or three scenes titled "(1/3)", "(2/3)", "(3/3)"; each part ends at a
+  natural break (set-up, working, check).
 
 ## The three sentences this course exists to install
 
