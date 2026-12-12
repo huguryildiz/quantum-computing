@@ -3,7 +3,7 @@ that verify_scenes.py does not already check under an identical claim.
 
 Chapter 5 restates Module 5 with its own worked examples, most of which carry
 numbers the scenes never state (Example 5.2's sixteen-qubit GHZ timings,
-Example 5.6's eight-candidate Grover search, Example 5.8's query-versus-time
+Example 5.8's eight-candidate Grover search, Example 5.10's query-versus-time
 comparison), plus a handful of summary numbers (bytes for n=30/50 qubits, the
 shots needed for a stated standard error, the deferred-measurement identity,
 the teleportation fidelity bound), and every number in the step-by-step
@@ -249,7 +249,7 @@ def _singlet_fraction_for_avg(fidelity_avg):
 
 
 # ---------------------------------------------------------------------------
-# 5.6 / 5.7 Grover search — Example 5.6, Example 5.8
+# 5.6 / 5.7 Grover search — Example 5.8, Example 5.10
 # ---------------------------------------------------------------------------
 
 
@@ -474,7 +474,7 @@ def _bell21():
 
 
 def _ex55_states():
-    """Example 5.5: Psi_0, Psi_1, Psi_2 for |psi> = 0.6|0> + 0.8|1>, |q2 q1 q0>."""
+    """Example 5.7: Psi_0, Psi_1, Psi_2 for |psi> = 0.6|0> + 0.8|1>, |q2 q1 q0>."""
     v0 = kron_state(_bell21(), _PSI)
     v1 = cnot(0, 1, 3) @ v0
     v2 = on_qubit(H, 0, 3) @ v1
@@ -666,28 +666,28 @@ CHECKS = [
     {"name": "5.5 F_avg=0.81 comes from a singlet fraction just above 0.71",
      "stated": 0.715, "derive": lambda: _singlet_fraction_for_avg(0.81), "rtol": 1e-2},
 
-    # ---- 5.6 Example 5.6 ---------------------------------------------------
-    {"name": "Ex 5.6 theta = 30 degrees for N=8, M=2", "stated": 30.0,
+    # ---- 5.6 Example 5.8 ---------------------------------------------------
+    {"name": "Ex 5.8 theta = 30 degrees for N=8, M=2", "stated": 30.0,
      "derive": _ex56_theta, "rtol": 1e-9},
-    {"name": "Ex 5.6 r* = 1 exactly", "stated": 1.0,
+    {"name": "Ex 5.8 r* = 1 exactly", "stated": 1.0,
      "derive": _ex56_r_star, "rtol": 1e-9},
-    {"name": "Ex 5.6 P(1) = 1 (certainty)", "stated": 1.0,
+    {"name": "Ex 5.8 P(1) = 1 (certainty)", "stated": 1.0,
      "derive": _ex56_p_at_r_star, "rtol": 1e-9},
-    {"name": "Ex 5.6 P(2) = 0.25 (undone)", "stated": 0.25,
+    {"name": "Ex 5.8 P(2) = 0.25 (undone)", "stated": 0.25,
      "derive": _ex56_p_at_second_iteration, "rtol": 1e-9},
-    {"name": "Ex 5.6 P(2) equals P(0)", "stated": 0.0,
+    {"name": "Ex 5.8 P(2) equals P(0)", "stated": 0.0,
      "derive": _ex56_p0_matches_p_at_two, "atol": 1e-9},
 
-    # ---- 5.6/5.7 the thousand-candidate example and Example 5.8 ------------
+    # ---- 5.6/5.7 the thousand-candidate example and Example 5.10 ------------
     {"name": "5.6 r* for N=1024, M=1 is about 25", "stated": 25.0,
      "derive": _grover_1000_1_r_star, "rtol": 2e-2},
-    {"name": "Ex 5.8 25 quantum queries against 512 classical", "stated": 25.0,
+    {"name": "Ex 5.10 25 quantum queries against 512 classical", "stated": 25.0,
      "derive": lambda: round(_ex58_query_counts()[0]), "atol": 1e-9},
-    {"name": "Ex 5.8 the classical count is 512", "stated": 512.0,
+    {"name": "Ex 5.10 the classical count is 512", "stated": 512.0,
      "derive": lambda: _ex58_query_counts()[1], "rtol": 1e-9},
-    {"name": "Ex 5.8 the quantum run takes 250 microseconds", "stated": 250.0,
+    {"name": "Ex 5.10 the quantum run takes 250 microseconds", "stated": 250.0,
      "derive": _ex58_quantum_time, "rtol": 1e-9},
-    {"name": "Ex 5.8 the classical run takes 5.1 microseconds", "stated": 5.1,
+    {"name": "Ex 5.10 the classical run takes 5.1 microseconds", "stated": 5.1,
      "derive": _ex58_classical_time, "rtol": 5e-3},
 
     # ---- 5.1 Example 5.1, Derivation 5.1 -----------------------------------
@@ -753,24 +753,44 @@ CHECKS = [
     {"name": "Ex 5.4 the phase error is about 1.3 degrees", "stated": 1.3,
      "derive": lambda: math.degrees(_ramsey_sigma_rad()), "rtol": 3.8e-2},
 
-    # ---- 5.5 Derivation 5.5, Example 5.5 -----------------------------------
+    # ---- 5.4 Examples 5.5 and 5.6: one phase, and a field -------------------
+    {"name": "Ex 5.5 amplitude of |0> at 120 degrees is 1/4 + i sqrt3/4, from H P H |0>",
+     "stated": 0.0, "derive": lambda: abs((H @ np.diag([1, np.exp(2j * math.pi / 3)]) @ H @ KET0)[0]
+                                         - (0.25 + 1j * math.sqrt(3) / 4)), "atol": 1e-12},
+    {"name": "Ex 5.5 amplitude of |1> is 3/4 - i sqrt3/4", "stated": 0.0,
+     "derive": lambda: abs((H @ np.diag([1, np.exp(2j * math.pi / 3)]) @ H @ KET0)[1]
+                           - (0.75 - 1j * math.sqrt(3) / 4)), "atol": 1e-12},
+    {"name": "Ex 5.5 P(0) = 1/4", "stated": 0.25,
+     "derive": lambda: abs((H @ np.diag([1, np.exp(2j * math.pi / 3)]) @ H @ KET0)[0]) ** 2, "rtol": 1e-12},
+    {"name": "Ex 5.5 P(1) = 3/4", "stated": 0.75,
+     "derive": lambda: abs((H @ np.diag([1, np.exp(2j * math.pi / 3)]) @ H @ KET0)[1]) ** 2, "rtol": 1e-12},
+    {"name": "Ex 5.6 phase from P(0) = 0.75, in degrees", "stated": 60.0,
+     "derive": lambda: math.degrees(2 * math.acos(math.sqrt(0.75))), "rtol": 1e-12},
+    {"name": "Ex 5.6 that phase is 1.047 rad", "stated": 1.047,
+     "derive": lambda: 2 * math.acos(math.sqrt(0.75)), "rtol": 5e-4},
+    {"name": "Ex 5.6 field B = phi/(gamma t) in tesla", "stated": 5.9e-6,
+     "derive": lambda: 2 * math.acos(math.sqrt(0.75)) / (1.76e11 * 1e-6), "rtol": 1e-2},
+    {"name": "Ex 5.6 shots for a standard error of 0.01 at P = 0.75", "stated": 1875,
+     "derive": lambda: min(n for n in range(1, 10000) if math.sqrt(0.75 * 0.25 / n) <= 0.01), "rtol": 0},
+
+    # ---- 5.5 Derivation 5.5, Example 5.7 -----------------------------------
     {"name": "Der 5.5 |0> and |+> overlap by 1/sqrt2, which is neither 0 nor 1",
      "stated": 1 / math.sqrt(2), "derive": lambda: abs(inner(KET0, KETP)), "rtol": 1e-12},
-    {"name": "Ex 5.5 the amplitude of |110> in Psi_0 is 0.6/sqrt2", "stated": 0.6 / math.sqrt(2),
+    {"name": "Ex 5.7 the amplitude of |110> in Psi_0 is 0.6/sqrt2", "stated": 0.6 / math.sqrt(2),
      "derive": lambda: _ex55_states()[0][int('110', 2)].real, "rtol": 1e-12},
-    {"name": "Ex 5.5 Psi_0 has length one", "stated": 1.0,
+    {"name": "Ex 5.7 Psi_0 has length one", "stated": 1.0,
      "derive": lambda: float(np.linalg.norm(_ex55_states()[0])), "rtol": 1e-12},
-    {"name": "Ex 5.5 the CNOT moves 0.8/sqrt2 onto |011> and |101>", "stated": 0.0,
+    {"name": "Ex 5.7 the CNOT moves 0.8/sqrt2 onto |011> and |101>", "stated": 0.0,
      "derive": lambda: max(abs(_ex55_states()[1][3] - 0.8 / math.sqrt(2)),
                            abs(_ex55_states()[1][5] - 0.8 / math.sqrt(2)),
                            abs(_ex55_states()[1][1]), abs(_ex55_states()[1][7])), "atol": 1e-12},
-    {"name": "Ex 5.5 Psi_2 is the eight-term state written, signs included", "stated": 0.0,
+    {"name": "Ex 5.7 Psi_2 is the eight-term state written, signs included", "stated": 0.0,
      "derive": _ex55_psi2_gap, "atol": 1e-12},
-    {"name": "Ex 5.5 the four branches hold the amplitudes written, entry by entry",
+    {"name": "Ex 5.7 the four branches hold the amplitudes written, entry by entry",
      "stated": 0.0, "derive": _ex55_branch_gap, "atol": 1e-12},
-    {"name": "Ex 5.5 X on branch 11 gives 0.6|0> - 0.8|1>", "stated": 0.0,
+    {"name": "Ex 5.7 X on branch 11 gives 0.6|0> - 0.8|1>", "stated": 0.0,
      "derive": _ex55_after_x_on_11, "atol": 1e-12},
-    {"name": "Ex 5.5 X^m1 then Z^m0 returns 0.6|0> + 0.8|1> in every branch", "stated": 0.0,
+    {"name": "Ex 5.7 X^m1 then Z^m0 returns 0.6|0> + 0.8|1> in every branch", "stated": 0.0,
      "derive": _ex55_corrected_gap, "atol": 1e-12},
     {"name": "Der 5.5 the sphere average of |<psi|X|psi>|^2 is 1/3", "stated": 1 / 3,
      "derive": lambda: _sphere_mean_pauli_overlap(X), "rtol": 1e-3},
@@ -781,7 +801,7 @@ CHECKS = [
     {"name": "Der 5.5 f = 1 gives an average fidelity of 1", "stated": 1.0,
      "derive": lambda: _avg_fidelity_with_pairs(1.0), "rtol": 1e-9},
 
-    # ---- 5.6 the three derivations, Example 5.7 ----------------------------
+    # ---- 5.6 the three derivations, Example 5.9 ----------------------------
     {"name": "Der 5.6 U_f on a superposition times |-> signs each marked term", "stated": 0.0,
      "derive": _kickback_gap, "atol": 1e-12},
     {"name": "Der 5.6 measuring |s> finds a marked item with probability M/N = 4/64",
@@ -790,35 +810,35 @@ CHECKS = [
      "derive": _rotation_gap, "atol": 1e-9},
     {"name": "Der 5.6 D c = 2 mean(c) - c", "stated": 0.0,
      "derive": _diffusion_mean_gap, "atol": 1e-12},
-    {"name": "Ex 5.7 sin theta = 1/4 for N=64, M=4", "stated": 0.25,
+    {"name": "Ex 5.9 sin theta = 1/4 for N=64, M=4", "stated": 0.25,
      "derive": lambda: math.sin(math.radians(_theta_sim_deg(6, [0, 1, 2, 3]))), "rtol": 1e-12},
-    {"name": "Ex 5.7 theta is about 14.48 degrees", "stated": 14.48,
+    {"name": "Ex 5.9 theta is about 14.48 degrees", "stated": 14.48,
      "derive": lambda: _theta_sim_deg(6, [0, 1, 2, 3]), "rtol": 3.5e-4},
-    {"name": "Ex 5.7 2 theta is about 28.96 degrees", "stated": 28.96,
+    {"name": "Ex 5.9 2 theta is about 28.96 degrees", "stated": 28.96,
      "derive": lambda: 2 * _theta_sim_deg(6, [0, 1, 2, 3]), "rtol": 1.8e-4},
-    {"name": "Ex 5.7 r* is about 2.61", "stated": 2.61,
+    {"name": "Ex 5.9 r* is about 2.61", "stated": 2.61,
      "derive": _ex57_r_star, "rtol": 1.9e-3},
-    {"name": "Ex 5.7 the best whole count is 3", "stated": 3.0,
+    {"name": "Ex 5.9 the best whole count is 3", "stated": 3.0,
      "derive": lambda: float(grover_best(6, [0, 1, 2, 3], 6)), "rtol": 1e-12},
-    {"name": "Ex 5.7 5 theta is about 72.4 degrees", "stated": 72.4,
+    {"name": "Ex 5.9 5 theta is about 72.4 degrees", "stated": 72.4,
      "derive": lambda: _angle_after(6, [0, 1, 2, 3], 2), "rtol": 7e-4},
-    {"name": "Ex 5.7 7 theta is about 101.3 degrees", "stated": 101.3,
+    {"name": "Ex 5.9 7 theta is about 101.3 degrees", "stated": 101.3,
      "derive": lambda: _angle_after(6, [0, 1, 2, 3], 3), "rtol": 5e-4},
-    {"name": "Ex 5.7 P(2) is about 0.908", "stated": 0.908,
+    {"name": "Ex 5.9 P(2) is about 0.908", "stated": 0.908,
      "derive": lambda: grover_success(6, [0, 1, 2, 3], 2), "rtol": 5.5e-4},
-    {"name": "Ex 5.7 P(3) is about 0.961", "stated": 0.961,
+    {"name": "Ex 5.9 P(3) is about 0.961", "stated": 0.961,
      "derive": lambda: grover_success(6, [0, 1, 2, 3], 3), "rtol": 5.2e-4},
 
-    # ---- 5.7 Example 5.8, Example 5.9 --------------------------------------
-    {"name": "Ex 5.8 the query count saves about twenty times", "stated": 20.0,
+    # ---- 5.7 Example 5.10, Example 5.11 --------------------------------------
+    {"name": "Ex 5.10 the query count saves about twenty times", "stated": 20.0,
      "derive": lambda: 512 / round(_grover_r_star(1024, 1)), "rtol": 5e-2},
-    {"name": "Ex 5.8 the classical run is about fifty times faster", "stated": 50.0,
+    {"name": "Ex 5.10 the classical run is about fifty times faster", "stated": 50.0,
      "derive": lambda: _ex58_quantum_time() / _ex58_classical_time(), "rtol": 5e-2},
-    {"name": "Ex 5.9 the times cross at sqrt(N) = 500 pi, about 1571", "stated": 1571.0,
+    {"name": "Ex 5.11 the times cross at sqrt(N) = 500 pi, about 1571", "stated": 1571.0,
      "derive": _crossover_root_n, "rtol": 3.2e-4},
-    {"name": "Ex 5.9 the crossing is at N of about 2.5 million", "stated": 2.5e6,
+    {"name": "Ex 5.11 the crossing is at N of about 2.5 million", "stated": 2.5e6,
      "derive": lambda: _crossover_root_n() ** 2, "rtol": 2e-2},
-    {"name": "Ex 5.9 a tenfold slower query moves the crossing a hundredfold", "stated": 100.0,
+    {"name": "Ex 5.11 a tenfold slower query moves the crossing a hundredfold", "stated": 100.0,
      "derive": lambda: (_crossover_root_n(100e-6) / _crossover_root_n(10e-6)) ** 2, "rtol": 1e-6},
 ]
 

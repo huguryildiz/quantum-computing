@@ -369,6 +369,22 @@ window.C5 = [
  ['Check','With shot noise alone, the error of $p$ falls with the slope. So the phase error is about the same at any angle away from the ends of the fringe.'],
  ['Common error','Reporting $60^{\\circ}$ as the only answer when the range is not given. The fringe is symmetric, so $-60^{\\circ}$ gives the same $p(0)$. One more circuit with an $S$ before the last Hadamard tells the two apart.']]},
 
+{t:'ex', hd:'Example 5.5 · one phase through the interferometer', rows:[
+ ['Given','From $|0\\rangle$: $H$, a phase $\\varphi=120^{\\circ}$ on the $|1\\rangle$ term, then $H$.'],
+ ['Find','The probability of reading $0$, and of reading $1$.'],
+ ['Step 1 · The phase as a number','Split the phase factor into real and imaginary parts. $$e^{i\\,120^{\\circ}}=\\cos120^{\\circ}+i\\sin120^{\\circ}=-\\tfrac12+i\\tfrac{\\sqrt3}{2}$$'],
+ ['Step 2 · The two amplitudes','The amplitudes of $|0\\rangle$ and $|1\\rangle$ after the second Hadamard. $$\\begin{aligned}\\tfrac12\\big(1+e^{i\\varphi}\\big)&=\\tfrac12\\big(\\tfrac12+i\\tfrac{\\sqrt3}{2}\\big)=\\tfrac14+i\\tfrac{\\sqrt3}{4}\\\\\\tfrac12\\big(1-e^{i\\varphi}\\big)&=\\tfrac12\\big(\\tfrac32-i\\tfrac{\\sqrt3}{2}\\big)=\\tfrac34-i\\tfrac{\\sqrt3}{4}\\end{aligned}$$'],
+ ['Step 3 · Probabilities, and a check','Square the real part, square the imaginary part, add. The two add to one and match $\\cos^{2}(\\varphi/2)$. $$\\begin{aligned}P(0)&=\\tfrac{1}{16}+\\tfrac{3}{16}=\\tfrac14=\\cos^{2}60^{\\circ}\\\\P(1)&=\\tfrac{9}{16}+\\tfrac{3}{16}=\\tfrac34=\\sin^{2}60^{\\circ}\\end{aligned}$$'],
+ ['Common error','Squaring the amplitude instead of its modulus. $(\\tfrac14+i\\tfrac{\\sqrt3}{4})^{2}$ is a complex number, not a probability.']]},
+
+{t:'ex', hd:'Example 5.6 · a field from the fringe', rows:[
+ ['Given','An electron spin with $\\gamma=1.76\\times10^{11}\\ \\text{rad s}^{-1}\\text{T}^{-1}$ is exposed for $t=1\\ \\mu\\text{s}$, and the fraction of zeros is $P(0)=0.75$. The phase is known to lie between $0$ and $180^{\\circ}$; the field writes it as $\\varphi=\\gamma Bt$.'],
+ ['Find','The field $B$, and the shots that the fraction cost.'],
+ ['Step 1 · Invert the fringe','Take the positive root, because $\\varphi/2$ lies between $0$ and $90^{\\circ}$. $$\\begin{aligned}\\cos^{2}\\tfrac{\\varphi}{2}=0.75\\ \\Rightarrow\\ \\cos\\tfrac{\\varphi}{2}&=\\tfrac{\\sqrt3}{2}\\\\\\tfrac{\\varphi}{2}=30^{\\circ},\\quad\\varphi&=60^{\\circ}=\\tfrac{\\pi}{3}\\end{aligned}$$'],
+ ['Step 2 · Invert the phase','The phase must be in radians here, because $\\gamma$ is in radians per second per tesla. $$B=\\frac{\\varphi}{\\gamma t}=\\frac{1.047}{1.76\\times10^{11}\\times10^{-6}}\\approx5.9\\times10^{-6}\\ \\text{T}$$'],
+ ['Step 3 · What the fraction cost','Each shot returns one bit, so $P(0)=0.75$ is itself an estimate. At $P=0.75$, about $1900$ independent shots give a standard error of $0.01$. $$\\sigma_{P}=\\sqrt{\\frac{P(1-P)}{N}}\\le0.01\\ \\Rightarrow\\ N\\ge\\frac{0.75\\times0.25}{10^{-4}}=1875$$'],
+ ['Common error','Forgetting that the fringe repeats. $P(0)=0.75$ also fits $\\varphi=-60^{\\circ}$ and $\\varphi=300^{\\circ}$. The answer is unique only because the phase is known to lie between $0$ and $180^{\\circ}$.']]},
+
 /* ---- 5.5 ---- */
 {t:'h2', num:'5.5', text:'Teleportation'},
 
@@ -405,7 +421,7 @@ window.C5 = [
  ['$10$','$0.25$','$X|\\psi\\rangle$','$X$'],
  ['$11$','$0.25$','$XZ|\\psi\\rangle$','$X$ then $Z$']]},
 
-{t:'ex', hd:'Example 5.5 · teleporting a state', rows:[
+{t:'ex', hd:'Example 5.7 · teleporting a state', rows:[
  ['Given','Alice holds $|\\psi\\rangle=0.6\\,|0\\rangle+0.8\\,|1\\rangle$ on $q_{0}$. The pair $\\tfrac{1}{\\sqrt2}(|00\\rangle+|11\\rangle)$ sits on $q_{2}q_{1}$. Alice holds $q_{0}$ and $q_{1}$; Bob holds $q_{2}$.'],
  ['Find','The state after each of Alice’s gates, the probability of each of her four readings, and Bob’s state after his correction.'],
  ['Step 1 · Write the two pieces','The input sits on $q_{0}$ and the pair on $q_{2}q_{1}$. $$\\begin{aligned}|\\psi\\rangle_{0}&=0.6\\,|0\\rangle+0.8\\,|1\\rangle\\\\|\\Phi^{+}\\rangle_{21}&=\\tfrac{1}{\\sqrt2}\\left(|00\\rangle+|11\\rangle\\right)\\end{aligned}$$'],
@@ -484,7 +500,7 @@ window.C5 = [
 
 {t:'fig', svg:iter, cap:'The success probability against the iteration count, for a thousand candidates with one marked. It rises to almost one at twenty-five iterations and falls back to almost nothing at fifty. The curve is a sine squared and it keeps going.'},
 
-{t:'ex', hd:'Example 5.6 · eight candidates, two marked', rows:[
+{t:'ex', hd:'Example 5.8 · eight candidates, two marked', rows:[
  ['Given','$N=8$ and $M=2$.'],
  ['Find','The angle, the best iteration count, and the success probability at it and at the next one.'],
  ['Step 1 · Find the angle','The marked fraction gives the sine of the starting angle. $$\\sin\\theta=\\sqrt{\\tfrac{2}{8}}=0.5\\;\\Longrightarrow\\;\\theta=30^{\\circ}$$'],
@@ -493,7 +509,7 @@ window.C5 = [
  ['Check','A second iteration gives $P=\\sin^{2}150^{\\circ}=0.25$, which is exactly $P(0)$ — the probability before any iteration at all. Two iterations have undone the work of one.'],
  ['Common error','Running a second iteration "to be safe". It carries the state past $|G\\rangle$ and drops the success probability from $1$ to $0.25$.']]},
 
-{t:'ex', hd:'Example 5.7 · choosing the iteration count', rows:[
+{t:'ex', hd:'Example 5.9 · choosing the iteration count', rows:[
  ['Given','$N=64$ candidates, of which $M=4$ are marked.'],
  ['Find','The whole number of iterations nearest the first peak, and the success probability there.'],
  ['Step 1 · Find the angle','The marked fraction gives the sine of the starting angle. $$\\sin\\theta=\\sqrt{\\tfrac{4}{64}}=\\tfrac14\\;\\Longrightarrow\\;\\theta\\approx14.48^{\\circ}$$'],
@@ -514,15 +530,15 @@ window.C5 = [
  '<b>Hardware model.</b> The count assumes ideal qubits. A circuit of $\\sqrt{N}$ oracle calls, each with its Toffolis and ancillas, needs error correction, and error correction multiplies both the qubit count and the depth by a large factor.',
  '<b>Baseline.</b> The comparison assumes the classical method must scan. Almost no real problem is unstructured enough for that to be true: a sorted list is searched in $\\log_{2}N$ steps and a hash table in one.']},
 
-{t:'ex', hd:'Example 5.8 · the query ratio and the time ratio point opposite ways', rows:[
+{t:'ex', hd:'Example 5.10 · the query ratio and the time ratio point opposite ways', rows:[
  ['Given','$N=1024$ with one marked candidate, an oracle circuit taking $10\\,\\mu\\text{s}$ per call, and a classical processor evaluating the same predicate in $10\\,\\text{ns}$.'],
  ['Find','The two query counts and the two runtimes.'],
  ['Step 1 · Count the queries','Grover needs about $\\tfrac{\\pi}{4}\\sqrt N$ queries. A classical scan checks half the list on average. $$\\tfrac{\\pi}{4}\\sqrt{1024}\\approx25,\\qquad\\tfrac{1024}{2}=512$$'],
  ['Step 2 · Multiply by the time of one query','The query count saves about twenty times. The time goes the other way: the classical run is about fifty times faster. $$25\\times10\\,\\mu\\text{s}=250\\,\\mu\\text{s},\\qquad512\\times10\\,\\text{ns}=5.1\\,\\mu\\text{s}$$'],
- ['Check','Both ratios are correct. The crossing point is the $N$ at which $\\sqrt{N}$ slow queries beat $N$ fast ones, and Example 5.9 finds that $N$.'],
+ ['Check','Both ratios are correct. The crossing point is the $N$ at which $\\sqrt{N}$ slow queries beat $N$ fast ones, and Example 5.11 finds that $N$.'],
  ['Common error','Reporting the query saving as a speedup. A speedup is a ratio of times, and here the times point the other way.']]},
 
-{t:'ex', hd:'Example 5.9 · where the speedup starts', rows:[
+{t:'ex', hd:'Example 5.11 · where the speedup starts', rows:[
  ['Given','A quantum query takes $10\\,\\mu\\text{s}$ and a classical one $10\\,\\text{ns}$, with one marked item.'],
  ['Find','The $N$ above which Grover finishes first.'],
  ['Step 1 · Write both times','Multiply the query count by the time of one query, for each method. The classical scan checks half the list on average, for a marked item placed at random. The quantum count leaves out preparation, diffusion and readout. $$T_{Q}\\approx\\tfrac{\\pi}{4}\\sqrt N\\cdot10\\,\\mu\\text{s},\\qquad T_{C}\\approx\\tfrac{N}{2}\\cdot10\\,\\text{ns}$$'],
