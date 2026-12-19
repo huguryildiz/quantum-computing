@@ -1,6 +1,6 @@
 # EE 5XX lecture slides
 
-These are the sources of the EE 5XX Quantum Computing lecture slides. Each chapter of the lecture notes has one deck, and Module 0 has one more. The decks are published as Claude Slides artifacts. The Ch. 0 deck is also the index: the slide after its cover links to every chapter deck.
+These are the sources of the EE 5XX Quantum Computing lecture slides. Each chapter of the lecture notes has one deck, and Module 0 has one more. The decks are published as Claude Slides artifacts. A separate one-slide deck, built from `hub/`, is the index: it links to every chapter deck.
 
 The published artifact is the copy students open. This folder is the master copy: change a slide here, rebuild, and publish a new version of the same artifact so that its link stays the same.
 

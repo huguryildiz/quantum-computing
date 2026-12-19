@@ -206,15 +206,15 @@ Page is the PDF page. Line is the line in `notes/src/cN.js`. Steps is the number
 | 3.49 | Box (err) | Two things to state before reshaping | 77 | c3:364 |  |
 | 3.50 | Section | 3.7 Entropy | 78 | c3:367 |  |
 | 3.51 | Formula | entanglement entropy | 78 | c3:371 |  |
-| 3.52 | Example | Derivation 3.6 · the entropy at its two ends, and one value between | 78 | c3:374 | 3 |
+| 3.52 | Example | Derivation 3.7 · the entropy at its two ends, and one value between | 78 | c3:374 | 3 |
 | 3.53 | Figure | The squared Schmidt coefficients $\lambda_{1}=\cos^{2}\theta$ and $\lambda_{2}=\sin^{2}\t… | 79 | c3:380 |  |
 | 3.54 | Figure | The entanglement entropy of a two-term Schmidt spectrum, against $\lambda_{1}$, with $\la… | 79 | c3:381 |  |
 | 3.55 | Section | 3.8 Bell correlations | 79 | c3:384 |  |
 | 3.56 | Formula | the Bell states, and the correlations of one of them | 79 | c3:388 |  |
-| 3.57 | Example | Derivation 3.7 · the three correlations of a Bell state | 79 | c3:391 | 3 |
+| 3.57 | Example | Derivation 3.8 · the three correlations of a Bell state | 79 | c3:391 | 3 |
 | 3.58 | Formula | the CHSH combination and its classical bound | 80 | c3:398 |  |
-| 3.59 | Example | Derivation 3.7 · the classical bound | 80 | c3:401 | 3 |
-| 3.60 | Example | Derivation 3.7 · the correlation for two measurement directions | 81 | c3:406 | 3 |
+| 3.59 | Example | Derivation 3.8 · the classical bound | 80 | c3:401 | 3 |
+| 3.60 | Example | Derivation 3.8 · the correlation for two measurement directions | 81 | c3:406 | 3 |
 | 3.61 | Example | Example 3.5 · reaching 2√2 | 81 | c3:411 | 7 |
 | 3.62 | Figure | The CHSH value for $\|\Phi^{+}\rangle$ with $A_{0}=Z$, $A_{1}=X$, and the other party\u20… | 82 | c3:420 |  |
 | 3.63 | Box (err) | What is refuted, exactly | 82 | c3:422 |  |
@@ -243,7 +243,7 @@ Page is the PDF page. Line is the line in `notes/src/cN.js`. Steps is the number
 | 4.13 | Example | Example 4.2 · placing a state on the sphere | 90 | c4:263 | 7 |
 | 4.14 | Subsection | Global phase, relative phase and the double cover | 90 | c4:273 |  |
 | 4.15 | Formula | the two phases, drawn apart | 90 | c4:277 |  |
-| 4.16 | Example | Derivation 4.2 · what each phase does to the Bloch vector | 91 | c4:280 | 3 |
+| 4.16 | Example | Derivation 4.1 · what each phase does to the Bloch vector | 91 | c4:280 | 3 |
 | 4.17 | Formula | a full turn is not the identity | 91 | c4:287 |  |
 | 4.18 | Figure | A turn about the state's own axis. For $\|0\rangle$ the overlap is $\langle0\|R_{z}(\alph… | 92 | c4:290 |  |
 | 4.19 | Box (err) | "A rotation by $2\pi$ does nothing" is false for a gate | 92 | c4:292 |  |
@@ -255,19 +255,19 @@ Page is the PDF page. Line is the line in `notes/src/cN.js`. Steps is the number
 | 4.25 | Figure | A rotation about a tilted axis. The vector is carried round the amber circle keeping its … | 94 | c4:321 |  |
 | 4.26 | Formula | the Pauli gates | 94 | c4:325 |  |
 | 4.27 | Formula | the Hadamard, and what a half turn about a diagonal does | 95 | c4:330 |  |
-| 4.28 | Example | Derivation 4.3 · how the Hadamard conjugates the Paulis | 95 | c4:333 | 3 |
+| 4.28 | Example | Derivation 4.2 · how the Hadamard conjugates the Paulis | 95 | c4:333 | 3 |
 | 4.29 | Example | Example 4.5 · a Hadamard on a Y state | 95 | c4:338 | 7 |
 | 4.30 | Box (err) | The Hadamard does not create superpositions | 96 | c4:347 |  |
 | 4.31 | Figure | The axis of the Hadamard sits at $45^{\circ}$ between $x$ and $z$, and the half turn abou… | 96 | c4:350 |  |
 | 4.32 | Figure | The equator seen from above, with $\|{+}\rangle$ carried round by $T$, by $S$ and by $Z$.… | 96 | c4:351 |  |
 | 4.33 | Formula | the phase gates | 97 | c4:355 |  |
-| 4.34 | Example | Derivation 4.3 · the phase gates as turns about z | 97 | c4:358 | 3 |
+| 4.34 | Example | Derivation 4.2 · the phase gates as turns about z | 97 | c4:358 | 3 |
 | 4.35 | Box (warn) | A phase gate does nothing to a computational-basis state | 97 | c4:363 |  |
 | 4.36 | Section | 4.3 Composing gates | 97 | c4:366 |  |
 | 4.37 | Formula | the order a circuit multiplies in | 98 | c4:370 |  |
 | 4.38 | Example | Example 4.6 · three gates in a row | 98 | c4:373 | 8 |
 | 4.39 | Formula | the Euler decomposition, and the same gate as one matrix | 99 | c4:385 |  |
-| 4.40 | Example | Derivation 4.4 · the U gate from the ZYZ product | 99 | c4:388 | 3 |
+| 4.40 | Example | Derivation 4.3 · the U gate from the ZYZ product | 99 | c4:388 | 3 |
 | 4.41 | Example | Example 4.7 · the Euler form of the Hadamard | 100 | c4:395 | 7 |
 | 4.42 | Example | Example 4.8 · the Y gate as a U gate | 100 | c4:404 | 6 |
 | 4.43 | Box (err) | The phase is not optional when the gate is controlled | 101 | c4:412 |  |
@@ -281,11 +281,11 @@ Page is the PDF page. Line is the line in `notes/src/cN.js`. Steps is the number
 | 4.51 | Section | 4.5 Two-qubit gates | 103 | c4:450 |  |
 | 4.52 | Formula | a one-qubit gate on a named qubit of a pair | 104 | c4:454 |  |
 | 4.53 | Formula | the two CNOT matrices, in the basis order $\|00\rangle,\|01\rangle,\|10\rangle,\|11\rangl… | 104 | c4:459 |  |
-| 4.54 | Example | Derivation 4.6 · the CNOT in branch form, and phase kickback | 104 | c4:462 | 3 |
+| 4.54 | Example | Derivation 4.5 · the CNOT in branch form, and phase kickback | 104 | c4:462 | 3 |
 | 4.55 | Box (ok) | The control is not a spectator | 105 | c4:467 |  |
 | 4.56 | Formula | CZ and SWAP, and what each costs | 105 | c4:471 |  |
-| 4.57 | Example | Derivation 4.6 · CZ from a CNOT, and why it has no preferred control | 105 | c4:474 | 3 |
-| 4.58 | Example | Derivation 4.6 · SWAP from three CNOTs | 106 | c4:479 | 3 |
+| 4.57 | Example | Derivation 4.5 · CZ from a CNOT, and why it has no preferred control | 105 | c4:474 | 3 |
+| 4.58 | Example | Derivation 4.5 · SWAP from three CNOTs | 106 | c4:479 | 3 |
 | 4.59 | Box (warn) | A diagonal gate is not a harmless gate | 106 | c4:484 |  |
 | 4.60 | Section | 4.6 Entanglement from a gate | 106 | c4:487 |  |
 | 4.61 | Formula | one CNOT, and how much it makes | 107 | c4:491 |  |

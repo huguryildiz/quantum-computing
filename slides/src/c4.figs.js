@@ -257,7 +257,7 @@ FIG.swap3 = () => circuit({wires:[q(0),q(1)], cols:[[{cx:[0],t:1}],[{cx:[1],t:0}
 /* CZ as H on q1, CNOT from q0 to q1, H on q1. */
 FIG.czh = () => circuit({wires:[q(0),q(1)], cols:[[{g:it('H'),w:1}],[{cx:[0],t:1}],[{g:it('H'),w:1}]], dx:120, lw:80, gap:100});
 
-/* Derivation 4.6: kickback, CNOT 0 to 1 with the target q1 in |->. */
+/* Derivation 4.5: kickback, CNOT 0 to 1 with the target q1 in |->. */
 FIG.kick = () => circuit({wires:[`${q(0)}: ${it('α')}${ket('0')} + ${it('β')}${ket('1')}`,`${q(1)}: ${ket('−')}`],
   right:[`${it('α')}${ket('0')} − ${it('β')}${ket('1')}`,ket('−')], cols:[[{cx:[0],t:1}]], dx:150, lw:330, gap:100, rw:260});
 

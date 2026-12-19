@@ -78,7 +78,7 @@ slide(S11, 'Example 1.1: normalising a ket (2/2)',
       step('✓', 'Check: the two probabilities add to one', '|\\alpha|^{2}+|\\beta|^{2}=\\tfrac15+\\tfrac45=1', st='margin-top:40px'),
       result('|\\beta|^{2}=\\tfrac45', st='margin-top:36px;display:inline-block')),
   box('Common error', 'Squaring the amplitude instead of taking its squared modulus. That gives $(2i)^{2}=-4$ and a “squared length” of $1-4=-3$. A squared modulus is $\\beta^{*}\\beta$, and it is never negative.', kind='red'), gap=56, al='center'),
- 'Notes p. 10, Example 1.1 (step 3, check, common error). [inv 1.5]', 10),
+ 'Notes p. 9, Example 1.1 (step 3, check, common error). [inv 1.5]', 10),
 ]
 
 
@@ -133,7 +133,7 @@ slide(S11, 'Length, overlap and the Cauchy–Schwarz inequality',
  + grid('1fr 1fr',
      card('Overlap 0: orthogonal', 'A single measurement separates the two states with certainty.'),
      card('Overlap 1: the same state', 'Up to a phase on the whole vector. Nothing ever separates them.', kind='red'), gap=40, st='margin-top:30px'),
- 'Notes p. 11, the paragraph before Derivation 1.1 (Cauchy–Schwarz). [inv 1.11]', 11),
+ 'Notes p. 12, the paragraph before Derivation 1.1 (Cauchy–Schwarz). [inv 1.11]', 11),
 
 slide(S11, 'Derivation 1.1: the Cauchy–Schwarz inequality',
  step(1, r'Split $b$ along a unit vector $a$ ($\|a\|=1$). $|b_\perp\rangle$ is what is left after the part along $|a\rangle$ is removed; it is orthogonal to $|a\rangle$ because $\langle a|a\rangle=1$',
@@ -204,7 +204,7 @@ slide(S12, 'Conjugation, and where the phase gets lost',
       p(r'A complex number and its conjugate. Conjugation is a <b>reflection in the real axis</b>. It is not a rotation by $\pi$, which would send $z$ to $-z$.', fs=28, cls='ann', st='margin-top:8px')),
   col(box('Where the phase gets lost', [r'Computing the phase as $\arctan(y/x)$ throws the quadrant away. For $z=-1+i$ it returns $-\pi/4$, which points at $1-i$.',
           r'The function that keeps the quadrant takes the two arguments separately: $\operatorname{atan2}(y,x)$. In NumPy that is <code>np.arctan2(y, x)</code>, or <code>np.angle(z)</code>. It also works at $x=0$, where the ratio does not exist.'], kind='red', f=False)), gap=56, al='center'),
- 'Notes p. 14–15, figure “A complex number and its conjugate” and the box “Where the phase gets lost”. [inv 1.17, 1.19]', 14),
+ 'Notes p. 15–16, figure “A complex number and its conjugate” and the box “Where the phase gets lost”. [inv 1.17, 1.19]', 14),
 
 slide(S12, 'A global phase is not physical',
  li(r'Multiply a whole state by a phase $e^{i\gamma}$. Take any other state $|\phi\rangle$ and form the overlap:', f=False)
@@ -222,14 +222,14 @@ slide(S12, 'A relative phase is physical',
       M(r'\begin{aligned}H|+\rangle&=\tfrac12\left(|0\rangle+|1\rangle\right)+\tfrac12\left(|0\rangle-|1\rangle\right)=|0\rangle\\H|-\rangle&=\tfrac12\left(|0\rangle+|1\rangle\right)-\tfrac12\left(|0\rangle-|1\rangle\right)=|1\rangle\end{aligned}', 40, 'margin-left:60px')),
   col(fig('phasebars', 600, 495, 400, 330, 'Bar chart: after a Hadamard, |+> gives outcome 0 with probability 1 and |-> gives outcome 1 with probability 1'),
       p(r'After one Hadamard, $|+\rangle$ and $|-\rangle$ give opposite certain answers. Before the gate all four bars were $\tfrac12$.', fs=28, cls='ann', st='margin-top:8px')), gap=50, al='center'),
- 'Notes p. 14–15, the paragraph on |±⟩ and the figure “After one Hadamard, |+⟩ and |−⟩ give opposite certain answers”. [inv 1.18]', 15),
+ 'Notes p. 15–16, the paragraph on |±⟩ and the figure “After one Hadamard, |+⟩ and |−⟩ give opposite certain answers”. [inv 1.18]', 15),
 
 slide(S12, 'Example 1.4: a relative phase through a Hadamard (1/2)',
  grid('560px 1fr',
   given(r'$|\psi\rangle=\tfrac{1}{\sqrt2}\left(|0\rangle+i|1\rangle\right)$ goes through a Hadamard, with $H|0\rangle=|{+}\rangle$ and $H|1\rangle=|{-}\rangle$.', r'$P(0)$ and $P(1)$ at the output.'),
   col(step(1, 'Apply $H$ term by term. A gate is linear, so it acts on each term and keeps the coefficients', r'H|\psi\rangle=\tfrac{1}{\sqrt2}\left(H|0\rangle+i\,H|1\rangle\right)=\tfrac{1}{\sqrt2}\left(|{+}\rangle+i|{-}\rangle\right)', st='', fs=40),
       step(2, r'Collect the amplitudes. Write $|{\pm}\rangle$ in the $Z$ basis $\{|0\rangle,|1\rangle\}$, then add the coefficients of $|0\rangle$ and of $|1\rangle$ separately', r'\tfrac{1}{\sqrt2}\cdot\tfrac{1}{\sqrt2}\left[(|0\rangle+|1\rangle)+i(|0\rangle-|1\rangle)\right]=\tfrac{1+i}{2}|0\rangle+\tfrac{1-i}{2}|1\rangle', st='margin-top:40px', fs=36)), gap=50, al='center'),
- 'Notes p. 15, Example 1.4 (given, find, steps 1 and 2). Same data as site scene m1-phase-ex. [inv 1.21]', 15),
+ 'Notes p. 16, Example 1.4 (given, find, steps 1 and 2). Same data as site scene m1-phase-ex. [inv 1.21]', 15),
 
 slide(S12, 'Example 1.4: a relative phase through a Hadamard (2/2)',
  grid('1fr 600px',
@@ -266,7 +266,7 @@ slide(S13, 'Derivation 1.3: how an outer product acts on a vector',
       r'\left(|a\rangle\langle b|\right)|v\rangle=|a\rangle\left(\langle b|v\rangle\right)=\langle b|v\rangle\,|a\rangle', fs=40)
  + step(3, r'Check one case: $|a\rangle=|{+}\rangle$, $\langle b|=\langle0|$, $|v\rangle=(\alpha,\beta)$. Step 2 predicts $\langle0|v\rangle\,|{+}\rangle=\alpha|{+}\rangle$, and the matrix product agrees',
       r'|{+}\rangle\langle0|\begin{bmatrix}\alpha\\\beta\end{bmatrix}=\tfrac{1}{\sqrt2}\begin{bmatrix}1&0\\1&0\end{bmatrix}\begin{bmatrix}\alpha\\\beta\end{bmatrix}=\tfrac{\alpha}{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix}=\alpha\,|{+}\rangle', fs=38),
- 'Notes p. 16–17, Derivation 1.3 “how an outer product acts on a vector”. [inv 1.25]', 17),
+ 'Notes p. 17–18, Derivation 1.3 “how an outer product acts on a vector”. [inv 1.25]', 17),
 
 slide(S13, 'Three products, three shapes',
  table(['Written', 'Shape', 'What it is'],
@@ -323,7 +323,7 @@ slide(S14, 'The Gram–Schmidt procedure',
       p('Gram–Schmidt', fs=30, cls='ann', st='margin-top:10px')),
   col(fig('gram', 600, 495, 400, 330, 'One Gram-Schmidt step in the plane: v1 = (1,1), v2 = (1,0); the amber part of v2 along e1 is removed, leaving u2 = (1/2, -1/2), at a right angle to e1'),
       p(r'One step. The <b>amber</b> segment is the part of $v_2$ that already lies along $e_1$. Removing it leaves $u_2$, at a right angle to $e_1$; it only has to be scaled to length one.', fs=28, cls='ann', st='margin-top:8px')), gap=50, al='center'),
- 'Notes p. 18–19, section 1.4, the formula box “Gram–Schmidt” and the figure “One step of the procedure”. [inv 1.30, 1.31, 1.32]', 19),
+ 'Notes p. 19–20, section 1.4, the formula box “Gram–Schmidt” and the figure “One step of the procedure”. [inv 1.30, 1.31, 1.32]', 19),
 
 slide(S14, 'Example 1.5: two vectors in the plane (1/2)',
  grid('520px 1fr',
@@ -344,7 +344,7 @@ slide(S14, 'Example 1.6: Gram–Schmidt in three dimensions (1/3)',
   given(r'$v_{1}=(1,1,0)$, $v_{2}=(1,0,1)$, $v_{3}=(0,1,1)$.', r'the orthonormal basis $e_1$, $e_2$, $e_3$ that Gram–Schmidt builds from them.'),
   col(step(1, r'Normalise the first vector. It only needs length one', r'\|v_{1}\|=\sqrt{1+1+0}=\sqrt2,\qquad e_{1}=\tfrac{1}{\sqrt2}(1,1,0)', st=''),
       step(2, r'Remove the part of $v_2$ along $e_1$. The result is orthogonal to $e_1$: $\langle e_1|u_2\rangle=\tfrac{1}{\sqrt2}\left(\tfrac12-\tfrac12\right)=0$', r'\begin{aligned}\langle e_{1}|v_{2}\rangle&=\tfrac{1}{\sqrt2}\\u_{2}&=(1,0,1)-\tfrac{1}{\sqrt2}\cdot\tfrac{1}{\sqrt2}(1,1,0)=\left(\tfrac12,-\tfrac12,1\right)\end{aligned}', st='margin-top:36px', fs=40)), gap=50, al='center'),
- 'Notes p. 19–20, Example 1.6 (given, find, steps 1 and 2). Same data as site scene m1-gs-ex. [inv 1.35]', 20),
+ 'Notes p. 20–21, Example 1.6 (given, find, steps 1 and 2). Same data as site scene m1-gs-ex. [inv 1.35]', 20),
 
 slide(S14, 'Example 1.6: Gram–Schmidt in three dimensions (2/3)',
  step(3, r'Normalise $u_2$. Dividing $\left(\tfrac12,-\tfrac12,1\right)$ by $\sqrt{3/2}$ is the same as multiplying $(1,-1,2)$ by $\tfrac12\sqrt{2/3}=1/\sqrt6$',
@@ -460,7 +460,7 @@ slide(S16, 'Hermitian operators have real eigenvalues',
  + M(r'\langle v|A|v\rangle=\langle v|\lambda v\rangle=\lambda,\qquad\langle v|A|v\rangle=\langle Av|v\rangle=\lambda^{*}\;\Longrightarrow\;\lambda\in\mathbb{R}', 42, 'margin:4px 0 22px 60px')
  + li(r'An instrument reports a real number. An operator that carries the list of possible readings must have real eigenvalues, and Hermiticity guarantees it.')
  + li(r'The same theorem gives an orthonormal basis of eigenvectors. That makes two different readings perfectly distinguishable.'),
- 'Notes p. 24, the paragraphs on Hermitian operators before Example 1.8. [inv 1.44]', 24),
+ 'Notes p. 23, the paragraphs on Hermitian operators before Example 1.8. [inv 1.44]', 24),
 
 slide(S16, 'Example 1.8: a Hermitian matrix diagonalised (1/3)',
  grid('520px 1fr',
@@ -482,7 +482,7 @@ slide(S16, 'Example 1.8: a Hermitian matrix diagonalised (3/3)',
  + grid('1fr 1fr',
      box('Check', r'The eigenvalues add to $5=\operatorname{Tr}A$ and multiply to $4=\det A$. The second row of $A-4I$ agrees with Step 3: $(1+i)(1-i)-2=0$. Eigenvectors of a Hermitian matrix for different eigenvalues are always orthogonal, and Step 5 confirms it.', kind='green', fs=31),
      box('Common error', r'Writing the off-diagonal product as $(1-i)^{2}=-2i$ instead of $(1-i)(1+i)=2$. The polynomial becomes $\lambda^{2}-5\lambda+6+2i$, with complex roots, which a Hermitian matrix cannot have.', kind='red', fs=31), gap=40, al='stretch', st='margin-top:34px'),
- 'Notes p. 25, Example 1.8 (step 5, check, common error). [inv 1.46]', 25),
+ 'Notes p. 24, Example 1.8 (step 5, check, common error). [inv 1.46]', 25),
 
 slide(S16, 'Unitary operators preserve every overlap',
  grid('1fr 640px',
@@ -523,7 +523,7 @@ slide(S16, 'The half angle',
  fig('halfangle', 1500, 450, 1500, 450, 'cos(theta/2) and sin(theta/2) for theta from 0 to 4 pi; at theta = 2 pi the cosine is -1 and the sine is 0', st='margin:0 auto')
  + p(r'The factors $\cos(\theta/2)$ and $\sin(\theta/2)$ of $e^{-i\theta\sigma/2}$ over two full turns. At $\theta=2\pi$ the cosine is $-1$ and the sine is $0$, so the operator is $-I$: the matrix returns to $I$ only at $4\pi$. At $2\pi$ every state is unchanged up to that sign, a global phase, so no experiment sees it.', fs=30, cls='ann', st='margin-top:10px')
  + '<div style="margin-top:20px">' + li(r'Chapter 2: a closed system evolves as $U(t)=e^{-iHt}$, with $H$ the Hamiltonian. That is this section with $\theta G$ replaced by $Ht$. What Chapter 2 adds is the claim that nature does it.', fs=34) + '</div>',
- 'Notes p. 26–27, the figure “The two coefficients over two full turns” and the paragraph closing section 1.6. [inv 1.52]', 26),
+ 'Notes p. 27–28, the figure “The two coefficients over two full turns” and the paragraph closing section 1.6. [inv 1.52]', 26),
 
 slide(S16, 'Derivation 1.6: the half angle',
  step(1, r'Put $Z=\operatorname{diag}(1,-1)$ into the closed form: the sine term enters the two diagonal entries with opposite signs. Euler’s formula turns each entry into a phase',
@@ -545,14 +545,14 @@ slide(S17, 'Eigenvectors and eigenvalues',
  + li(r'For a $2\times2$ matrix this reads as below; both coefficients are read straight off the matrix:')
  + result(r'\lambda^{2}-(\operatorname{tr}A)\,\lambda+\det A=0', fs=48, st='margin:6px 0 24px;display:inline-block;padding:18px 50px')
  + li(r'What matters in an eigenvector is its <b>direction</b>: every non-zero multiple is an eigenvector too. Normalising leaves only a phase; for a quantum state that phase is global and unobservable, so an eigenvector is one physical state.'),
- 'Notes p. 27, section 1.7, the paragraph on eigenvectors. [inv 1.54]', 27),
+ 'Notes p. 28, section 1.7, the paragraph on eigenvectors. [inv 1.54]', 27),
 
 slide(S17, 'Derivation 1.7: why an eigenvalue makes the determinant vanish',
  step(1, r'Move everything to one side. Subtract $\lambda|v\rangle$ from both sides and write it as $\lambda I|v\rangle$',
       r'A|v\rangle=\lambda|v\rangle\iff(A-\lambda I)|v\rangle=0', f=False, st='', fs=46)
  + step(2, r'Ask for a non-zero solution. A matrix that sends a non-zero vector to zero cannot be inverted, and a matrix that cannot be inverted has determinant zero',
       r'\exists\,|v\rangle\ne0:\;(A-\lambda I)|v\rangle=0\iff\det(A-\lambda I)=0', st='margin-top:56px', fs=46),
- 'Notes p. 27–28, Derivation 1.7 “why an eigenvalue makes the determinant vanish”. [inv 1.55]', 28),
+ 'Notes p. 28–29, Derivation 1.7 “why an eigenvalue makes the determinant vanish”. [inv 1.55]', 28),
 
 slide(S17, 'The spectral decomposition',
  grid('1fr 780px',
@@ -572,7 +572,7 @@ slide(S17, 'Derivation 1.7: the spectral decomposition',
       r'P_{j}P_{k}=|v_{j}\rangle\langle v_{j}|v_{k}\rangle\langle v_{k}|=\delta_{jk}\,P_{k}', fs=40)
  + step(3, r'Rebuild a matrix: weights $4$ on $P_+$ and $-1$ on $P_-$; the eigenvalues are read off the weights. Check: trace $3=4-1$, determinant $\tfrac94-\tfrac{25}{4}=-4=4\cdot(-1)$',
       r'4P_{+}-P_{-}=4\cdot\tfrac12\begin{bmatrix}1&1\\1&1\end{bmatrix}-\tfrac12\begin{bmatrix}1&-1\\-1&1\end{bmatrix}=\begin{bmatrix}\tfrac32&\tfrac52\\\tfrac52&\tfrac32\end{bmatrix}', fs=40),
- 'Notes p. 28, Derivation 1.7 “the spectral decomposition”. [inv 1.57]', 28),
+ 'Notes p. 29, Derivation 1.7 “the spectral decomposition”. [inv 1.57]', 28),
 
 slide(S17, 'A function of an operator',
  li(r'Once an operator is written as $\sum_k\lambda_kP_k$, a function of it means one thing only: apply the function to the <b>eigenvalues</b>, and leave the projectors alone.', f=False)
@@ -596,7 +596,7 @@ slide(S17, 'Example 1.9: a spectral decomposition end to end (1/2)',
   given(r'$A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$.', r'its eigenvalues, its projectors, and $e^{-iAt}$.'),
   col(step(1, r'The characteristic equation. Take the square root of both sides of $(2-\lambda)^{2}=1$, keeping both signs', r'\begin{aligned}\det\begin{bmatrix}2-\lambda&1\\1&2-\lambda\end{bmatrix}&=(2-\lambda)^{2}-1=0\\\Longrightarrow\;2-\lambda=\pm1\;&\Longrightarrow\;\lambda=1,\;3\end{aligned}', st='', fs=36),
       step(2, r'Find the eigenvectors. Put each eigenvalue into $A-\lambda I$ and solve one row', r'\begin{aligned}\lambda=3:&\quad\begin{bmatrix}-1&1\\1&-1\end{bmatrix}v=0\Rightarrow v_{1}=v_{2},\quad v=\tfrac{1}{\sqrt2}(1,1)=|+\rangle\\\lambda=1:&\quad\begin{bmatrix}1&1\\1&1\end{bmatrix}v=0\Rightarrow v_{1}=-v_{2},\quad v=\tfrac{1}{\sqrt2}(1,-1)=|-\rangle\end{aligned}', st='margin-top:34px', fs=36)), gap=46, al='center'),
- 'Notes p. 29, Example 1.9 (given, find, steps 1 and 2). Same matrix and results as the site scenes m1-eig, m1-spectral and m1-fofa. [inv 1.60]', 29),
+ 'Notes p. 30, Example 1.9 (given, find, steps 1 and 2). Same matrix and results as the site scenes m1-eig, m1-spectral and m1-fofa. [inv 1.60]', 29),
 
 slide(S17, 'Example 1.9: a spectral decomposition end to end (2/2)',
  grid('1fr 560px',
@@ -604,14 +604,14 @@ slide(S17, 'Example 1.9: a spectral decomposition end to end (2/2)',
       step(4, r'Apply the function: replace each eigenvalue $\lambda$ by $e^{-i\lambda t}$ and keep the projectors', r'e^{-iAt}=e^{-3it}|+\rangle\langle+|+e^{-it}|-\rangle\langle-|', st='margin-top:34px', fs=44),
       step('✓', r'Check: $A(1,1)=(3,3)=3(1,1)$. The eigenvalues add to the trace, $3+1=4=2+2$, and multiply to the determinant, $3\times1=3=4-1$. At $t=0$ both exponentials are $1$, so the sum is $P_++P_-=I$, as any evolution operator must be at zero time', st='margin-top:34px')),
   box('Common error', r'Exponentiating the <b>entries</b> of $A$ instead of its eigenvalues. The next slide shows why that fails.', kind='red'), gap=50, al='center'),
- 'Notes p. 29–30, Example 1.9 (steps 3 and 4, check, common error). [inv 1.60]', 30),
+ 'Notes p. 30–31, Example 1.9 (steps 3 and 4, check, common error). [inv 1.60]', 30),
 
 slide(S17, 'A function of an operator is never applied entry by entry',
  grid('1fr 1fr',
   box('Correct', [r'$e^{X}=\cosh(1)\,I+\sinh(1)\,X$', r'Entries $1.5431$ (diagonal) and $1.1752$ (off-diagonal). Eigenvalues $e$ and $e^{-1}$.'], kind='green', f=False),
   box('Entry by entry', [r'$\begin{bmatrix}1&e\\e&1\end{bmatrix}$', r'Eigenvalues $1\pm e$, and one of them is negative. So it is not the exponential of any Hermitian matrix.'], kind='red', f=False), gap=48, al='stretch')
  + '<div style="margin-top:40px">' + li(r'Here $X=\begin{bmatrix}0&1\\1&0\end{bmatrix}$. For a <b>diagonal</b> matrix, exponentiating the diagonal entries does give the right answer (the zeros off the diagonal must stay $0$, not become $e^{0}=1$). That is why testing on a diagonal matrix teaches the wrong lesson.') + '</div>',
- 'Notes p. 30, the box “A function of an operator is never applied entry by entry”. [inv 1.61]', 30),
+ 'Notes p. 31, the box “A function of an operator is never applied entry by entry”. [inv 1.61]', 30),
 
 opener('1.8', S18, ['Kets and bras', 'Order shows shape', 'Order of operators', 'Matrix elements'],
  'The notation, read in a basis and without one.', 30),
@@ -622,7 +622,7 @@ slide(S18, 'Why use Dirac notation',
  + grid('1fr 1fr',
      card('It needs no basis', 'It says which object is which without naming a basis.'),
      card('The order shows the shape', 'A bra before a ket is a number; a ket before a bra is an operator. A wrong order is visible on the page.'), gap=40, st='margin-top:10px'),
- 'Notes p. 30, section 1.8, the opening paragraph. [inv 1.62]', 30),
+ 'Notes p. 31, section 1.8, the opening paragraph. [inv 1.62]', 30),
 
 slide(S18, 'The notation, read in a basis',
  table(['Written', 'Once a basis is chosen', 'What it is'],
@@ -647,7 +647,7 @@ slide(S18, 'Example 1.10: an operator in Dirac notation (1/2)',
   given(r'$X=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ and $|{+}\rangle=\tfrac{1}{\sqrt2}(|0\rangle+|1\rangle)$.', r'$X$ in Dirac notation, and $\langle{+}|X|{+}\rangle$ without matrices.'),
   col(step(1, r'Read off the matrix elements. $\langle e_j|X|e_k\rangle$ is the entry in row $j$ and column $k$', r'\begin{aligned}\langle0|X|0\rangle&=0,\quad\langle0|X|1\rangle=1\\\langle1|X|0\rangle&=1,\quad\langle1|X|1\rangle=0\end{aligned}', st='', fs=42),
       step(2, r'Write $X$ as outer products. Insert the identity on both sides; only the two non-zero elements leave a term, each the element times $|e_j\rangle\langle e_k|$', r'X=\sum_{j,k}|e_{j}\rangle\langle e_{j}|X|e_{k}\rangle\langle e_{k}|=|0\rangle\langle1|+|1\rangle\langle0|', st='margin-top:36px', fs=40)), gap=50, al='center'),
- 'Notes p. 31, Example 1.10 (given, find, steps 1 and 2). Same data as site scene m1-dirac-ex. [inv 1.64]', 31),
+ 'Notes p. 32, Example 1.10 (given, find, steps 1 and 2). Same data as site scene m1-dirac-ex. [inv 1.64]', 31),
 
 slide(S18, 'Example 1.10: an operator in Dirac notation (2/2)',
  grid('1fr 560px',
@@ -677,7 +677,7 @@ slide(S19, 'Derivation 1.9: inner products of functions',
       r'\|u\|^{2}=\tfrac{1}{\pi}\int_{-\pi}^{\pi}\tfrac12\left(1-\cos2x\right)\mathrm{d}x=\tfrac{1}{\pi}\left(\tfrac12\cdot2\pi-0\right)=1', fs=40)
  + step(3, r'A constant function. The squared norm is the area under $|f|^{2}$. To normalise, divide by $2$: $f(x)/2=\tfrac12$ has length one',
       r'f(x)=1\text{ on }[0,4]:\quad\|f\|^{2}=\int_{0}^{4}1^{2}\,\mathrm{d}x=4,\qquad\|f\|=2', fs=40),
- 'Notes p. 32–33, Derivation 1.9 “inner products of functions”. [inv 1.67]', 33),
+ 'Notes p. 33–34, Derivation 1.9 “inner products of functions”. [inv 1.67]', 33),
 
 slide(S19, 'Completeness, Parseval and truncation',
  li(r'An orthonormal family is <b>complete</b> when no non-zero vector is orthogonal to every member. Then the inner products with the basis recover the function.', f=False)
@@ -700,14 +700,14 @@ slide(S19, 'Two tests that a plot cannot replace',
  grid('1fr 1fr',
   box('Membership in L²', [r'A function can be finite at every point and still have an infinite squared norm on an unbounded interval.', r'<b>Test the integral</b> of $|f|^{2}$.'], kind='red', f=False),
   box('The error of a truncation', [r'A truncated Fourier plot can look accurate while its pointwise error is poor at selected coordinates.', r'<b>Use the coefficient tail</b> for the norm error.'], kind='red', f=False), gap=48, al='stretch'),
- 'Notes p. 33, the box “Two tests that a plot cannot replace”. [inv 1.70]', 33),
+ 'Notes p. 34, the box “Two tests that a plot cannot replace”. [inv 1.70]', 33),
 
 summary(S110, 'Summary (1/2)', 'States, phase and operators built from states',
  li(r'A state is a normalised column of complex amplitudes. Its coefficients in an orthonormal basis are inner products with that basis; they change when the basis does, while the state does not.', f=False, fs=36)
  + li(r'The inner product conjugates its first argument. Nearly every wrong answer in this chapter is a missing conjugate.', fs=36)
  + li(r'A phase on the whole state is not physical and may be dropped. A phase between two terms is physical and may never be dropped.', fs=36)
  + li(r'A ket beside a bra is an operator. The projectors of an orthonormal basis add to the identity, and inserting that identity is a derivation step with a name.', fs=36),
- 'Notes p. 33–34, section 1.10, summary points 1–4. [inv 1.71]', 33),
+ 'Notes p. 34–35, section 1.10, summary points 1–4. [inv 1.71]', 33),
 
 summary(S110, 'Summary (2/2)', 'Systems, observables, gates and functions',
  li(r'Two systems make one by the tensor product, so dimensions multiply and $n$ qubits carry $2^{n}$ amplitudes. A measurement returns $n$ bits.', f=False, fs=34)
