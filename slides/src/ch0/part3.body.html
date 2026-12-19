@@ -1,0 +1,174 @@
+
+<section class="slide dark" data-p="M0">
+ <div class="hd"><p class="eb" style="display:none">Interference Fringes and Sensing</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 0 &nbsp;•&nbsp; The Frame of the Course</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 4</p>
+   <p class="op-t" style="margin-top:20px">Interference Fringes and Sensing</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">The fringe</span><span class="gv">Shots</span><span class="gv">A phase from a field</span><span class="gv">Coherence</span><span class="gv">Worked example</span></div>
+  </div>
+  <p class="bignum">4</p>
+ </div>
+ <aside>The interference curve read as a measurement, and the same circuit used as a sensor.</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">Interference Fringes and Sensing</p></div><h2>The fringe is a curve in the phase</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 720px;gap:50px;align-items:center">
+   <div>
+    <p class="lead" style="font-size:36px">The probability from the interferometer is a curve in the applied phase:</p>
+    <div class="result M" style="font-size:52px;margin:18px 0 0;padding:16px 40px">P(0)=\cos^{2}\!\big(\tfrac{\varphi}{2}\big)</div>
+    <p class="li f" style="margin-top:30px;font-size:34px"><span class="sq">■</span><span>No single shot shows it. Each shot returns one bit; the curve appears only as the <b>fraction of zeros</b> over many shots.</span></p>
+    <p class="li f" style="font-size:34px;align-items:flex-start"><span class="sq" style="margin-top:10px">■</span><span>With <span class="m">N</span> shots the fraction has a standard error of about <span class="m">\sqrt{P(1-P)/N}</span>. A standard error of at most <span class="m">0.01</span> needs <span class="m">N\ge P(1-P)/10^{-4}</span> independent shots: at most <span class="m">2500</span>, at <span class="m">P=\tfrac12</span>.</span></p>
+   </div>
+   <div><svg data-fig="fringe" style="flex:none;display:block" width="720" height="404" viewBox="0 0 820 460" aria-label="Plot of P(0) against phi from 0 to 4 pi: a cosine-squared curve equal to 1 at 0, 2 pi and 4 pi and equal to 0 at pi and 3 pi"></svg>
+    <p class="ann" style="margin-top:10px">A quantity that could not be measured has become a curve that can be, one shot at a time.</p></div>
+  </div>
+ </div>
+ <aside>Site Module 0 · Interference Fringes and Sensing (the curve and the shot count).</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">Interference Fringes and Sensing</p></div><h2>The same machine is a sensor</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="li"><span class="sq">■</span><span>Let a field write the phase instead of a gate. Here <span class="m">\gamma</span> is a coupling and <span class="m">t</span> the time the state was exposed:</span></p>
+  <div class="result M" style="font-size:56px;margin:10px 0 26px;padding:16px 40px;align-self:flex-start">\varphi=\gamma B t</div>
+  <p class="li f"><span class="sq">■</span><span>Reading the fringe now estimates the field <span class="m">B</span>. The circuit did not change; only the origin of the phase did.</span></p>
+  <div class="tbox f" style="margin-top:18px"><p class="tab">And where it stops</p><div class="tbody"><p>A longer wait collects more phase and sharpens the estimate, but only while the state stays <b>coherent</b>. After that the fringe flattens and extra time gives nothing. Sensitivity is a balance of coupling, coherence time, readout fidelity (how often the read bit is right) and number of shots; no part of it improves alone.</p></div></div>
+ </div>
+ <aside>Site Module 0 · Interference Fringes and Sensing (the two notes).</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">Interference Fringes and Sensing</p></div><h2>Worked example: a field from the fringe (1/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="tbox"><p class="tab">Given</p><div class="tbody"><p>An electron spin with <span class="m">\gamma=1.76\times10^{11}\ \text{rad s}^{-1}\text{T}^{-1}</span> is exposed for <span class="m">t=1\ \mu\text{s}</span>. The fraction of zeros is <span class="m">P(0)=0.75</span>. The phase lies between <span class="m">0</span> and <span class="m">180^{\circ}</span>, and the field writes it as <span class="m">\varphi=\gamma Bt</span>.</p><p style="margin-top:12px"><b>Find:</b> the field <span class="m">B</span>, and the shots needed for that fraction to have a standard error of <span class="m">0.01</span>.</p></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:40px;align-items:start">
+   <div class="nstep f"><span class="n">1</span><div><p class="ann" style="margin-bottom:6px">Invert the fringe. Take the positive root, because <span class="m">\varphi/2</span> lies between <span class="m">0</span> and <span class="m">90^{\circ}</span></p><div class="M" style="font-size:42px;margin:0">\begin{aligned}\cos^{2}\tfrac{\varphi}{2}=0.75\;\Rightarrow\;\cos\tfrac{\varphi}{2}&amp;=\tfrac{\sqrt3}{2}\\\tfrac{\varphi}{2}=30^{\circ},\quad\varphi&amp;=60^{\circ}=\tfrac{\pi}{3}\end{aligned}</div></div></div>
+   <div class="nstep f"><span class="n">2</span><div><p class="ann" style="margin-bottom:6px">Invert the phase. Use radians, because <span class="m">\gamma</span> is in radians per second per tesla</p><div class="M" style="font-size:42px;margin:0">\begin{aligned}B&amp;=\frac{\varphi}{\gamma t}\approx\frac{1.047}{1.76\times10^{11}\times10^{-6}}\\&amp;\approx5.9\times10^{-6}\ \text{T}\end{aligned}</div></div></div>
+  </div>
+ </div>
+ <aside>Site Module 0 · Worked Example: A Field from the Fringe (given, steps 1 and 2). The same example is Example 5.6 of the notes.</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">Interference Fringes and Sensing</p></div><h2>Worked example: a field from the fringe (2/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 520px;gap:56px;align-items:center">
+   <div>
+    <div class="nstep"><span class="n">3</span><div><p class="ann" style="margin-bottom:6px">What the fraction cost. Each shot returns one bit, so <span class="m">P(0)=0.75</span> is itself an estimate</p><div class="M" style="font-size:44px;margin:0">\begin{aligned}\sigma_{P}=\sqrt{\frac{P(1-P)}{N}}&amp;\le0.01\\\Rightarrow\;N&amp;\ge\frac{0.75\times0.25}{10^{-4}}=1875\end{aligned}</div><p class="ann" style="margin-top:6px">About <span class="m">1900</span> independent shots give a standard error of <span class="m">0.01</span>.</p></div></div>
+    <div class="result M f" style="font-size:46px;margin:40px 0 0;padding:18px 40px">B\approx5.9\ \mu\text{T},\qquad N\approx1900\ \text{shots}</div>
+   </div>
+   <div class="tbox f"><p class="tab" style="background:#C8102E">Common error</p><div class="tbody" style="border-color:#C8102E"><p>Forgetting that the fringe repeats. <span class="m">P(0)=0.75</span> also fits <span class="m">\varphi=-60^{\circ}</span>, the same as <span class="m">300^{\circ}</span>. The answer is unique only because the phase is known to lie between <span class="m">0</span> and <span class="m">180^{\circ}</span>.</p></div></div>
+  </div>
+ </div>
+ <aside>Site Module 0 · Worked Example: A Field from the Fringe (step 3, common error). Example 5.6 of the notes.</aside>
+</section>
+
+<section class="slide dark" data-p="M0">
+ <div class="hd"><p class="eb" style="display:none">The Course and How to Use It</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 0 &nbsp;•&nbsp; The Frame of the Course</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 5</p>
+   <p class="op-t" style="margin-top:20px">The Course and How to Use It</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Six modules</span><span class="gv">Dependencies</span><span class="gv">How to read</span><span class="gv">Conventions</span><span class="gv">Textbook anchors</span></div>
+  </div>
+  <p class="bignum">5</p>
+ </div>
+ <aside>The shape of the course, how its parts depend on each other, and the conventions it fixes.</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">The Course and How to Use It</p></div><h2>The six modules</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:720px 1fr;gap:40px;align-items:start">
+   <svg data-fig="ring" style="flex:none;display:block" width="720" height="566" viewBox="0 0 840 660" aria-label="Six numbered discs on a ring around a centre point labelled one question: 1 the mathematics of states, 2 measurement and dynamics, 3 mixed states and entanglement, 4 the Bloch sphere and gates, 5 circuits and protocols, 6 quantum algorithms"></svg>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div class="card" style="padding:14px 20px"><h3 style="font-size:28px;margin-bottom:8px">1 · Mathematics of states</h3><p class="lead" style="font-size:26px">Complex vectors, inner and outer products, projectors, tensor products, Hermitian and unitary operators.</p></div>
+    <div class="card" style="padding:14px 20px"><h3 style="font-size:28px;margin-bottom:8px">2 · Measurement, dynamics</h3><p class="lead" style="font-size:26px">The Born rule, projective and general measurement, expectation values, the uncertainty relation, evolution under a Hamiltonian.</p></div>
+    <div class="card" style="padding:14px 20px"><h3 style="font-size:28px;margin-bottom:8px">3 · Mixed states, entanglement</h3><p class="lead" style="font-size:26px">Density operator, channels, relaxation and dephasing, partial trace, Schmidt decomposition, Bell correlations no local classical model reproduces.</p></div>
+    <div class="card" style="padding:14px 20px"><h3 style="font-size:28px;margin-bottom:8px">4 · Bloch sphere, gates</h3><p class="lead" style="font-size:26px">One qubit as a ball, every single-qubit gate as a rotation of it, and the two-qubit gates that entangle.</p></div>
+    <div class="card" style="padding:14px 20px"><h3 style="font-size:28px;margin-bottom:8px">5 · Circuits, protocols</h3><p class="lead" style="font-size:26px">The circuit model as it is run: shots, depth, compilation. Then teleportation and Grover search.</p></div>
+    <div class="card" style="padding:14px 20px"><h3 style="font-size:28px;margin-bottom:8px">6 · Quantum algorithms</h3><p class="lead" style="font-size:26px">Phase kickback, Deutsch–Jozsa, the quantum Fourier transform, phase estimation, order finding inside factoring.</p></div>
+   </div>
+  </div>
+ </div>
+ <aside>Site Module 0 · The Six Modules (figure and cards).</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">The Course and How to Use It</p></div><h2>What depends on what</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="li" style="font-size:36px;margin-bottom:14px"><span class="sq">■</span><span>The course needs linear algebra over the real numbers and some Python. It covers the software side: what a state is, what can be done to it, what a measurement returns, and what an algorithm must arrange before it measures.</span></p>
+  <p class="li f" style="font-size:36px;margin-bottom:14px"><span class="sq">■</span><span>Modules 1 to 4 build <b>one object in four passes</b>: the state, what can be asked of it, what happens when it is not alone, and how it is moved.</span></p>
+  <div class="tbox f" style="margin-top:8px"><p class="tab">Reading order</p><div class="tbody">
+   <p>Module 1 is the language, and every module uses it.</p>
+   <p style="margin-top:4px">Read Modules 2 and 4 in order. Module 3 can wait until after Module 4.</p>
+   <p style="margin-top:4px">Module 6 rests on Module 5, and Module 5 on Module 4.</p></div></div>
+  <div class="tbox green f" style="margin-top:20px"><p class="tab">Laboratories and worked questions</p><div class="tbody"><p>Each module has laboratories, where every control changes the mathematics and not only the picture, and practice questions whose solutions are worked, not only stated.</p></div></div>
+ </div>
+ <aside>Site Module 0 · The Six Modules (the two notes and the figure caption).</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">The Course and How to Use It</p></div><h2>How to use the course</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;align-items:stretch">
+   <div class="card"><svg data-fig="icosteps" style="flex:none;display:block;margin-bottom:14px" width="240" height="64" viewBox="0 0 240 64" aria-label="Pictogram: three dots in a row, the last one faint"></svg><h3 style="font-size:30px">Slides build in steps</h3><p class="lead" style="font-size:28px">Space or the right arrow shows the next step. Pause at each one: answer a question before its answer appears.</p></div>
+   <div class="card f"><svg data-fig="icolab" style="flex:none;display:block;margin-bottom:14px" width="240" height="64" viewBox="0 0 240 64" aria-label="Pictogram: two slider tracks with knobs"></svg><h3 style="font-size:30px">Laboratories are live</h3><p class="lead" style="font-size:28px">On the course site, every control changes the mathematics, and the numbers beside a figure are recomputed at once.</p></div>
+   <div class="card f"><svg data-fig="icomodes" style="flex:none;display:block;margin-bottom:14px" width="240" height="64" viewBox="0 0 240 64" aria-label="Pictogram: four small tinted squares"></svg><h3 style="font-size:30px">Four ways in</h3><p class="lead" style="font-size:28px">Read the pages, work the laboratories, answer the practice questions, and follow the lectures given from the same material.</p></div>
+   <div class="card f"><svg data-fig="icobloch" style="flex:none;display:block;margin-bottom:14px" width="240" height="64" viewBox="0 0 240 64" aria-label="Pictogram: a small ball with an equator and one state arrow"></svg><h3 style="font-size:30px">Each idea in one order</h3><p class="lead" style="font-size:28px">What it is for, a definition, an equation, a derivation in numbered steps that each name their move, a worked example, and the easiest mistake.</p></div>
+  </div>
+  <div class="tbox f" style="margin-top:34px"><p class="tab">A worked example</p><div class="tbody"><p>Given and Find, then numbered steps from the data to the final number, then a <b>Check</b> and the <b>Common error</b>. Do the Check yourself first. A wrong answer is most likely to survive there: a calculation that goes wrong in the middle usually goes wrong in the check too, and agrees with itself.</p></div></div>
+ </div>
+ <aside>Site Module 0 · How to Use This Course (the four cards); notes p. 5, “How to read these notes”.</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">The Course and How to Use It</p></div><h2>Four conventions, fixed everywhere</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
+   <div class="card"><h3>Qubit order</h3><div class="M" style="font-size:44px;margin:0">|q_{n-1}\ldots q_1q_0\rangle</div><p class="lead" style="font-size:30px;margin-top:8px">Entry <span class="m">x</span> of the column of amplitudes is the amplitude of <span class="m">|x\rangle</span>, with <span class="m">x</span> read as a binary number.</p></div>
+   <div class="card f"><h3>Phase</h3><p class="lead" style="font-size:30px">A phase on the whole state is not physical and may be dropped. A phase between two terms is physical and is never dropped.</p></div>
+   <div class="card f"><h3>Inner product</h3><div class="M" style="font-size:44px;margin:0">\langle u|v\rangle=\textstyle\sum_k u_k^{*}v_k</div><p class="lead" style="font-size:30px;margin-top:8px">It conjugates the first argument. In NumPy: <code>np.vdot(u, v)</code>, never <code>np.dot</code>.</p></div>
+   <div class="card f"><h3>Units</h3><div class="M" style="font-size:44px;margin:0">\hbar=1,\qquad U(t)=e^{-iHt}</div><p class="lead" style="font-size:30px;margin-top:8px">A Hamiltonian is measured in angular frequency.</p></div>
+  </div>
+  <p class="ann f" style="margin-top:26px">The first two are worth fixing now: getting either one wrong gives an error that nothing on the page shows.</p>
+ </div>
+ <aside>Site Module 0 · How to Use This Course (the conventions card); notes p. 5, the four conventions.</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">The Course and How to Use It</p></div><h2>The textbook, and where the numbers come from</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="tbox"><p class="tab">Where the textbook is</p><div class="tbody"><p>A mark such as <b>NC CH2.1.4</b> (the third column of the notes’ contents) or <b>NC CH2.2.5</b> (beside a scene address on the site) points into the course textbook: Nielsen and Chuang, <i>Quantum Computation and Quantum Information</i>, tenth anniversary edition. The <b>NC</b> marker says the address belongs to the book. The two numbering systems agree nowhere, so the marker is never dropped. On the course site, a scene with no mark is one the book does not cover in that form. Example: Chapter 1 here is section 2.1 there.</p></div></div>
+  <div class="tbox green f" style="margin-top:30px"><p class="tab">Where the numbers come from</p><div class="tbody"><p>Every number stated in a scene or a solution is recomputed by a separate program that reaches it a different way. Gate identities are checked against matrix arithmetic, probabilities against sampling, and every entangled state against its own partial trace.</p></div></div>
+ </div>
+ <aside>Site Module 0 · How to Use This Course (the two notes); notes p. 5, the NC column.</aside>
+</section>
+
+<section class="slide dark" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">Summary</p></div><h2>Summary</h2><p class="st">The frame of the course</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+   <div class="card"><h3>The state is large, the readout is small</h3><div class="M" style="font-size:42px;margin:0">N_{\mathrm{amp}}=2^{n},\quad M_{\mathrm{bytes}}=16\times2^{n}</div><p class="lead" style="font-size:28px;margin-top:6px">Dense state vector, 16 bytes an amplitude. A measurement returns <span class="m">n</span> bits. Big storage is not proof of hardness.</p></div>
+   <div class="card red"><h3>A relative phase becomes a probability</h3><div class="M" style="font-size:36px;margin:0">|0\rangle\to H,\ R_z(\varphi),\ H:\quad P(0)=\cos^{2}\!\big(\tfrac{\varphi}{2}\big)</div><p class="lead" style="font-size:28px;margin-top:6px">Superpose, write a phase, recombine.</p></div>
+   <div class="card gold"><h3>A fringe is read with shots</h3><div class="M" style="font-size:42px;margin:0">\sigma_P=\sqrt{P(1-P)/N},\quad\varphi=\gamma Bt</div><p class="lead" style="font-size:28px;margin-top:6px">The same circuit is a sensor while the state stays coherent.</p></div>
+   <div class="card"><h3>A claim names five things</h3><p class="lead" style="font-size:28px">Task, input model, accuracy, hardware model, classical baseline. A query count is not a runtime; mitigation is not fault tolerance.</p></div>
+  </div>
+ </div>
+ <aside>Summary of Chapter 0.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">Credit</p></div><h2>About this course</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead" style="font-size:36px">This course is an adaptation. Its syllabus and the sequence of topics it teaches derive from <b>Quantum Computing Lectures</b> by Aleksandr Krasnok, <a href="https://github.com/AlexKrasnok/quantum-computing-lectures" class="url">github.com/AlexKrasnok/quantum-computing-lectures</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Every scene, figure, laboratory and question here is written for this artifact.</p>
+ </div>
+ <aside>The credit line the licence requires, unchanged.</aside>
+</section>

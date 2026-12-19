@@ -1,0 +1,198 @@
+<section class="slide cover" data-p="">
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="cv-eb">EE 5XX &nbsp;•&nbsp; Quantum Computing</p>
+   <svg width="200" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 52px"><rect width="200" height="8" fill="#C8102E"/></svg>
+   <p class="cv-ch">CHAPTER 6</p>
+   <p class="cv-t" style="margin-top:18px">Quantum<br>Algorithms</p>
+  </div>
+  <p class="bignum">6</p>
+ </div>
+ <div class="cv-band"><p><b>Dr. Huseyin Ugur Yildiz</b> &nbsp;·&nbsp; Lecture notes, Chapter 6 &nbsp;·&nbsp; Module 6 of the course site</p></div>
+ <aside>Cover of the Chapter 6 deck.</aside>
+</section>
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Contents</p></div><h2>What this chapter covers</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="toc" style="display:grid;grid-template-columns:1fr 1fr;gap:0 70px">
+   <div><p><b>6.1</b>The query model and complexity classes</p><p><b>6.2</b>Phase kickback</p><p><b>6.3</b>Deutsch and Deutsch–Jozsa</p><p><b>6.4</b>The quantum Fourier transform</p><p><b>6.5</b>Phase estimation</p></div>
+   <div><p><b>6.6</b>Order finding</p><p><b>6.7</b>Factoring and period finding</p><p><b>6.8</b>Summary</p></div>
+  </div>
+ </div>
+ <aside>The eight sections of Chapter 6, in the order of the notes.</aside>
+</section>
+<section class="slide" data-p="135">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Quantum Algorithms</p></div><h2>What an algorithm has to arrange</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <p class="li"><span class="sq">■</span><span>A quantum computer does <b>not</b> try every answer at once.</span></p><p class="li f"><span class="sq">■</span><span>It holds many amplitudes, and a measurement returns <b>one</b> string of bits.</span></p><p class="li f"><span class="sq">■</span><span>An algorithm gains something only if it makes the amplitudes of the answers it does <b>not</b> want <b>cancel</b>, before that measurement.</span></p><div class="tbox green f" style="margin-top:34px"><p class="tab">This chapter</p><div class="tbody"><p style="font-size:36px;">Four ways of arranging exactly that. All four are the same arrangement.</p></div></div>
+ </div>
+ <aside>Notes p. 135, the chapter opening (first paragraph). [inv 6.1]</aside>
+</section>
+<section class="slide" data-p="135">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Quantum Algorithms</p></div><h2>One mechanism: phase kickback</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <p class="li"><span class="sq">■</span><span>An operation is written to change one register.</span></p><p class="li f"><span class="sq">■</span><span>It is applied instead to a register already prepared in a state that the operation <b>cannot move</b>.</span></p><p class="li f"><span class="sq">■</span><span>So the only thing it can do is write a <b>phase</b> onto the register that controlled it. This is <b>phase kickback</b>.</span></p><div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:28px;align-items:stretch;margin-top:26px"><div class="card f"><h3>Deutsch</h3><p class="lead" style="font-size:30px;margin-top:6px">one bit of a function</p></div><div class="card f"><h3>Deutsch–Jozsa</h3><p class="lead" style="font-size:30px;margin-top:6px">a global property of a table</p></div><div class="card f"><h3>Phase estimation</h3><p class="lead" style="font-size:30px;margin-top:6px">the phase of an eigenvalue</p></div><div class="card f"><h3>Order finding</h3><p class="lead" style="font-size:30px;margin-top:6px">the order inside Shor’s algorithm</p></div></div><p class="lead f" style="font-size:32px;margin-top:24px">What differs between them: which question is written into the phase, and which transform makes the wrong answers cancel afterwards.</p>
+ </div>
+ <aside>Notes p. 135, the chapter opening (second paragraph). [inv 6.1]</aside>
+</section>
+<section class="slide" data-p="135">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Quantum Algorithms</p></div><h2>The superposition is free, and worth nothing on its own</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <div class="tbox" style=""><p class="tab" style="background:#C8102E">The sentence every section here answers</p><div class="tbody" style="border-color:#C8102E;background:#FCF3F4"><p style="font-size:36px;">Preparing a superposition of <span class="m">2^{n}</span> inputs is one layer of Hadamards. It is free.</p><p style="margin-top:12px;font-size:36px;">On its own it is worth nothing: a measurement of that state returns a uniformly random string, which is what a coin does.</p><p style="margin-top:12px;font-size:36px;">Every gain in this chapter comes from the <b>interference after the query</b>, never from the superposition before it.</p></div></div>
+ </div>
+ <aside>Notes p. 135, the box “The sentence every section here answers”. [inv 6.2]</aside>
+</section>
+<section class="slide dark" data-p="135">
+ <div class="hd"><p class="eb" style="display:none">The Query Model and Complexity Classes</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 6 &nbsp;•&nbsp; Quantum Algorithms</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 6.1</p>
+   <p class="op-t" style="margin-top:20px">The Query Model and Complexity Classes</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">The query model</span><span class="gv">Three costs</span><span class="gv">Where the saving pays</span><span class="gv">P, BPP, BQP, NP</span></div>
+  </div>
+  <p class="bignum">1</p>
+ </div>
+ <aside>What one query counts, what it leaves out, and the four complexity classes.</aside>
+</section>
+<section class="slide" data-p="135">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">The Query Model and Complexity Classes</p></div><h2>The query model</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <div style="display:grid;grid-template-columns:1fr 760px;gap:50px;align-items:center;"><div><p class="li" style="align-items:flex-start;"><span class="sq">■</span><span>The algorithm is given a <b>black box</b> that computes an unknown function <span class="m">f</span>.</span></p><p class="li f"><span class="sq">■</span><span>It is charged one <b>query</b> each time it uses the box, whatever is inside.</span></p><p class="li f"><span class="sq">■</span><span>The exclusive-or in the second register makes the box <b>reversible</b>. Chapter 4 built exactly this embedding.</span></p><p class="li f"><span class="sq">■</span><span>The model can be reasoned about: how many queries are needed to force the answer can be <b>proved</b>.</span></p></div><div><div class="result M f" style="font-size:48px;margin:0;padding:18px 40px;padding:30px 30px">U_{f}\,|x\rangle|y\rangle=|x\rangle\,|y\oplus f(x)\rangle</div><p class="ann f" style="font-size:28px;margin-top:12px">the oracle, and what one query means</p></div></div>
+ </div>
+ <aside>Notes p. 135, section 6.1 (first paragraph) and the formula box “the oracle, and what one query means”. [inv 6.3, 6.4]</aside>
+</section>
+<section class="slide" data-p="135">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">The Query Model and Complexity Classes</p></div><h2>What the query model hides on purpose</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <p class="li" style="align-items:flex-start;"><span class="sq">■</span><span>Building <span class="m">U_{f}</span> as a real circuit costs gates. Those gates are <b>not counted</b>.</span></p><p class="li f"><span class="sq">■</span><span>If the function is a lookup and not a formula, loading the data into the box is <b>not counted</b>.</span></p><p class="li f"><span class="sq">■</span><span>Error correction is <b>not counted</b>.</span></p><div class="tbox f" style="margin-top:34px"><p class="tab" style="background:#C8102E">One cost of three</p><div class="tbody" style="border-color:#C8102E;background:#FCF3F4"><p style="font-size:36px;">A query separation (a gap in query counts) is a theorem about <b>one</b> of the three costs on the next slide.</p></div></div>
+ </div>
+ <aside>Notes p. 135, the text after the formula box “the oracle, and what one query means”. [inv 6.4]</aside>
+</section>
+<section class="slide" data-p="136">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">The Query Model and Complexity Classes</p></div><h2>Three costs, and they are not interchangeable</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <table class="tbl" style="font-size:32px;line-height:1.5;background:#FFFFFF;"><thead><tr><th>Cost</th><th>What it counts</th></tr></thead><tbody><tr><td><b>Query count</b></td><td>how many times the box is opened</td></tr><tr><td><b>Gate count</b></td><td>what it cost to build the box and everything around it</td></tr><tr><td><b>End-to-end cost</b></td><td>both of those, plus input preparation, fault tolerance, measurement and classical post-processing</td></tr></tbody></table><p class="li f" style="align-items:flex-start;margin-top:30px;font-size:32px;"><span class="sq">■</span><span>An algorithm that needs <span class="m">25</span> queries where a classical method needs <span class="m">512</span> improves the <b>query count</b> by a factor of about twenty.</span></p><p class="li f" style="align-items:flex-start;font-size:32px;"><span class="sq">■</span><span>If one quantum query is a circuit of <span class="m">4000</span> gates and one classical evaluation is <span class="m">30</span> operations, the <b>gate count</b> is about <b>six times worse</b>.</span></p>
+ </div>
+ <aside>Notes p. 136, section 6.1 (the paragraph on three costs). Example 6.1 explains these numbers. [inv 6.3]</aside>
+</section>
+<section class="slide" data-p="136">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">The Query Model and Complexity Classes</p></div><h2>Example 6.1: where the query saving pays (1/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <div style="display:grid;grid-template-columns:600px 1fr;gap:50px;align-items:center;"><div class="tbox" style=""><p class="tab">Given</p><div class="tbody"><p style="">A search over <span class="m">N</span> items with one marked. The quantum method needs <span class="m">\tfrac{\pi}{4}\sqrt N</span> queries at <span class="m">4000</span> gates each. The classical scan needs <span class="m">N/2</span> queries at <span class="m">30</span> operations each.</p><p style="margin-top:16px"><b>Find:</b> the <span class="m">N</span> above which the quantum method does less work.</p></div></div><div><div class="nstep" style=""><span class="n">1</span><div><p class="ann" style="margin-bottom:6px">Write both totals. Total work is the number of queries times the work in one query, for each method</p><div class="M" style="font-size:40px;margin:0;">\begin{aligned}W_{Q}&amp;=\tfrac{\pi}{4}\sqrt N\cdot4000\approx3142\sqrt N\\W_{C}&amp;=\tfrac{N}{2}\cdot30=15N\end{aligned}</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><p class="ann" style="margin-bottom:6px">Set them equal. Divide both sides by <span class="m">15\sqrt N</span>, then square</p><div class="M" style="font-size:40px;margin:0;">\begin{aligned}\tfrac{\pi}{4}\cdot4000\sqrt N&amp;=15N\\\sqrt N&amp;=\frac{1000\pi}{15}\approx209.4\\N&amp;\approx4.4\times10^{4}\end{aligned}</div></div></div></div></div>
+ </div>
+ <aside>Notes p. 136, Example 6.1 (given, find, steps 1 and 2). Same data as site scene m6-query-ex. [inv 6.5]</aside>
+</section>
+<section class="slide" data-p="136">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">The Query Model and Complexity Classes</p></div><h2>Example 6.1: where the query saving pays (2/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <div class="nstep" style=""><span class="n">3</span><div><p class="ann" style="margin-bottom:6px">Check below the crossing. Below the crossing the classical scan does less work. These are the numbers of the three-cost slide</p><div class="M" style="font-size:46px;margin:0;">\begin{aligned}N=1024:\quad W_{Q}&amp;\approx3142\times32\approx1.0\times10^{5}\\W_{C}&amp;=15\times1024\approx1.5\times10^{4}\end{aligned}</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:40px"><div class="nstep f" style=""><span class="n">✓</span><div><p class="ann" style="margin-bottom:6px">Check: the ratio at <span class="m">N=1024</span> is about <span class="m">6.5</span>, the “six times worse” of the three-cost slide</p></div></div><div class="tbox f" style=""><p class="tab" style="background:#C8102E">Common error</p><div class="tbody" style="border-color:#C8102E;background:#FCF3F4"><p style="">Comparing query counts alone. At <span class="m">N=1024</span>, <span class="m">25</span> queries against <span class="m">512</span> looks like a win, but one quantum query here costs more than <span class="m">100</span> times the work of a classical one.</p></div></div></div>
+ </div>
+ <aside>Notes p. 136, Example 6.1 (step 3, check, common error). [inv 6.5]</aside>
+</section>
+<section class="slide" data-p="136">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">The Query Model and Complexity Classes</p></div><h2>The size of an input, and four complexity classes</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;"><div><p class="li" style="font-size:31px;"><span class="sq">■</span><span>A <b>decision problem</b> asks a yes-or-no question. Its size is the number of bits the input is written in.</span></p><p class="li f" style="align-items:flex-start;font-size:31px;"><span class="sq">■</span><span>The number <span class="m">N</span> has about <span class="m">\log_{2}N</span> bits.</span></p><p class="li f" style="align-items:flex-start;font-size:31px;"><span class="sq">■</span><span>So an algorithm that runs in time <span class="m">N</span> is <b>exponential</b> in the size of its input, not linear. This one point decides most of the arguments in this subject.</span></p></div><div><table class="tbl" style="font-size:29px;line-height:1.5;background:#FFFFFF;"><thead><tr><th>Class</th><th>Decision problems that…</th></tr></thead><tbody><tr><td><b>P</b></td><td>an ordinary algorithm settles in polynomial time</td></tr><tr><td><b>BPP</b></td><td>the same, for an algorithm allowed to toss coins and be wrong with probability below one third</td></tr><tr><td><b>BQP</b></td><td>the same, for a quantum algorithm with the same allowance</td></tr><tr><td><b>NP</b></td><td>have yes answers with a certificate that can be checked quickly; this says nothing about finding it</td></tr></tbody></table></div></div>
+ </div>
+ <aside>Notes p. 136, section 6.1 (the paragraph on decision problems and the list of the four classes). [inv 6.3]</aside>
+</section>
+<section class="slide" data-p="137">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">The Query Model and Complexity Classes</p></div><h2>What is known, and what is not</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch;"><div class="card f"><h3>Known</h3><p class="lead" style="font-size:30px;margin-top:6px"><span class="m">\mathrm{P}\subseteq\mathrm{BPP}\subseteq\mathrm{BQP}</span> and <span class="m">\mathrm{P}\subseteq\mathrm{NP}</span>. (An <b>NP-complete</b> problem is in NP, and every NP problem reduces to it in polynomial time.)</p><p class="lead" style="font-size:30px;margin-top:6px">Factoring is in NP and in BQP, and is <b>not</b> known to be NP-complete.</p></div><div class="card f"><h3>Open</h3><p class="lead" style="font-size:30px;margin-top:6px">Whether <span class="m">\mathrm{NP}\subseteq\mathrm{BQP}</span> is open.</p><p class="lead" style="font-size:30px;margin-top:6px">No efficient quantum algorithm is known for any NP-complete problem.</p></div></div><p class="li f" style="margin-top:30px;"><span class="sq">■</span><span>Grover gives a square root on the search, and a square root of an exponential is still an exponential.</span></p><div class="tbox f" style="margin-top:24px"><p class="tab" style="background:#C8102E">Why factoring</p><div class="tbody" style="border-color:#C8102E;background:#FCF3F4"><p style="font-size:32px;">Because factoring is not known to be NP-complete, it can have the structure that the rest of this chapter exploits.</p></div></div>
+ </div>
+ <aside>Notes p. 137, the box “What is known, and what is not”. The inclusions are stated without proof, as in the notes. [inv 6.6]</aside>
+</section>
+<section class="slide dark" data-p="137">
+ <div class="hd"><p class="eb" style="display:none">Phase Kickback</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 6 &nbsp;•&nbsp; Quantum Algorithms</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 6.2</p>
+   <p class="op-t" style="margin-top:20px">Phase Kickback</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">The kickback identity</span><span class="gv">A phase from an eigenstate</span><span class="gv">What the last Hadamards are for</span></div>
+  </div>
+  <p class="bignum">2</p>
+ </div>
+ <aside>How a query writes its answer as a sign, and why the sign is useful only after interference.</aside>
+</section>
+<section class="slide" data-p="137">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Phase Kickback</p></div><h2>Choose the target the flip cannot move</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <p class="li" style="align-items:flex-start;"><span class="sq">■</span><span>The oracle writes <span class="m">f(x)</span> into the second register by <b>flipping</b> it, and a flip is the gate <span class="m">X</span>.</span></p><p class="li f" style="align-items:flex-start;"><span class="sq">■</span><span>So prepare the second register in the one state that <span class="m">X</span> turns into <b>minus itself</b>.</span></p><p class="li f" style="align-items:flex-start;"><span class="sq">■</span><span>When <span class="m">f(x)=0</span> nothing happens. When <span class="m">f(x)=1</span> the flip happens and gives a minus sign. Both cases are one line:</span></p><div class="result M f" style="font-size:48px;margin:0;padding:18px 40px;margin-top:30px">X\,|{-}\rangle=-\,|{-}\rangle,\qquad U_{f}\,|x\rangle|{-}\rangle=(-1)^{f(x)}\,|x\rangle|{-}\rangle</div><p class="ann f" style="font-size:28px;margin-top:10px">phase kickback</p>
+ </div>
+ <aside>Notes p. 137, section 6.2 (first paragraph) and the formula box “phase kickback”. [inv 6.7, 6.8]</aside>
+</section>
+<section class="slide" data-p="138">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Phase Kickback</p></div><h2>The sign belongs to the first register</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <div style="display:grid;grid-template-columns:1fr 820px;gap:44px;align-items:center;"><div><p class="li" style="font-size:31px;"><span class="sq">■</span><span>The second register never changes. It can be prepared once and then ignored.</span></p><p class="li f" style="align-items:flex-start;font-size:31px;"><span class="sq">■</span><span>The value of <span class="m">f</span> is now a <b>relative phase</b> among the terms of the first register. Chapter 1: a relative phase is observable, through interference and through nothing else.</span></p><p class="li f" style="font-size:31px;"><span class="sq">■</span><span>The gate was written on the second register, but the sign multiplies a term of the <b>whole</b> state.</span></p><p class="li f" style="align-items:flex-start;font-size:31px;"><span class="sq">■</span><span>The second factor is the same <span class="m">|{-}\rangle</span> in every term, so the sign can only make a difference <b>between the terms of the first</b>.</span></p></div><div><svg data-fig="kick" style="flex:none;display:block;" width="800" height="300" viewBox="0 0 800 300" aria-label="The oracle on x and minus, minus on the top wire; the target comes out unchanged"></svg><p class="ann f" style="font-size:27px;margin-top:10px">The oracle acts. The target wire comes out exactly as it went in, and the answer is a sign on the query wire. Nothing was measured and nothing was copied.</p></div></div>
+ </div>
+ <aside>Notes p. 137–138, the text after the formula box “phase kickback” and the figure of the oracle on <span class="m">|x\rangle|{-}\rangle</span>, redrawn with the target <span class="m">|{-}\rangle</span>, the last factor, on the top wire. [inv 6.8, 6.10]</aside>
+</section>
+<section class="slide" data-p="137">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Phase Kickback</p></div><h2>Derivation 6.2: phase kickback (1/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <div class="nstep" style=""><span class="n">1</span><div><p class="ann" style="margin-bottom:6px">Apply the oracle to each term. Write <span class="m">|{-}\rangle=(|0\rangle-|1\rangle)/\sqrt2</span> and use <span class="m">U_{f}|x\rangle|y\rangle=|x\rangle|y\oplus f(x)\rangle</span> on each of its two terms</p><div class="M" style="font-size:46px;margin:0;">U_{f}\,|x\rangle|{-}\rangle=|x\rangle\,\frac{|f(x)\rangle-|1\oplus f(x)\rangle}{\sqrt2}</div></div></div><div class="nstep f" style="margin-top:36px"><span class="n">2</span><div><p class="ann" style="margin-bottom:6px">Take the two cases. When <span class="m">f(x)=1</span> the two terms change places, and that changes the sign of the difference</p><div class="M" style="font-size:46px;margin:0;">\begin{aligned}f(x)=0:&amp;\quad\frac{|0\rangle-|1\rangle}{\sqrt2}=|{-}\rangle\\f(x)=1:&amp;\quad\frac{|1\rangle-|0\rangle}{\sqrt2}=-|{-}\rangle\end{aligned}</div></div></div>
+ </div>
+ <aside>Notes p. 137–138, Derivation 6.2 “phase kickback” (steps 1 and 2). [inv 6.9]</aside>
+</section>
+<section class="slide" data-p="138">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Phase Kickback</p></div><h2>Derivation 6.2: phase kickback (2/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <div class="nstep" style=""><span class="n">3</span><div><p class="ann" style="margin-bottom:6px">Write one formula, then a superposition. The target factor is the same in every term, so it stays a separate factor</p><div class="M" style="font-size:48px;margin:0;">\begin{aligned}U_{f}\,|x\rangle|{-}\rangle&amp;=(-1)^{f(x)}\,|x\rangle|{-}\rangle\\U_{f}\sum_{x}c_{x}|x\rangle|{-}\rangle&amp;=\Big(\sum_{x}(-1)^{f(x)}c_{x}|x\rangle\Big)|{-}\rangle\end{aligned}</div></div></div><div class="tbox f" style="margin-top:40px"><p class="tab">Relative or global</p><div class="tbody"><p style="font-size:34px;">The phase is relative only when two terms of the superposition have different values of <span class="m">f(x)</span>. Otherwise it is a global phase, and it cannot be seen.</p></div></div>
+ </div>
+ <aside>Notes p. 138, Derivation 6.2 “phase kickback” (step 3). [inv 6.9]</aside>
+</section>
+<section class="slide" data-p="138">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Phase Kickback</p></div><h2>The general form: any unitary, any eigenstate</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <div style="display:grid;grid-template-columns:1fr 900px;gap:40px;align-items:center;"><div><p class="li" style="font-size:31px;"><span class="sq">■</span><span>The argument used only one fact: the target was an <b>eigenstate</b> of the operation. It never used that the operation was a bit flip.</span></p><p class="li f" style="align-items:flex-start;font-size:31px;"><span class="sq">■</span><span>Replace <span class="m">X</span> by any unitary <span class="m">U</span>, and <span class="m">|{-}\rangle</span> by an eigenstate <span class="m">|u\rangle</span>. A general phase takes the place of the sign.</span></p><p class="li f" style="align-items:flex-start;font-size:31px;"><span class="sq">■</span><span>A unitary has eigenvalues of modulus one, so they are pure phases and can always be written <span class="m">e^{2\pi i\varphi}</span>.</span></p></div><div><svg data-fig="eigen" style="flex:none;display:block;" width="880" height="300" viewBox="0 0 880 300" aria-label="A controlled U: u on the top wire, the plus control below"></svg><div class="result M f" style="font-size:38px;margin:0;padding:18px 40px;margin-top:16px;padding:18px 20px">\begin{aligned}&amp;U\,|u\rangle=e^{2\pi i\varphi}\,|u\rangle\\&amp;\mathrm{c}U\,\tfrac{1}{\sqrt2}\big(|0\rangle+|1\rangle\big)|u\rangle=\tfrac{1}{\sqrt2}\big(|0\rangle+e^{2\pi i\varphi}|1\rangle\big)|u\rangle\end{aligned}</div><p class="ann f" style="font-size:28px;margin-top:8px">the general form</p></div></div>
+ </div>
+ <aside>Notes p. 138, the paragraph before the formula box “the general form”, and the box. The figure redraws the controlled gate that the box describes, with the target <span class="m">|u\rangle</span>, the last factor, on the top wire. [inv 6.11]</aside>
+</section>
+<section class="slide" data-p="138">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Phase Kickback</p></div><h2>One eigenphase is sampled, not the spectrum</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <p class="li"><span class="sq">■</span><span>The number wanted is now a <b>relative phase on one qubit</b>. That is the one kind of number this course can read.</span></p><p class="li f" style="align-items:flex-start;"><span class="sq">■</span><span>Suppose the target register holds a superposition <span class="m">\sum_{k}c_{k}|u_{k}\rangle</span> and not a single eigenstate.</span></p><p class="li f" style="align-items:flex-start;"><span class="sq">■</span><span>Then the phase-estimation procedure (section 6.5) returns an estimate of <span class="m">\varphi_{k}</span> with probability <span class="m">|c_{k}|^{2}</span>. It <b>samples one eigenphase</b>; it does not list the spectrum.</span></p><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch;margin-top:30px"><div class="card f"><h3>Elsewhere in the chapter</h3><p class="lead" style="font-size:30px;margin-top:6px">This sampling is a <b>limitation</b>.</p></div><div class="card f"><h3>In order finding</h3><p class="lead" style="font-size:30px;margin-top:6px">This sampling is the <b>whole mechanism</b> (section 6.6).</p></div></div>
+ </div>
+ <aside>Notes p. 138, the text after the formula box “the general form”. [inv 6.11]</aside>
+</section>
+<section class="slide" data-p="138">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Phase Kickback</p></div><h2>Derivation 6.2: phase kickback from an eigenstate (1/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <div class="nstep" style=""><span class="n">1</span><div><p class="ann" style="margin-bottom:6px">Let the control act term by term. The controlled gate does nothing to the term with control <span class="m">0</span>, and applies <span class="m">U</span> to the term with control <span class="m">1</span></p><div class="M" style="font-size:46px;margin:0;">\mathrm{c}U\,\tfrac{1}{\sqrt2}\big(|0\rangle+|1\rangle\big)|u\rangle=\tfrac{1}{\sqrt2}\big(|0\rangle|u\rangle+|1\rangle\,U|u\rangle\big)</div></div></div><div class="nstep f" style="margin-top:36px"><span class="n">2</span><div><p class="ann" style="margin-bottom:6px">Use the eigenvalue. <span class="m">U|u\rangle</span> is <span class="m">|u\rangle</span> times a number, so <span class="m">|u\rangle</span> is a common factor of both terms and comes out</p><div class="M" style="font-size:46px;margin:0;">\begin{aligned}&amp;=\tfrac{1}{\sqrt2}\big(|0\rangle|u\rangle+e^{2\pi i\varphi}|1\rangle|u\rangle\big)\\&amp;=\tfrac{1}{\sqrt2}\big(|0\rangle+e^{2\pi i\varphi}|1\rangle\big)\otimes|u\rangle\end{aligned}</div></div></div>
+ </div>
+ <aside>Notes p. 138, Derivation 6.2 “phase kickback from an eigenstate” (steps 1 and 2). [inv 6.12]</aside>
+</section>
+<section class="slide" data-p="139">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Phase Kickback</p></div><h2>Derivation 6.2: phase kickback from an eigenstate (2/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <div class="nstep" style=""><span class="n">3</span><div><p class="ann" style="margin-bottom:6px">Read the phase with a Hadamard. Apply <span class="m">H</span> to the control and use <span class="m">|1+e^{i\alpha}|^{2}=2+2\cos\alpha=4\cos^{2}(\alpha/2)</span></p><div class="M" style="font-size:46px;margin:0;">\begin{aligned}H:\quad&amp;\tfrac12\big(1+e^{2\pi i\varphi}\big)|0\rangle+\tfrac12\big(1-e^{2\pi i\varphi}\big)|1\rangle\\P(0)&amp;=\tfrac14\left|1+e^{2\pi i\varphi}\right|^{2}=\cos^{2}(\pi\varphi)\end{aligned}</div></div></div><div class="nstep f" style="margin-top:44px"><span class="n">✓</span><div><p class="ann" style="margin-bottom:6px">Check: for <span class="m">\varphi=\tfrac18</span>, <span class="m">P(0)=\cos^{2}22.5^{\circ}\approx0.854</span></p></div></div>
+ </div>
+ <aside>Notes p. 138–139, Derivation 6.2 “phase kickback from an eigenstate” (step 3 and check). [inv 6.12]</aside>
+</section>
+<section class="slide" data-p="139">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Phase Kickback</p></div><h2>A query on a superposition, measured at once, is a coin toss</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <p class="li" style="align-items:flex-start;"><span class="sq">■</span><span>One layer of Hadamards on <span class="m">n</span> qubits produces every input at once. One query produces every output at once.</span></p><p class="li f" style="align-items:flex-start;"><span class="sq">■</span><span>Measure at that point: every amplitude has the same modulus, so every string is equally likely. A uniformly random <span class="m">x</span> comes out.</span></p><p class="li f"><span class="sq">■</span><span>The signs are the whole content of what the query returned, and they are <b>invisible</b> in this basis.</span></p><div class="tbox f" style="margin-top:34px"><p class="tab" style="background:#C8102E">The cost of that run</p><div class="tbody" style="border-color:#C8102E;background:#FCF3F4"><p style="font-size:36px;">One query, and the result is a coin toss.</p></div></div>
+ </div>
+ <aside>Notes p. 139, section 6.2 (the paragraph before the formula box “what the last layer of Hadamards is for”). [inv 6.13]</aside>
+</section>
+<section class="slide" data-p="139">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Phase Kickback</p></div><h2>What the last layer of Hadamards is for</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <div class="result M" style="font-size:48px;margin:0;padding:18px 40px;">\langle 0^{n}|\,H^{\otimes n}\Big(\tfrac{1}{2^{n/2}}\textstyle\sum_{x}(-1)^{f(x)}|x\rangle\Big)=\frac{1}{2^{n}}\sum_{x}(-1)^{f(x)}</div><p class="li f" style="align-items:flex-start;margin-top:34px;"><span class="sq">■</span><span>That single number is what the algorithm is for. It is not one value of <span class="m">f</span>. It is a <b>global property of the whole table</b>, and it arrives because the unwanted terms cancel.</span></p><p class="li f"><span class="sq">■</span><span>An algorithm has to make the amplitudes of every answer it does not want cancel, and it has to do that <b>before</b> anything is measured.</span></p><p class="li f" style="align-items:flex-start;"><span class="sq">■</span><span>The readout returns <span class="m">n</span> bits, never <span class="m">2^{n}</span> numbers. A design that needs to see many amplitudes has already failed.</span></p>
+ </div>
+ <aside>Notes p. 139, the formula box “what the last layer of Hadamards is for” and the text after it. [inv 6.13]</aside>
+</section>
+<section class="slide" data-p="139">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Phase Kickback</p></div><h2>“It computes all the values in parallel” is true and useless</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch;"><div class="card f"><h3>True</h3><p class="lead" style="font-size:30px;margin-top:6px">The superposition really does contain all <span class="m">2^{n}</span> values.</p></div><div class="card f"><h3>Useless</h3><p class="lead" style="font-size:30px;margin-top:6px">The only way to look at it is to measure it.</p><p class="lead" style="font-size:30px;margin-top:6px">A measurement of a state with <span class="m">2^{n}</span> equal amplitudes is a random number generator.</p></div></div><div class="tbox f" style="margin-top:34px"><p class="tab" style="background:#C8102E">The question to ask</p><div class="tbody" style="border-color:#C8102E;background:#FCF3F4"><p style="font-size:36px;">Never how many values are held. Always: which arrangement of phases lets one number survive the sum.</p></div></div>
+ </div>
+ <aside>Notes p. 139, the box ““It computes all the values in parallel” is true and useless”. [inv 6.14]</aside>
+</section>

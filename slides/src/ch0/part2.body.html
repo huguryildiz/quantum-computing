@@ -1,0 +1,150 @@
+
+<section class="slide dark" data-p="M0">
+ <div class="hd"><p class="eb" style="display:none">The Size of the State</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 0 &nbsp;•&nbsp; The Frame of the Course</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 2</p>
+   <p class="op-t" style="margin-top:20px">The Size of the State</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">2<sup>n</sup> amplitudes</span><span class="gv">Memory in bytes</span><span class="gv">Size is not proof of hardness</span><span class="gv">Worked example</span></div>
+  </div>
+  <p class="bignum">2</p>
+ </div>
+ <aside>The memory that a dense classical description of n qubits needs, and why that is not a speedup claim.</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">The Size of the State</p></div><h2>One amplitude for every bit string</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 820px;gap:56px;align-items:center">
+   <div>
+    <p class="lead" style="font-size:36px">A classical bit holds one definite value. A qubit is described by two complex amplitudes, and <span class="m">n</span> qubits by one amplitude for every basis string:</p>
+    <div class="result M" style="font-size:52px;margin:22px 0 0;padding:18px 40px">N_{\mathrm{amp}}=2^{n}</div>
+    <p class="lead f" style="font-size:36px;margin-top:30px">Store each amplitude as two double-precision numbers, <span class="m">16</span> bytes:</p>
+    <div class="M f" style="font-size:52px;margin:14px 0 0">M_{\mathrm{bytes}}=16\times2^{n}</div>
+    <p class="ann f" style="margin-top:24px">That is the state vector only. A simulator also needs temporaries, operators and buffers, and a dense <span class="m">2^n\times2^n</span> operator holds <span class="m">4^n</span> complex entries. At <span class="m">30</span> qubits that operator is beyond any machine; the state vector is still <span class="m">16</span> GiB.</p>
+   </div>
+   <div class="f"><svg data-fig="memory" style="flex:none;display:block" width="820" height="520" viewBox="0 0 820 520" aria-label="Plot of log base 10 of bytes against n from 0 to 60: a straight rising line; dashed marks at 16 GB, a laptop, and 1 PB, a large machine; points at n = 30 and n = 46"></svg>
+    <p class="ann" style="margin-top:10px">Drawn as its logarithm: each further qubit doubles the memory. It passes a laptop near <span class="m">n=30</span> and a large machine near <span class="m">n=46</span>.</p></div>
+  </div>
+ </div>
+ <aside>Site Module 0 · The Size of the State.</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">The Size of the State</p></div><h2>A big state does not prove a hard problem</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="li"><span class="sq">■</span><span>Read the curve as an argument about <b>storage</b>, not about difficulty. Writing the state down becomes impossible. Predicting one particular number about the state may not.</span></p>
+  <div class="tbox f" style="margin-top:18px"><p class="tab">The mistake to avoid</p><div class="tbody"><p>The exponential is a fact about <b>a generic dense classical description</b>. It does not prove that the physics is hard. Classical methods use locality, symmetry, sparsity, low entanglement, stabilizer structure and tensor-network compression, and they handle many quantum states efficiently. A state being big is not the same as a state being useful.</p></div></div>
+  <div class="tbox green f" style="margin-top:30px"><p class="tab">The test to apply instead</p><div class="tbody"><p>Compare the <b>end-to-end</b> resources of the best known classical approach and the best known quantum approach, at the same accuracy and the same success probability.</p></div></div>
+ </div>
+ <aside>Site Module 0 · The Size of the State (the reading of the curve and the two notes).</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">The Size of the State</p></div><h2>Worked example: how many qubits fit (1/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:600px 1fr;gap:56px;align-items:center">
+   <div class="tbox"><p class="tab">Given</p><div class="tbody"><p>Each amplitude takes <span class="m">16</span> bytes. A machine has <span class="m">10^{15}</span> bytes of memory, one petabyte.</p><p style="margin-top:16px"><b>Find:</b> The largest number of qubits whose dense state vector fits.</p></div></div>
+   <div>
+    <div class="nstep f"><span class="n">1</span><div><p class="ann" style="margin-bottom:6px">Thirty qubits: one amplitude for each of the <span class="m">2^{30}</span> strings, <span class="m">16</span> bytes each</p><div class="M" style="font-size:44px;margin:0">\begin{aligned}M&amp;=16\times2^{30}\ \text{bytes}=16\ \text{GiB}\\&amp;\approx1.72\times10^{10}\ \text{bytes}\end{aligned}</div><p class="ann" style="margin-top:6px">This is the memory of a laptop.</p></div></div>
+    <div class="nstep f" style="margin-top:34px"><span class="n">2</span><div><p class="ann" style="margin-bottom:6px">Solve for <span class="m">n</span>: divide by <span class="m">16</span>, then take <span class="m">\log_2</span> of both sides</p><div class="M" style="font-size:44px;margin:0">\begin{aligned}16\times2^{n}&amp;\le10^{15}\\n&amp;\le\log_{2}\tfrac{10^{15}}{16}=\log_{2}\big(6.25\times10^{13}\big)\approx45.8\end{aligned}</div></div></div>
+   </div>
+  </div>
+ </div>
+ <aside>Site Module 0 · Worked Example: How Many Qubits Fit (given, steps 1 and 2).</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">The Size of the State</p></div><h2>Worked example: how many qubits fit (2/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 600px;gap:56px;align-items:center">
+   <div>
+    <div class="nstep"><span class="n">2</span><div><p class="ann" style="margin-bottom:6px">The number of qubits is a whole number</p><div class="M" style="font-size:46px;margin:0">n\le45.8\;\Longrightarrow\;n_{\max}=45</div></div></div>
+    <div class="nstep f" style="margin-top:34px"><span class="n">3</span><div><p class="ann" style="margin-bottom:6px">The operator is worse: a dense operator on <span class="m">30</span> qubits has <span class="m">2^{30}\times2^{30}=4^{30}</span> entries</p><div class="M" style="font-size:46px;margin:0">16\times4^{30}=16\times2^{60}\approx1.8\times10^{19}\ \text{bytes}</div><p class="ann" style="margin-top:6px">About <span class="m">10^9</span> times the state vector, and far beyond the petabyte machine.</p></div></div>
+    <div class="result M f" style="font-size:48px;margin:36px 0 0;padding:18px 40px">\text{largest register: } n_{\max}=45</div>
+   </div>
+   <div class="tbox f" style="align-self:center"><p class="tab" style="background:#C8102E">Common error</p><div class="tbody" style="border-color:#C8102E"><p>Rounding <span class="m">45.8</span> up to <span class="m">46</span>. The <span class="m">46</span>-qubit vector needs <span class="m">1.13\times10^{15}</span> bytes, more than the machine has. The answer is the whole number below.</p></div></div>
+  </div>
+ </div>
+ <aside>Site Module 0 · Worked Example: How Many Qubits Fit (steps 2 and 3, common error).</aside>
+</section>
+
+<section class="slide dark" data-p="M0">
+ <div class="hd"><p class="eb" style="display:none">From Phase to Probability</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 0 &nbsp;•&nbsp; The Frame of the Course</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 3</p>
+   <p class="op-t" style="margin-top:20px">From Phase to Probability</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Hadamard</span><span class="gv">Relative phase</span><span class="gv">Interferometer</span><span class="gv">Worked example</span></div>
+  </div>
+  <p class="bignum">3</p>
+ </div>
+ <aside>The three-gate interferometer that turns a relative phase into a measurable probability.</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">From Phase to Probability</p></div><h2>Split, phase, recombine</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="lead" style="font-size:38px">A phase cannot be read directly. A probability can be estimated from counts. This circuit is the smallest machine that turns a relative phase into a probability.</p>
+  <svg data-fig="interf" style="flex:none;display:block;margin:20px auto 0" width="1200" height="225" viewBox="0 0 960 180" aria-label="One wire from the state ket 0 through a Hadamard gate H, giving ket plus, then a rotation R z of phi, then a second Hadamard H, then a measurement"></svg>
+  <div class="nstep f" style="margin-top:24px"><span class="n">1</span><div><p class="ann" style="margin-bottom:4px">The first Hadamard makes two coherent alternatives of equal size</p><div class="M" style="font-size:46px;margin:0">|0\rangle\;\xrightarrow{\;H\;}\;|+\rangle=\tfrac{1}{\sqrt2}\big(|0\rangle+|1\rangle\big)</div></div></div>
+  <div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><p class="ann" style="margin-bottom:4px">The rotation about the <span class="m">z</span> axis by <span class="m">\varphi</span> keeps both sizes and puts an angle between them. Only the difference of the two phases matters, so write it on the second term</p><div class="M" style="font-size:46px;margin:0">|+\rangle\;\xrightarrow{\;R_z(\varphi)\;}\;\tfrac{1}{\sqrt2}\big(|0\rangle+e^{i\varphi}|1\rangle\big)</div></div></div>
+ </div>
+ <aside>Site Module 0 · From Phase to Probability (figure, steps 1 and 2).</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">From Phase to Probability</p></div><h2>The second Hadamard makes the branches add</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="nstep"><span class="n">3</span><div><p class="ann" style="margin-bottom:4px">Substitute <span class="m">|0\rangle\mapsto(|0\rangle+|1\rangle)/\sqrt2</span> and <span class="m">|1\rangle\mapsto(|0\rangle-|1\rangle)/\sqrt2</span>, then collect the two basis states</p><div class="M" style="font-size:46px;margin:0">\begin{aligned}\tfrac{1}{\sqrt2}\big(|0\rangle+e^{i\varphi}|1\rangle\big)\;&amp;\xrightarrow{\;H\;}\;\tfrac12\big(|0\rangle+|1\rangle\big)+\tfrac{e^{i\varphi}}{2}\big(|0\rangle-|1\rangle\big)\\&amp;=\tfrac{1+e^{i\varphi}}{2}\,|0\rangle+\tfrac{1-e^{i\varphi}}{2}\,|1\rangle\end{aligned}</div></div></div>
+  <div class="nstep f" style="margin-top:24px"><span class="n">4</span><div><p class="ann" style="margin-bottom:4px">Take out the half angle, then take the squared modulus</p><div class="M" style="font-size:42px;margin:0">\begin{aligned}1+e^{i\varphi}&amp;=e^{i\varphi/2}\big(e^{-i\varphi/2}+e^{i\varphi/2}\big)\\&amp;=2e^{i\varphi/2}\cos(\varphi/2)\end{aligned}</div><div class="result M" style="font-size:44px;margin:8px 0 0;padding:12px 36px">P(0)=\Big|\tfrac{1+e^{i\varphi}}{2}\Big|^{2}=\cos^{2}\!\big(\tfrac{\varphi}{2}\big),\qquad P(1)=\sin^{2}\!\big(\tfrac{\varphi}{2}\big)</div></div></div>
+  <p class="li f" style="margin-top:28px;font-size:34px"><span class="sq">■</span><span>The phase factor now sits inside a <b>sum</b> of two terms, and the size of that sum depends on it. That is why the Hadamard is applied twice: once to split, once to recombine.</span></p>
+ </div>
+ <aside>Site Module 0 · From Phase to Probability (steps 3 and 4).</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">From Phase to Probability</p></div><h2>The pattern every algorithm follows</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg data-fig="interf" style="flex:none;display:block;margin:0 auto" width="1280" height="240" viewBox="0 0 960 180" aria-label="The interferometer again: ket 0, H, R z of phi, H, measure"></svg>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;margin-top:36px">
+   <div class="card f"><h3>1 · Superpose</h3><p class="lead" style="font-size:32px">Put the input into a superposition of several branches.</p></div>
+   <div class="card f"><h3>2 · Write a phase</h3><p class="lead" style="font-size:32px">The problem writes a phase onto the branches. Only this step changes from one algorithm to the next.</p></div>
+   <div class="card f"><h3>3 · Recombine</h3><p class="lead" style="font-size:32px">A final transform makes the branches add where the answer is and cancel where it is not.</p></div>
+  </div>
+  <p class="ann f" style="margin-top:30px">Every algorithm in Module 6 is a larger version of this circuit.</p>
+ </div>
+ <aside>Site Module 0 · From Phase to Probability (the closing note).</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">From Phase to Probability</p></div><h2>Worked example: one phase through the interferometer (1/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:600px 1fr;gap:56px;align-items:center">
+   <div class="tbox"><p class="tab">Given</p><div class="tbody"><p>From <span class="m">|0\rangle</span>: <span class="m">H</span>, a phase <span class="m">\varphi=120^{\circ}</span> on the <span class="m">|1\rangle</span> term, then <span class="m">H</span>.</p><p style="margin-top:16px"><b>Find:</b> The probability of reading <span class="m">0</span>, and of reading <span class="m">1</span>.</p></div></div>
+   <div>
+    <div class="nstep f"><span class="n">1</span><div><p class="ann" style="margin-bottom:6px">The phase as a number: split the phase factor into real and imaginary parts</p><div class="M" style="font-size:44px;margin:0">e^{i\,120^{\circ}}=\cos120^{\circ}+i\sin120^{\circ}=-\tfrac12+i\tfrac{\sqrt3}{2}</div></div></div>
+    <div class="nstep f" style="margin-top:34px"><span class="n">2</span><div><p class="ann" style="margin-bottom:6px">The two amplitudes after the second Hadamard</p><div class="M" style="font-size:44px;margin:0">\begin{aligned}\tfrac12\big(1+e^{i\varphi}\big)&amp;=\tfrac12\big(\tfrac12+i\tfrac{\sqrt3}{2}\big)=\tfrac14+i\tfrac{\sqrt3}{4}\\\tfrac12\big(1-e^{i\varphi}\big)&amp;=\tfrac12\big(\tfrac32-i\tfrac{\sqrt3}{2}\big)=\tfrac34-i\tfrac{\sqrt3}{4}\end{aligned}</div></div></div>
+   </div>
+  </div>
+ </div>
+ <aside>Site Module 0 · Worked Example: One Phase Through the Interferometer (given, steps 1 and 2). The same example is Example 5.5 of the notes.</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">From Phase to Probability</p></div><h2>Worked example: one phase through the interferometer (2/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 600px;gap:56px;align-items:center">
+   <div>
+    <div class="nstep"><span class="n">3</span><div><p class="ann" style="margin-bottom:6px">Probabilities: square the real part, square the imaginary part, add</p><div class="M" style="font-size:46px;margin:0">\begin{aligned}P(0)&amp;=\tfrac{1}{16}+\tfrac{3}{16}=\tfrac14\\P(1)&amp;=\tfrac{9}{16}+\tfrac{3}{16}=\tfrac34\end{aligned}</div></div></div>
+    <div class="nstep f" style="margin-top:34px"><span class="n">✓</span><div><p class="ann" style="margin-bottom:6px">Check: the two add to one; <span class="m">P(0)</span> matches <span class="m">\cos^{2}(\varphi/2)</span> and <span class="m">P(1)</span> matches <span class="m">\sin^{2}(\varphi/2)</span> at <span class="m">\varphi/2=60^{\circ}</span></p><div class="M" style="font-size:46px;margin:0">\cos^{2}60^{\circ}=\tfrac14,\qquad\sin^{2}60^{\circ}=\tfrac34</div></div></div>
+   </div>
+   <div class="tbox f"><p class="tab" style="background:#C8102E">Common error</p><div class="tbody" style="border-color:#C8102E"><p>Squaring the amplitude instead of its modulus. <span class="m">\big(\tfrac14+i\tfrac{\sqrt3}{4}\big)^{2}</span> is a complex number, not a probability.</p></div></div>
+  </div>
+ </div>
+ <aside>Site Module 0 · Worked Example: One Phase Through the Interferometer (step 3, check, common error). Example 5.5 of the notes.</aside>
+</section>

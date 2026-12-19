@@ -1,0 +1,132 @@
+<section class="slide cover" data-p="">
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="cv-eb">EE 5XX &nbsp;•&nbsp; Quantum Computing</p>
+   <svg width="200" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 52px"><rect width="200" height="8" fill="#C8102E"/></svg>
+   <p class="cv-ch">CHAPTER 0</p>
+   <p class="cv-t" style="margin-top:18px">The Frame<br>of the Course</p>
+  </div>
+  <p class="bignum">0</p>
+ </div>
+ <div class="cv-band"><p><b>Dr. Huseyin Ugur Yildiz</b> &nbsp;·&nbsp; Module 0 of the course site and the preface of the lecture notes</p></div>
+ <aside>Cover of the Chapter 0 deck.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">Contents</p></div><h2>What this chapter covers</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="toc" style="display:grid;grid-template-columns:1fr 1fr;gap:0 80px">
+   <div><p><b>1</b>What a Quantum Computer Is For</p><p><b>2</b>The Size of the State</p><p><b>3</b>From Phase to Probability</p></div>
+   <div><p><b>4</b>Interference Fringes and Sensing</p><p><b>5</b>The Course and How to Use It</p></div>
+  </div>
+ </div>
+ <aside>The five sections of Module 0.</aside>
+</section>
+
+<section class="slide dark" data-p="M0">
+ <div class="hd"><p class="eb" style="display:none">What a Quantum Computer Is For</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 0 &nbsp;•&nbsp; The Frame of the Course</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 1</p>
+   <p class="op-t" style="margin-top:20px">What a Quantum Computer Is For</p>
+   <div class="gvs" style="margin-top:44px"><span class="gv">Coprocessor</span><span class="gv">Three conditions</span><span class="gv">A claim in five parts</span><span class="gv">NISQ</span><span class="gv">Mitigation</span></div>
+  </div>
+  <p class="bignum">1</p>
+ </div>
+ <aside>The question the course answers, the scope of the machine, and the present hardware regime.</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">What a Quantum Computer Is For</p></div><h2>Where the machine sits</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg data-fig="coproc" style="flex:none;display:block;margin:0 auto" width="1480" height="367" viewBox="0 0 1290 320" aria-label="A classical computer sends a circuit to a quantum processor; the processor returns counts, one bit string a shot, and the counts go back to the classical computer"></svg>
+  <div style="margin-top:40px">
+   <p class="li f"><span class="sq">■</span><span>A quantum processor receives a <b>circuit</b>. It prepares a state, transforms it without reading it, and returns <b>one string of bits</b>. One run of the circuit is one <b>shot</b>.</span></p>
+   <p class="li f"><span class="sq">■</span><span>A classical computer writes the circuit and collects the statistics. The quantum processor does not replace it.</span></p>
+  </div>
+ </div>
+ <aside>Site Module 0 · The Frame of the Course (figure and lede).</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">What a Quantum Computer Is For</p></div><h2>Three things the course studies</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px;align-items:stretch">
+   <div class="card"><h3>What is held</h3><p class="lead" style="font-size:34px">A state of <span class="m">n</span> qubits has <span class="m">2^n</span> complex amplitudes. Modules 1, 2 and 3 show how to describe it, and which parts of that description are physical.</p></div>
+   <div class="card f"><h3>What is done to it</h3><p class="lead" style="font-size:34px">Unitary operations move amplitude between basis states. They never measure it. Modules 4 and 5.</p></div>
+   <div class="card f"><h3>What comes out</h3><p class="lead" style="font-size:34px">One string of <span class="m">n</span> bits. Its probability comes from one amplitude. Making the right string likely: Module 6.</p></div>
+  </div>
+  <div class="tbox green f" style="margin-top:44px"><p class="tab">The sentence the course keeps returning to</p><div class="tbody"><p><b>The state is large, the readout is small, and the whole art is interference.</b> A measurement returns <span class="m">n</span> bits, not <span class="m">2^n</span> amplitudes. Holding many amplitudes is worth nothing unless the unwanted ones cancel before the readout.</p></div></div>
+ </div>
+ <aside>Site Module 0 · The Frame of the Course (the three cards and the closing note).</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">What a Quantum Computer Is For</p></div><h2>A specialised coprocessor</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="li"><span class="sq">■</span><span>A classical computer is the right machine for almost all work: mail, databases, graphics, control, most scientific computing.</span></p>
+  <p class="li f"><span class="sq">■</span><span>Molecules, spins, electrons and light <b>are</b> quantum systems. A general many-body state has too many complex amplitudes to write down.</span></p>
+  <p class="li f"><span class="sq">■</span><span>So the machine is best seen as a <b>specialised coprocessor</b>. It is useful on a task only when three conditions hold together.</span></p>
+  <div class="tbox f" style="margin-top:20px"><p class="tab">Three conditions, all needed</p><div class="tbody">
+   <p><b>1.</b> The problem has a structure that a quantum algorithm can use.</p>
+   <p style="margin-top:10px"><b>2.</b> The algorithm uses less of some named resource than the best classical method.</p>
+   <p style="margin-top:10px"><b>3.</b> The full cost (loading the input, correcting errors, repeating the circuit, moving the data) does not remove the difference.</p></div></div>
+ </div>
+ <aside>Site Module 0 · What a Quantum Computer Is For (left column).</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">What a Quantum Computer Is For</p></div><h2>What it can do, and what it does not</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch">
+   <div class="card"><h3>It can, in principle</h3>
+    <p class="lead" style="font-size:32px">Simulate selected quantum systems directly, as quantum systems.</p>
+    <p class="lead" style="font-size:32px;margin-top:8px">Give proved asymptotic advantages on specific mathematical problems.</p>
+    <p class="lead" style="font-size:32px;margin-top:8px">Use interference and entanglement as resources, and act as an accelerator inside a hybrid workflow.</p></div>
+   <div class="card red f"><h3>It does not</h3>
+    <p class="lead" style="font-size:32px">Replace a classical computer for ordinary work, or make every search or optimisation easy.</p>
+    <p class="lead" style="font-size:32px;margin-top:8px">Reveal all <span class="m">2^n</span> amplitudes in one measurement.</p>
+    <p class="lead" style="font-size:32px;margin-top:8px">Repair a poor model, biased data or an ill-posed question.</p></div>
+  </div>
+  <div class="tbox f" style="margin-top:34px"><p class="tab">Where claims go wrong</p><div class="tbody"><p>Most overstated claims drop condition 3. <b>A query count is not a runtime</b>: one oracle query may cost ten thousand gates, and a circuit of one microsecond may need a million shots. This course counts gates and shots as well as queries.</p></div></div>
+ </div>
+ <aside>Site Module 0 · What a Quantum Computer Is For (right column and the warning note).</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">What a Quantum Computer Is For</p></div><h2>The shape of a claim worth making</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <div class="result" style="padding:36px 56px"><p class="lead" style="font-size:42px">For <b>this task</b>, <b>this input model</b>, <b>this accuracy</b> and <b>this hardware model</b>, this quantum procedure uses less of this named resource than <b>the best relevant classical alternative</b>.</p></div>
+  <div style="margin-top:44px">
+   <p class="li f"><span class="sq">■</span><span>The claim names five things: task, input model, accuracy, hardware model and the classical baseline.</span></p>
+   <p class="li f"><span class="sq">■</span><span>A claim that misses any one of the five is not yet a claim. Every comparison in this course is written in this form.</span></p>
+  </div>
+ </div>
+ <aside>Site Module 0 · What a Quantum Computer Is For (the closing note).</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">What a Quantum Computer Is For</p></div><h2>From Moore’s law to the NISQ era</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <svg data-fig="regimes" style="flex:none;display:block;margin:0 auto" width="1660" height="190" viewBox="0 0 1660 190" aria-label="Four boxes joined by arrows: device scaling (1965), quantum models (1982 to 1985), algorithms (1994 to 1996), NISQ (2018)"></svg>
+  <p class="lead f" style="font-size:34px;margin-top:22px">As semiconductor devices became smaller, quantum effects became unavoidable: first limits to suppress, then effects that selected platforms can control. Quantum engineering asks when selected effects can be controlled and used as resources. Four landmarks, different questions, one standard of evidence.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;margin-top:30px">
+   <div class="card f"><h3>The model</h3><p class="lead" style="font-size:30px">Feynman framed quantum simulation. Deutsch gave a general computational model. Neither chose a hardware platform.</p></div>
+   <div class="card f"><h3>The algorithms</h3><p class="lead" style="font-size:30px">Shor and Grover proved different advantages under stated resource models. They did not make every task easy.</p></div>
+   <div class="card f"><h3>The regime</h3><p class="lead" style="font-size:30px"><b>NISQ</b> (noisy intermediate-scale quantum) processors run small noisy circuits: calibration studies, small demonstrations and experiments with noise.</p></div>
+  </div>
+ </div>
+ <aside>Site Module 0 · From Moore’s Law to the NISQ Era; notes p. 5, box “The engineering regime these notes assume”.</aside>
+</section>
+
+<section class="slide" data-p="M0">
+ <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; The Frame of the Course</p><p class="eb">What a Quantum Computer Is For</p></div><h2>What a NISQ result does and does not show</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+  <p class="li"><span class="sq">■</span><span>Noise, leakage, crosstalk, drift and limited coherence are part of every NISQ result. NISQ hardware is <b>not fault-tolerant</b>.</span></p>
+  <div class="tbox f" style="margin-top:20px"><p class="tab">Mitigation is not fault tolerance, and not error correction</p><div class="tbody"><p><b>Error mitigation</b> reduces or estimates a bias with extra circuits, a noise model or calibration. It does not encode logical qubits that correct faults during the computation. A mitigated result supports that experiment, under its stated conditions only.</p></div></div>
+  <div class="tbox green f" style="margin-top:30px"><p class="tab">A defensible NISQ claim</p><div class="tbody"><p>Report the task, the classical baseline, the hardware conditions, the shot count, the uncertainty and the mitigation cost. Without them, a real improvement cannot be told apart from a favourable comparison, sampling variation or a calibration choice.</p></div></div>
+ </div>
+ <aside>Site Module 0 · From Moore’s Law to the NISQ Era (the two notes); notes p. 5, the engineering-regime box.</aside>
+</section>
