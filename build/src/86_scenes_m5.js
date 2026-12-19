@@ -539,10 +539,10 @@ function figAccount(){
 function figOracle(){
   return growBlocks({w:560,h:176,items:[
     {t:'box',x:200,y:30,w:160,h:100,label:'U_{f}',tex:true,fs:22,color:C.h},
-    {t:'arrow',x1:60,y1:62,x2:200,y2:62,label:'|x\\rangle',tex:true,color:C.in},
-    {t:'arrow',x1:60,y1:108,x2:200,y2:108,label:'|y\\rangle',tex:true,color:C.in},
-    {t:'arrow',x1:360,y1:62,x2:500,y2:62,label:'|x\\rangle',tex:true,color:C.out},
-    {t:'arrow',x1:360,y1:108,x2:500,y2:108,label:'|y \\oplus f(x)\\rangle',tex:true,color:C.out},
+    {t:'arrow',x1:60,y1:62,x2:200,y2:62,label:'|y\\rangle',tex:true,color:C.in},
+    {t:'arrow',x1:60,y1:108,x2:200,y2:108,label:'|x\\rangle',tex:true,color:C.in},
+    {t:'arrow',x1:360,y1:62,x2:500,y2:62,label:'|y \\oplus f(x)\\rangle',tex:true,color:C.out},
+    {t:'arrow',x1:360,y1:108,x2:500,y2:108,label:'|x\\rangle',tex:true,color:C.out},
     {t:'text',x:280,y:160,label:'one query',fs:14}
   ]});
 }

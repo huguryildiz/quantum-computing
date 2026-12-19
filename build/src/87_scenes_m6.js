@@ -150,10 +150,10 @@ function figOpeningAfter(){
 function figQuery(){
   return growBlocks({w:560,h:212,items:[
     {t:'box',x:200,y:22,w:160,h:92,label:'U_{f}',tex:true,fs:22,color:C.h},
-    {t:'arrow',x1:60,y1:48,x2:200,y2:48,label:'|x\\rangle',tex:true,color:C.in},
-    {t:'arrow',x1:60,y1:90,x2:200,y2:90,label:'|y\\rangle',tex:true,color:C.in},
-    {t:'arrow',x1:360,y1:48,x2:500,y2:48,label:'|x\\rangle',tex:true,color:C.out},
-    {t:'arrow',x1:360,y1:90,x2:500,y2:90,label:'|y \\oplus f(x)\\rangle',tex:true,color:C.out},
+    {t:'arrow',x1:60,y1:48,x2:200,y2:48,label:'|y\\rangle',tex:true,color:C.in},
+    {t:'arrow',x1:60,y1:90,x2:200,y2:90,label:'|x\\rangle',tex:true,color:C.in},
+    {t:'arrow',x1:360,y1:48,x2:500,y2:48,label:'|y \\oplus f(x)\\rangle',tex:true,color:C.out},
+    {t:'arrow',x1:360,y1:90,x2:500,y2:90,label:'|x\\rangle',tex:true,color:C.out},
     {t:'line',d:'M20,134 H540',color:C.rule},
     {t:'text',x:95,y:166,label:'query count',fs:15,color:C.out},
     {t:'text',x:95,y:192,label:'boxes opened',fs:13},
@@ -194,35 +194,37 @@ function figClasses(){
 }
 
 /* Phase kickback for a Boolean oracle: the target is the one state the flip
-   cannot move, so the answer comes back as a sign on the query wire. */
+   cannot move, so the answer comes back as a sign on the query wire. The
+   target is the last factor of |x>|->, so it is q0 and takes the top wire. */
 function figKick(){
   const Y0 = 52, Y1 = 124;
   return growBlocks({w:560,h:204,items:[
     wire(Y0,88,370), wire(Y1,88,370),
-    {t:'text',x:78,y:Y0+5,anchor:'end',label:'|x\\rangle',tex:true,fs:16},
-    {t:'text',x:78,y:Y1+5,anchor:'end',label:'|{-}\\rangle',tex:true,fs:16},
+    {t:'text',x:78,y:Y0+5,anchor:'end',label:'|{-}\\rangle',tex:true,fs:16},
+    {t:'text',x:78,y:Y1+5,anchor:'end',label:'|x\\rangle',tex:true,fs:16},
     {t:'box',x:180,y:28,w:100,h:120,label:'U_{f}',tex:true,fs:22,color:C.h},
-    {t:'text',x:382,y:Y0+5,anchor:'start',label:'(-1)^{f(x)}|x\\rangle',tex:true,fs:16,color:C.out},
-    {t:'text',x:382,y:Y1+5,anchor:'start',label:'|{-}\\rangle',tex:true,fs:16,color:C.in},
-    {t:'text',x:382,y:Y1+36,anchor:'start',label:'unchanged',fs:14,color:C.in},
+    {t:'text',x:382,y:Y0+5,anchor:'start',label:'|{-}\\rangle',tex:true,fs:16,color:C.in},
+    {t:'text',x:382,y:Y0+36,anchor:'start',label:'unchanged',fs:14,color:C.in},
+    {t:'text',x:382,y:Y1+5,anchor:'start',label:'(-1)^{f(x)}|x\\rangle',tex:true,fs:16,color:C.out},
     {t:'text',x:230,y:182,label:'one query',fs:14}
   ]});
 }
 
 /* The same move with a general unitary: an eigenstate sends its eigenvalue up
-   onto the control. The control line stops at the top edge of the box. */
+   onto the control. The target |u> is the last factor, so it is q0 and takes
+   the top wire; the control line stops at the bottom edge of the box. */
 function figEigen(){
   const Y0 = 52, Y1 = 128;
   return growBlocks({w:560,h:200,items:[
     wire(Y0,88,322), wire(Y1,88,322),
-    {t:'text',x:78,y:Y0+5,anchor:'end',label:'|{+}\\rangle',tex:true,fs:16},
-    {t:'text',x:78,y:Y1+5,anchor:'end',label:'|u\\rangle',tex:true,fs:16},
-    {t:'line',d:`M200,${Y0} V${Y1-GH2()}`,color:C.h},
-    ctrl(200,Y0),
-    gate(200,Y1,'U',true,44),
-    {t:'text',x:334,y:Y0+5,anchor:'start',label:'\\tfrac{1}{\\sqrt2}\\big(|0\\rangle+e^{2\\pi i\\varphi}|1\\rangle\\big)',tex:true,fs:15,color:C.out},
-    {t:'text',x:334,y:Y1+5,anchor:'start',label:'|u\\rangle',tex:true,fs:16,color:C.in},
-    {t:'text',x:334,y:Y1+36,anchor:'start',label:'unchanged',fs:14,color:C.in},
+    {t:'text',x:78,y:Y0+5,anchor:'end',label:'|u\\rangle',tex:true,fs:16},
+    {t:'text',x:78,y:Y1+5,anchor:'end',label:'|{+}\\rangle',tex:true,fs:16},
+    {t:'line',d:`M200,${Y1} V${Y0+GH2()}`,color:C.h},
+    ctrl(200,Y1),
+    gate(200,Y0,'U',true,44),
+    {t:'text',x:334,y:Y0+5,anchor:'start',label:'|u\\rangle',tex:true,fs:16,color:C.in},
+    {t:'text',x:334,y:Y0+36,anchor:'start',label:'unchanged',fs:14,color:C.in},
+    {t:'text',x:334,y:Y1+5,anchor:'start',label:'\\tfrac{1}{\\sqrt2}\\big(|0\\rangle+e^{2\\pi i\\varphi}|1\\rangle\\big)',tex:true,fs:15,color:C.out},
     {t:'text',x:200,y:180,label:'one controlled gate',fs:14}
   ]});
 }
@@ -270,12 +272,12 @@ function figDeutsch(){
         XM = big?246:266, XW = big?282:290, XD = big?292:306, XF = 360, XC = big?465:452, XR = big?535:526;
   const items = [
     wire(Y0,60,XW), wire(Y1,60,XW),
-    {t:'text',x:52,y:Y0+5,anchor:'end',label:'|0\\rangle',tex:true,fs:15},
-    {t:'text',x:52,y:Y1+5,anchor:'end',label:'|1\\rangle',tex:true,fs:15},
+    {t:'text',x:52,y:Y0+5,anchor:'end',label:'|1\\rangle',tex:true,fs:15},
+    {t:'text',x:52,y:Y1+5,anchor:'end',label:'|0\\rangle',tex:true,fs:15},
     gate(XH1,Y0,'H',true), gate(XH1,Y1,'H',true),
     {t:'box',x:XU,y:28,w:WU,h:106,label:'U_{f}',tex:true,fs:19,color:C.h},
-    gate(XH2,Y0,'H',true),
-    meter(XM,Y0),
+    gate(XH2,Y1,'H',true),
+    meter(XM,Y1),
     {t:'text',x:XU+WU/2,y:166,label:'one query',fs:14},
     {t:'line',d:`M${XD},18 V172`,color:C.rule},
     {t:'text',x:XF,y:34,label:'f',tex:true,fs:15},
@@ -1027,7 +1029,7 @@ const SC = [
   {t:'title', text:'Phase Kickback'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figKick(),
-      caption:'The oracle acts, the lower wire comes out exactly as it went in, and the answer is a sign on the upper one. Nothing was measured and nothing was copied.'},
+      caption:'The oracle acts, the target on the top wire comes out exactly as it went in, and the answer is a sign on the query wire below it. Nothing was measured and nothing was copied.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'The sign lands on the first register', html:'The sign multiplies a term of the whole state. The second factor is the same $|{-}\\rangle$ in every term, so the sign can only make a difference between the terms of the first.'}]}
   ], right:[
@@ -1074,7 +1076,7 @@ const SC = [
   {t:'title', text:'Phase Kickback from an Eigenstate'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figEigen(),
-      caption:'One controlled gate. The lower wire is unchanged and the upper one has picked up the eigenvalue as a relative phase, the kind of number this course can read.'},
+      caption:'One controlled gate. The target on the top wire is unchanged and the control below it has picked up the eigenvalue as a relative phase, the kind of number this course can read.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'This needs an eigenstate', html:'Given a superposition $\\sum_{k}c_{k}|u_{k}\\rangle$ instead, the procedure returns $\\varphi_{k}$ with probability $|c_{k}|^{2}$. It samples one eigenphase; it does not list the spectrum.'}]}
   ], right:[

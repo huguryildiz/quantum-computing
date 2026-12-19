@@ -85,3 +85,10 @@ TODO.md
 web/.cache/
 # Qiskit, installed only to run verify/code_check.py on the Qiskit listings.
 .venv-qiskit/
+
+# --- Lecture slides: generated decks and the local lists of note errors ---
+slides/out/
+slides/src/c*.body.html
+slides/NOTE_ERRORS.md
+slides/src/*/NOTE_ERRORS.md
+slides/pdf/

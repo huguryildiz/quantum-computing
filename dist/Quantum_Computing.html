@@ -16435,7 +16435,7 @@ const SC = [
   {t:'cols', ratio:'c-6-6', vcenter:true, left:[
     {t:'body', html:'<p>The probability derived in the last scene is a curve in the applied phase:</p>'},
     {t:'eq', key:true, tex:'P(0)=\\cos^{2}\\!\\left(\\tfrac{\\varphi}{2}\\right)'},
-    {t:'body', html:'<p>No single shot shows it. Each shot returns one bit, and the curve appears only as the fraction of zeros over many repetitions. With $N$ shots that fraction carries a standard error of about $\\sqrt{P(1-P)/N}$, so resolving a fringe to one part in a hundred costs of order ten thousand shots.</p>'},
+    {t:'body', html:'<p>No single shot shows it. Each shot returns one bit, and the curve appears only as the fraction of zeros over many repetitions. With $N$ shots that fraction carries a standard error of about $\\sqrt{P(1-P)/N}$, so resolving a fringe to one part in a hundred costs a few thousand shots, at most $2500$ at $P=\\tfrac12$.</p>'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'The same machine is a sensor', html:'Let the phase be written by a field rather than by a gate, $\\varphi=\\gamma B t$, where $\\gamma$ is a coupling and $t$ the time the state was exposed. Reading the fringe now estimates $B$. Nothing about the circuit changed: only the origin of the phase did.'}
     ]},
@@ -23073,7 +23073,7 @@ function figGlobal(){
    at two of them. */
 function figCover(){
   const a = P.Axes({w:560,h:250,xr:[0,4],yr:[-1.25,1.25],
-    xlabel:'\\alpha/\\pi', ylabel:'\\langle\\psi|R_{z}(\\alpha)|\\psi\\rangle',
+    xlabel:'\\alpha/\\pi', ylabel:'\\operatorname{Re}\\,\\langle0|R_{z}(\\alpha)|0\\rangle',
     pad:{l:78,r:24,t:30,b:46}, xtarget:4, ytarget:4});
   a.curve(u => Math.cos(Math.PI*u/2), {color:C.in, width:2.4});
   a.point(2,-1,{color:C.err,r:6});
@@ -23829,7 +23829,7 @@ const SC = [
   {t:'title', text:'The Double Cover'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figCover(),
-      caption:'What is left of the state after a turn about its own axis. After one full turn the state carries the sign $-1$ and is still the same state. After two full turns the gate is the identity.'},
+      caption:'A turn about the state\'s own axis. For $|0\\rangle$ the overlap is $\\langle0|R_{z}(\\alpha)|0\\rangle=e^{-i\\alpha/2}$; the curve is its real part. After one full turn the state carries the sign $-1$ and is still the same state. After two full turns the gate is the identity.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'A $2\\pi$ turn is not nothing for a gate', html:'It changes nothing for <b>that qubit alone</b>. Inside a larger circuit it is $-I$, and $-I$ on one branch of a superposition is a sign that survives into the interference.'}]},
   ], right:[
@@ -25442,10 +25442,10 @@ function figAccount(){
 function figOracle(){
   return growBlocks({w:560,h:176,items:[
     {t:'box',x:200,y:30,w:160,h:100,label:'U_{f}',tex:true,fs:22,color:C.h},
-    {t:'arrow',x1:60,y1:62,x2:200,y2:62,label:'|x\\rangle',tex:true,color:C.in},
-    {t:'arrow',x1:60,y1:108,x2:200,y2:108,label:'|y\\rangle',tex:true,color:C.in},
-    {t:'arrow',x1:360,y1:62,x2:500,y2:62,label:'|x\\rangle',tex:true,color:C.out},
-    {t:'arrow',x1:360,y1:108,x2:500,y2:108,label:'|y \\oplus f(x)\\rangle',tex:true,color:C.out},
+    {t:'arrow',x1:60,y1:62,x2:200,y2:62,label:'|y\\rangle',tex:true,color:C.in},
+    {t:'arrow',x1:60,y1:108,x2:200,y2:108,label:'|x\\rangle',tex:true,color:C.in},
+    {t:'arrow',x1:360,y1:62,x2:500,y2:62,label:'|y \\oplus f(x)\\rangle',tex:true,color:C.out},
+    {t:'arrow',x1:360,y1:108,x2:500,y2:108,label:'|x\\rangle',tex:true,color:C.out},
     {t:'text',x:280,y:160,label:'one query',fs:14}
   ]});
 }
@@ -27236,10 +27236,10 @@ function figOpeningAfter(){
 function figQuery(){
   return growBlocks({w:560,h:212,items:[
     {t:'box',x:200,y:22,w:160,h:92,label:'U_{f}',tex:true,fs:22,color:C.h},
-    {t:'arrow',x1:60,y1:48,x2:200,y2:48,label:'|x\\rangle',tex:true,color:C.in},
-    {t:'arrow',x1:60,y1:90,x2:200,y2:90,label:'|y\\rangle',tex:true,color:C.in},
-    {t:'arrow',x1:360,y1:48,x2:500,y2:48,label:'|x\\rangle',tex:true,color:C.out},
-    {t:'arrow',x1:360,y1:90,x2:500,y2:90,label:'|y \\oplus f(x)\\rangle',tex:true,color:C.out},
+    {t:'arrow',x1:60,y1:48,x2:200,y2:48,label:'|y\\rangle',tex:true,color:C.in},
+    {t:'arrow',x1:60,y1:90,x2:200,y2:90,label:'|x\\rangle',tex:true,color:C.in},
+    {t:'arrow',x1:360,y1:48,x2:500,y2:48,label:'|y \\oplus f(x)\\rangle',tex:true,color:C.out},
+    {t:'arrow',x1:360,y1:90,x2:500,y2:90,label:'|x\\rangle',tex:true,color:C.out},
     {t:'line',d:'M20,134 H540',color:C.rule},
     {t:'text',x:95,y:166,label:'query count',fs:15,color:C.out},
     {t:'text',x:95,y:192,label:'boxes opened',fs:13},
@@ -27280,35 +27280,37 @@ function figClasses(){
 }
 
 /* Phase kickback for a Boolean oracle: the target is the one state the flip
-   cannot move, so the answer comes back as a sign on the query wire. */
+   cannot move, so the answer comes back as a sign on the query wire. The
+   target is the last factor of |x>|->, so it is q0 and takes the top wire. */
 function figKick(){
   const Y0 = 52, Y1 = 124;
   return growBlocks({w:560,h:204,items:[
     wire(Y0,88,370), wire(Y1,88,370),
-    {t:'text',x:78,y:Y0+5,anchor:'end',label:'|x\\rangle',tex:true,fs:16},
-    {t:'text',x:78,y:Y1+5,anchor:'end',label:'|{-}\\rangle',tex:true,fs:16},
+    {t:'text',x:78,y:Y0+5,anchor:'end',label:'|{-}\\rangle',tex:true,fs:16},
+    {t:'text',x:78,y:Y1+5,anchor:'end',label:'|x\\rangle',tex:true,fs:16},
     {t:'box',x:180,y:28,w:100,h:120,label:'U_{f}',tex:true,fs:22,color:C.h},
-    {t:'text',x:382,y:Y0+5,anchor:'start',label:'(-1)^{f(x)}|x\\rangle',tex:true,fs:16,color:C.out},
-    {t:'text',x:382,y:Y1+5,anchor:'start',label:'|{-}\\rangle',tex:true,fs:16,color:C.in},
-    {t:'text',x:382,y:Y1+36,anchor:'start',label:'unchanged',fs:14,color:C.in},
+    {t:'text',x:382,y:Y0+5,anchor:'start',label:'|{-}\\rangle',tex:true,fs:16,color:C.in},
+    {t:'text',x:382,y:Y0+36,anchor:'start',label:'unchanged',fs:14,color:C.in},
+    {t:'text',x:382,y:Y1+5,anchor:'start',label:'(-1)^{f(x)}|x\\rangle',tex:true,fs:16,color:C.out},
     {t:'text',x:230,y:182,label:'one query',fs:14}
   ]});
 }
 
 /* The same move with a general unitary: an eigenstate sends its eigenvalue up
-   onto the control. The control line stops at the top edge of the box. */
+   onto the control. The target |u> is the last factor, so it is q0 and takes
+   the top wire; the control line stops at the bottom edge of the box. */
 function figEigen(){
   const Y0 = 52, Y1 = 128;
   return growBlocks({w:560,h:200,items:[
     wire(Y0,88,322), wire(Y1,88,322),
-    {t:'text',x:78,y:Y0+5,anchor:'end',label:'|{+}\\rangle',tex:true,fs:16},
-    {t:'text',x:78,y:Y1+5,anchor:'end',label:'|u\\rangle',tex:true,fs:16},
-    {t:'line',d:`M200,${Y0} V${Y1-GH2()}`,color:C.h},
-    ctrl(200,Y0),
-    gate(200,Y1,'U',true,44),
-    {t:'text',x:334,y:Y0+5,anchor:'start',label:'\\tfrac{1}{\\sqrt2}\\big(|0\\rangle+e^{2\\pi i\\varphi}|1\\rangle\\big)',tex:true,fs:15,color:C.out},
-    {t:'text',x:334,y:Y1+5,anchor:'start',label:'|u\\rangle',tex:true,fs:16,color:C.in},
-    {t:'text',x:334,y:Y1+36,anchor:'start',label:'unchanged',fs:14,color:C.in},
+    {t:'text',x:78,y:Y0+5,anchor:'end',label:'|u\\rangle',tex:true,fs:16},
+    {t:'text',x:78,y:Y1+5,anchor:'end',label:'|{+}\\rangle',tex:true,fs:16},
+    {t:'line',d:`M200,${Y1} V${Y0+GH2()}`,color:C.h},
+    ctrl(200,Y1),
+    gate(200,Y0,'U',true,44),
+    {t:'text',x:334,y:Y0+5,anchor:'start',label:'|u\\rangle',tex:true,fs:16,color:C.in},
+    {t:'text',x:334,y:Y0+36,anchor:'start',label:'unchanged',fs:14,color:C.in},
+    {t:'text',x:334,y:Y1+5,anchor:'start',label:'\\tfrac{1}{\\sqrt2}\\big(|0\\rangle+e^{2\\pi i\\varphi}|1\\rangle\\big)',tex:true,fs:15,color:C.out},
     {t:'text',x:200,y:180,label:'one controlled gate',fs:14}
   ]});
 }
@@ -27356,12 +27358,12 @@ function figDeutsch(){
         XM = big?246:266, XW = big?282:290, XD = big?292:306, XF = 360, XC = big?465:452, XR = big?535:526;
   const items = [
     wire(Y0,60,XW), wire(Y1,60,XW),
-    {t:'text',x:52,y:Y0+5,anchor:'end',label:'|0\\rangle',tex:true,fs:15},
-    {t:'text',x:52,y:Y1+5,anchor:'end',label:'|1\\rangle',tex:true,fs:15},
+    {t:'text',x:52,y:Y0+5,anchor:'end',label:'|1\\rangle',tex:true,fs:15},
+    {t:'text',x:52,y:Y1+5,anchor:'end',label:'|0\\rangle',tex:true,fs:15},
     gate(XH1,Y0,'H',true), gate(XH1,Y1,'H',true),
     {t:'box',x:XU,y:28,w:WU,h:106,label:'U_{f}',tex:true,fs:19,color:C.h},
-    gate(XH2,Y0,'H',true),
-    meter(XM,Y0),
+    gate(XH2,Y1,'H',true),
+    meter(XM,Y1),
     {t:'text',x:XU+WU/2,y:166,label:'one query',fs:14},
     {t:'line',d:`M${XD},18 V172`,color:C.rule},
     {t:'text',x:XF,y:34,label:'f',tex:true,fs:15},
@@ -28113,7 +28115,7 @@ const SC = [
   {t:'title', text:'Phase Kickback'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figKick(),
-      caption:'The oracle acts, the lower wire comes out exactly as it went in, and the answer is a sign on the upper one. Nothing was measured and nothing was copied.'},
+      caption:'The oracle acts, the target on the top wire comes out exactly as it went in, and the answer is a sign on the query wire below it. Nothing was measured and nothing was copied.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'The sign lands on the first register', html:'The sign multiplies a term of the whole state. The second factor is the same $|{-}\\rangle$ in every term, so the sign can only make a difference between the terms of the first.'}]}
   ], right:[
@@ -28160,7 +28162,7 @@ const SC = [
   {t:'title', text:'Phase Kickback from an Eigenstate'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figEigen(),
-      caption:'One controlled gate. The lower wire is unchanged and the upper one has picked up the eigenvalue as a relative phase, the kind of number this course can read.'},
+      caption:'One controlled gate. The target on the top wire is unchanged and the control below it has picked up the eigenvalue as a relative phase, the kind of number this course can read.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'This needs an eigenstate', html:'Given a superposition $\\sum_{k}c_{k}|u_{k}\\rangle$ instead, the procedure returns $\\varphi_{k}$ with probability $|c_{k}|^{2}$. It samples one eigenphase; it does not list the spectrum.'}]}
   ], right:[
@@ -32333,7 +32335,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
          'Give the smallest rotation angle in the circuit.',
          'A classical fast Fourier transform on $64$ stored numbers costs about $Q\\log_{2}Q$ operations. Give that count and say why the two numbers should not be compared.'],
   sol:'<b>Given.</b> $n=6$, so $Q=64$.<br>'
-     +'<b>Method.</b> Each qubit takes one Hadamard and one controlled rotation from every qubit below it, and the output order is reversed by swaps.<br>'
+     +'<b>Method.</b> Each qubit takes one Hadamard and one controlled rotation from every less significant qubit, and the output order is reversed by swaps.<br>'
      +'<b>Solution — (a).</b> Hadamards: $6$. Controlled rotations: $6\\times5/2 = 15$. Total gates $21$, plus $\\lfloor6/2\\rfloor = 3$ swaps.<br>'
      +'<b>Solution — (b).</b> The smallest is $R_{6}$, an angle of $2\\pi/2^{6} = 2\\pi/64 = 5.625^{\\circ}$.<br>'
      +'<b>Solution — (c).</b> $64\\times6 = 384$ operations. The two solve different problems: the classical one takes $64$ explicitly stored numbers and returns $64$ numbers, while the quantum one takes a prepared state and returns one index.<br>'

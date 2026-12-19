@@ -425,7 +425,7 @@ const SC = [
   {t:'cols', ratio:'c-6-6', vcenter:true, left:[
     {t:'body', html:'<p>The probability derived in the last scene is a curve in the applied phase:</p>'},
     {t:'eq', key:true, tex:'P(0)=\\cos^{2}\\!\\left(\\tfrac{\\varphi}{2}\\right)'},
-    {t:'body', html:'<p>No single shot shows it. Each shot returns one bit, and the curve appears only as the fraction of zeros over many repetitions. With $N$ shots that fraction carries a standard error of about $\\sqrt{P(1-P)/N}$, so resolving a fringe to one part in a hundred costs of order ten thousand shots.</p>'},
+    {t:'body', html:'<p>No single shot shows it. Each shot returns one bit, and the curve appears only as the fraction of zeros over many repetitions. With $N$ shots that fraction carries a standard error of about $\\sqrt{P(1-P)/N}$, so resolving a fringe to one part in a hundred costs a few thousand shots, at most $2500$ at $P=\\tfrac12$.</p>'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'The same machine is a sensor', html:'Let the phase be written by a field rather than by a gate, $\\varphi=\\gamma B t$, where $\\gamma$ is a coupling and $t$ the time the state was exposed. Reading the fringe now estimates $B$. Nothing about the circuit changed: only the origin of the phase did.'}
     ]},

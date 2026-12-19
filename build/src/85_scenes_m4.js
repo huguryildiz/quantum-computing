@@ -224,7 +224,7 @@ function figGlobal(){
    at two of them. */
 function figCover(){
   const a = P.Axes({w:560,h:250,xr:[0,4],yr:[-1.25,1.25],
-    xlabel:'\\alpha/\\pi', ylabel:'\\langle\\psi|R_{z}(\\alpha)|\\psi\\rangle',
+    xlabel:'\\alpha/\\pi', ylabel:'\\operatorname{Re}\\,\\langle0|R_{z}(\\alpha)|0\\rangle',
     pad:{l:78,r:24,t:30,b:46}, xtarget:4, ytarget:4});
   a.curve(u => Math.cos(Math.PI*u/2), {color:C.in, width:2.4});
   a.point(2,-1,{color:C.err,r:6});
@@ -980,7 +980,7 @@ const SC = [
   {t:'title', text:'The Double Cover'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figCover(),
-      caption:'What is left of the state after a turn about its own axis. After one full turn the state carries the sign $-1$ and is still the same state. After two full turns the gate is the identity.'},
+      caption:'A turn about the state\'s own axis. For $|0\\rangle$ the overlap is $\\langle0|R_{z}(\\alpha)|0\\rangle=e^{-i\\alpha/2}$; the curve is its real part. After one full turn the state carries the sign $-1$ and is still the same state. After two full turns the gate is the identity.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'A $2\\pi$ turn is not nothing for a gate', html:'It changes nothing for <b>that qubit alone</b>. Inside a larger circuit it is $-I$, and $-I$ on one branch of a superposition is a sign that survives into the interference.'}]},
   ], right:[

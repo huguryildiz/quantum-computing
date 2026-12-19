@@ -648,7 +648,7 @@ CHECKS = [
      "stated": 1 / (2 * math.sqrt(10_000)), "derive": _standard_error_worst_case},
     {"name": "2.7 SE formula matches the binomial variance at p=0.3",
      "stated": math.sqrt(0.3 * 0.7 / 5000), "derive": _standard_error_formula_matches_binomial},
-    {"name": "2.7 order of magnitude: ~10^4 shots for one-per-cent SE at p=1/2",
+    {"name": "2.7 one-per-cent SE at p=1/2 needs 2500 shots",
      "stated": 2500.0, "derive": _order_of_magnitude_ten_thousand_shots, "rtol": 0.05},
     {"name": "2.1 Derivation 2.1: a phase on one amplitude changes no probability",
      "stated": 0.0, "derive": _d21_phase_free, "atol": 1e-12},

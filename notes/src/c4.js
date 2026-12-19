@@ -113,7 +113,7 @@ function half(){
 /* The double cover: what a rotation about the state's own axis leaves behind. */
 function cover(){
   const a=P.Axes({w:420,h:290,xr:[0,4],yr:[-1.25,1.25],
-    xlabel:'\\alpha/\\pi',ylabel:'\\langle\\psi|R_{z}(\\alpha)|\\psi\\rangle',
+    xlabel:'\\alpha/\\pi',ylabel:'\\operatorname{Re}\\,\\langle0|R_{z}(\\alpha)|0\\rangle',
     pad:{l:76,r:22,t:30,b:44},xtarget:4,ytarget:4});
   a.curve(u=>Math.cos(Math.PI*u/2),{color:C.in,width:2.2});
   a.point(2,-1,{color:C.err,r:5});
@@ -286,7 +286,7 @@ window.C4 = [
 {t:'eqbox', cap:'a full turn is not the identity', tex:'R_{\\mathbf{n}}(2\\pi) = -I, \\qquad R_{\\mathbf{n}}(4\\pi) = +I',
  after:'The Bloch vector is back where it started after $2\\pi$ — it has to be, it is an ordinary vector being turned in ordinary space. The state is not: it has picked up a minus sign, and only after a second full turn does it return. So two different unitaries, $U$ and $-U$, produce the same rotation of the sphere, and the map from the gates to the rotations is two to one. That is the precise sense in which a half angle appears, and it is a fact about the geometry rather than a convention anyone chose.'},
 
-{t:'fig', svg:cover, cap:'What is left of the state after a turn about its own axis. At one full turn the amplitude is $-1$: the same state, with a sign. At two full turns the gate is the identity itself.'},
+{t:'fig', svg:cover, cap:'A turn about the state\'s own axis. For $|0\\rangle$ the overlap is $\\langle0|R_{z}(\\alpha)|0\\rangle=e^{-i\\alpha/2}$, and the curve is its real part. At one full turn the overlap is $-1$: the same state, with a sign. At two full turns the gate is the identity itself.'},
 
 {t:'box', kind:'err', hd:'"A rotation by $2\\pi$ does nothing" is false for a gate', html:'It does nothing to that qubit alone. As a gate inside a larger circuit it is $-I$, and $-I$ applied on one branch of a superposition is a sign that survives into the interference. Put a $2\\pi$ rotation under a control with the control in $|{+}\\rangle$ and the control comes out as $|{-}\\rangle$ — fully observable. The habit of dropping a global phase is right for a state and wrong for a gate.'},
 

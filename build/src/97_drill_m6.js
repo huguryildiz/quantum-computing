@@ -186,7 +186,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
          'Give the smallest rotation angle in the circuit.',
          'A classical fast Fourier transform on $64$ stored numbers costs about $Q\\log_{2}Q$ operations. Give that count and say why the two numbers should not be compared.'],
   sol:'<b>Given.</b> $n=6$, so $Q=64$.<br>'
-     +'<b>Method.</b> Each qubit takes one Hadamard and one controlled rotation from every qubit below it, and the output order is reversed by swaps.<br>'
+     +'<b>Method.</b> Each qubit takes one Hadamard and one controlled rotation from every less significant qubit, and the output order is reversed by swaps.<br>'
      +'<b>Solution — (a).</b> Hadamards: $6$. Controlled rotations: $6\\times5/2 = 15$. Total gates $21$, plus $\\lfloor6/2\\rfloor = 3$ swaps.<br>'
      +'<b>Solution — (b).</b> The smallest is $R_{6}$, an angle of $2\\pi/2^{6} = 2\\pi/64 = 5.625^{\\circ}$.<br>'
      +'<b>Solution — (c).</b> $64\\times6 = 384$ operations. The two solve different problems: the classical one takes $64$ explicitly stored numbers and returns $64$ numbers, while the quantum one takes a prepared state and returns one index.<br>'

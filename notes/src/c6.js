@@ -28,15 +28,16 @@ const meter=(x,y)=>({t:'box',x:x-22,y:y-16,w:44,h:32,label:'measure',fs:10.5,
   color:C.out});
 
 /* Phase kickback: the target is the one state the flip cannot move, so the
-   answer comes back as a sign on the query wire. */
+   answer comes back as a sign on the query wire. The target is the last
+   factor of |x>|->, so it is q0 and takes the top wire. */
 function kick(){
   const items=[
     wire(52,170,430), wire(118,170,430),
-    {t:'text',x:162,y:57,anchor:'end',label:'|x\\rangle',tex:true,fs:13.5},
-    {t:'text',x:162,y:123,anchor:'end',label:'|{-}\\rangle',tex:true,fs:13.5},
+    {t:'text',x:162,y:57,anchor:'end',label:'|{-}\\rangle',tex:true,fs:13.5},
+    {t:'text',x:162,y:123,anchor:'end',label:'|x\\rangle',tex:true,fs:13.5},
     {t:'box',x:236,y:32,w:90,h:106,label:'U_{f}',tex:true,fs:18,color:C.h},
-    {t:'text',x:450,y:57,anchor:'start',label:'(-1)^{f(x)}|x\\rangle',tex:true,fs:14,color:C.out},
-    {t:'text',x:450,y:123,anchor:'start',label:'|{-}\\rangle',tex:true,fs:13.5,color:C.in},
+    {t:'text',x:450,y:57,anchor:'start',label:'|{-}\\rangle',tex:true,fs:13.5,color:C.in},
+    {t:'text',x:450,y:123,anchor:'start',label:'(-1)^{f(x)}|x\\rangle',tex:true,fs:14,color:C.out},
     {t:'text',x:281,y:174,label:'the target leaves unchanged',fs:11.5}
   ];
   return P.blocks({w:720,h:190,items});
@@ -84,32 +85,39 @@ function fourier(){
   return a.svg();
 }
 
-/* The transform circuit on three qubits. */
+/* The transform circuit on three qubits, q0 on the top wire. The most
+   significant bit q2 takes a Hadamard and then a controlled rotation from each
+   less significant bit; q1 and q0 follow; the swap of q0 and q2 puts the
+   output back in order. */
 function qftcirc(){
   const Y=[48,110,172];
+  const sw=(x,y)=>[{t:'line',d:`M${x-7},${y-7} L${x+7},${y+7}`,color:C.mid},
+                   {t:'line',d:`M${x-7},${y+7} L${x+7},${y-7}`,color:C.mid}];
   const items=[
     wire(Y[0],120,620), wire(Y[1],120,620), wire(Y[2],120,620),
-    {t:'text',x:112,y:Y[0]+5,anchor:'end',label:'q_{2}',tex:true,fs:12.5},
+    {t:'text',x:112,y:Y[0]+5,anchor:'end',label:'q_{0}',tex:true,fs:12.5},
     {t:'text',x:112,y:Y[1]+5,anchor:'end',label:'q_{1}',tex:true,fs:12.5},
-    {t:'text',x:112,y:Y[2]+5,anchor:'end',label:'q_{0}',tex:true,fs:12.5},
-    gate(156,Y[0],'H',true),
-    {t:'line',d:`M212,${Y[0]+16} V${Y[1]}`,color:C.h}, ctrl(212,Y[1]),
-    gate(212,Y[0],'R_{2}',true,42),
-    {t:'line',d:`M288,${Y[0]+16} V${Y[2]}`,color:C.h}, ctrl(288,Y[2]),
-    gate(288,Y[0],'R_{3}',true,42),
+    {t:'text',x:112,y:Y[2]+5,anchor:'end',label:'q_{2}',tex:true,fs:12.5},
+    gate(156,Y[2],'H',true),
+    {t:'line',d:`M212,${Y[1]} V${Y[2]-16}`,color:C.h}, ctrl(212,Y[1]),
+    gate(212,Y[2],'R_{2}',true,42),
+    {t:'line',d:`M288,${Y[0]} V${Y[2]-16}`,color:C.h}, ctrl(288,Y[0]),
+    gate(288,Y[2],'R_{3}',true,42),
     gate(364,Y[1],'H',true),
-    {t:'line',d:`M420,${Y[1]+16} V${Y[2]}`,color:C.h}, ctrl(420,Y[2]),
+    {t:'line',d:`M420,${Y[0]} V${Y[1]-16}`,color:C.h}, ctrl(420,Y[0]),
     gate(420,Y[1],'R_{2}',true,42),
-    gate(496,Y[2],'H',true),
-    {t:'line',d:`M556,${Y[0]} L596,${Y[2]}`,color:C.mid},
-    {t:'line',d:`M556,${Y[2]} L596,${Y[0]}`,color:C.mid},
+    gate(496,Y[0],'H',true),
+    {t:'line',d:`M576,${Y[0]} V${Y[2]}`,color:C.mid}
+  ].concat(sw(576,Y[0])).concat(sw(576,Y[2])).concat([
     {t:'text',x:576,y:210,label:'swap',fs:11,color:C.mid},
     {t:'text',x:280,y:210,label:'the rotations get smaller as the control gets further away',fs:11.5}
-  ];
+  ]);
   return P.blocks({w:720,h:222,items});
 }
 
-/* The phase-estimation circuit. */
+/* The phase-estimation circuit, q0 on the top wire: counting qubit j
+   controls U raised to 2^j, so the top wire applies U once and the third
+   applies it four times; the eigenstate is on the bottom wire. */
 function qpecirc(){
   const Y=[44,94,144,200];
   const items=[
@@ -119,11 +127,11 @@ function qpecirc(){
     {t:'text',x:132,y:Y[2]+5,anchor:'end',label:'|0\\rangle',tex:true,fs:12.5},
     {t:'text',x:132,y:Y[3]+5,anchor:'end',label:'|u\\rangle',tex:true,fs:12.5},
     gate(176,Y[0],'H',true), gate(176,Y[1],'H',true), gate(176,Y[2],'H',true),
-    {t:'line',d:`M240,${Y[2]} V${Y[3]-16}`,color:C.h}, ctrl(240,Y[2]),
+    {t:'line',d:`M240,${Y[0]} V${Y[3]-16}`,color:C.h}, ctrl(240,Y[0]),
     gate(240,Y[3],'U',true,42),
     {t:'line',d:`M316,${Y[1]} V${Y[3]-16}`,color:C.h}, ctrl(316,Y[1]),
     gate(316,Y[3],'U^{2}',true,52),
-    {t:'line',d:`M400,${Y[0]} V${Y[3]-16}`,color:C.h}, ctrl(400,Y[0]),
+    {t:'line',d:`M400,${Y[2]} V${Y[3]-16}`,color:C.h}, ctrl(400,Y[2]),
     gate(400,Y[3],'U^{4}',true,52),
     {t:'box',x:466,y:26,w:70,h:140,label:'F^{\\dagger}',tex:true,fs:16,color:C.mid},
     meter(586,Y[0]), meter(586,Y[1]), meter(586,Y[2]),
@@ -274,12 +282,12 @@ window.C6 = [
  ['Step 2 · Take the two cases','When $f(x)=1$ the two terms change places, and that changes the sign of the difference. $$\\begin{aligned}f(x)=0:&\\quad\\frac{|0\\rangle-|1\\rangle}{\\sqrt2}=|{-}\\rangle\\\\f(x)=1:&\\quad\\frac{|1\\rangle-|0\\rangle}{\\sqrt2}=-|{-}\\rangle\\end{aligned}$$'],
  ['Step 3 · Write one formula, then a superposition','The target factor is the same in every term, so it stays a separate factor. The phase is relative only when two terms of the superposition have different values of $f(x)$; otherwise it is global. $$\\begin{aligned}U_{f}\\,|x\\rangle|{-}\\rangle&=(-1)^{f(x)}\\,|x\\rangle|{-}\\rangle\\\\U_{f}\\sum_{x}c_{x}|x\\rangle|{-}\\rangle&=\\Big(\\sum_{x}(-1)^{f(x)}c_{x}|x\\rangle\\Big)|{-}\\rangle\\end{aligned}$$']]},
 
-{t:'fig', svg:kick, cap:'The oracle acts, the lower wire comes out exactly as it went in, and the answer is a sign attached to the upper one. Nothing was measured and nothing was copied.'},
+{t:'fig', svg:kick, cap:'The oracle acts, the target on the top wire comes out exactly as it went in, and the answer is a sign attached to the query wire below it. Nothing was measured and nothing was copied.'},
 
 {t:'p', text:'Nothing in that argument used the fact that the operation was a bit flip. It used only that the target was prepared in an <b>eigenstate</b> of it. Replace $X$ by any unitary $U$ and $|{-}\\rangle$ by an eigenstate $|u\\rangle$, and the same thing happens with a general phase in place of the sign. Because $U$ is unitary its eigenvalues have modulus one, so they are pure phases and can always be written this way.'},
 
 {t:'eqbox', cap:'the general form', tex:['U\\,|u\\rangle = e^{2\\pi i \\varphi}\\,|u\\rangle', '\\mathrm{c}U\\,\\tfrac{1}{\\sqrt2}\\big(|0\\rangle+|1\\rangle\\big)|u\\rangle = \\tfrac{1}{\\sqrt2}\\big(|0\\rangle+e^{2\\pi i \\varphi}|1\\rangle\\big)|u\\rangle'],
- after:'The number wanted is now a relative phase on one qubit, which is the one kind of number this course can read. If the third register holds a superposition $\\sum_{k}c_{k}|u_{k}\\rangle$ rather than a single eigenstate, the procedure returns an estimate of $\\varphi_{k}$ with probability $|c_{k}|^{2}$: it samples one eigenphase and does not list the spectrum. That is a limitation everywhere else in the chapter and it is the whole mechanism of order finding.'},
+ after:'The number wanted is now a relative phase on one qubit, which is the one kind of number this course can read. If the target register holds a superposition $\\sum_{k}c_{k}|u_{k}\\rangle$ rather than a single eigenstate, the procedure returns an estimate of $\\varphi_{k}$ with probability $|c_{k}|^{2}$: it samples one eigenphase and does not list the spectrum. That is a limitation everywhere else in the chapter and it is the whole mechanism of order finding.'},
 
 {t:'ex', hd:'Derivation 6.2 · phase kickback from an eigenstate', rows:[
  ['Step 1 · Let the control act term by term','The controlled gate does nothing to the term with control $0$ and applies $U$ to the term with control $1$. $$\\mathrm{c}U\\,\\tfrac{1}{\\sqrt2}\\big(|0\\rangle+|1\\rangle\\big)|u\\rangle=\\tfrac{1}{\\sqrt2}\\big(|0\\rangle|u\\rangle+|1\\rangle\\,U|u\\rangle\\big)$$'],
@@ -364,7 +372,7 @@ window.C6 = [
  ['Check','$F_{4}|0\\rangle=\\tfrac12(1,1,1,1)$ and $F_{4}|2\\rangle=\\tfrac12(1,-1,1,-1)$ turn by $0$ and by a half turn per step. Each input sets its own rate of turning.'],
  ['Common error','Leaving out the conjugate in the check. Then the sum is $\\sum_{k}i^{k}(-i)^{k}=4$, which would say the two outputs are the same state.']]},
 
-{t:'p', text:'The transform looks like a $Q\\times Q$ matrix and would take $Q^{2}$ multiplications to apply as one. It factors instead into a short circuit, because the phase separates into one factor per bit of the input. Each qubit gets one Hadamard and then one controlled rotation from every qubit below it, with the rotation getting smaller as the control gets further away.'},
+{t:'p', text:'The transform looks like a $Q\\times Q$ matrix and would take $Q^{2}$ multiplications to apply as one. It factors instead into a short circuit, because the phase separates into one factor per bit of the input. Each qubit gets one Hadamard and then one controlled rotation from every less significant qubit, with the rotation getting smaller as the control gets further away.'},
 
 {t:'eqbox', cap:'the circuit, and its size', tex:['R_{k} = \\begin{bmatrix} 1 & 0 \\\\ 0 & e^{2\\pi i/2^{k}} \\end{bmatrix}', 'n \\text{ Hadamards} + \\tfrac12 n(n-1) \\text{ rotations} = \\tfrac12 n(n+1) \\text{ gates}'],
  after:'Ten qubits means fifty-five gates and five output swaps; the smallest rotation there is an angle of $2\\pi/1024$, about a third of a degree. Rotations below a threshold are usually dropped, which turns a hardware problem into a bounded algorithmic error and takes the gate count from $O(n^{2})$ to $O(n\\log n)$. That approximate transform is the standard choice in every resource estimate for factoring.'},

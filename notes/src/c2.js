@@ -397,7 +397,7 @@ window.C2 = [
 {t:'p', text:'Every probability in this chapter is exact and none of them is ever observed. What is observed is a count: run the circuit $N$ times, see the outcome $K$ times, report $K/N$. That number is a random variable and its spread is known.'},
 
 {t:'eqbox', cap:'the cost of a measurement', tex:'K\\sim\\mathrm{Binomial}(N,p), \\qquad \\mathrm{SE}\\!\\left(\\tfrac{K}{N}\\right)=\\sqrt{\\frac{p(1-p)}{N}}',
- after:'The worst case is $p=\\tfrac12$, where the standard error is $1/(2\\sqrt N)$. One more decimal place costs a hundred times as many shots: one per cent needs of order ten thousand shots, one part in a thousand a million. No hardware improvement changes this, because it is counting and not physics. For a $\\pm1$ observable the same statement reads $\\mathrm{SE}=\\sqrt{(1-\\langle A\\rangle^{2})/N}$.'},
+ after:'The worst case is $p=\\tfrac12$, where the standard error is $1/(2\\sqrt N)$. One more decimal place costs a hundred times as many shots: one per cent needs $2500$ shots, one part in a thousand $250\\,000$. No hardware improvement changes this, because it is counting and not physics. For a $\\pm1$ observable the same statement reads $\\mathrm{SE}=\\sqrt{(1-\\langle A\\rangle^{2})/N}$.'},
 
 {t:'ex', hd:'Derivation 2.7 · the standard error of a shot fraction', rows:[
  ['Step 1 · One shot is a coin','Write $1$ for the outcome being counted. Since $X_{i}^{2}=X_{i}$, $\\mathbb{E}X_{i}^{2}=p$. $$\\begin{aligned}X_{i}\\in\\{0,1\\},\\quad\\Pr(X_{i}=1)&=p:\\qquad\\mathbb{E}X_{i}=p\\\\\\operatorname{Var}X_{i}&=\\mathbb{E}X_{i}^{2}-p^{2}=p-p^{2}=p(1-p)\\end{aligned}$$'],
