@@ -210,7 +210,7 @@ const SC = [
     {t:'eyebrow', text:'Quantum Computing'},
     {t:'title', level:1, text:'Quantum Computing'},
     {t:'lede', text:'A quantum computer holds a state that a classical description cannot write down, transforms it with operations that never look at it, and then reads out one string of bits. The course is the study of what can be arranged in between, and of what the reading out costs.'},
-    {t:'small', html:'Seven modules, with laboratories and worked practice questions throughout. Every figure is drawn from the mathematics beside it, and every number is checked by a program that computes it a second way.'}
+    {t:'small', html:'This opening module and six more, with laboratories and worked practice questions throughout. Every figure is drawn from the mathematics beside it, and every number is checked by a program that computes it a second way.'}
   ]}
 ]},
 
@@ -336,13 +336,13 @@ const SC = [
   ], right:[
     {t:'note', kind:'def', head:'Given', html:'Each amplitude takes $16$ bytes. A machine has $10^{15}$ bytes of memory, one petabyte.<div class="nsep"></div>What is the largest number of qubits whose dense state vector fits?',
       ask:{key:'m0-scale-ex', choices:['$45$','$46$','$50$'], answer:0,
-        why:'$16\\times2^{n}\\le10^{15}$ gives $n\\le45.8$, so $n=45$. At $46$ the vector is $1.13\\times10^{15}$ bytes.'}},
+        why:'$16\\times2^{n}\\le10^{15}$ gives $n\\le45.8$, so the largest is $n=45$. At $46$ the vector is $1.13\\times10^{15}$ bytes.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 1 · Thirty qubits', tex:'M=16\\times2^{30}=1.72\\times10^{10}\\ \\text{bytes}=16\\ \\text{GiB}',
-        note:'One amplitude for each of the $2^{30}$ basis strings, sixteen bytes each. This is the memory of a laptop.'}]},
+      {t:'eq', label:'Step 1 · Thirty qubits', tex:'M=16\\times2^{30}\\ \\text{bytes}=16\\ \\text{GiB}\\approx1.72\\times10^{10}\\ \\text{bytes}',
+        note:'One amplitude for each of the $2^{30}$ basis strings, sixteen bytes each. That is $16$ GiB, more than a typical laptop leaves free.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · Solve for n', tex:'16\\times2^{n}\\le10^{15}\\;\\Longrightarrow\\;n\\le\\log_{2}\\frac{10^{15}}{16}=\\log_{2}\\big(6.25\\times10^{13}\\big)\\approx45.8\\;\\Longrightarrow\\;n=45',
-        note:'Divide by $16$, then take $\\log_{2}$ of both sides. The number of qubits is a whole number.'}]},
+      {t:'eq', label:'Step 2 · Solve for n', tex:'16\\times2^{n}\\le10^{15}\\;\\Longrightarrow\\;n\\le\\log_{2}\\frac{10^{15}}{16}=\\log_{2}\\big(6.25\\times10^{13}\\big)\\approx45.8\\;\\Longrightarrow\\;n_{\\max}=45',
+        note:'Divide by $16$, then take $\\log_{2}$ of both sides. The number of qubits is a whole number, and every smaller $n$ fits too.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 3 · The operator is worse', tex:'16\\times4^{30}=16\\times2^{60}\\approx1.8\\times10^{19}\\ \\text{bytes}',
         note:'A dense operator on $30$ qubits has $2^{30}\\times2^{30}=4^{30}$ entries. That is about $10^{9}$ times the state vector, and far beyond the petabyte machine.'}]}
@@ -356,12 +356,12 @@ const SC = [
   src:'L0 · converting phase into a measurable probability', steps:4, slide:true, blocks:[
   {t:'eyebrow', text:'Module 0 · The frame of the course'},
   {t:'title', text:'From Phase to Probability'},
-  {t:'lede', text:'A phase is not observable. A probability is. This scene is the smallest machine that turns one into the other, and every algorithm in Module 6 is a larger version of it.'},
+  {t:'lede', text:'A phase cannot be read off directly: a global phase never, a relative phase only through interference. A probability can be estimated from counts. This scene is the smallest machine that turns a relative phase into a probability, and every algorithm in Module 6 is a larger version of it.'},
   {t:'cols', ratio:'c-6-6', vcenter:true, left:[
     {t:'body', html:'<p>Start in $|0\\rangle$ and apply a Hadamard, a rotation about $z$ by $\\varphi$, and a second Hadamard. The first Hadamard makes two coherent alternatives of equal size:</p>'},
     {t:'eq', tex:'|0\\rangle \\;\\xrightarrow{\\;H\\;}\\; |+\\rangle = \\tfrac{1}{\\sqrt2}\\left(|0\\rangle + |1\\rangle\\right)'},
     {t:'reveal', at:1, items:[
-      {t:'body', html:'<p>The rotation leaves both sizes alone and puts an angle between them. Only the difference of the two phases can ever matter, so write it all on the second term:</p>'},
+      {t:'body', html:'<p>The rotation leaves both sizes alone and puts an angle between them. Only the difference of the two phases can ever matter, so write it all on the second term, dropping the global phase $e^{-i\\varphi/2}$:</p>'},
       {t:'eq', tex:'|+\\rangle \\;\\xrightarrow{\\;R_z(\\varphi)\\;}\\; \\tfrac{1}{\\sqrt2}\\left(|0\\rangle + e^{i\\varphi}|1\\rangle\\right)'}
     ]},
     {t:'reveal', at:2, items:[
@@ -376,7 +376,7 @@ const SC = [
     {t:'fig', frame:true, svg:()=>figInterferometer(),
       caption:'Split, phase, recombine. The first gate creates two alternatives, the middle gate puts an angle between them, and the last gate makes them add.'},
     {t:'reveal', at:2, items:[
-      {t:'small', html:'The phase has left the exponent and become part of a <b>sum</b> of two amplitudes. That step is the whole mechanism, and it is why the gate had to be applied twice: once to split, once to recombine.'}
+      {t:'small', html:'The phase factor $e^{i\\varphi}$ is still there, but it now sits inside a <b>sum</b> of two amplitudes, and the size of that sum depends on it. That step is the whole mechanism, and it is why the gate had to be applied twice: once to split, once to recombine.'}
     ]},
     {t:'reveal', at:4, items:[
       {t:'note', kind:'ok', head:'Why this is the pattern to remember', html:'Every algorithm in Module 6 has this shape. Something is put into superposition, the problem writes a phase onto the branches, and a final transform makes the branches add where the answer is and cancel where it is not. Only the middle step ever changes.'}
@@ -453,12 +453,12 @@ const SC = [
   ], right:[
     {t:'note', kind:'def', head:'Given', html:'An electron spin with $\\gamma=1.76\\times10^{11}\\ \\text{rad s}^{-1}\\text{T}^{-1}$ is exposed for $t=1\\ \\mu\\text{s}$, and the fraction of zeros is $P(0)=0.75$. The phase is known to lie between $0$ and $180^{\\circ}$.<div class="nsep"></div>What is the field $B$?',
       ask:{key:'m0-fringe-ex', choices:['about $6\\ \\mu\\text{T}$','about $3\\ \\mu\\text{T}$','about $0.6\\ \\mu\\text{T}$'], answer:0,
-        why:'$\\varphi=\\pi/3=1.047$ rad, and $B=1.047/(1.76\\times10^{11}\\times10^{-6})\\approx5.9\\ \\mu\\text{T}$. The second choice uses $\\varphi/2$ in place of $\\varphi$.'}},
+        why:'$\\varphi=\\pi/3\\approx1.047$ rad, and $B\\approx1.047/(1.76\\times10^{11}\\times10^{-6})\\approx5.9\\ \\mu\\text{T}$. The second choice uses $\\varphi/2$ in place of $\\varphi$.'}},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 1 · Invert the fringe', tex:'\\cos^{2}\\!\\tfrac{\\varphi}{2}=0.75\\;\\Longrightarrow\\;\\cos\\tfrac{\\varphi}{2}=\\tfrac{\\sqrt3}{2}\\;\\Longrightarrow\\;\\tfrac{\\varphi}{2}=30^{\\circ},\\ \\ \\varphi=60^{\\circ}=\\tfrac{\\pi}{3}',
         note:'Take the positive root, because $\\varphi/2$ lies between $0$ and $90^{\\circ}$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · Invert the phase', tex:'\\varphi=\\gamma Bt\\;\\Longrightarrow\\;B=\\frac{\\varphi}{\\gamma t}=\\frac{1.047}{1.76\\times10^{11}\\times10^{-6}}\\approx5.9\\times10^{-6}\\ \\text{T}',
+      {t:'eq', label:'Step 2 · Invert the phase', tex:'\\varphi=\\gamma Bt\\;\\Longrightarrow\\;B=\\frac{\\varphi}{\\gamma t}\\approx\\frac{1.047}{1.76\\times10^{11}\\times10^{-6}}\\approx5.9\\times10^{-6}\\ \\text{T}',
         note:'The phase must be in radians here, because $\\gamma$ is in radians per second per tesla.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 3 · What the fraction cost', tex:'\\sigma_{P}=\\sqrt{\\frac{P(1-P)}{N}}\\le0.01\\;\\Longrightarrow\\;N\\ge\\frac{0.75\\times0.25}{10^{-4}}=1875\\ \\text{shots}',
@@ -483,7 +483,7 @@ const SC = [
       [{t:'card', head:'2 · States, measurement and dynamics', items:[
         {t:'small', html:'The Born rule, projective and general measurement, expectation values, the uncertainty relation, and evolution under a Hamiltonian.'}]}],
       [{t:'card', head:'3 · Mixed states and entanglement', items:[
-        {t:'small', html:'The density operator, quantum channels, relaxation and dephasing, the partial trace, the Schmidt decomposition, and the Bell correlations no classical model reproduces.'}]}],
+        {t:'small', html:'The density operator, quantum channels, relaxation and dephasing, the partial trace, the Schmidt decomposition, and the Bell correlations no local classical model reproduces.'}]}],
       [{t:'card', head:'4 · The Bloch sphere and quantum gates', items:[
         {t:'small', html:'One qubit drawn as a ball, every single-qubit gate as a rotation of it, and the two-qubit gates that entangle.'}]}],
       [{t:'card', head:'5 · Circuits and protocols', items:[
@@ -522,7 +522,7 @@ const SC = [
     ]}],
     [{t:'card', head:'The conventions are fixed', items:[
       {t:'fig', svg:icoBloch},
-      {t:'small', html:'Qubits are ordered $|q_{n-1}\\ldots q_0\\rangle$; a global phase is not physical and a relative one is; $\\hbar=1$. The notation panel repeats all of them.'}
+      {t:'small', html:'Qubits are ordered $|q_{n-1}\\ldots q_0\\rangle$; a global phase is not physical and a relative one is; the inner product conjugates its first argument; $\\hbar=1$. The notation panel repeats all of them.'}
     ]}]
   ]},
   {t:'reveal', at:1, items:[

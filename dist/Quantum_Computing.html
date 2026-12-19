@@ -9921,8 +9921,8 @@ Object.assign(LABS, (function(){
        controlled X on q1, or apply the CNOT first and measure q0 last. Both
        are simulated as eight, sorry, four amplitudes and their outcome
        statistics are compared. Turning on a Hadamard placed on q0 after its
-       own measurement breaks the equivalence, and the laboratory shows
-       exactly how much it breaks it by.
+       own measurement, in circuit B only, makes the two circuits different,
+       and the laboratory shows by how much.
    J3 · Routing on a line — the reader places two qubits on a chip whose
        qubits sit in a line and asks for a CNOT between them. The laboratory
        builds the actual SWAP sequence, applies it and the CNOT to a real
@@ -10150,9 +10150,10 @@ Object.assign(LABS, (function(){
 
      Both are simulated as four amplitudes and the reader compares the two
      distributions directly. A third switch adds a Hadamard on q0 after its
-     own measurement in circuit B — a gate on a wire that has already been
-     read — and the two distributions stop agreeing, because the measurement
-     threw away the phase that gate needed.
+     own measurement in circuit B only — a gate on a wire that has already been
+     read. The two distributions then differ because the circuits differ; the
+     gap depends on theta and not on phi, and the same Hadamard after the
+     CNOT in circuit A would restore the agreement.
      ======================================================================= */
   const J2 = (() => {
     let st = { theta:120, phi:60, hAfter:0 };
@@ -10240,14 +10241,15 @@ Object.assign(LABS, (function(){
         <div><dt>Largest disagreement</dt><dd class="${maxDiff<1e-9?'okv':'warnv'}">${fmt(maxDiff,5)}</dd></div>`;
 
       const verdict = st.hAfter
-        ? `<div class="note err"><span class="note-h">A gate crossed the reading, and the equivalence broke</span>
-             The Hadamard now runs on ${T('q_{0}',false)} after it has already been measured, so it
-             acts on a basis state rather than on ${T('|\\psi\\rangle',false)}, and the phase between
-             ${T('\\alpha',false)} and ${T('\\beta',false)} that it needed is gone. The two
-             distributions disagree by ${T(fmt(maxDiff,4),false)}, which the right-hand curve shows
-             growing and shrinking with ${T('\\varphi',false)} rather than sitting at zero. Nothing
-             here contradicts deferred measurement: the rule only ever covered a qubit used to
-             control later gates, never one still operated on afterwards.</div>`
+        ? `<div class="note err"><span class="note-h">A gate on the read wire: the two are now different circuits</span>
+             The Hadamard now runs on ${T('q_{0}',false)} after it has been read, so the final reading
+             of ${T('q_{0}',false)} is no longer the bit ${T('m_{0}',false)} that switched the
+             ${T('X',false)}. Circuit A has no Hadamard, and the two distributions disagree by
+             ${T(fmt(maxDiff,4),false)}. The gap depends on ${T('\\theta',false)} and not on
+             ${T('\\varphi',false)}, so the right-hand curve is flat: the CNOT had already copied the
+             bit onto ${T('q_{1}',false)}, so a Hadamard on ${T('q_{0}',false)} alone cannot see the phase in either circuit.
+             The same Hadamard after the CNOT in A would make the joint counts agree again;
+             deferred measurement still holds.</div>`
         : maxDiff < 1e-9
         ? `<div class="note ok"><span class="note-h">The two circuits agree, exactly</span>
              Measuring ${T('q_{0}',false)} first and switching ${T('X',false)} on ${T('q_{1}',false)}
@@ -13243,7 +13245,7 @@ for name, c in states.items():
   title:'Schmidt coefficients from a singular value decomposition',
   what:'Reshapes $\\tfrac{1}{\\sqrt3}(|00\\rangle+|01\\rangle+|11\\rangle)$ into a two-by-two matrix, takes its singular values, and checks them against the eigenvalues of $\\rho_{A}$. The last line rebuilds the state from the two Schmidt terms.',
   try:'Use the Bell pair. Predict the singular values before you run it.',
-  out:'singular values = 0.9342, 0.3568\nSchmidt coefficients = 0.8727, 0.1273\neigenvalues of rho_A = 0.8727, 0.1273\nmax |rebuilt - c| = 0.0000',
+  out:'singular values = 0.9342, 0.3568\nsquared Schmidt coefficients = 0.8727, 0.1273\neigenvalues of rho_A = 0.8727, 0.1273\nmax |rebuilt - c| = 0.0000',
   qk:`import numpy as np
 from qiskit.quantum_info import Statevector, partial_trace
 
@@ -13251,7 +13253,7 @@ psi = Statevector(np.array([1, 1, 0, 1]) / np.sqrt(3))
 C = psi.data.reshape(2, 2)                  # rows: left qubit, columns: right
 U, s, Vh = np.linalg.svd(C)
 print(f'singular values = {s[0]:.4f}, {s[1]:.4f}')
-print(f'Schmidt coefficients = {s[0]**2:.4f}, {s[1]**2:.4f}')
+print(f'squared Schmidt coefficients = {s[0]**2:.4f}, {s[1]**2:.4f}')
 
 lam = np.linalg.eigvalsh(partial_trace(psi, [0]).data)[::-1]
 print(f'eigenvalues of rho_A = {lam[0]:.4f}, {lam[1]:.4f}')
@@ -13265,7 +13267,7 @@ c = np.array([1, 1, 0, 1]) / np.sqrt(3)     # (|00> + |01> + |11>)/sqrt3
 C = c.reshape(2, 2)                         # rows: left qubit, columns: right
 U, s, Vh = np.linalg.svd(C)
 print(f'singular values = {s[0]:.4f}, {s[1]:.4f}')
-print(f'Schmidt coefficients = {s[0]**2:.4f}, {s[1]**2:.4f}')
+print(f'squared Schmidt coefficients = {s[0]**2:.4f}, {s[1]**2:.4f}')
 
 lam = np.linalg.eigvalsh(C @ C.conj().T)[::-1]     # rho_A = C C^dagger
 print(f'eigenvalues of rho_A = {lam[0]:.4f}, {lam[1]:.4f}')
@@ -13337,7 +13339,7 @@ for name, c in pairs.items():
 
 'entropy-curve': {
   title:'Entropy along a family of pairs',
-  what:'Follows $\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$ from a product at $\\theta=0$ to a Bell pair at $\\theta=\\pi/4$, printing the larger Schmidt coefficient and the entropy.',
+  what:'Follows $\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$ from a product at $\\theta=0$ to a Bell pair at $\\theta=\\pi/4$, printing the larger squared Schmidt coefficient $\\lambda_{1}$ and the entropy.',
   try:'Continue to $\\theta=\\pi/2$. Predict what the entropy does after $\\pi/4$.',
   out:'theta = 0      lambda1 = 1.0000   S = 0.0000 bits\ntheta = pi/12  lambda1 = 0.9330   S = 0.3546 bits\ntheta = pi/8   lambda1 = 0.8536   S = 0.6009 bits\ntheta = pi/4   lambda1 = 0.5000   S = 1.0000 bits',
   qk:`import numpy as np
@@ -16220,7 +16222,7 @@ const SC = [
     {t:'eyebrow', text:'Quantum Computing'},
     {t:'title', level:1, text:'Quantum Computing'},
     {t:'lede', text:'A quantum computer holds a state that a classical description cannot write down, transforms it with operations that never look at it, and then reads out one string of bits. The course is the study of what can be arranged in between, and of what the reading out costs.'},
-    {t:'small', html:'Seven modules, with laboratories and worked practice questions throughout. Every figure is drawn from the mathematics beside it, and every number is checked by a program that computes it a second way.'}
+    {t:'small', html:'This opening module and six more, with laboratories and worked practice questions throughout. Every figure is drawn from the mathematics beside it, and every number is checked by a program that computes it a second way.'}
   ]}
 ]},
 
@@ -16346,13 +16348,13 @@ const SC = [
   ], right:[
     {t:'note', kind:'def', head:'Given', html:'Each amplitude takes $16$ bytes. A machine has $10^{15}$ bytes of memory, one petabyte.<div class="nsep"></div>What is the largest number of qubits whose dense state vector fits?',
       ask:{key:'m0-scale-ex', choices:['$45$','$46$','$50$'], answer:0,
-        why:'$16\\times2^{n}\\le10^{15}$ gives $n\\le45.8$, so $n=45$. At $46$ the vector is $1.13\\times10^{15}$ bytes.'}},
+        why:'$16\\times2^{n}\\le10^{15}$ gives $n\\le45.8$, so the largest is $n=45$. At $46$ the vector is $1.13\\times10^{15}$ bytes.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 1 · Thirty qubits', tex:'M=16\\times2^{30}=1.72\\times10^{10}\\ \\text{bytes}=16\\ \\text{GiB}',
-        note:'One amplitude for each of the $2^{30}$ basis strings, sixteen bytes each. This is the memory of a laptop.'}]},
+      {t:'eq', label:'Step 1 · Thirty qubits', tex:'M=16\\times2^{30}\\ \\text{bytes}=16\\ \\text{GiB}\\approx1.72\\times10^{10}\\ \\text{bytes}',
+        note:'One amplitude for each of the $2^{30}$ basis strings, sixteen bytes each. That is $16$ GiB, more than a typical laptop leaves free.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · Solve for n', tex:'16\\times2^{n}\\le10^{15}\\;\\Longrightarrow\\;n\\le\\log_{2}\\frac{10^{15}}{16}=\\log_{2}\\big(6.25\\times10^{13}\\big)\\approx45.8\\;\\Longrightarrow\\;n=45',
-        note:'Divide by $16$, then take $\\log_{2}$ of both sides. The number of qubits is a whole number.'}]},
+      {t:'eq', label:'Step 2 · Solve for n', tex:'16\\times2^{n}\\le10^{15}\\;\\Longrightarrow\\;n\\le\\log_{2}\\frac{10^{15}}{16}=\\log_{2}\\big(6.25\\times10^{13}\\big)\\approx45.8\\;\\Longrightarrow\\;n_{\\max}=45',
+        note:'Divide by $16$, then take $\\log_{2}$ of both sides. The number of qubits is a whole number, and every smaller $n$ fits too.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 3 · The operator is worse', tex:'16\\times4^{30}=16\\times2^{60}\\approx1.8\\times10^{19}\\ \\text{bytes}',
         note:'A dense operator on $30$ qubits has $2^{30}\\times2^{30}=4^{30}$ entries. That is about $10^{9}$ times the state vector, and far beyond the petabyte machine.'}]}
@@ -16366,12 +16368,12 @@ const SC = [
   src:'L0 · converting phase into a measurable probability', steps:4, slide:true, blocks:[
   {t:'eyebrow', text:'Module 0 · The frame of the course'},
   {t:'title', text:'From Phase to Probability'},
-  {t:'lede', text:'A phase is not observable. A probability is. This scene is the smallest machine that turns one into the other, and every algorithm in Module 6 is a larger version of it.'},
+  {t:'lede', text:'A phase cannot be read off directly: a global phase never, a relative phase only through interference. A probability can be estimated from counts. This scene is the smallest machine that turns a relative phase into a probability, and every algorithm in Module 6 is a larger version of it.'},
   {t:'cols', ratio:'c-6-6', vcenter:true, left:[
     {t:'body', html:'<p>Start in $|0\\rangle$ and apply a Hadamard, a rotation about $z$ by $\\varphi$, and a second Hadamard. The first Hadamard makes two coherent alternatives of equal size:</p>'},
     {t:'eq', tex:'|0\\rangle \\;\\xrightarrow{\\;H\\;}\\; |+\\rangle = \\tfrac{1}{\\sqrt2}\\left(|0\\rangle + |1\\rangle\\right)'},
     {t:'reveal', at:1, items:[
-      {t:'body', html:'<p>The rotation leaves both sizes alone and puts an angle between them. Only the difference of the two phases can ever matter, so write it all on the second term:</p>'},
+      {t:'body', html:'<p>The rotation leaves both sizes alone and puts an angle between them. Only the difference of the two phases can ever matter, so write it all on the second term, dropping the global phase $e^{-i\\varphi/2}$:</p>'},
       {t:'eq', tex:'|+\\rangle \\;\\xrightarrow{\\;R_z(\\varphi)\\;}\\; \\tfrac{1}{\\sqrt2}\\left(|0\\rangle + e^{i\\varphi}|1\\rangle\\right)'}
     ]},
     {t:'reveal', at:2, items:[
@@ -16386,7 +16388,7 @@ const SC = [
     {t:'fig', frame:true, svg:()=>figInterferometer(),
       caption:'Split, phase, recombine. The first gate creates two alternatives, the middle gate puts an angle between them, and the last gate makes them add.'},
     {t:'reveal', at:2, items:[
-      {t:'small', html:'The phase has left the exponent and become part of a <b>sum</b> of two amplitudes. That step is the whole mechanism, and it is why the gate had to be applied twice: once to split, once to recombine.'}
+      {t:'small', html:'The phase factor $e^{i\\varphi}$ is still there, but it now sits inside a <b>sum</b> of two amplitudes, and the size of that sum depends on it. That step is the whole mechanism, and it is why the gate had to be applied twice: once to split, once to recombine.'}
     ]},
     {t:'reveal', at:4, items:[
       {t:'note', kind:'ok', head:'Why this is the pattern to remember', html:'Every algorithm in Module 6 has this shape. Something is put into superposition, the problem writes a phase onto the branches, and a final transform makes the branches add where the answer is and cancel where it is not. Only the middle step ever changes.'}
@@ -16463,12 +16465,12 @@ const SC = [
   ], right:[
     {t:'note', kind:'def', head:'Given', html:'An electron spin with $\\gamma=1.76\\times10^{11}\\ \\text{rad s}^{-1}\\text{T}^{-1}$ is exposed for $t=1\\ \\mu\\text{s}$, and the fraction of zeros is $P(0)=0.75$. The phase is known to lie between $0$ and $180^{\\circ}$.<div class="nsep"></div>What is the field $B$?',
       ask:{key:'m0-fringe-ex', choices:['about $6\\ \\mu\\text{T}$','about $3\\ \\mu\\text{T}$','about $0.6\\ \\mu\\text{T}$'], answer:0,
-        why:'$\\varphi=\\pi/3=1.047$ rad, and $B=1.047/(1.76\\times10^{11}\\times10^{-6})\\approx5.9\\ \\mu\\text{T}$. The second choice uses $\\varphi/2$ in place of $\\varphi$.'}},
+        why:'$\\varphi=\\pi/3\\approx1.047$ rad, and $B\\approx1.047/(1.76\\times10^{11}\\times10^{-6})\\approx5.9\\ \\mu\\text{T}$. The second choice uses $\\varphi/2$ in place of $\\varphi$.'}},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 1 · Invert the fringe', tex:'\\cos^{2}\\!\\tfrac{\\varphi}{2}=0.75\\;\\Longrightarrow\\;\\cos\\tfrac{\\varphi}{2}=\\tfrac{\\sqrt3}{2}\\;\\Longrightarrow\\;\\tfrac{\\varphi}{2}=30^{\\circ},\\ \\ \\varphi=60^{\\circ}=\\tfrac{\\pi}{3}',
         note:'Take the positive root, because $\\varphi/2$ lies between $0$ and $90^{\\circ}$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · Invert the phase', tex:'\\varphi=\\gamma Bt\\;\\Longrightarrow\\;B=\\frac{\\varphi}{\\gamma t}=\\frac{1.047}{1.76\\times10^{11}\\times10^{-6}}\\approx5.9\\times10^{-6}\\ \\text{T}',
+      {t:'eq', label:'Step 2 · Invert the phase', tex:'\\varphi=\\gamma Bt\\;\\Longrightarrow\\;B=\\frac{\\varphi}{\\gamma t}\\approx\\frac{1.047}{1.76\\times10^{11}\\times10^{-6}}\\approx5.9\\times10^{-6}\\ \\text{T}',
         note:'The phase must be in radians here, because $\\gamma$ is in radians per second per tesla.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 3 · What the fraction cost', tex:'\\sigma_{P}=\\sqrt{\\frac{P(1-P)}{N}}\\le0.01\\;\\Longrightarrow\\;N\\ge\\frac{0.75\\times0.25}{10^{-4}}=1875\\ \\text{shots}',
@@ -16493,7 +16495,7 @@ const SC = [
       [{t:'card', head:'2 · States, measurement and dynamics', items:[
         {t:'small', html:'The Born rule, projective and general measurement, expectation values, the uncertainty relation, and evolution under a Hamiltonian.'}]}],
       [{t:'card', head:'3 · Mixed states and entanglement', items:[
-        {t:'small', html:'The density operator, quantum channels, relaxation and dephasing, the partial trace, the Schmidt decomposition, and the Bell correlations no classical model reproduces.'}]}],
+        {t:'small', html:'The density operator, quantum channels, relaxation and dephasing, the partial trace, the Schmidt decomposition, and the Bell correlations no local classical model reproduces.'}]}],
       [{t:'card', head:'4 · The Bloch sphere and quantum gates', items:[
         {t:'small', html:'One qubit drawn as a ball, every single-qubit gate as a rotation of it, and the two-qubit gates that entangle.'}]}],
       [{t:'card', head:'5 · Circuits and protocols', items:[
@@ -16532,7 +16534,7 @@ const SC = [
     ]}],
     [{t:'card', head:'The conventions are fixed', items:[
       {t:'fig', svg:icoBloch},
-      {t:'small', html:'Qubits are ordered $|q_{n-1}\\ldots q_0\\rangle$; a global phase is not physical and a relative one is; $\\hbar=1$. The notation panel repeats all of them.'}
+      {t:'small', html:'Qubits are ordered $|q_{n-1}\\ldots q_0\\rangle$; a global phase is not physical and a relative one is; the inner product conjugates its first argument; $\\hbar=1$. The notation panel repeats all of them.'}
     ]}]
   ]},
   {t:'reveal', at:1, items:[
@@ -17077,7 +17079,7 @@ function figTensor(){
   return growBlocks({w:520,h:216,items:boxLabelsCentred(items)});
 }
 
-/* Why the exponential of a Hermitian operator is unitary, drawn as what it
+/* Why e^{-i theta G}, with G Hermitian and theta real, is unitary, drawn as what it
    does to the eigenvalues: a real number goes in, a number of modulus one
    comes out. */
 function figGenerator(){
@@ -17246,7 +17248,7 @@ const SC = [
       {t:'note', kind:'warn', head:'Not one or the other', html:'A superposition is one state with two amplitudes. It is not a qubit that is secretly $|0\\rangle$ or $|1\\rangle$; the interferometer of Chapter 0 tells the two ideas apart.'}]},
   ], right:[
     {t:'eq', key:true, label:'Ket', tex:'|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle = \\begin{bmatrix}\\alpha\\\\ \\beta\\end{bmatrix}, \\qquad \\alpha,\\beta\\in\\mathbb{C}',
-      note:'Adding two states, or scaling one by a complex number, gives a state. That closure is what <b>superposition</b> means.'},
+      note:'Adding two state vectors, or scaling one by a complex number, gives a vector of the same space; a non-zero result is rescaled to a state. That closure is what <b>superposition</b> means.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Normalisation', tex:'|\\alpha|^{2} + |\\beta|^{2} = 1',
         note:'Divide a column by its length to get the state. $(2+i,\\,1-3i)$ has squared length $5+10=15$, so its probabilities are $\\tfrac13$ and $\\tfrac23$.'}]},
@@ -17344,7 +17346,7 @@ const SC = [
     {t:'fig', frame:true, grow:true, svg:()=>figOverlap(),
       caption:'The squared overlap of $|0\\rangle$ with $|\\psi(\\theta)\\rangle=\\cos(\\theta/2)|0\\rangle+\\sin(\\theta/2)|1\\rangle$ is $\\cos^{2}(\\theta/2)$: $1$ at $\\theta=0$, one half at $\\theta=\\pi/2$, $0$ at $\\theta=\\pi$.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'An overlap is an angle', html:'An overlap of one half is the cosine of an angle. Turning it into a chance of a correct guess needs the measurement rules of Chapter 2.'}]},
+      {t:'note', kind:'warn', head:'An overlap is an angle', html:'A squared overlap of one half is the squared cosine of an angle. Turning it into a chance of a correct guess needs the measurement rules of Chapter 2.'}]},
   ], right:[
     {t:'eq', tex:'\\|a\\| = \\sqrt{\\langle a|a\\rangle}, \\qquad \\langle a|b\\rangle = 0 \\;\\Longleftrightarrow\\; \\text{orthogonal}'},
     {t:'eq', key:true, label:'Cauchy-Schwarz', tex:'|\\langle a|b\\rangle| \\le \\|a\\|\\,\\|b\\|',
@@ -17373,7 +17375,7 @@ const SC = [
       note:'Take $\\|a\\|=1$. Define $|b_{\\perp}\\rangle$ as what is left after removing the part along $|a\\rangle$. It is orthogonal to $|a\\rangle$ because $\\langle a|a\\rangle=1$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Add the squared lengths', tex:'\\|b\\|^{2}=|\\langle a|b\\rangle|^{2}+\\|b_{\\perp}\\|^{2}',
-        note:'Expand $\\langle b|b\\rangle$ with the split of Step 1. The two cross terms each contain $\\langle a|b_{\\perp}\\rangle=0$, so only the two squared lengths are left. This is Pythagoras.'}]},
+        note:'Expand $\\langle b|b\\rangle$ with the split of Step 1. One cross term contains $\\langle a|b_{\\perp}\\rangle=0$ and the other its conjugate, also zero, so only the two squared lengths are left. This is Pythagoras.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Drop the orthogonal part', tex:'|\\langle a|b\\rangle|^{2}\\le\\|b\\|^{2}\\;\\Longrightarrow\\;|\\langle a|b\\rangle|\\le\\|a\\|\\,\\|b\\|',
         note:'$\\|b_{\\perp}\\|^{2}\\ge0$. For an $|a\\rangle$ that is not of unit length, apply this to $|a\\rangle/\\|a\\|$. Equality needs $|b_{\\perp}\\rangle=0$: the two vectors are parallel.'}]}
@@ -17455,7 +17457,7 @@ const SC = [
     {t:'fig', frame:true, grow:true, svg:()=>figComplex(),
       caption:'A complex number, its modulus $r$, its phase $\\varphi$ and its conjugate. Conjugation is a reflection in the real axis. It is not a rotation by $\\pi$, which would give $-z$.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'Where the phase gets lost', html:'$\\arctan(y/x)=\\arctan(-1)=-\\pi/4$ points at $1-i$, not at $-1+i$. Use $\\operatorname{atan2}(y,x)$, which is <code>np.angle</code> in NumPy.'}]},
+      {t:'note', kind:'err', head:'Where the phase gets lost', html:'$\\arctan(y/x)=\\arctan(-1)=-\\pi/4$ points at $1-i$, not at $-1+i$. Use $\\operatorname{atan2}(y,x)$, which is <code>np.arctan2(y, x)</code> in NumPy, or <code>np.angle(z)</code> for a complex <code>z</code>.'}]},
   ], right:[
     {t:'eq', key:true, label:'Polar form', tex:'z = x + iy = r\\,e^{i\\varphi}, \\qquad r=|z|=\\sqrt{x^{2}+y^{2}}',
       note:'$zz^{*}=|z|^{2}$. The modulus becomes a probability; the phase acts only against another phase.'},
@@ -17525,9 +17527,9 @@ const SC = [
   {t:'title', text:'Worked Example: A Relative Phase Through a Hadamard'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figPhaseBars(),
-      caption:'The relative phase decides the output. A phase of $1$ gives $P(0)=1$, a phase of $-1$ gives $P(0)=0$, and $i$ gives $\\tfrac12$, worked out here.'},
+      caption:'The relative phase decides the output. A relative phase factor of $1$ gives $P(0)=1$, a factor of $-1$ gives $P(0)=0$, and $i$ gives $\\tfrac12$, worked out here.'},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Dropping the $i$ as "only a phase". It is a relative phase, between the two amplitudes. Without it the state is $|{+}\\rangle$ and $P(0)=1$; with it $P(0)=\\tfrac12$.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'Dropping the $i$ as "only a phase". It is a relative phase factor between the two amplitudes, a relative phase of $\\pi/2$. Without it the state is $|{+}\\rangle$ and $P(0)=1$; with it $P(0)=\\tfrac12$.'}]}
   ], right:[
     {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac{1}{\\sqrt2}\\left(|0\\rangle+i|1\\rangle\\right)$ goes through a Hadamard, $H|0\\rangle=|{+}\\rangle$ and $H|1\\rangle=|{-}\\rangle$.<div class="nsep"></div>What is $P(0)$ at the output?',
       ask:{key:'m1-phase-ex', choices:['$\\tfrac12$','$1$','$0$'], answer:0,
@@ -17540,7 +17542,7 @@ const SC = [
         note:'Write $|{\\pm}\\rangle$ in the $Z$ basis, then add the coefficients of $|0\\rangle$ and of $|1\\rangle$ separately.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 3 · The probability', tex:'P(0)=\\left|\\tfrac{1+i}{2}\\right|^{2}=\\tfrac{1^{2}+1^{2}}{4}=\\tfrac12,\\qquad P(1)=\\left|\\tfrac{1-i}{2}\\right|^{2}=\\tfrac12',
-        note:'The squared modulus of $1\\pm i$ is $1+1=2$. The two amplitudes $1$ and $i$ are at right angles, so they neither add up fully nor cancel.'}]}
+        note:'The squared modulus of $1\\pm i$ is $1+1=2$. The two amplitudes $1/\\sqrt2$ and $i/\\sqrt2$ are at right angles in the complex plane, so they neither add up fully nor cancel.'}]}
   ]}
 ]},
 
@@ -17630,7 +17632,7 @@ const SC = [
       {t:'eq', label:'Applied twice', tex:'P_{u}^{2} = |u\\rangle\\underbrace{\\langle u|u\\rangle}_{=\\,1}\\langle u| = P_{u}',
         note:'So an eigenvalue satisfies $\\lambda^{2}=\\lambda$: only $0$ (discarded) and $1$ (kept).'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'A projector shortens a state', html:'In the figure $P|0\\rangle$ has length $1/\\sqrt2$, not $1$. The lost length is the probability of the other outcome. Renormalising is a separate step, taken in Chapter 2.'}]},
+      {t:'note', kind:'err', head:'A projector shortens a state', html:'In the figure $P|0\\rangle$ has length $1/\\sqrt2$, not $1$. The lost squared length, $1-\\tfrac12=\\tfrac12$, is the probability of the other outcome. Renormalising is a separate step, taken in Chapter 2.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$P=|1\\rangle\\langle 1|$ and $|v\\rangle=\\tfrac{\\sqrt3}{2}|0\\rangle+\\tfrac12|1\\rangle$.<div class="nsep"></div>What is the length of $P|v\\rangle$?',
         ask:{key:'m1-proj', choices:['$\\tfrac12$','$\\tfrac{\\sqrt3}{2}$','$1$'], answer:0,
@@ -18130,7 +18132,7 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
 
 /* ---------------------------------------------------------------- 1.6.4 -- */
 { id:'m1-gen', module:'M1', nav:'Hermitian Generators of Unitaries', title:'Hermitian Generators of Unitaries',
-  objective:'Show that the exponential of a Hermitian operator is unitary and derive its closed form for a Pauli.',
+  objective:'Show that a Hermitian operator times minus i and a real angle exponentiates to a unitary, and derive its closed form for a Pauli.',
   keywords:'generator exponential unitary family pauli series even odd terms closed form cosine sine',
   src:'L3 · Hermitian generators produce unitary transformations', steps:3, slide:true, blocks:[
   {t:'eyebrow', text:'Module 1 · Hermitian and unitary operators'},
@@ -18185,7 +18187,7 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
   {t:'title', text:'The Half Angle'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figHalfAngle(),
-      caption:'The two coefficients over two full turns. At $\\theta=2\\pi$ the operator is $-I$; at $\\theta=4\\pi$ it is $I$ again. On one branch of a superposition that $-1$ becomes a relative phase, and Chapter 5 uses it.'},
+      caption:'The factors $\\cos(\\theta/2)$ and $\\sin(\\theta/2)$ over two full turns. At $\\theta=2\\pi$ the operator is $-I$; at $\\theta=4\\pi$ it is $I$ again. On one branch of a superposition that $-1$ becomes a relative phase, and Chapters 4 and 5 use it.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Not a typing accident', html:'The operator has period $4\\pi$ and the state has period $2\\pi$. They agree because $-1$ on the whole state is a global phase, which is not physical.'}]},
   ], right:[
@@ -18301,7 +18303,7 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
   {t:'title', text:'The Spectral Theorem'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figSpectral(),
-      caption:'An operator taken apart into eigenvalues and projectors, and put back together exactly. In Chapter 2 each projector becomes one outcome of a measurement.'}
+      caption:'An operator taken apart into eigenvalues and projectors, and put back together exactly. In Chapter 2 each eigenvalue becomes one outcome of a measurement, with the sum of its projectors.'}
   ], right:[
     {t:'eq', key:true, label:'Spectral decomposition', tex:'A = \\sum_{k}\\lambda_{k}P_{k}, \\qquad P_{k}=|v_{k}\\rangle\\langle v_{k}|',
       note:'A Hermitian operator has an orthonormal eigenbasis; weight each projector by its eigenvalue.'},
@@ -18502,7 +18504,7 @@ realGallery({ id:'m1-real-spectral', nav:'The Spectral Theorem Around Us', title
       {t:'note', kind:'err', head:'Finite at every point is not enough', html:'A function can be finite at each point and still have an infinite squared norm on an unbounded interval. The integral of $|f|^{2}$ decides membership.'}]},
   ], right:[
     {t:'eq', key:true, label:'Inner product of functions', tex:'\\langle f|g\\rangle = \\int_{a}^{b} f^{*}(x)\\,g(x)\\,\\mathrm{d}x, \\qquad \\|f\\|^{2}=\\int_{a}^{b}|f(x)|^{2}\\,\\mathrm{d}x',
-      note:'The sum over entries becomes an integral. A function whose $\\|f\\|^{2}$ is finite belongs to $L^{2}[a,b]$ and can be normalised and used as a state.'},
+      note:'The sum over entries becomes an integral. A function whose $\\|f\\|^{2}$ is finite belongs to $L^{2}[a,b]$ and, if it is not zero, can be normalised and used as a state.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned}\\langle u|v\\rangle &= \\tfrac{1}{\\pi}\\int_{-\\pi}^{\\pi}\\sin x\\cos x\\,\\mathrm{d}x = 0 \\\\ \\|u\\|^{2} &= \\tfrac{1}{\\pi}\\int_{-\\pi}^{\\pi}\\sin^{2}x\\,\\mathrm{d}x = 1\\end{aligned}',
         note:'The product $\\sin x\\cos x$ is odd on a symmetric interval, so its integral vanishes.'}]},
@@ -18667,11 +18669,11 @@ realGallery({ id:'m1-real-functions', nav:'Functions as Vectors Around Us', titl
     caption:'Three moves, in the order they are usually needed. Each one turns an expression you cannot evaluate into a sum of expressions you can, and every derivation in the next five chapters is some sequence of them.'},
   {t:'grid', cols:4, gap:'20px', items:[
     [{t:'card', head:'States', items:[
-      {t:'small', html:'A state is a normalised column of complex amplitudes. Its coefficients in a basis are inner products with that basis, and they change when the basis does while the state does not.'}]}],
+      {t:'small', html:'A state is a normalised column of complex amplitudes. Its coefficients in an orthonormal basis are inner products with that basis, and they change when the basis does while the state does not.'}]}],
     [{t:'card', head:'Phase', items:[
       {t:'small', html:'A phase on the whole state is not physical and may be dropped. A phase between two terms is physical and may never be dropped. Every interference effect in this course is the second kind.'}]}],
     [{t:'card', head:'Operators', items:[
-      {t:'small', html:'Hermitian means real eigenvalues and an orthonormal eigenbasis, which is what an observable needs. Unitary means every inner product is preserved, which is what a gate needs. The exponential of a Hermitian operator is unitary.'}]}],
+      {t:'small', html:'Hermitian means real eigenvalues and an orthonormal eigenbasis, which is what an observable needs. Unitary means every inner product is preserved, which is what a gate needs. With $G$ Hermitian and $\\theta$ real, $e^{-i\\theta G}$ is unitary; $e^{G}$ itself is not in general.'}]}],
     [{t:'card', head:'Composition', items:[
       {t:'small', html:'Two systems make one by the tensor product, so dimensions multiply and $n$ qubits carry $2^{n}$ amplitudes. That is the whole origin of the exponential, and it buys nothing until the readout is arranged.'}]}]
   ]},
@@ -18682,7 +18684,7 @@ realGallery({ id:'m1-real-functions', nav:'Functions as Vectors Around Us', titl
     ]}
   ]},
   {t:'reveal', at:2, items:[
-    {t:'note', kind:'def', head:'What comes next', html:'Chapter 2 adds the physics this chapter deliberately left out: which operator a laboratory instrument corresponds to, how an amplitude becomes a probability, what the state is after a measurement, and why the evolution of a closed system is the exponential of a Hermitian operator. Every one of those is a sentence about objects defined here.'}
+    {t:'note', kind:'def', head:'What comes next', html:'Chapter 2 adds the physics this chapter deliberately left out: which operator a laboratory instrument corresponds to, how an amplitude becomes a probability, what the state is after a measurement, and why the evolution of a closed system is the exponential of $-it$ times a Hermitian operator. Every one of those is a sentence about objects defined here.'}
   ]}
 ]}
 ,
@@ -18795,14 +18797,15 @@ window.SCENES_M1 = SC;
    Chapter 1 built the language. This chapter says what the objects in it are
    for: which operator a laboratory instrument corresponds to, how an amplitude
    becomes a probability, what the state is after a reading has been taken, and
-   why the evolution of a closed system is the exponential of a Hermitian
-   operator.
+   why the evolution of a closed system is the exponential of -it times a
+   Hermitian operator.
 
    Four things in here are the ones students get wrong, and each has a scene of
    its own. An expectation value is an average over repetitions and is very
    often not a value the instrument can return at all. Choosing a measurement
    basis is choosing a different experiment, not a change of coordinates. Two
-   observables that do not commute cannot both be sharp on one state, and that
+   observables that do not commute share no eigenbasis, so not every state can be
+   sharp for both, and that
    is a statement about the state rather than about the clumsiness of the
    apparatus. And a histogram of counts is an estimate with an error bar on it,
    never the distribution itself.
@@ -18871,7 +18874,7 @@ function figShot(){
 /* One state, three measurements. The bars are computed from the state, so the
    figure cannot disagree with the arithmetic beside it. */
 function figThreeBases(){
-  const th = Math.PI/3, ph = Math.PI/4;
+  const th = Math.PI/3, ph = 0;
   const c = Math.cos(th/2), s = Math.sin(th/2);
   const rx = Math.sin(th)*Math.cos(ph), ry = Math.sin(th)*Math.sin(ph), rz = Math.cos(th);
   const a = P.Axes({w:560,h:250,xr:[0,6.5],yr:[0,1.12],
@@ -19081,8 +19084,8 @@ function figDrive(){
     a.poly([[0,0],[x,y]],{color:C.grid,width:1.4,dash:'4 4'});
     a.note(x,y,t,{fs:13,color:col,dx:x>0?8:10,dy:y>0?-6:22,tex:true});
   });
-  [0.15,0.5,1.0,2.2].forEach((r,i)=>{
-    const ang = Math.atan2(1, r*2);
+  [4,1,0.5,0].forEach((d,i)=>{
+    const ang = Math.atan(d);
     const col = [C.err,C.h,C.out,C.mid][i];
     a.poly([[0,0],[Math.cos(ang)*1.05, Math.sin(ang)*1.05]],{color:col,width:2.4});
     a.point(Math.cos(ang)*1.05, Math.sin(ang)*1.05,{color:col,r:5});
@@ -19462,7 +19465,7 @@ const SC = [
   {t:'title', text:'Worked Example: One State, Three Bases'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figThreeBases(),
-      caption:'One state read by three instruments. The figure uses its own state; the steps beside it do the same work for the state in the example.'},
+      caption:'The state of the example read by three instruments. The steps beside it compute these bars.'},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Mixing probabilities instead of amplitudes: $\\tfrac34\\cdot\\tfrac12+\\tfrac14\\cdot\\tfrac12=\\tfrac12$ for $p(+)$. That drops the cross term. Add the amplitudes first, then square.'}]}
   ], right:[
@@ -19861,7 +19864,7 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
       {t:'note', kind:'warn', head:'Not a clumsy apparatus', html:'The reason is not that a measurement kicks the system. No state is an eigenvector of both $X$ and $Z$, so no preparation makes both readings certain.'}]},
   ], right:[
     {t:'eq', key:true, label:'Commutator', tex:'[A,B] = AB - BA',
-      note:'Two observables can both be sharp on one state when they share an eigenbasis. For Hermitian operators that happens exactly when $[A,B]=0$.'},
+      note:'Two observables are both sharp on one state when that state is an eigenvector of both. For Hermitian operators they share a whole eigenbasis exactly when $[A,B]=0$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} [X,Z] &= \\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix} - \\begin{bmatrix}0&1\\\\-1&0\\end{bmatrix} \\\\ &= \\begin{bmatrix}0&-2\\\\2&0\\end{bmatrix} = -2iY \\end{aligned}',
         note:'The first matrix is $XZ$ and the second is $ZX$. The result is not zero, so no state has a sharp $X$ and a sharp $Z$ together.'}]},
@@ -20641,7 +20644,7 @@ realGallery({ id:'m2-real-geiger', nav:'Finite Shots Around Us',
     [{t:'card', head:'Averages', items:[
       {t:'small', html:'$\\langle A\\rangle=\\langle\\psi|A|\\psi\\rangle$ is a mean over repetitions, usually not a possible reading. $\\operatorname{Var}(A)=\\langle A^{2}\\rangle-\\langle A\\rangle^{2}$, and it vanishes exactly on the eigenstates.'}]}],
     [{t:'card', head:'Compatibility', items:[
-      {t:'small', html:'$[A,B]=0$ exactly when the two can both be sharp. Otherwise $\\Delta A\\,\\Delta B\\ge\\tfrac12|\\langle[A,B]\\rangle|$ — a statement about two distributions, not about a clumsy instrument.'}]}],
+      {t:'small', html:'$[A,B]=0$ exactly when the two share an eigenbasis, on every state of which both are sharp. Otherwise $\\Delta A\\,\\Delta B\\ge\\tfrac12|\\langle[A,B]\\rangle|$ — a statement about two distributions, not about a clumsy instrument.'}]}],
     [{t:'card', head:'Evolution', items:[
       {t:'small', html:'$U(t)=e^{-iHt}$, unitary because $H$ is Hermitian. An energy eigenstate is stationary; two of them beat at their difference. A gate is a Hamiltonian run for a chosen time.'}]}]
   ]},
@@ -20652,7 +20655,7 @@ realGallery({ id:'m2-real-geiger', nav:'Finite Shots Around Us',
     ]}
   ]},
   {t:'reveal', at:2, items:[
-    {t:'note', kind:'def', head:'What comes next', html:'Everything here assumed the system is alone and its state is a single vector. Chapter 3 drops both: a system that is one half of a larger one has no vector of its own, and describing it needs the density operator. That is also where a measurement whose result was thrown away finally gets a proper description.'}
+    {t:'note', kind:'def', head:'What comes next', html:'Everything here assumed the system is alone and its state is a single vector. Chapter 3 drops both: a system that is one half of a larger, entangled one has no vector of its own, and describing it needs the density operator. That is also where a measurement whose result was thrown away finally gets a proper description.'}
   ]}
 ]},
 
@@ -20820,20 +20823,20 @@ function figRho(){
    inequality, and the region it cuts out is a half disc. Isotropic, because
    the shape of that region is the claim. */
 function figPhysical(){
-  /* 400 px over an x span of 1.60 and 150 px over a y span of 0.60: both
+  /* 400 px over an x span of 1.60 and 240 px over a y span of 0.96: both
      250 px to the unit, so the boundary is a genuine half circle. */
-  const a = P.Axes({w:480,h:224,xr:[-0.30,1.30],yr:[-0.05,0.55],
+  const a = P.Axes({w:480,h:314,xr:[-0.30,1.30],yr:[-0.05,0.91],
     pad:{l:56,r:24,t:30,b:44},
-    xticksOverride:[0,0.25,0.5,0.75,1], yticksOverride:[0,0.25,0.5],
+    xticksOverride:[0,0.25,0.5,0.75,1], yticksOverride:[0,0.25,0.5,0.75],
     grid:false, zeroAxes:true, arrows:false});
   a.area(p => Math.sqrt(Math.max(0,p*(1-p))), 0, 1, {color:C.dec.in});
   const arc=[]; for(let i=0;i<=160;i++){ const p=i/160; arc.push([p, Math.sqrt(Math.max(0,p*(1-p)))]); }
   a.poly(arc,{color:C.in,width:2.4});
   a.point(0.55,0.20,{color:C.out,r:6});
   a.note(0.55,0.20,'\\text{a state}',{fs:12.5,color:C.out,dx:12,dy:26,tex:true});
-  a.point(0.85,0.45,{color:C.err,r:6});
-  a.note(1.00,0.45,'\\text{not a state}',{fs:12.5,color:C.err,dy:5,tex:true});
-  a.note(1.26,0,'p_{0}',{fs:13,color:C.ink,anchor:'end',dy:34,tex:true});
+  a.point(0.5,0.8,{color:C.err,r:6});
+  a.note(0.5,0.8,'\\text{not a state}',{fs:12.5,color:C.err,dx:12,dy:5,tex:true});
+  a.note(1.26,0,'p',{fs:13,color:C.ink,anchor:'end',dy:34,tex:true});
   a.note(-0.28,0.30,'|c|',{fs:13,color:C.ink,dy:0,tex:true});
   return a.svg();
 }
@@ -20876,8 +20879,8 @@ function figBall(){
   a.poly([[0,0],mx],{color:C.mid,width:2.6});
   a.point(mx[0],mx[1],{color:C.mid,r:6});
   a.note(mx[0],mx[1],'\\text{mixed}',{fs:13,color:C.mid,dx:10,dy:16,tex:true});
-  a.point(0,0,{color:C.err,r:6});
-  a.note(0,0,'I/2',{fs:13,color:C.err,dx:-10,dy:-12,tex:true,anchor:'end'});
+  a.point(0,0,{color:C.ink,r:6});
+  a.note(0,0,'I/2',{fs:13,color:C.ink,dx:-10,dy:-12,tex:true,anchor:'end'});
   a.note(1.22,0,'x',{fs:13,color:C.muted,dx:6,dy:18,tex:true});
   a.note(0,1.10,'z',{fs:13,color:C.muted,dx:8,tex:true});
   return a.svg();
@@ -21417,7 +21420,7 @@ const SC = [
       note:'The bra is the conjugate transpose of the ket. A column times a row is a matrix, and entry $jk$ is $c_{j}c_{k}^{*}$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Put in the numbers', tex:'\\begin{aligned}c_{0}&=\\tfrac{1}{\\sqrt2},\\quad c_{1}=\\tfrac{i}{\\sqrt2},\\quad c_{0}c_{1}^{*}=\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{-i}{\\sqrt2}=-\\tfrac{i}{2}\\\\\\rho&=\\tfrac12\\begin{bmatrix}1&-i\\\\i&1\\end{bmatrix}\\end{aligned}',
-        note:'For $|\\psi\\rangle=\\tfrac{1}{\\sqrt2}(|0\\rangle+i|1\\rangle)$. Conjugating $c_{1}=i/\\sqrt2$ gives $-i/\\sqrt2$, and that sign is the relative phase.'}]},
+        note:'For $|\\psi\\rangle=\\tfrac{1}{\\sqrt2}(|0\\rangle+i|1\\rangle)$. Conjugating $c_{1}=i/\\sqrt2$ gives $-i/\\sqrt2$. The relative phase is $+\\pi/2$; the minus sign comes from the conjugation, so the upper-right entry holds the conjugate phase factor.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Check that it is pure', tex:'\\begin{aligned}\\rho^{2}&=\\tfrac14\\begin{bmatrix}1+(-i)(i)&-i-i\\\\i+i&(i)(-i)+1\\end{bmatrix}\\\\&=\\tfrac14\\begin{bmatrix}2&-2i\\\\2i&2\\end{bmatrix}=\\rho\\end{aligned}',
         note:'Square the matrix row by column. The result is $\\rho$ again, and $\\operatorname{Tr}\\rho=\\tfrac12+\\tfrac12=1$. Both hold for every pure state, because $\\langle\\psi|\\psi\\rangle=1$.'}]}
@@ -21558,7 +21561,7 @@ const SC = [
       note:'Use entry $jk=c_{j}c_{k}^{*}$. For $|{+}i\\rangle=\\tfrac{1}{\\sqrt2}(1,\\,i)$ the top-right entry is $\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{-i}{\\sqrt2}=-\\tfrac{i}{2}$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Average the X-basis pair', tex:'\\tfrac12\\left(|{+}\\rangle\\langle{+}|+|{-}\\rangle\\langle{-}|\\right)=\\tfrac14\\begin{bmatrix}1+1&1-1\\\\1-1&1+1\\end{bmatrix}=\\tfrac12 I',
-        note:'Each weight is $\\tfrac12$ and each matrix carries another $\\tfrac12$. The off-diagonal entries are $+1$ and $-1$, and they cancel.'}]},
+        note:'Each weight is $\\tfrac12$ and each matrix carries another $\\tfrac12$. Inside that factor $\\tfrac12$ the off-diagonal entries are $+1$ and $-1$, and they cancel.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Average the Y-basis pair', tex:'\\tfrac12\\left(|{+}i\\rangle\\langle{+}i|+|{-}i\\rangle\\langle{-}i|\\right)=\\tfrac14\\begin{bmatrix}2&-i+i\\\\i-i&2\\end{bmatrix}=\\tfrac12 I',
         note:'The same cancellation, with $\\pm i$ in place of $\\pm1$. Three preparations, one matrix, so no measurement can tell them apart.'}]}
@@ -21662,7 +21665,7 @@ const SC = [
       note:'Add the four matrices entry by entry. $X$ fills the off-diagonal with $r_{x}$, $Y$ with $\\mp ir_{y}$, and $Z$ the diagonal with $\\pm r_{z}$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · The purity', tex:'\\begin{aligned}\\operatorname{Tr}\\rho^{2}&=\\tfrac14\\left[(1+r_{z})^{2}+(1-r_{z})^{2}+2(r_{x}^{2}+r_{y}^{2})\\right]\\\\&=\\tfrac14\\left[2+2|\\mathbf{r}|^{2}\\right]=\\tfrac12\\left(1+|\\mathbf{r}|^{2}\\right)\\end{aligned}',
-        note:'Use the purity as the sum of $|\\rho_{jk}|^{2}$. Each off-diagonal entry has $|r_{x}\\pm ir_{y}|^{2}=r_{x}^{2}+r_{y}^{2}$, and the cross terms $\\pm2r_{z}$ cancel.'}]},
+        note:'Use the purity as the sum of $|\\rho_{jk}|^{2}$. The off-diagonal entries are $(r_{x}\\mp ir_{y})/2$; inside the factor $\\tfrac12$, which the purity line carries as $\\tfrac14$, each has $|r_{x}\\mp ir_{y}|^{2}=r_{x}^{2}+r_{y}^{2}$, and the cross terms $\\pm2r_{z}$ cancel.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · The eigenvalues', tex:'\\det\\rho=\\tfrac14\\left(1-|\\mathbf{r}|^{2}\\right)\\;\\Longrightarrow\\;\\lambda=\\tfrac12\\pm\\sqrt{\\tfrac14-\\det\\rho}=\\tfrac12\\left(1\\pm|\\mathbf{r}|\\right)',
         note:'The determinant is $\\tfrac14\\left[(1-r_{z}^{2})-(r_{x}^{2}+r_{y}^{2})\\right]$. The eigenvalue formula is the one from the derivation of physical matrices.'}]}
@@ -21808,7 +21811,7 @@ const SC = [
       {t:'eq', label:'Step 2 · Put in the numbers', tex:'\\rho_{00}=\\tfrac12+\\tfrac12\\cdot\\tfrac12=0.75,\\quad\\rho_{11}=\\tfrac12\\cdot\\tfrac12=0.25,\\quad\\rho_{01}=\\sqrt{0.5}\\cdot\\tfrac12\\approx0.354',
         note:'The trace is $0.75+0.25=1$, so no probability was lost.'}]},
     {t:'reveal', at:3, items:[
-      {t:'eq', label:'Step 3 · The purity', tex:'\\begin{aligned}\\gamma_{\\mathrm{out}}&=0.75^{2}+0.25^{2}+2\\left(\\tfrac{\\sqrt2}{4}\\right)^{2}\\\\&=0.5625+0.0625+0.25=0.875\\end{aligned}',
+      {t:'eq', label:'Step 3 · The purity', tex:'\\begin{aligned}\\operatorname{Tr}\\rho_{\\mathrm{out}}^{2}&=0.75^{2}+0.25^{2}+2\\left(\\tfrac{\\sqrt2}{4}\\right)^{2}\\\\&=0.5625+0.0625+0.25=0.875\\end{aligned}',
         note:'The purity is the sum of $|\\rho_{jk}|^{2}$ over all four entries, and the coherence appears twice. Below one, so the output is mixed.'}]}
   ]}
 ]},
@@ -21890,9 +21893,9 @@ const SC = [
   {t:'title', text:'Relaxation and Dephasing Times'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figT1T2(),
-      caption:'Population and coherence against time, for $T_{2}=1.5\\,T_{1}$. The faint curve is the ceiling $T_{2}=2T_{1}$: no coherence decays more slowly than that.'},
+      caption:'Population and coherence against time, each divided by its value at $t=0$, for $T_{2}=1.5\\,T_{1}$. The faint curve is the ceiling $T_{2}=2T_{1}$: no coherence decays more slowly than that.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'$T_{2}$ and $T_{2}^{*}$ differ', html:'$T_{2}^{*}$ comes from a plain interference run and includes drift of the qubit frequency. A spin echo removes the drift and gives the longer $T_{2}$. Say which one was measured.'}]},
+      {t:'note', kind:'warn', head:'$T_{2}$ and $T_{2}^{*}$ differ', html:'$T_{2}^{*}$ comes from a plain interference run and includes drift of the qubit frequency. A spin echo cancels a frequency offset that stays constant during each run, and the $T_{2}$ it gives can be longer. Say which one was measured.'}]},
   ], right:[
     {t:'eq', key:true, label:'Two decays', tex:'\\begin{aligned} \\rho_{11}(t) &= \\rho_{11}^{\\mathrm{eq}} + \\left[\\rho_{11}(0)-\\rho_{11}^{\\mathrm{eq}}\\right]e^{-t/T_{1}} \\\\ \\rho_{01}(t) &= e^{-t/T_{2}}\\,\\rho_{01}(0) \\end{aligned}',
       note:'$T_{1}$ is how long a population lasts, $T_{2}$ how long a relative phase lasts. Losing population also costs coherence: damping took $\\rho_{01}$ as $\\sqrt{1-\\gamma}$, which is half the rate.'},
@@ -22200,7 +22203,7 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
       note:'The amplitudes of a product come from the ordering derivation. The two products in the determinant are the same four numbers.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Determinant zero gives a product', tex:'\\begin{aligned}c_{0}c_{3}=c_{1}c_{2}&\\;\\Longrightarrow\\;(c_{0},c_{1})=a\\,(c,d),\\;\\;(c_{2},c_{3})=b\\,(c,d)\\\\&\\;\\Longrightarrow\\;|\\psi\\rangle=\\left(a|0\\rangle+b|1\\rangle\\right)\\otimes\\left(c|0\\rangle+d|1\\rangle\\right)\\end{aligned}',
-        note:'A two-by-two matrix with determinant zero has rank one, so both rows are multiples of one row $(c,d)$. Those multiples are the left qubit\u2019s amplitudes.'}]},
+        note:'A non-zero two-by-two matrix with determinant zero has rank one; this one is not zero, because the state is normalised. So both rows are multiples of one row $(c,d)$, taken as a unit row. Those multiples are the left qubit\u2019s amplitudes.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Factor the example', tex:'\\tfrac12\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}:\\quad(c,d)=\\tfrac{1}{\\sqrt2}(1,1),\\;\\;a=b=\\tfrac{1}{\\sqrt2}\\;\\Longrightarrow\\;|{+}\\rangle\\otimes|{+}\\rangle',
         note:'Both rows are $\\tfrac{1}{\\sqrt2}$ times the unit row $\\tfrac{1}{\\sqrt2}(1,1)$. Check: $ac=\\tfrac12$, as in the array.'}]}
@@ -22216,7 +22219,7 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
   {t:'title', text:'The Schmidt Decomposition'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figSchmidt(),
-      caption:'The two Schmidt coefficients of $\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$. At the ends one is zero and the state is a product. Where they are equal the state is maximally entangled.'},
+      caption:'The squared Schmidt coefficients $\\lambda_{1}=\\cos^{2}\\theta$ and $\\lambda_{2}=\\sin^{2}\\theta$ of $\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$. At the ends one is zero and the state is a product. Where they are equal the state is maximally entangled.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Both sides agree', html:'$\\rho_{A}$ and $\\rho_{B}$ have the same non-zero eigenvalues. So one qubit entangled with a thousand others still has at most two Schmidt terms.'}]},
   ], right:[
@@ -22226,7 +22229,7 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
       {t:'eq', label:'Example', tex:'\\begin{aligned} |\\psi\\rangle &= \\tfrac{\\sqrt3}{2}\\,|00\\rangle + \\tfrac12\\,|11\\rangle \\\\ \\lambda &= \\tfrac34, \\ \\tfrac14, \\quad r = 2 \\end{aligned}',
         note:'Already in Schmidt form. Rank two, so entangled but not maximally: $\\rho_{A}=\\operatorname{diag}(0.75,0.25)$ has purity $0.625$.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac{1}{\\sqrt5}\\left(2|00\\rangle+|11\\rangle\\right)$.<div class="nsep"></div>What are its Schmidt coefficients $\\lambda_{k}$?',
+      {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac{1}{\\sqrt5}\\left(2|00\\rangle+|11\\rangle\\right)$.<div class="nsep"></div>What are the squared Schmidt coefficients $\\lambda_{k}$, the eigenvalues of its reduced state?',
         ask:{key:'m3-schmidt', choices:['$\\tfrac45$ and $\\tfrac15$','$\\tfrac{2}{\\sqrt5}$ and $\\tfrac{1}{\\sqrt5}$','$\\tfrac12$ and $\\tfrac12$'], answer:0,
           why:'The amplitudes are $\\sqrt{\\lambda_{k}}$, so square them: $\\tfrac45$ and $\\tfrac15$.'}}]}
   ]}
@@ -22268,7 +22271,7 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
       {t:'note', kind:'err', head:'Two things to state first', html:'The qubit ordering, and which qubits go in the rows. And the rank counts singular values above a stated tolerance: $10^{-16}$ is a zero, not a third term.'}]},
   ], right:[
     {t:'eq', key:true, label:'Reshape, then SVD', tex:'|\\psi\\rangle = \\sum_{i,j} C_{ij}\\,|i\\rangle_{A}|j\\rangle_{B}, \\qquad C = U\\Sigma V^{\\dagger}',
-      note:'Rows are the first system and columns the second. The singular values are the square roots $\\sqrt{\\lambda_{k}}$ and the singular vectors are the two Schmidt bases. Also $\\rho_{A}=CC^{\\dagger}$.'},
+      note:'Rows are the first system and columns the second. The singular values are the square roots $\\sqrt{\\lambda_{k}}$. The Schmidt basis of the first system is the columns of $U$, and that of the second is the columns of $V^{*}$, the complex conjugate of $V$. For a real $C$ the SVD can be chosen real, and then $V^{*}=V$. Also $\\rho_{A}=CC^{\\dagger}$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} c &= \\left(\\tfrac{\\sqrt3}{2},\\,0,\\,0,\\,\\tfrac12\\right) \\\\ C &= \\begin{bmatrix}\\sqrt3/2&0\\\\0&1/2\\end{bmatrix}, \\quad \\lambda = \\tfrac34, \\ \\tfrac14 \\end{aligned}',
         note:'$C$ is already diagonal, so its singular values are $\\sqrt3/2$ and $1/2$. $CC^{\\dagger}=\\operatorname{diag}(0.75,0.25)$ is $\\rho_{A}$ by the block rule too.'}]},
@@ -22290,7 +22293,7 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
     {t:'fig', frame:true, grow:true, svg:()=>figSVD(),
       caption:'The recipe: reshape, then find the singular values of $C$. By hand, the squares of the singular values are the eigenvalues of $CC^{\\dagger}$.'}
   ], right:[
-    {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac{1}{\\sqrt3}\\left(|00\\rangle+|01\\rangle+|11\\rangle\\right)$.<div class="nsep"></div>Find its Schmidt coefficients. What is the larger $\\lambda$?',
+    {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac{1}{\\sqrt3}\\left(|00\\rangle+|01\\rangle+|11\\rangle\\right)$.<div class="nsep"></div>Find the eigenvalues of its reduced state. What is the larger eigenvalue $\\lambda$ of $\\rho_{A}$?',
       ask:{key:'m3-svd-ex', choices:['about $0.873$','$\\tfrac23$','$\\tfrac12$'], answer:0,
         why:'$\\lambda=\\tfrac12\\pm\\tfrac{\\sqrt5}{6}$, from the eigenvalues of $CC^{\\dagger}$. $\\tfrac23$ is $|c_{0}|^{2}+|c_{1}|^{2}$, the probability that $q_{1}$ reads $0$.'}},
     {t:'reveal', at:1, items:[
@@ -22319,7 +22322,7 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
       note:'Use the two-by-two rule from the derivation of physical matrices, $\\lambda=\\tfrac12\\pm\\sqrt{\\tfrac14-\\det}$. And $\\tfrac14-\\tfrac19=\\tfrac{5}{36}$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 4 · The Schmidt coefficients', tex:'\\sqrt{\\lambda_{1}}\\approx0.934,\\qquad\\sqrt{\\lambda_{2}}\\approx0.357,\\qquad r=2',
-        note:'Two non-zero terms, so the state is entangled, though far from maximally: the larger coefficient carries $87\\%$ of the weight.'}]},
+        note:'Two non-zero terms, so the state is entangled, though far from maximally: the larger squared coefficient, $\\lambda_{1}$, carries $87\\%$ of the weight.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'Check', html:'The two $\\lambda$ add to $1$. The singular values multiply to $|\\det C|=\\tfrac13$: $0.934\\times0.357\\approx0.333$. And $\\det C\\neq0$, so the product test also says entangled.'}]}
   ]}
@@ -22348,7 +22351,7 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
   steps:0, slide:true, blocks:[
   {t:'eyebrow', text:'Module 3 · Separability and the Schmidt decomposition'},
   {t:'title', text:'Laboratory F3 — The Product Test on a General State'},
-  {t:'small', html:'Three sliders set the size of $c_{1}$, $c_{2}$ and $c_{3}$ relative to $c_{0}$, and one sets the phase of $c_{3}$; the state is renormalised after every move. The left panel draws the four amplitudes as an array, each point sized by its own size. The right panel is the two Schmidt coefficients from an explicit $2\\times2$ eigenproblem. Find a setting where the determinant is exactly zero and watch one bar go with it.'},
+  {t:'small', html:'Three sliders set the size of $c_{1}$, $c_{2}$ and $c_{3}$ relative to $c_{0}$, and one sets the phase of $c_{3}$; the state is renormalised after every move. The left panel draws the four amplitudes as an array, each point sized by its own size. The right panel is the two squared Schmidt coefficients $\\lambda_{k}$ from an explicit $2\\times2$ eigenproblem. Find a setting where the determinant is exactly zero and watch one bar go with it.'},
   {t:'lab', id:'F3'}
 ]},
 
@@ -22371,14 +22374,14 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
   {t:'title', text:'Entanglement Entropy'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figEntropy(),
-      caption:'The entropy of a two-term Schmidt spectrum, against the larger coefficient. Zero at both ends, where the state is a product, and one bit in the middle.'},
+      caption:'The entropy of a two-term Schmidt spectrum, against $\\lambda_{1}$, with $\\lambda_{2}=1-\\lambda_{1}$. Zero at both ends, where the state is a product, and one bit in the middle.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Only for pure pairs', html:'For a mixed $\\rho_{AB}$, $S(\\rho_{A})$ mixes entanglement with classical noise. A separable noisy state can have a large $S(\\rho_{A})$ and no entanglement at all.'}]},
   ], right:[
     {t:'eq', key:true, label:'Von Neumann entropy', tex:'S(\\rho) = -\\operatorname{Tr}\\left(\\rho\\log_{2}\\rho\\right) = -\\sum_{k}\\lambda_{k}\\log_{2}\\lambda_{k}',
       note:'Zero for a pure state, $\\log_{2}d$ for $I/d$. For a pure pair, $S(\\rho_{A})=S(\\rho_{B})$ is the entanglement in bits. A Bell pair carries one bit, called one <b>ebit</b>.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Example', tex:'\\begin{aligned} S &= -0.75\\log_{2}0.75 - 0.25\\log_{2}0.25 \\\\ &= 0.75(0.415) + 0.25(2) \\approx 0.811 \\end{aligned}',
+      {t:'eq', label:'Example', tex:'\\begin{aligned} S &= -0.75\\log_{2}0.75 - 0.25\\log_{2}0.25 \\\\ &\\approx 0.75(0.415) + 0.25(2) \\approx 0.811 \\end{aligned}',
         note:'For $\\lambda=\\tfrac34,\\tfrac14$: entangled, and worth about four fifths of an ebit.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'Two Bell pairs are shared so that one qubit of each pair is on each side.<div class="nsep"></div>What is $S(\\rho_{A})$?',
@@ -22404,7 +22407,7 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
       {t:'eq', label:'Step 2 · The maximally mixed state', tex:'\\lambda_{k}=\\tfrac1d:\\quad S=-\\sum_{k=1}^{d}\\tfrac1d\\log_{2}\\tfrac1d=-\\log_{2}\\tfrac1d=\\log_{2}d',
         note:'All $d$ terms are equal, so the sum is $d$ times one term. For a qubit, $d=2$ gives one bit.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 3 · The example', tex:'\\begin{aligned}\\log_{2}0.75&=\\log_{2}3-2\\approx-0.415,\\qquad\\log_{2}0.25=-2\\\\S&=0.75(0.415)+0.25(2)\\approx0.311+0.5\\approx0.811\\end{aligned}',
+      {t:'eq', label:'Step 3 · The example', tex:'\\begin{aligned}\\log_{2}0.75&=\\log_{2}3-2\\approx-0.415,\\qquad\\log_{2}0.25=-2\\\\S&\\approx0.75(0.415)+0.25(2)\\approx0.311+0.5\\approx0.811\\end{aligned}',
         note:'Write $0.75=3/4$, so $\\log_{2}0.75=\\log_{2}3-\\log_{2}4$, with $\\log_{2}3\\approx1.585$. The minus signs in $S$ make both terms positive.'}]}
   ]}
 ]},
@@ -22473,7 +22476,7 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
         note:'$Y|0\\rangle=i|1\\rangle$ and $Y|1\\rangle=-i|0\\rangle$, from the columns of $Y$. Both terms pick up $-1$, so the state is an eigenvector with eigenvalue $-1$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Z on both, and the mixture', tex:'\\begin{aligned}Z\\otimes Z\\,|00\\rangle&=|00\\rangle,\\quad Z\\otimes Z\\,|11\\rangle=(-1)^{2}|11\\rangle\\;\\Longrightarrow\\;\\langle Z\\otimes Z\\rangle=1\\\\\\text{mixture: }\\langle X\\otimes X\\rangle&=\\tfrac12\\langle 00|11\\rangle+\\tfrac12\\langle 11|00\\rangle=0\\end{aligned}',
-        note:'The mixture agrees on $Z\\otimes Z$, since each branch has equal bits. On $X\\otimes X$ each branch is sent to the other, which is orthogonal to it, so the mean is $0$. $Y\\otimes Y$ is $0$ the same way.'}]}
+        note:'The mixture agrees on $Z\\otimes Z$, since each branch has equal bits. On $X\\otimes X$ each branch is sent to the other, which is orthogonal to it, so the mean is $0$. The mean of $Y\\otimes Y$ is $0$ the same way.'}]}
   ]}
 ]},
 
@@ -22488,7 +22491,7 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
     {t:'fig', frame:true, grow:true, svg:()=>figChshBox(),
       caption:'The assumption being tested. Whatever fixes a run also fixes all four answers, including the two nobody asked for. That alone traps the combination between $-2$ and $+2$.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'No quantum mechanics used', html:'Only that the four values exist together, and that one party\u2019s answer does not depend on the other party\u2019s setting.'}]},
+      {t:'note', kind:'def', head:'No quantum mechanics used', html:'Only that the four values exist together, that one party\u2019s answer does not depend on the other party\u2019s setting, and that the settings are chosen independently of the values.'}]},
   ], right:[
     {t:'eq', key:true, label:'CHSH combination', tex:'S = \\langle A_{0}B_{0}\\rangle + \\langle A_{0}B_{1}\\rangle + \\langle A_{1}B_{0}\\rangle - \\langle A_{1}B_{1}\\rangle',
       note:'Each party has two settings, and every reading is $\\pm1$. The minus sign on the last term is what makes the bound bite: with four plus signs both theories would reach four.'},
@@ -22520,7 +22523,7 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
         note:'$b_{0}$ and $b_{1}$ are each $\\pm1$, so they are either equal or opposite. In each case one bracket is $0$ and the other is $\\pm2$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Average over runs', tex:'S=\\langle A_{0}B_{0}\\rangle+\\langle A_{0}B_{1}\\rangle+\\langle A_{1}B_{0}\\rangle-\\langle A_{1}B_{1}\\rangle=\\overline{s}\\;\\Longrightarrow\\;|S|\\le2',
-        note:'Each correlation is an average of a product over the runs. If the settings are chosen independently of the run, the four averages are over the same runs, and an average of numbers $\\pm2$ stays in $[-2,2]$.'}]}
+        note:'Each correlation is an average of a product, and each pair of settings is measured on different runs. If the settings are chosen independently of the values, the four averages are over the same population of runs, so $S$ is the average of $s$, and an average of numbers $\\pm2$ stays in $[-2,2]$.'}]}
   ]}
 ]},
 
@@ -22754,7 +22757,7 @@ realGallery({ id:'m3-real-telescopes', nav:'Bell Correlations Around Us',
     [{t:'card', head:'Parts of a whole', items:[
       {t:'small', html:'$\\rho_{A}=\\operatorname{Tr}_{B}\\rho_{AB}$, defined by reproducing every measurement on $A$. A pure pair with mixed parts is entangled; the Schmidt rank counts and $S(\\rho_{A})$ weighs, in bits.'}]}],
     [{t:'card', head:'Correlations', items:[
-      {t:'small', html:'The Bell states share one reduced state and differ in every joint correlation. $|S|\\le 2$ for any model with pre-existing values; quantum mechanics reaches $2\\sqrt2$. No choice of setting moves the other party\u2019s distribution.'}]}]
+      {t:'small', html:'The Bell states share one reduced state and differ in their pattern of joint correlations. $|S|\\le 2$ for any model with pre-existing values; quantum mechanics reaches $2\\sqrt2$. No choice of setting moves the other party\u2019s distribution.'}]}]
   ]},
   {t:'reveal', at:1, items:[
     {t:'grid', cols:2, gap:'24px', items:[
@@ -23075,9 +23078,9 @@ function figCover(){
   const a = P.Axes({w:560,h:250,xr:[0,4],yr:[-1.25,1.25],
     xlabel:'\\alpha/\\pi', ylabel:'\\operatorname{Re}\\,\\langle0|R_{z}(\\alpha)|0\\rangle',
     pad:{l:78,r:24,t:30,b:46}, xtarget:4, ytarget:4});
-  a.curve(u => Math.cos(Math.PI*u/2), {color:C.in, width:2.4});
-  a.point(2,-1,{color:C.err,r:6});
-  a.note(2,-1,'\\text{a full turn gives } -I',{fs:12.5,color:C.err,dx:10*LS(),dy:18*LS(),tex:true});
+  a.curve(u => Math.cos(Math.PI*u/2), {color:C.mid, width:2.4});
+  a.point(2,-1,{color:C.h,r:6});
+  a.note(2,-1,'\\text{a full turn gives } -I',{fs:12.5,color:C.h,dx:10*LS(),dy:18*LS(),tex:true});
   a.point(4,1,{color:C.out,r:6});
   a.note(3.92,1,'\\text{two turns give } I',{fs:12.5,color:C.out,dy:-10,anchor:'end',tex:true});
   return a.svg();
@@ -23155,9 +23158,10 @@ function figHad(){
   a.poly([[0,0],[1,0]],{color:C.out,width:2.6});
   a.point(1,0,{color:C.out,r:6});
   a.note(1,0,'|{+}\\rangle',{fs:13,color:C.out,dx:8*LS(),dy:24*LS(),tex:true});
-  /* the half turn takes the top of the circle round to the right of it */
-  const sw=[]; for(let i=0;i<=40;i++){ const t=Math.PI/2*(1-i/40);
-    sw.push([1.12*Math.cos(t),1.12*Math.sin(t)]); }
+  /* the real orbit of z under the half turn, through (1/2, -1/sqrt2, 1/2):
+     it leaves the page plane */
+  const sw=[]; for(let i=0;i<=60;i++){ const t=Math.PI*i/60;
+    sw.push(pj((1-Math.cos(t))/2,-Math.sin(t)*R2,(1+Math.cos(t))/2)); }
   a.poly(sw,{color:C.mid,width:1.6,dash:'3 4'});
   a.note(1.80,0.44,'\\text{a half turn about}',{fs:12.5,color:C.muted,tex:true});
   a.note(1.80,0.04,'\\text{the diagonal exchanges}',{fs:12.5,color:C.muted,tex:true});
@@ -23177,7 +23181,7 @@ function figPhaseGate(){
   put(0,   '|{+}\\rangle',    C.in,  10, 24,'start');
   put(45,  'T|{+}\\rangle',   C.mid, 10, -6,'start');
   put(90,  'S|{+}\\rangle',   C.out,  0,-12,'middle');
-  put(180, 'Z|{+}\\rangle',   C.err,-10, 24,'end');
+  put(180, 'Z|{+}\\rangle',   C.out,-10, 24,'end');
   a.note(1.32,0,'x',{fs:13,color:C.muted,dy:-10,tex:true});
   a.note(1.90,-0.50,'\\text{every phase gate is a}',{fs:12.5,color:C.muted,tex:true});
   a.note(1.90,-0.90,'\\text{turn about } z',{fs:12.5,color:C.muted,tex:true});
@@ -23635,15 +23639,15 @@ const SC = [
   {t:'title', text:'The Bloch Sphere'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:()=>figSphere(),
-      caption:'One state on the sphere. The page is the $x$&#8211;$z$ plane, drawn undistorted, so $\\theta$ is drawn at its real size. The north pole is $|0\\rangle$ and the south pole is $|1\\rangle$.'},
+      caption:'One state on the sphere. The page is the $x$&#8211;$z$ plane, drawn undistorted, so an angle inside that plane is drawn at its real size. This state lies off it, so its $\\theta$ arc is foreshortened. The north pole is $|0\\rangle$ and the south pole is $|1\\rangle$.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'At a pole the azimuth means nothing', html:'At $\\theta=0$ the state is $|0\\rangle$ for every $\\varphi$, because $\\sin 0=0$ leaves nothing for the phase to multiply. Like longitude at the North Pole, $\\varphi$ is not defined there.'}]},
   ], right:[
     {t:'eq', key:true, label:'Two angles', tex:'\\begin{aligned} |\\psi\\rangle &= \\cos\\tfrac{\\theta}{2}\\,|0\\rangle + e^{i\\varphi}\\sin\\tfrac{\\theta}{2}\\,|1\\rangle \\\\ \\mathbf{r} &= \\left(\\sin\\theta\\cos\\varphi,\\;\\sin\\theta\\sin\\varphi,\\;\\cos\\theta\\right) \\end{aligned}',
       note:'A global phase makes the first amplitude real, so two real numbers are left: $0\\le\\theta\\le\\pi$ and $0\\le\\varphi<2\\pi$. The vector $\\mathbf{r}$ holds the three Pauli means and has length one. The angle is halved because $|\\psi\\rangle$ and $-|\\psi\\rangle$ are the same state.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Example', tex:'\\begin{aligned} \\theta = 60^{\\circ},\\ \\varphi = 135^{\\circ}: \\quad |\\psi\\rangle &= 0.8660\\,|0\\rangle + 0.5\\,e^{i3\\pi/4}|1\\rangle \\\\ \\mathbf{r} &= (-0.6124,\\ 0.6124,\\ 0.5) \\end{aligned}',
-        note:'$0.6124^{2}+0.6124^{2}+0.5^{2}=1$, so the point is on the surface. And $p(0)=\\cos^{2}30^{\\circ}=0.75$, which is $\\tfrac12(1+r_{z})$.'}]},
+      {t:'eq', label:'Example', tex:'\\begin{aligned} \\theta = 60^{\\circ},\\ \\varphi = 135^{\\circ}: \\quad |\\psi\\rangle &= 0.8660\\,|0\\rangle + 0.5\\,e^{i3\\pi/4}|1\\rangle \\\\ \\mathbf{r} &\\approx (-0.6124,\\ 0.6124,\\ 0.5) \\end{aligned}',
+        note:'$0.6124^{2}+0.6124^{2}+0.5^{2}\\approx1$, exactly $\\tfrac38+\\tfrac38+\\tfrac14=1$, so the point is on the surface. And $p(0)=\\cos^{2}30^{\\circ}=0.75$, which is $\\tfrac12(1+r_{z})$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac12|0\\rangle+\\tfrac{\\sqrt3}{2}|1\\rangle$.<div class="nsep"></div>What is $r_{z}$?',
         ask:{key:'m4-sphere', choices:['$-0.5$','$0.5$','$0.866$'], answer:0,
@@ -23669,7 +23673,7 @@ const SC = [
         note:'$X$ and $Y$ only swap or mix the two amplitudes, so their means come from this one product. $2\\sin u\\cos u=\\sin2u$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · The X and Y means', tex:'\\langle X\\rangle=2\\operatorname{Re}(\\alpha^{*}\\beta)=\\sin\\theta\\cos\\varphi,\\qquad\\langle Y\\rangle=2\\operatorname{Im}(\\alpha^{*}\\beta)=\\sin\\theta\\sin\\varphi',
-        note:'$\\langle X\\rangle=\\alpha^{*}\\beta+\\beta^{*}\\alpha$ and $\\langle Y\\rangle=-i\\alpha^{*}\\beta+i\\beta^{*}\\alpha$. The three means are the spherical coordinates of a point at polar angle $\\theta$ and azimuth $\\varphi$.'}]}
+        note:'$\\langle X\\rangle=\\alpha^{*}\\beta+\\beta^{*}\\alpha$ and $\\langle Y\\rangle=-i\\alpha^{*}\\beta+i\\beta^{*}\\alpha$. The three means are the Cartesian components of the point whose spherical coordinates are the polar angle $\\theta$ and the azimuth $\\varphi$.'}]}
   ]}
 ]},
 
@@ -23710,7 +23714,7 @@ const SC = [
   {t:'title', text:'The Six Cardinal States'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:()=>figCardinal(),
-      caption:'The six states. The frame is isotropic, so a pair that looks opposite on the page is opposite in the data.'},
+      caption:'The six states. The frame is isotropic, so the $x$ and $z$ axes really are at right angles on the page. Read whether two points are opposite from their coordinates, not from the drawing.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Superposition depends on the basis', html:'$|{+}\\rangle$ is a superposition in the $Z$ basis and an eigenstate in the $X$ basis. "The qubit is in a superposition" says nothing until the basis is named.'}]},
   ], right:[
@@ -23737,7 +23741,7 @@ const SC = [
     {t:'fig', frame:true, grow:true, svg:()=>figHalf(),
       caption:'The overlap against the angle on the sphere. It is one half at a right angle and zero only at the far side.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'A right angle is not orthogonality', html:'Two states are orthogonal, and can be told apart in one reading, exactly when their points are <b>opposite</b>. Two points at a right angle are as hard to tell apart as a coin toss.'}]},
+      {t:'note', kind:'err', head:'A right angle is not orthogonality', html:'Two states are orthogonal, and can be told apart in one reading, exactly when their points are <b>opposite</b>. Two points at a right angle have squared overlap $\\tfrac12$: a reading in the basis of one is a fair coin on the other.'}]},
   ], right:[
     {t:'eq', key:true, label:'Overlap', tex:'\\left|\\langle\\chi|\\psi\\rangle\\right|^{2} = \\frac{1+\\mathbf{r}\\cdot\\mathbf{s}}{2} = \\cos^{2}\\frac{\\Theta}{2}',
       note:'For two pure states with Bloch vectors $\\mathbf{r}$ and $\\mathbf{s}$ at an angle $\\Theta$. It comes from chapter 3: the overlap is $\\operatorname{Tr}(\\rho_{\\psi}\\rho_{\\chi})$, and multiplying out $\\tfrac12(I+\\mathbf{r}\\cdot\\boldsymbol\\sigma)$ and $\\tfrac12(I+\\mathbf{s}\\cdot\\boldsymbol\\sigma)$ leaves the dot product.'},
@@ -23787,7 +23791,7 @@ const SC = [
       {t:'note', kind:'err', head:'A control makes a global phase relative', html:'Apply the phase only in the branch where a control qubit is $|1\\rangle$. Now it sits <b>between two branches</b>, and the control can see it. Every algorithm in chapter 6 uses this move.'}]},
   ], right:[
     {t:'eq', key:true, label:'Two phases', tex:'\\begin{aligned} e^{i\\gamma}|\\psi\\rangle \\;&\\longmapsto\\; \\text{the same } \\mathbf{r} \\\\ \\cos\\tfrac{\\theta}{2}|0\\rangle + e^{i\\varphi}\\sin\\tfrac{\\theta}{2}|1\\rangle \\;&\\longmapsto\\; \\text{turned by } \\varphi \\text{ about } z \\end{aligned}',
-      note:'A global phase leaves $\\rho$ unchanged, so it leaves the point unchanged. A phase between the two amplitudes moves the point round the equator by that angle. At $\\varphi=\\pi$ it has carried $|{+}\\rangle$ all the way to $|{-}\\rangle$.'},
+      note:'A global phase leaves $\\rho$ unchanged, so it leaves the point unchanged. A phase between the two amplitudes turns the point about the $z$ axis by that angle, at a fixed height. At $\\varphi=\\pi$ it has carried $|{+}\\rangle$ all the way to $|{-}\\rangle$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} |{+}\\rangle,\\ i|{+}\\rangle \\;&\\longmapsto\\; \\mathbf{r} = (1,0,0) \\\\ |{-}\\rangle \\;&\\longmapsto\\; \\mathbf{r} = (-1,0,0) \\end{aligned}',
         note:'$i|{+}\\rangle$ multiplies both amplitudes by $i$; $|{-}\\rangle$ multiplies only the second by $-1$. An $X$ reading tells $|{+}\\rangle$ from $|{-}\\rangle$ every time, and never tells $|{+}\\rangle$ from $i|{+}\\rangle$.'}]},
@@ -23834,7 +23838,7 @@ const SC = [
       {t:'note', kind:'warn', head:'A $2\\pi$ turn is not nothing for a gate', html:'It changes nothing for <b>that qubit alone</b>. Inside a larger circuit it is $-I$, and $-I$ on one branch of a superposition is a sign that survives into the interference.'}]},
   ], right:[
     {t:'eq', key:true, label:'A full turn', tex:'\\begin{aligned} R_{\\mathbf{n}}(\\alpha) &= \\cos\\tfrac{\\alpha}{2}\\,I - i\\sin\\tfrac{\\alpha}{2}\\,\\mathbf{n}\\cdot\\boldsymbol\\sigma \\\\ R_{\\mathbf{n}}(2\\pi) &= -I, \\qquad R_{\\mathbf{n}}(4\\pi) = +I \\end{aligned}',
-      note:'The angle is halved inside, so a turn of $2\\pi$ on the sphere is a turn of $\\pi$ in the amplitudes. The Bloch vector is back after $2\\pi$; the state has a minus sign and returns only after $4\\pi$. $U$ and $-U$ turn the sphere the same way: the map from gates to rotations is two to one.'},
+      note:'The angle is halved inside, so a turn of $2\\pi$ on the sphere is a turn of $\\pi$ in the amplitudes. The Bloch vector is back after $2\\pi$; the state vector has a minus sign, the physical state is unchanged, and the vector returns only after $4\\pi$. $U$ and $-U$ turn the sphere the same way: the map from the rotation operators $R_{\\mathbf{n}}(\\alpha)$ to rotations is two to one.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} R_{z}(2\\pi)\\,|{+}\\rangle &= -|{+}\\rangle \\\\ \\text{controlled:} \\quad |{+}\\rangle_{t}\\,|{+}\\rangle_{c} &\\longmapsto |{+}\\rangle_{t}\\,|{-}\\rangle_{c} \\end{aligned}',
         note:'Alone, nothing measurable changes: $-|{+}\\rangle$ has the same $\\rho$. Apply the same gate to a target $t$ only in the $|1\\rangle$ branch of a control $c$ in $|{+}\\rangle$, and the control turns into $|{-}\\rangle$, which an $X$ reading sees.'}]},
@@ -23964,7 +23968,7 @@ REAL_NMR,
       {t:'note', kind:'err', head:'"$X$ is a bit flip" is half the story', html:'$X$ flips $|0\\rangle$ and $|1\\rangle$ and leaves $|{+}\\rangle$ and $|{-}\\rangle$ where they are. $Z$ does nothing to $|0\\rangle$ or $|1\\rangle$. Which gate looks like a flip depends on the basis.'}]},
   ], right:[
     {t:'eq', key:true, label:'Half turns', tex:'R_{x}(\\pi) = -iX, \\qquad R_{y}(\\pi) = -iY, \\qquad R_{z}(\\pi) = -iZ',
-      note:'At $\\alpha=\\pi$ the cosine vanishes. So each Pauli gate is a <b>half turn about its own axis</b>, up to a phase nobody can see. A half turn fixes the two points on the axis and sends every other point to the far side.'},
+      note:'At $\\alpha=\\pi$ the cosine vanishes. So each Pauli gate is a <b>half turn about its own axis</b>, up to a phase nobody can see. A half turn keeps the component along its axis and reverses the part across it; only a point at a right angle to the axis goes to its opposite.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'X|{-}\\rangle = X\\,\\tfrac{1}{\\sqrt2}\\left(|0\\rangle-|1\\rangle\\right) = \\tfrac{1}{\\sqrt2}\\left(-|0\\rangle+|1\\rangle\\right) = -|{-}\\rangle',
         note:'$|{-}\\rangle$ is at $-\\hat{x}$, on the axis of the turn, so it cannot move. The minus sign is a global phase, as the picture says.'}]},
@@ -23986,7 +23990,7 @@ REAL_NMR,
     {t:'fig', frame:true, svg:()=>figHad(),
       caption:'The axis of the Hadamard sits at $45^{\\circ}$ between $x$ and $z$. The half turn about it carries $|0\\rangle$ to $|{+}\\rangle$.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'$H$ does not create superpositions', html:'It makes one from $|0\\rangle$ and removes one from $|{+}\\rangle$: $H|{+}\\rangle=|0\\rangle$. It is its own inverse, so it only swaps the two bases.'}]},
+      {t:'note', kind:'err', head:'$H$ does not create superpositions', html:'It makes one from $|0\\rangle$ and removes one from $|{+}\\rangle$: $H|{+}\\rangle=|0\\rangle$. What it does to $|0\\rangle,|1\\rangle$ and $|{+}\\rangle,|{-}\\rangle$ makes it a swap of the two bases.'}]},
   ], right:[
     {t:'eq', key:true, label:'Hadamard', tex:'\\begin{aligned} H &= \\tfrac{1}{\\sqrt2}\\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix} = \\frac{X+Z}{\\sqrt2} \\\\ HXH &= Z, \\qquad HZH = X, \\qquad HYH = -Y \\end{aligned}',
       note:'A gate of the form $\\mathbf{n}\\cdot\\boldsymbol\\sigma$ is a half turn about $\\mathbf{n}$, so $H$ is a half turn about $(\\hat{x}+\\hat{z})/\\sqrt2$. It swaps $x$ with $z$ and reverses $y$. So measuring $X$ is the same as applying $H$ and then measuring $Z$.'},
@@ -24061,12 +24065,12 @@ REAL_NMR,
     {t:'fig', frame:true, svg:()=>figPhaseGate(),
       caption:'The equator seen from above, with $|{+}\\rangle$ carried round by $T$, by $S$ and by $Z$. The angles on the page are the angles in the data.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'No effect on $|0\\rangle$ or $|1\\rangle$', html:'Both poles sit on the axis of the turn, so a phase gate never changes a $Z$ probability. Its effect shows only after a later gate, usually a Hadamard, moves the state off the axis.'}]},
+      {t:'note', kind:'warn', head:'No effect on $|0\\rangle$ or $|1\\rangle$', html:'Both poles sit on the axis of the turn, so a phase gate never changes a $Z$ probability. On a basis state its phase is global and never shows. On a superposition it writes a relative phase, which a later gate, usually a Hadamard, turns into $Z$ probabilities.'}]},
   ], right:[
     {t:'eq', key:true, label:'Phase gates', tex:'\\begin{aligned} P(\\varphi) &= \\begin{bmatrix}1&0\\\\0&e^{i\\varphi}\\end{bmatrix} = e^{i\\varphi/2}\\,R_{z}(\\varphi) \\\\ S &= P\\!\\left(\\tfrac{\\pi}{2}\\right), \\quad T = P\\!\\left(\\tfrac{\\pi}{4}\\right), \\quad S^{2}=Z, \\quad T^{2}=S \\end{aligned}',
       note:'A phase gate is a turn about $z$ by $\\varphi$, with a global phase nobody can see. $S$ is a quarter turn and $T$ an eighth. $S$ is a Clifford gate and cheap to correct; $T$ is not, which is why the last section of the chapter singles it out.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Example', tex:'\\begin{aligned} T|{+}\\rangle &= \\tfrac{1}{\\sqrt2}\\left(|0\\rangle + e^{i\\pi/4}|1\\rangle\\right) \\\\ \\mathbf{r} &= (0.7071,\\ 0.7071,\\ 0) \\end{aligned}',
+      {t:'eq', label:'Example', tex:'\\begin{aligned} T|{+}\\rangle &= \\tfrac{1}{\\sqrt2}\\left(|0\\rangle + e^{i\\pi/4}|1\\rangle\\right) \\\\ \\mathbf{r} &= (\\tfrac{1}{\\sqrt2},\\ \\tfrac{1}{\\sqrt2},\\ 0)\\approx(0.7071,\\ 0.7071,\\ 0) \\end{aligned}',
         note:'Here $\\theta=90^{\\circ}$ and $\\varphi=45^{\\circ}$. The length is still one, and $r_{z}=0$, so a $Z$ reading is still a fair coin, as a turn about $z$ requires.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$S$ is applied three times to $|{+}\\rangle$.<div class="nsep"></div>Which state comes out?',
@@ -24113,7 +24117,7 @@ REAL_IONTRAP,
 
 /* ---------------------------------------------------------------- code --- */
 { id:'m4-code-rotations', module:'M4', nav:'Gates as Rotations in Code', title:'Gates as Rotations in Code',
-  objective:'Build a rotation from its exponential, check the Pauli gates as half turns, and follow the phase gates round the equator.',
+  objective:'Build a rotation from its exponential, check the Pauli gates as half turns, and follow the phase gates as turns about z.',
   keywords:'code qiskit numpy program rotation exponential eigh pauli half turn hadamard phase gate S T run',
   slide:true, steps:0, budget:'a code page: the programs print their own results', blocks:[
   {t:'eyebrow', text:'Module 4 · Single-qubit gates as rotations'},
@@ -24306,7 +24310,7 @@ REAL_IONTRAP,
     {t:'fig', frame:true, grow:true, svg:()=>figRev(),
       caption:'Two kinds of classical gate. AND erases two of its four inputs; CNOT only relabels them. A quantum gate has to be of the second kind.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'Erasing a bit costs energy', html:'Landauer\u2019s argument ties the erasure of one bit to a minimum heat of $k_{B}T\\ln 2$. Inside a quantum circuit erasure is not allowed at all, because a unitary cannot erase.'}]},
+      {t:'note', kind:'def', head:'Erasing a bit costs energy', html:'Landauer\u2019s argument ties the erasure of one unknown, equally likely bit to a minimum heat of $k_{B}T\\ln 2$. Inside a quantum circuit erasure is not allowed at all, because a unitary cannot erase.'}]},
   ], right:[
     {t:'eq', key:true, label:'Reversible embedding', tex:'\\begin{aligned} (a,\\,b) \\;&\\longmapsto\\; (a,\\;a\\oplus b) \\\\ |x\\rangle|y\\rangle \\;&\\longmapsto\\; |x\\rangle\\,|y\\oplus f(x)\\rangle \\end{aligned}',
       note:'AND sends four inputs to two outputs, so it cannot be undone and no unitary does it. The fix keeps the input beside the answer. The first line is its own inverse: it is the CNOT. The second works for any $f$, and chapter 6 calls it an oracle.'},
@@ -24394,7 +24398,7 @@ REAL_IONTRAP,
         note:'The CNOT flips the ancilla only in the branch $x=1$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 2 · Hadamard with the ancilla dirty', tex:'\\tfrac12\\left[|0\\rangle_{r}\\left(|0\\rangle_{a}+|1\\rangle_{a}\\right)+|1\\rangle_{r}\\left(|0\\rangle_{a}-|1\\rangle_{a}\\right)\\right],\\qquad p(0)=\\left\\|\\tfrac12\\left(|0\\rangle_{a}+|1\\rangle_{a}\\right)\\right\\|^{2}=\\tfrac12',
-        note:'Expand $H|0\\rangle$ and $H|1\\rangle$ and group by the register. The two $|0\\rangle_{r}$ terms sit beside different ancilla states, so they cannot cancel or add.'}]},
+        note:'Expand $H|0\\rangle$ and $H|1\\rangle$ and group by the register. The two $|0\\rangle_{r}$ terms sit beside orthogonal ancilla states, so they do not interfere: their probabilities add, $\\tfrac14+\\tfrac14$.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 3 · Restart from Step 1 and uncompute first', tex:'\\tfrac{1}{\\sqrt2}\\left(|00\\rangle+|11\\rangle\\right)\\;\\xrightarrow{\\;\\text{CNOT}\\;}\\;|{+}\\rangle_{r}|0\\rangle_{a}\\;\\xrightarrow{\\;H\\;}\\;|0\\rangle_{r}|0\\rangle_{a},\\qquad p(0)=1',
         note:'Take the state after Step 1, not the one after Step 2. The second CNOT clears the ancilla in both branches. The register is a product with it again, and the interference is back.'}]}
@@ -24447,7 +24451,7 @@ REAL_IONTRAP,
     {t:'fig', frame:true, grow:true, svg:()=>figCnot(),
       caption:'The circuit symbol and the permutation it performs. $q_{0}$ is drawn at the top, so this is $\\mathrm{CNOT}_{0\\to 1}$: the filled dot is the control and the crossed circle the target.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'ok', head:'Phase kickback, three chapters early', html:'The target was prepared in an eigenstate of $X$, so the gate wrote a phase onto the control instead. Chapter 6 uses exactly this, on a larger register.'}]},
+      {t:'note', kind:'ok', head:'Phase kickback, two chapters early', html:'The target was prepared in an eigenstate of $X$, so the gate wrote a phase onto the control instead. Chapter 6 uses exactly this, on a larger register.'}]},
   ], right:[
     {t:'eq', key:true, label:'CNOT', tex:'\\begin{aligned} &|c\\rangle|t\\rangle \\;\\longmapsto\\; |c\\rangle\\,|c\\oplus t\\rangle \\\\ &\\mathrm{CNOT}_{0\\to 1} = \\begin{bmatrix}1&0&0&0\\\\0&0&0&1\\\\0&0&1&0\\\\0&1&0&0\\end{bmatrix}, \\quad \\mathrm{CNOT}_{1\\to 0} = \\begin{bmatrix}1&0&0&0\\\\0&1&0&0\\\\0&0&0&1\\\\0&0&1&0\\end{bmatrix} \\end{aligned}',
       note:'The subscript reads control to target, in the basis order $|00\\rangle,|01\\rangle,|10\\rangle,|11\\rangle$. The first exchanges the second and fourth basis states, the second exchanges the third and fourth. A CNOT matrix without a named control and target is not yet a gate.'},
@@ -24476,7 +24480,7 @@ REAL_IONTRAP,
       note:'The right factor acts on $q_{0}$, the control. When it is $|0\\rangle$ the target gets $I$; when it is $|1\\rangle$ the target gets $X$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Rebuild the columns', tex:'|00\\rangle\\mapsto|00\\rangle,\\quad|01\\rangle\\mapsto|11\\rangle,\\quad|10\\rangle\\mapsto|10\\rangle,\\quad|11\\rangle\\mapsto|01\\rangle',
-        note:'Write $|q_{1}q_{0}\\rangle$. The two strings with $q_{0}=1$ swap, which is the exchange of entries $1$ and $3$ in the matrix.'}]},
+        note:'Write $|q_{1}q_{0}\\rangle$. The two strings with $q_{0}=1$ swap: the gate exchanges basis states $1$ and $3$, counting from $0$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Phase kickback', tex:'\\mathrm{CNOT}_{0\\to1}\\,|{-}\\rangle\\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)=\\alpha|{-}\\rangle|0\\rangle+\\beta\\left(X|{-}\\rangle\\right)|1\\rangle=|{-}\\rangle\\left(\\alpha|0\\rangle-\\beta|1\\rangle\\right)',
         note:'Apply each term of Step 1 to its branch. $X|{-}\\rangle=-|{-}\\rangle$, and the sign is moved onto the $|1\\rangle$ branch of the control.'}]}
@@ -24615,7 +24619,7 @@ REAL_CHIP,
       {t:'note', kind:'err', head:'A circuit is not proof of entanglement', html:'On real hardware the output is entangled only if the gates were good enough. Showing it needs readings in more than one basis, with the uncertainty reported.'}]},
   ], right:[
     {t:'eq', key:true, label:'Local gates', tex:'\\left(U_{A}\\otimes U_{B}\\right)\\sum_{k}\\sqrt{\\lambda_{k}}\\,|u_{k}\\rangle|v_{k}\\rangle = \\sum_{k}\\sqrt{\\lambda_{k}}\\,\\left(U_{A}|u_{k}\\rangle\\right)\\left(U_{B}|v_{k}\\rangle\\right)',
-      note:'A local gate turns the two Schmidt bases of chapter 3 and leaves the $\\lambda_{k}$ alone, so the entropy cannot change. <b>No one-qubit work creates entanglement.</b> A gate that acts on both qubits at once is needed, and one CNOT is enough.'},
+      note:'A local gate turns the two Schmidt bases of chapter 3 and leaves the $\\lambda_{k}$ alone, so the entropy cannot change. <b>No one-qubit work creates entanglement.</b> A two-qubit gate that entangles some product input is needed (SWAP acts on both qubits and entangles nothing), and one CNOT is enough.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} |00\\rangle \\;\\xrightarrow{\\;I\\otimes R_{y}(\\theta)\\;}\\; &\\cos\\tfrac{\\theta}{2}|00\\rangle + \\sin\\tfrac{\\theta}{2}|01\\rangle \\\\ \\xrightarrow{\\;\\mathrm{CNOT}_{0\\to 1}\\;}\\; &\\cos\\tfrac{\\theta}{2}|00\\rangle + \\sin\\tfrac{\\theta}{2}|11\\rangle \\end{aligned}',
         note:'At $\\theta=90^{\\circ}$ this is $|\\Phi^{+}\\rangle$ and $S=1$ bit. At $\\theta=60^{\\circ}$, $\\lambda=0.75$ and $0.25$, so $S=0.8113$ bits. At $\\theta=0$ the same gate makes a product: a gate is entangling if it entangles <b>some</b> input.'}]},
@@ -24650,7 +24654,7 @@ REAL_CHIP,
         note:'The state is already in Schmidt form, so tracing out one qubit leaves the squared coefficients on the diagonal.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 3 · The entropy', tex:'S=-\\tfrac34\\log_{2}\\tfrac34-\\tfrac14\\log_{2}\\tfrac14\\approx0.311+0.5=0.811\\text{ bits}',
-        note:'$-\\tfrac14\\log_{2}\\tfrac14=\\tfrac12$ exactly, and $-\\tfrac34\\log_{2}\\tfrac34\\approx0.311$. Less than one bit: the pair is entangled, but not maximally.'}]}
+        note:'$-\\tfrac14\\log_{2}\\tfrac14=\\tfrac12$ exactly, and $-\\tfrac34\\log_{2}\\tfrac34\\approx0.311$. Between zero and one bit: the pair is entangled, but not maximally.'}]}
   ]}
 ]},
 
@@ -24684,7 +24688,7 @@ REAL_CHIP,
   {t:'title', text:'Universal Gate Sets'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figUniv(),
-      caption:'The two claims. The exact one needs every one-qubit gate; the approximate one needs four gates and a length budget. Both need one entangling gate.'},
+      caption:'The two claims. The exact one needs every one-qubit gate; the approximate one uses four fixed gates and a length budget, and other finite sets also work. Both need an entangling gate.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Universal does not mean fast', html:'Every unitary can be approximated, but almost none by a <b>short</b> circuit: a generic $n$-qubit unitary needs a circuit exponential in $n$. Universality makes a machine programmable, not fast.'}]},
   ], right:[
@@ -24692,7 +24696,7 @@ REAL_CHIP,
       note:'Four fixed gates make only countably many circuits, and the unitaries are not countable, so the second claim can only be approximate. The Solovay&#8211;Kitaev result says the length grows like a power of $\\log(1/\\varepsilon)$: accuracy is bought with depth.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} S\\,X\\,S^{\\dagger} &= Y \\\\ T\\,X\\,T^{\\dagger} &= \\tfrac{1}{\\sqrt2}\\left(X+Y\\right) \\end{aligned}',
-        note:'$H$, $S$ and CNOT send Pauli operators to Pauli operators. They form the Clifford group, and Clifford circuits can be simulated classically. $T$ sends $X$ to a mixture of two Paulis: it is the cheapest gate that leaves the group.'}]},
+        note:'$H$, $S$ and CNOT send Pauli operators to Pauli operators. They form the Clifford group, and Clifford circuits can be simulated classically. $T$ sends $X$ to a linear combination of two Paulis: it is the gate of the set that leaves the group, and in a fault-tolerant machine the costly one.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'A machine offers only $H$, $S$ and CNOT.<div class="nsep"></div>Is its gate set universal?',
         ask:{key:'m4-univ', choices:['No: every circuit is a Clifford circuit','Yes, exactly','Yes, to any accuracy'], answer:0,
@@ -24808,7 +24812,7 @@ REAL_CHIP,
     [{t:'card', head:'Two qubits', items:[
       {t:'small', html:'$|q_{1}q_{0}\\rangle$ with $x=2q_{1}+q_{0}$; a gate on one qubit is $A\\otimes I$ or $I\\otimes A$. CNOT permutes, CZ writes a phase, SWAP costs three CNOTs, and a circuit reads left to right while its matrices multiply right to left.'}]}],
     [{t:'card', head:'What is enough', items:[
-      {t:'small', html:'No local gate changes the Schmidt coefficients, so one entangling gate is needed and one is enough. Every one-qubit gate plus CNOT is exactly universal; $H,S,T$ and CNOT reach any accuracy, paid for in depth.'}]}]
+      {t:'small', html:'No local gate changes the Schmidt coefficients, so an entangling gate is needed, and one kind is enough. Every one-qubit gate plus CNOT is exactly universal; $H,S,T$ and CNOT reach any accuracy, paid for in depth.'}]}]
   ]},
   {t:'reveal', at:1, items:[
     {t:'grid', cols:2, gap:'24px', items:[
@@ -25655,11 +25659,11 @@ function figRealFringe(){
    envelope: the same curve the note beside m5-ramsey names but never draws. */
 function figRealDecay(){
   const T2=1, domega=6*Math.PI;
-  const a = P.Axes(EXG({xr:[0,2.2],yr:[-1.08,1.08],xlabel:'t/T_{2}',ylabel:'p(0)-p(1)'}));
+  const a = P.Axes(EXG({xr:[0,2.2],yr:[-1.08,1.08],xlabel:'t/T_{2}^{*}',ylabel:'p(0)-p(1)'}));
   a.curve(t=>Math.exp(-t/T2),{color:C.muted,dash:'4 4',n:300});
   a.curve(t=>-Math.exp(-t/T2),{color:C.muted,dash:'4 4',n:300});
   a.curve(t=>Math.exp(-t/T2)*Math.cos(domega*t),{color:C.in,n:900});
-  a.note(1.55,0.55,'e^{-t/T_{2}}',{tex:true,fs:12.5,color:C.muted});
+  a.note(1.55,0.55,'e^{-t/T_{2}^{*}}',{tex:true,fs:12.5,color:C.muted});
   return a.svg();
 }
 
@@ -25796,7 +25800,7 @@ const SC = [
   {t:'title', text:'Reading Circuit Diagrams'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figOrder(),
-      caption:'One state, named three ways. $q_{0}$ is drawn at the top, and its reading is the <b>last</b> digit of the ket, the lowest bit of the index and the last character of the printed string.'},
+      caption:'One state, named four ways. $q_{0}$ is drawn at the top, and its reading is the <b>last</b> digit of the ket, the lowest bit of the index and the last character of the printed string.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'A palindrome hides the error', html:'Reading $101$ backwards gives $101$ again. Try $100$ against $001$: both are legal states, and every number computed from the wrong one is wrong with no symptom.'}]},
   ], right:[
@@ -25969,7 +25973,7 @@ const SC = [
     {t:'fig', frame:true, grow:true, svg:()=>figMeasure(),
       caption:'The same circuit twice. On the left the control is measured last; on the right it is measured first and its bit switches the $X$. Every outcome has the same probability in both.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'A gate on the measured wire may not cross', html:'Put a Hadamard on $q_{0}$ after the measurement and the two circuits stop agreeing: the measurement destroyed the phase the Hadamard needed. A barrier marks a place a compiler may not move a gate across.'}]},
+      {t:'note', kind:'err', head:'A gate on the measured wire changes its reading', html:'Put a Hadamard on $q_{0}$ after the measurement and the final reading of $q_{0}$ is no longer the $m$ that controlled the gate. With the same Hadamard after the CNOT in the deferred circuit, the joint counts still agree. A barrier marks a place a compiler may not move a gate across.'}]},
   ], right:[
     {t:'eq', key:true, label:'Deferred measurement', tex:'\\text{measure } q_{0},\\ \\text{then } X^{m}\\ \\text{on } q_{1} \\;\\equiv\\; \\mathrm{CNOT}_{0\\to1},\\ \\text{then measure } q_{0}',
       note:'If a measured qubit is only used to <b>control</b> later gates, the measurement can move to the end and the classical control becomes a quantum one. A control acts on each branch of the control qubit separately and never mixes them, so measuring first changes no count.'},
@@ -25994,7 +25998,7 @@ const SC = [
     {t:'fig', frame:true, grow:true, svg:()=>figMeasure(),
       caption:'The two circuits. Step 1 runs the left one, Step 2 the right one, for a general state on $q_{0}$.'}
   ], right:[
-    {t:'eq', label:'Step 1 · Control first, measure last', tex:'\\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)_{0}|0\\rangle_{1}\\;\\xrightarrow{\\;\\mathrm{CNOT}_{0\\to1}\\;}\\;\\alpha|00\\rangle+\\beta|11\\rangle,\\qquad P(00)=|\\alpha|^{2},\\;P(11)=|\\beta|^{2}',
+    {t:'eq', label:'Step 1 · Control first, measure last', tex:'|0\\rangle_{1}\\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)_{0}\\;\\xrightarrow{\\;\\mathrm{CNOT}_{0\\to1}\\;}\\;\\alpha|00\\rangle+\\beta|11\\rangle,\\qquad P(00)=|\\alpha|^{2},\\;P(11)=|\\beta|^{2}',
       note:'The CNOT flips $q_{1}$ only in the term where $q_{0}=1$. Then both qubits are read. The figure draws only the readout of $q_{0}$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Measure first, switch the gate', tex:'m=0:\\;|\\alpha|^{2},\\;|00\\rangle;\\qquad m=1:\\;|\\beta|^{2},\\;X\\text{ on }q_{1}\\to|11\\rangle',
@@ -26047,12 +26051,12 @@ realGallery({ id:'m5-real-run', nav:'Running a Circuit Around Us',
 
 /* ---------------------------------------------------------------- 5.L4 --- */
 { id:'m5-lab-j2', module:'M5', nav:'Laboratory J2 — Deferred Measurement', title:'Laboratory J2 — Deferred Measurement',
-  objective:'Let the reader compare measuring first against measuring last and find the one gate that breaks the equivalence.',
+  objective:'Let the reader compare measuring first against measuring last, then see what a gate on an already-read wire changes.',
   keywords:'laboratory deferred measurement principle mid circuit measurement equivalence hadamard breaks it joint distribution',
   steps:0, slide:true, blocks:[
   {t:'eyebrow', text:'Module 5 · Running a circuit'},
   {t:'title', text:'Laboratory J2 — Deferred Measurement'},
-  {t:'small', html:'Choose the state on $q_{0}$, then compare two circuits: the CNOT run first and both qubits read at the end, against $q_{0}$ read first with $X$ on $q_{1}$ switched by its bit. Both are simulated from the actual amplitudes. Two things to find: with the extra switch off the two joint distributions agree exactly, for every input; turn on the Hadamard placed on $q_{0}$ after its own reading, and they stop agreeing, because the measurement has already thrown away the phase that gate needed.'},
+  {t:'small', html:'Choose the state on $q_{0}$, then compare two circuits: the CNOT run first and both qubits read at the end, against $q_{0}$ read first with $X$ on $q_{1}$ switched by its bit. Both are simulated from the actual amplitudes. Two things to find: with the extra switch off the two joint distributions agree exactly, for every input; turn on the Hadamard placed on $q_{0}$ after its own reading, in the second circuit only, and they stop agreeing, because the two are now different circuits and the final reading of $q_{0}$ is no longer the bit that set the $X$.'},
   {t:'lab', id:'J2'}
 ]},
 
@@ -26264,7 +26268,7 @@ realGallery({ id:'m5-real-run', nav:'Running a Circuit Around Us',
     {t:'fig', frame:true, grow:true, svg:()=>figRamsey(),
       caption:'The output of the three-gate circuit against the phase written in the middle. This is the fringe of chapter 0, made by a circuit instead of an interferometer.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'Why this circuit measures $T_{2}$', html:'Replace $P(\\varphi)$ by a wait $t$, so $\\varphi=\\Delta\\omega\\,t$ and the counts oscillate. The coherence decays as $e^{-t/T_{2}}$, and here that decay is the shrinking size of the oscillation.'}]},
+      {t:'note', kind:'def', head:'Why this circuit measures $T_{2}^{*}$', html:'Replace $P(\\varphi)$ by a wait $t$, so $\\varphi=\\Delta\\omega\\,t$ and the counts oscillate. The coherence decays as $e^{-t/T_{2}^{*}}$, and here that decay is the shrinking size of the oscillation. An echo in the middle is needed to measure $T_{2}$.'}]},
   ], right:[
     {t:'eq', key:true, label:'Hadamard sandwich', tex:'\\begin{aligned} |0\\rangle &\\xrightarrow{\\;H\\;} \\tfrac{1}{\\sqrt2}\\left(|0\\rangle+|1\\rangle\\right) \\xrightarrow{\\;P(\\varphi)\\;} \\tfrac{1}{\\sqrt2}\\left(|0\\rangle+e^{i\\varphi}|1\\rangle\\right) \\\\ &\\xrightarrow{\\;H\\;} \\tfrac12\\left(1+e^{i\\varphi}\\right)|0\\rangle + \\tfrac12\\left(1-e^{i\\varphi}\\right)|1\\rangle \\\\ p(0) &= \\cos^{2}\\tfrac{\\varphi}{2} \\end{aligned}',
       note:'Every algorithm here arranges a relative phase and then turns it into a probability. The middle state gives one half on each outcome for every $\\varphi$, so a reading there learns nothing. The second Hadamard brings both amplitudes into one outcome, where they add or cancel.'},
@@ -26314,7 +26318,7 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
   photo:['m5_clock','A caesium-fountain atomic-clock laboratory, with the vacuum chamber and optics that launch and interrogate the atoms','A caesium fountain clock counts the ticks of a caesium transition with a Ramsey sequence, the same phase-to-probability step as the circuit here.'],
   figs:[
     [figRealFringe, 'The fringe $p(0)=\\cos^{2}(\\varphi/2)$ against the phase between the two Hadamards, repeating every $360^{\\circ}$.'],
-    [figRealDecay, 'With a small detuning the phase grows with the wait time, so the fringe repeats in $t$. It sits inside a decaying envelope $e^{-t/T_{2}}$, and that envelope is what a coherence time measures.']
+    [figRealDecay, 'With a small detuning the phase grows with the wait time, so the fringe repeats in $t$. It sits inside a decaying envelope $e^{-t/T_{2}^{*}}$, and that envelope is what this coherence time measures; an echo is needed for $T_{2}$.']
   ],
   notes:[
     {t:'note', kind:'def', head:'A clock reads a fringe, not a clock face', html:'An atomic clock steers a probe frequency until the fringe sits at its steepest point, then counts the oscillations of that frequency. The fringe is the fixed point it is locked to.'},
@@ -26416,10 +26420,10 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'The sum is not a mixture yet', html:'Before Alice reads, the four terms are a superposition, not four things that have already happened. Chapter 3 separated a superposition from a mixture, and the difference holds here too.'}]},
   ], right:[
-    {t:'eq', key:true, label:'Steps 1 and 2', tex:'\\begin{aligned} |\\Psi_{0}\\rangle &= \\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)_{0} \\otimes \\tfrac{1}{\\sqrt2}\\left(|00\\rangle+|11\\rangle\\right)_{21} \\\\ &= \\tfrac{1}{\\sqrt2}\\Big[\\alpha\\left(|000\\rangle+|110\\rangle\\right) + \\beta\\left(|001\\rangle+|111\\rangle\\right)\\Big] \\\\ |\\Psi_{1}\\rangle &= \\tfrac{1}{\\sqrt2}\\Big[\\alpha\\left(|000\\rangle+|110\\rangle\\right) + \\beta\\left(|011\\rangle+|101\\rangle\\right)\\Big] \\end{aligned}',
+    {t:'eq', key:true, label:'Steps 1 and 2', tex:'\\begin{aligned} |\\Psi_{0}\\rangle &= \\tfrac{1}{\\sqrt2}\\left(|00\\rangle+|11\\rangle\\right)_{21} \\otimes \\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)_{0} \\\\ &= \\tfrac{1}{\\sqrt2}\\Big[\\alpha\\left(|000\\rangle+|110\\rangle\\right) + \\beta\\left(|001\\rangle+|111\\rangle\\right)\\Big] \\\\ |\\Psi_{1}\\rangle &= \\tfrac{1}{\\sqrt2}\\Big[\\alpha\\left(|000\\rangle+|110\\rangle\\right) + \\beta\\left(|011\\rangle+|101\\rangle\\right)\\Big] \\end{aligned}',
       note:'Multiply out the product, then let $\\mathrm{CNOT}_{0\\to1}$ flip $q_{1}$ where $q_{0}=1$: only the $\\beta$ terms change.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Steps 3 and 4', tex:'\\begin{aligned} |\\Psi_{2}\\rangle = \\tfrac12\\Big[&\\;\\alpha|000\\rangle+\\alpha|001\\rangle+\\alpha|110\\rangle+\\alpha|111\\rangle \\\\ &+ \\beta|010\\rangle-\\beta|011\\rangle+\\beta|100\\rangle-\\beta|101\\rangle\\Big] \\\\ = \\tfrac12 &\\sum_{m_{1},m_{0}} |m_{1}m_{0}\\rangle_{10} \\otimes X^{m_{1}}Z^{m_{0}}|\\psi\\rangle_{2} \\end{aligned}',
+      {t:'eq', label:'Steps 3 and 4', tex:'\\begin{aligned} |\\Psi_{2}\\rangle = \\tfrac12\\Big[&\\;\\alpha|000\\rangle+\\alpha|001\\rangle+\\alpha|110\\rangle+\\alpha|111\\rangle \\\\ &+ \\beta|010\\rangle-\\beta|011\\rangle+\\beta|100\\rangle-\\beta|101\\rangle\\Big] \\\\ = \\tfrac12 &\\sum_{m_{1},m_{0}} \\left(X^{m_{1}}Z^{m_{0}}|\\psi\\rangle\\right)_{2} \\otimes |m_{1}m_{0}\\rangle_{10} \\end{aligned}',
         note:'$H$ on $q_{0}$ gives eight terms. Group them by $(q_{1},q_{0})=(m_{1},m_{0})$: what is left on $q_{2}$ is $|\\psi\\rangle$ with a Pauli in front, for every $\\alpha$ and $\\beta$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=0.6\\,|0\\rangle+0.8\\,|1\\rangle$, and Alice reads $m_{1}m_{0}=10$.<div class="nsep"></div>What does Bob hold before any correction?',
@@ -26856,7 +26860,7 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
     {t:'eq', key:true, label:'Two counts', tex:'Q_{\\text{quantum}} \\approx \\tfrac{\\pi}{4}\\sqrt{N}, \\qquad Q_{\\text{classical}} \\approx \\tfrac{N}{2}',
       note:'The result is real and provable, and no quantum algorithm does better than order $\\sqrt{N}$ in this model. Three components carry heavy weight. The <b>input model</b>: loading $N$ records into a quantum memory takes $N$ steps. The <b>hardware</b>: $\\sqrt{N}$ oracle calls need error correction. The <b>baseline</b>: real problems are rarely unstructured.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Example', tex:'\\begin{aligned} N = 1024: \\quad \\text{quantum } &25 \\times 10\\,\\mu\\text{s} = 250\\,\\mu\\text{s} \\\\ \\text{classical } &512 \\times 10\\,\\text{ns} = 5.1\\,\\mu\\text{s} \\end{aligned}',
+      {t:'eq', label:'Example', tex:'\\begin{aligned} N = 1024: \\quad \\text{quantum } &25 \\times 10\\,\\mu\\text{s} = 250\\,\\mu\\text{s} \\\\ \\text{classical } &512 \\times 10\\,\\text{ns} = 5.12\\,\\mu\\text{s} \\approx 5.1\\,\\mu\\text{s} \\end{aligned}',
         note:'Twenty times fewer queries, and fifty times slower. Both ratios are correct and they point in opposite directions. The honest question is the $N$ at which $\\sqrt{N}$ slow queries beat $N/2$ fast ones.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'The same query times, $10\\,\\mu\\text{s}$ and $10\\,\\text{ns}$, at $N=2^{20}$ with one marked item.<div class="nsep"></div>Which run finishes first?',
@@ -26998,7 +27002,7 @@ realGallery({ id:'m5-real-grover', nav:'Grover Search Around Us',
   ]},
   {t:'reveal', at:1, items:[
     {t:'grid', cols:2, gap:'24px', items:[
-      [{t:'note', kind:'ok', head:'Five lines to be able to write without looking', html:'$\\mathrm{SE}=\\sqrt{p(1-p)/N}$ &nbsp;·&nbsp; $U_{f}|x\\rangle|{-}\\rangle=(-1)^{f(x)}|x\\rangle|{-}\\rangle$ &nbsp;·&nbsp; $|\\Psi\\rangle=\\tfrac12\\sum|m_{1}m_{0}\\rangle X^{m_{1}}Z^{m_{0}}|\\psi\\rangle$ &nbsp;·&nbsp; $\\sin\\theta=\\sqrt{M/N}$ &nbsp;·&nbsp; $P(r)=\\sin^{2}((2r+1)\\theta)$.'}],
+      [{t:'note', kind:'ok', head:'Five lines to be able to write without looking', html:'$\\mathrm{SE}=\\sqrt{p(1-p)/N}$ &nbsp;·&nbsp; $U_{f}|x\\rangle|{-}\\rangle=(-1)^{f(x)}|x\\rangle|{-}\\rangle$ &nbsp;·&nbsp; $|\\Psi\\rangle=\\tfrac12\\sum\\left(X^{m_{1}}Z^{m_{0}}|\\psi\\rangle\\right)|m_{1}m_{0}\\rangle$ &nbsp;·&nbsp; $\\sin\\theta=\\sqrt{M/N}$ &nbsp;·&nbsp; $P(r)=\\sin^{2}((2r+1)\\theta)$.'}],
       [{t:'note', kind:'warn', head:'Four errors that cost a whole question', html:'Reporting a gate count where a depth was asked for. Reading a printed bit string backwards. Saying teleportation finished before the bits arrived. Running more Grover iterations than the optimum.'}]
     ]}
   ]},
@@ -27025,8 +27029,8 @@ realGallery({ id:'m5-real-grover', nav:'Grover Search Around Us',
             'Build it again as a tree, starting the $H$ at the middle qubit and letting independent CNOTs share a layer.',
             'For $n=4,8,16,32$, print the depth of each version and check both give the same final amplitudes.'],
      look:'The gate count is $n$ for both circuits every time. The chain’s depth equals its gate count; the tree’s grows only as $1+\\log_2 n$. At $n=32$ the two depths already differ by a factor of five, and the amplitudes never do.'},
-    {title:'Watch a measurement forget a phase', glyph:G.defer,
-     aim:'Simulate the deferred-measurement circuit both ways and find the one gate that breaks the equivalence.',
+    {title:'Defer a measurement, then act on the read wire', glyph:G.defer,
+     aim:'Simulate the deferred-measurement circuit both ways, then see what a gate on an already-read wire changes.',
      learn:['Projecting a state onto a measurement outcome and renormalising the branch that survives.',
             'Why a qubit used only to control later gates can be measured at the very end with no change of statistics.',
             'What is different about a gate applied to a qubit after it has already been read.'],
@@ -27034,7 +27038,7 @@ realGallery({ id:'m5-real-grover', nav:'Grover Search Around Us',
             'Circuit A: apply $\\mathrm{CNOT}_{0\\to1}$, then read both qubits; record $P(q_1q_0)$ over the four outcomes.',
             'Circuit B: read $q_0$ first, giving $m_0$; project and renormalise; apply $X$ on $q_1$ only where $m_0=1$; read both.',
             'Check A and B agree for every $\\theta,\\varphi$ you try, then insert a Hadamard on $q_0$ in circuit B, after its own reading, and compare again.'],
-     look:'Without the extra Hadamard the two distributions match to rounding error, whatever $\\theta$ and $\\varphi$ are. With it they disagree, and the gap changes with $\\varphi$ — the reading has already thrown away the phase the Hadamard needed, and no rule says a gate may cross a measurement of its own wire.'},
+     look:'Without the extra Hadamard the two distributions match to rounding error, whatever $\\theta$ and $\\varphi$ are. With it they disagree, but the gap depends on $\\theta$ and not on $\\varphi$: circuit A has no Hadamard, so the two are now different circuits. The final reading of $q_0$ in B is no longer the bit $m_0$ that set the $X$; the same Hadamard after the CNOT in A would make the joint counts agree again.'},
     {title:'Send a state where fidelity is the only judge', glyph:G.shots,
      aim:'Run the teleportation circuit for many random input states and report the fidelity, not one good example.',
      learn:['Building the three-qubit teleportation circuit as index-pairing gates on eight amplitudes.',
@@ -28063,7 +28067,7 @@ const SC = [
       {t:'eq', label:'Step 1 · Write both totals', tex:'W_{Q}=\\tfrac{\\pi}{4}\\sqrt N\\cdot4000\\approx3142\\sqrt N,\\qquad W_{C}=\\tfrac{N}{2}\\cdot30=15N',
         note:'Total work is the number of queries times the work in one query, for each method.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · Set them equal', tex:'3142\\sqrt N=15N\\;\\Longrightarrow\\;\\sqrt N=\\frac{3142}{15}\\approx209.4\\;\\Longrightarrow\\;N\\approx4.4\\times10^{4}',
+      {t:'eq', label:'Step 2 · Set them equal', tex:'1000\\pi\\sqrt N=15N\\;\\Longrightarrow\\;\\sqrt N=\\frac{1000\\pi}{15}\\approx209.4\\;\\Longrightarrow\\;N\\approx4.4\\times10^{4}',
         note:'Divide both sides by $15\\sqrt N$, then square.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 3 · Check below the crossing', tex:'N=1024:\\qquad W_{Q}\\approx3142\\times32\\approx1.0\\times10^{5},\\qquad W_{C}=15\\times1024\\approx1.5\\times10^{4}',
@@ -28296,7 +28300,7 @@ const SC = [
     {t:'fig', frame:true, grow:true, svg:()=>figDJ(),
       caption:'Four promised functions on three bits and the mean of their signs. The balanced rows cancel term by term; the promise is what guarantees it.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'The promise is not decoration', html:'For a function that is neither constant nor balanced the amplitude of $0^{n}$ lies between $-1$ and $1$, and no reading proves anything. Stating the promise is part of stating the result.'}]}
+      {t:'note', kind:'err', head:'The promise is not decoration', html:'For a function that is neither constant nor balanced the amplitude of $0^{n}$ lies between $-1$ and $1$. A reading of $0^{n}$ no longer proves it constant, and any other reading, which still rules out constant, no longer proves it balanced. Stating the promise is part of stating the result.'}]}
   ], right:[
     {t:'eq', key:true, label:'The all-zero amplitude', tex:'a_{0^{n}} = \\frac{1}{2^{n}}\\sum_{x\\in\\{0,1\\}^{n}} (-1)^{f(x)}',
       note:'The promise: $f$ is constant, or it is $1$ on exactly half its $2^{n}$ inputs. The circuit is Deutsch\u2019s on $n$ query qubits. A constant $f$ makes the mean $\\pm1$, so $0^{n}$ is read with certainty; a balanced $f$ makes it exactly zero, so $0^{n}$ is never read.'},
@@ -28501,7 +28505,7 @@ const SC = [
       note:'The phase $e^{2\\pi i xk/Q}$ splits into one factor per bit of $x$, so the $Q\\times Q$ matrix factors into a short circuit. Each qubit gets a Hadamard and a controlled rotation from every less significant qubit. Add $\\lfloor n/2\\rfloor$ swaps to restore the bit order; the depth is $O(n)$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'n = 10: \\quad \\tfrac12\\cdot10\\cdot11 = 55 \\text{ gates} + 5 \\text{ swaps}, \\qquad R_{10}: 0.35^{\\circ}',
-        note:'Sixty gates for a matrix with $1024^{2}\\approx10^{6}$ entries. A classical FFT on $1024$ stored numbers costs about $Q\\log_{2}Q = 10240$ operations, for a different task: it prints all $Q$ numbers.'}]},
+        note:'Fifty-five gates and five swaps for a matrix with $1024^{2}\\approx10^{6}$ entries. A classical FFT on $1024$ stored numbers costs about $Q\\log_{2}Q = 10240$ operations, for a different task: it prints all $Q$ numbers.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'The transform on $n = 6$ qubits, swaps not counted.<div class="nsep"></div>How many Hadamards and controlled rotations does it take?',
         ask:{key:'m6-qftcirc', choices:['$21$','$36$','$15$'], answer:0,
@@ -28622,7 +28626,7 @@ const SC = [
       {t:'note', kind:'warn', head:'A superposition of eigenstates gives a sample', html:'With $\\sum_{k}c_{k}|u_{k}\\rangle$ on the bottom wire, the circuit returns $\\varphi_{k}$ with probability $|c_{k}|^{2}$. Order finding relies on exactly that.'}]}
   ], right:[
     {t:'eq', key:true, label:'The counting register', tex:'\\text{control } j \\text{ applies } U^{2^{j}}: \\qquad \\frac{1}{\\sqrt{2^{t}}}\\sum_{k=0}^{2^{t}-1} e^{2\\pi i k\\varphi}\\,|k\\rangle',
-      note:'Control $j$ collects $e^{2\\pi i\\,2^{j}\\varphi}$, so the phase doubles from wire to wire. The register is then the state the Fourier transform makes from the number $2^{t}\\varphi$, and the inverse transform collapses the ramp onto that number. Measuring gives $y$, and $y/2^{t}$ estimates $\\varphi$.'},
+      note:'Control $j$ collects $e^{2\\pi i\\,2^{j}\\varphi}$, so the phase doubles from wire to wire. When $2^{t}\\varphi$ is a whole number, the register is then the state the Fourier transform makes from that number, and the inverse transform collapses the ramp onto that number. Measuring gives $y$, and $y/2^{t}$ estimates $\\varphi$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\varphi = \\tfrac58 = 0.101_{2},\\ t = 3: \\quad \\text{the controls collect } \\tfrac58,\\ \\tfrac14,\\ \\tfrac12 \\text{ of a turn}',
         note:'Doubling shifts the binary point: $2\\varphi = 1.01_{2}$ and $4\\varphi = 10.1_{2}$, and whole turns drop out. The inverse transform reads $y = 5$, the bits $101$.'}]},
@@ -28745,7 +28749,7 @@ const SC = [
         note:'The readings are whole numbers one step apart, taken around a circle, so $2^{t}$ is the same reading as $0$. A whole turn added to $\\delta$ does not change $|a_{y}|$, so $\\delta$ is measured to the nearest reading on that circle.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Two bounds on the sine', tex:'|\\sin\\pi u|\\ge2|u|\\ \\ \\text{for }|u|\\le\\tfrac12,\\qquad|\\sin\\pi\\delta|\\le\\pi|\\delta|',
-        note:'On $[0,\\tfrac12]$ the curve $\\sin\\pi u$ lies above its chord $2u$. For $v\\ge0$, $\\sin v\\le v$, and the sine is odd, so $|\\sin v|\\le|v|$.'}]},
+        note:'On $[0,\\tfrac12]$ the curve $\\sin\\pi u$ lies above its chord $2u$. For $v\\ge0$, $-v\\le\\sin v\\le v$, and the sine is odd, so $|\\sin v|\\le|v|$ for every $v$.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 4 · Combine', tex:'|a_{y}|\\ge\\frac{2\\cdot2^{t}|\\delta|}{2^{t}\\,\\pi|\\delta|}=\\frac{2}{\\pi}\\;\\Longrightarrow\\;P(y)\\ge\\frac{4}{\\pi^{2}}\\approx0.405',
         note:'If $\\delta=0$ the phase is exact and $P(y)=1$. Otherwise use the first bound with $u=2^{t}\\delta$ in the numerator and the second in the denominator. Then $|\\delta|$ and $2^{t}$ cancel, and the bound holds for every $t$.'}]}
@@ -28770,12 +28774,12 @@ const SC = [
         why:'$\\tfrac{1}{64}(0.9511/0.1564)^{2}\\approx0.578$. $0.405$ is only the guaranteed floor, and $0.259$ is the reading $y=3$.'}},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 1 · Where the peak sits', tex:'2^{t}\\varphi=8\\times0.3=2.4:\\qquad\\delta_{2}=0.3-\\tfrac28=0.05,\\qquad\\delta_{3}=0.3-\\tfrac38=-0.075',
-        note:'The two nearest readings are $2$ and $3$. Each $\\delta$ is the distance from the phase to that reading, in turns.'}]},
+        note:'The two nearest readings are $2$ and $3$. Each $\\delta$ is the signed difference between the phase and that reading, in turns.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · The reading 2', tex:'P(2)=\\frac{1}{64}\\left(\\frac{\\sin(0.4\\pi)}{\\sin(0.05\\pi)}\\right)^{2}=\\frac{1}{64}\\left(\\frac{0.9511}{0.1564}\\right)^{2}\\approx\\frac{36.96}{64}\\approx0.578',
+      {t:'eq', label:'Step 2 · The reading 2', tex:'P(2)=\\frac{1}{64}\\left(\\frac{\\sin(0.4\\pi)}{\\sin(0.05\\pi)}\\right)^{2}\\approx\\frac{1}{64}\\left(\\frac{0.9511}{0.1564}\\right)^{2}\\approx\\frac{36.96}{64}\\approx0.578',
         note:'Put $2^{t}\\delta=0.4$ and $\\delta=0.05$ into the formula of the derivation, then square.'}]},
     {t:'reveal', at:3, items:[
-      {t:'eq', label:'Step 3 · The reading 3', tex:'P(3)=\\frac{1}{64}\\left(\\frac{\\sin(0.6\\pi)}{\\sin(0.075\\pi)}\\right)^{2}=\\frac{1}{64}\\left(\\frac{0.9511}{0.2334}\\right)^{2}\\approx0.259',
+      {t:'eq', label:'Step 3 · The reading 3', tex:'P(3)=\\frac{1}{64}\\left(\\frac{\\sin(0.6\\pi)}{\\sin(0.075\\pi)}\\right)^{2}\\approx\\frac{1}{64}\\left(\\frac{0.9511}{0.2334}\\right)^{2}\\approx0.259',
         note:'$\\sin0.6\\pi=\\sin0.4\\pi$, so only the denominator changes. Together the two readings carry about $0.84$, above the guaranteed $8/\\pi^{2}\\approx0.811$.'}]}
   ]}
 ]},
@@ -28819,7 +28823,7 @@ const SC = [
       {t:'note', kind:'ok', head:'Is there an answer at all?', html:'If the estimate of $M$ is zero within its error bar, nothing is marked. A classical machine settles that only by checking all $N$ candidates.'}]}
   ], right:[
     {t:'eq', key:true, label:'Counting', tex:'\\text{eigenvalues } e^{\\pm 2i\\theta} \\;\\Longrightarrow\\; \\text{estimate } \\theta, \\qquad M = N\\sin^{2}\\theta',
-      note:'The best Grover count needs $M$, the number of marked candidates, and $M$ is usually what is unknown. The Grover step turns a plane by $2\\theta$, so its eigenphases carry $\\theta$. The uniform start is a mixture of the two eigenvectors, and $\\pm\\theta$ give the same $M$.'},
+      note:'The best Grover count needs $M$, the number of marked candidates, and $M$ is usually what is unknown. The Grover step turns a plane by $2\\theta$, so its eigenphases carry $\\theta$. The uniform start is a superposition of the two eigenvectors, and $\\pm\\theta$ give the same $M$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'N = 1024,\\ \\theta = 3.6^{\\circ}: \\quad M = 1024\\sin^{2}3.6^{\\circ} = 4.04 \\;\\to\\; 4',
         note:'The search then runs $\\tfrac{\\pi}{4}\\sqrt{1024/4}-\\tfrac12 = 12.07$, so twelve iterations. Counting costs about $\\sqrt{N}$ applications, so counting and then searching is still a square-root method.'}]},
@@ -28853,7 +28857,7 @@ const SC = [
       {t:'eq', label:'Step 2 · The angle of the whole number', tex:'\\theta=\\arcsin\\sqrt{M/N}=\\arcsin\\sqrt{32/2048}=\\arcsin0.125\\approx7.18^{\\circ}',
         note:'Recompute the angle from the rounded $M$. From here on the example assumes that the rounded estimate is the true count.'}]},
     {t:'reveal', at:3, items:[
-      {t:'eq', label:'Step 3 · The iterations', tex:'\\begin{aligned} r_{*}&=\\frac{90^{\\circ}}{2\\theta}-\\tfrac12=\\frac{90^{\\circ}}{14.36^{\\circ}}-\\tfrac12\\approx5.77\\;\\to\\;6 \\\\ P(6)&=\\sin^{2}(13\\theta)\\approx\\sin^{2}93.3^{\\circ}\\approx0.997 \\end{aligned}',
+      {t:'eq', label:'Step 3 · The iterations', tex:'\\begin{aligned} r_{*}&=\\frac{90^{\\circ}}{2\\theta}-\\tfrac12\\approx\\frac{90^{\\circ}}{14.36^{\\circ}}-\\tfrac12\\approx5.77\\;\\to\\;6 \\\\ P(6)&=\\sin^{2}(13\\theta)\\approx\\sin^{2}93.3^{\\circ}\\approx0.997 \\end{aligned}',
         note:'Use the exact angle, with $\\pi/4$ written as $90^{\\circ}/2$. After $r$ iterations the angle from the unmarked direction is $(2r+1)\\theta$.'}]}
   ]}
 ]},
@@ -29001,7 +29005,7 @@ const SC = [
       {t:'note', kind:'warn', head:'The register is twice as long as the number', html:'$Q > N^{2}$ means about $2L$ counting qubits for an $L$-bit $N$, and so twice as many controlled multiplications.'}]}
   ], right:[
     {t:'eq', key:true, label:'Continued fractions', tex:'\\left| \\frac{y}{Q} - \\frac{s}{r} \\right| \\le \\frac{1}{2Q}, \\quad Q > N^{2} \\;\\Longrightarrow\\; \\frac{s}{r} \\text{ is a convergent of } \\frac{y}{Q}',
-      note:'The reading $y/Q$ is close to $s/r$ but never equal, because $Q$ is a power of two. Take the whole part, invert the remainder, repeat: the convergents are the best approximations with small denominators. Keep the last denominator below $N$, and accept it only if $a^{r}\\equiv1$.'},
+      note:'The reading $y/Q$ is close to $s/r$ and in general not equal to it, because $r$ is usually not a power of two. Take the whole part, invert the remainder, repeat: the convergents are the best approximations with small denominators. Keep the last denominator below $N$, and accept it only if $a^{r}\\equiv1$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'N = 21,\\ Q = 512,\\ y = 85: \\quad [0;6,42,2] \\;\\to\\; \\tfrac01,\\ \\tfrac16,\\ \\tfrac{42}{253} \\;\\to\\; r = 6',
         note:'$2^{6} = 64 \\equiv 1 \\pmod{21}$ confirms it. The reading $0.16602$ was never exactly $1/6 = 0.16667$ and did not need to be.'}]},
@@ -29214,7 +29218,7 @@ const SC = [
       {t:'note', kind:'ok', head:'What the result does say', html:'On an ideal fault-tolerant machine factoring takes polynomially many operations, where every known classical method takes subexponentially many. It is a statement about two algorithms, not about the problem.'}]}
   ], right:[
     {t:'eq', key:true, label:'The claim', tex:'\\text{polynomial in } L, \\ \\text{ against } \\ e^{c\\,L^{1/3}(\\log L)^{2/3}} \\text{ for the best known method}',
-      note:'Two of the five components carry the weight. The <b>hardware model</b> is fault tolerant: about $L^{3}$ logical gates, each a code block, and millions of physical qubits for a $2048$-bit modulus. The <b>baseline</b> is the number field sieve, subexponential, and no theorem says factoring is hard.'},
+      note:'Two of the five components carry the weight. The <b>hardware model</b> is fault tolerant: about $L^{3}$ logical gates on logical qubits that are each a code block, and millions of physical qubits for a $2048$-bit modulus. The <b>baseline</b> is the number field sieve, subexponential, and no theorem says factoring is hard.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'1.7\\times10^{10} \\text{ gates} \\times 1\\,\\mu\\text{s} = 1.7\\times10^{4}\\,\\text{s} \\approx 4.8 \\text{ hours}',
         note:'Hours of running, with no parallelism, on millions of physical qubits. The sieve on the same modulus is beyond any assembled effort; which number is finite in practice depends on whether the machine exists.'}]},
@@ -29321,7 +29325,7 @@ const SC = [
     [{t:'card', head:'The mechanism', items:[
       {t:'small', html:'$U_{f}|x\\rangle|{-}\\rangle = (-1)^{f(x)}|x\\rangle|{-}\\rangle$. The superposition is free; the interference is the algorithm.'}]}],
     [{t:'card', head:'Deutsch\u2013Jozsa', items:[
-      {t:'small', html:'The amplitude of $0^{n}$ is $2^{-n}\\sum_{x}(-1)^{f(x)}$: $\\pm1$ constant, exactly $0$ balanced. One query against $2^{n-1}+1$ exact, or $21$ randomised.'}]}],
+      {t:'small', html:'The amplitude of $0^{n}$ is $2^{-n}\\sum_{x}(-1)^{f(x)}$: $\\pm1$ constant, exactly $0$ balanced. One query against $2^{n-1}+1$ exact, or $21$ randomised for an error below $10^{-6}$.'}]}],
     [{t:'card', head:'Transform and estimate', items:[
       {t:'small', html:'$F_{Q}|x\\rangle = Q^{-1/2}\\sum_{k}e^{2\\pi ixk/Q}|k\\rangle$, in $\\tfrac12 n(n+1)$ gates, returning one index. Estimation costs $2^{t}-1$ uses of $U$.'}]}],
     [{t:'card', head:'Order finding', items:[
@@ -30256,7 +30260,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Solution — (b).</b> $|\\psi\\rangle=\\tfrac{1}{5}\\left(3|0\\rangle+4i|1\\rangle\\right)$.<br>'
      +'<b>Solution — (c).</b> $p(0)=\\left|\\tfrac35\\right|^{2}=\\tfrac{9}{25}=0.36$ and $p(1)=\\left|\\tfrac{4i}{5}\\right|^{2}=\\tfrac{16}{25}=0.64$.<br>'
      +'<b>Check.</b> $0.36+0.64=1$, which is what normalising was for. And $9+16=25$ is the same Pythagorean triple as the length, which is the same statement read twice.',
-  err:'Taking $|4i|^{2}=-16$, from $(4i)^{2}=-16$. The squared modulus is $z z^{*}$ and never $z^{2}$; a probability that came out negative is this mistake and no other.',
+  err:'Taking $|4i|^{2}=-16$, from $(4i)^{2}=-16$. The squared modulus is $z z^{*}$ and never $z^{2}$; a probability that came out negative almost always comes from this mistake.',
   teach:'The $3$–$4$–$5$ triangle is chosen so the arithmetic is invisible and the structure is not. Change $4i$ to $4$ and ask what changed: nothing here, and everything in Chapter 2 once a second basis is used.' },
 
 { id:'D1-03', module:'M1', type:'inner', src:'L2 · inner products',
@@ -30448,7 +30452,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Solution — (b).</b> $e^{X}=e\\,P_++e^{-1}P_-=\\cosh(1)\\,I+\\sinh(1)\\,X$, that is $$e^{X}=\\begin{bmatrix}1.5431&1.1752\\\\ 1.1752&1.5431\\end{bmatrix}.$$'
      +'<b>Solution — (c).</b> Entry by entry it would be $\\begin{bmatrix}e^{0}&e^{1}\\\\ e^{1}&e^{0}\\end{bmatrix}=\\begin{bmatrix}1&2.7183\\\\ 2.7183&1\\end{bmatrix}$, whose eigenvalues are $1\\pm e$, that is $3.7183$ and $-1.7183$. One of them is negative, and $e^{H}$ has eigenvalues $e^{\\lambda_k}$, which are positive for every real $\\lambda_k$. So no Hermitian matrix has that as its exponential.<br>'
      +'<b>Check.</b> The correct answer has eigenvalues $e=2.7183$ and $e^{-1}=0.3679$, both positive, and their product is $1$ — which is $\\det e^{X}=e^{\\operatorname{tr}X}=e^{0}=1$. The wrong answer has determinant $1-e^{2}=-6.389$, and no exponential of a real-trace Hermitian matrix has a negative determinant.',
-  err:'Believing the entrywise answer because it is close for a nearly diagonal matrix. The two agree exactly only when the matrix is diagonal, and a student who tests on a diagonal example learns the wrong lesson.',
+  err:'Believing the entrywise answer because it is close for a nearly diagonal matrix. Even for a diagonal matrix the entrywise rule turns the off-diagonal zeros into $e^{0}=1$, so a student who tests on a diagonal example and exponentiates only its diagonal learns the wrong lesson.',
   teach:'The determinant check in the last line is the fastest way to mark this question, and it is worth teaching for its own sake: $\\det e^{A}=e^{\\operatorname{tr}A}$ holds for every square $A$.' },
 
 /* ---- tensor products --------------------------------------------------- */
@@ -30479,7 +30483,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Solution — (c).</b> For $|\\alpha\\rangle$: $\\tfrac12\\begin{bmatrix}1&-1\\\\ 1&-1\\end{bmatrix}$, determinant $\\tfrac14\\left[(1)(-1)-(-1)(1)\\right]=0$. For $|\\beta\\rangle$: $\\tfrac{1}{\\sqrt2}\\begin{bmatrix}1&0\\\\ 0&1\\end{bmatrix}$, determinant $\\tfrac12$.<br>'
      +'<b>Check.</b> The determinant test agrees with the argument in (b): it vanishes exactly when the array has rank one, which is exactly when the amplitudes factor as $a_jb_k$. It is the same contradiction, computed rather than argued.',
   err:'Concluding that $|\\beta\\rangle$ is a product because each qubit "is in a superposition of $|0\\rangle$ and $|1\\rangle$". Each qubit alone has no state of its own here, which is what Chapter 3 makes precise.',
-  teach:'Part (c) is the Schmidt rank in two dimensions, three chapters early. Naming it now costs nothing and gives Chapter 3 something to attach to.' },
+  teach:'Part (c) is the Schmidt rank in two dimensions, two chapters early. Naming it now costs nothing and gives Chapter 3 something to attach to.' },
 
 { id:'D1-18', module:'M1', type:'tensor', src:'L2 · tensor products',
   stem:'A register holds $n$ qubits, and a simulator stores each complex amplitude as two double-precision numbers.',
@@ -31008,7 +31012,7 @@ CONTENT.DRILLTYPES.M3 = [
   { k:'entangle', name:'Separability, Schmidt rank and entropy',
     asks:'A bipartite pure state is given. Decide whether it factors, and if not, say by how much it is entangled.',
     method:['For two qubits the test is one determinant: the state is a product exactly when $c_0c_3-c_1c_2=0$.',
-            'For the amount, reshape the amplitudes into $C$ and take its singular values. Their squares are the Schmidt coefficients, and the count of non-zero ones is the rank.',
+            'For the amount, reshape the amplitudes into $C$ and take its singular values. They are the Schmidt coefficients, their squares $\\lambda_k$ are the eigenvalues of $\\rho_A$, and the count of non-zero ones is the rank.',
             'The entropy is $S=-\\sum_k\\lambda_k\\log_2\\lambda_k$, in bits, and it is what "how much entanglement" means for a pure pair.',
             'Check that the $\\lambda_k$ add to one, that $S=0$ exactly when the state factors, and that $S$ never exceeds one bit for two qubits.'],
     go:'m3-schmidt' },
@@ -31182,12 +31186,12 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   stem:'Two qubits are in the state $|\\psi\\rangle=\\tfrac12\\left(|00\\rangle+|01\\rangle+|10\\rangle-|11\\rangle\\right)$.',
   parts:['Give the reduced state of the first qubit.',
          'Decide whether the state is entangled, using the amplitude test.',
-         'Give the Schmidt coefficients and the entanglement entropy in bits.'],
+         'Give the squared Schmidt coefficients $\\lambda_{k}$ and the entanglement entropy in bits.'],
   sol:'<b>Given.</b> Four equal amplitudes with one sign changed.<br>'
      +'<b>Method.</b> Reshape, then $\\rho_{A}=CC^{\\dagger}$; the determinant of $C$ answers (b) at the same time.<br>'
      +'<b>Solution — (a).</b> $C=\\tfrac12\\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix}$, so $CC^{\\dagger}=\\tfrac14\\begin{bmatrix}2&0\\\\0&2\\end{bmatrix}=\\tfrac12 I$.<br>'
      +'<b>Solution — (b).</b> $c_{0}c_{3}-c_{1}c_{2}=\\tfrac12\\left(-\\tfrac12\\right)-\\tfrac12\\left(\\tfrac12\\right)=-\\tfrac12\\ne0$, so the state is entangled.<br>'
-     +'<b>Solution — (c).</b> $\\rho_{A}=I/2$ has eigenvalues $\\tfrac12,\\tfrac12$, so the Schmidt coefficients are $\\lambda=\\tfrac12,\\tfrac12$ and $S=-2\\left(\\tfrac12\\log_{2}\\tfrac12\\right)=1$ bit.<br>'
+     +'<b>Solution — (c).</b> $\\rho_{A}=I/2$ has eigenvalues $\\tfrac12,\\tfrac12$, so the squared Schmidt coefficients are $\\lambda=\\tfrac12,\\tfrac12$ and $S=-2\\left(\\tfrac12\\log_{2}\\tfrac12\\right)=1$ bit.<br>'
      +'<b>Check.</b> One bit is the maximum for two qubits, and it goes with a maximally mixed reduced state — which is what (a) gave. The three answers are the same fact three times.',
   err:'Deciding the state is a product because the four amplitudes have equal size. Sign matters: with all four positive the state is $|{+}\\rangle\\otimes|{+}\\rangle$ and the determinant is zero, and one sign change makes it maximally entangled.',
   teach:'Set the all-plus version first, get the product, then flip the last sign. The two states look almost identical on the page and are as far apart as two-qubit states get.' },
@@ -31225,10 +31229,10 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
 { id:'D3-14', module:'M3', type:'entangle', src:'L6 · computing Schmidt decompositions with an SVD',
   stem:'Two qubits are in the pure state $|\\psi\\rangle=\\tfrac{1}{\\sqrt6}\\left(|00\\rangle+|01\\rangle+2|10\\rangle\\right)$.',
   parts:['Write the coefficient matrix and give $\\rho_{A}$.',
-         'Give the two Schmidt coefficients.',
+         'Give the two squared Schmidt coefficients $\\lambda_{\\pm}$.',
          'Give the entanglement entropy in bits.'],
   sol:'<b>Given.</b> Three non-zero amplitudes, already normalised since $1+1+4=6$.<br>'
-     +'<b>Method.</b> Reshape into $C$, form $\\rho_{A}=CC^{\\dagger}$, and take its eigenvalues; those are the Schmidt coefficients.<br>'
+     +'<b>Method.</b> Reshape into $C$, form $\\rho_{A}=CC^{\\dagger}$, and take its eigenvalues; those are the squared Schmidt coefficients.<br>'
      +'<b>Solution — (a).</b> $C=\\tfrac{1}{\\sqrt6}\\begin{bmatrix}1&1\\\\2&0\\end{bmatrix}$, so $\\rho_{A}=CC^{\\dagger}=\\tfrac16\\begin{bmatrix}2&2\\\\2&4\\end{bmatrix}$.<br>'
      +'<b>Solution — (b).</b> The trace is one and the determinant is $\\left(8-4\\right)/36=\\tfrac19$, so $\\lambda_{\\pm}=\\tfrac12\\left(1\\pm\\sqrt{1-\\tfrac49}\\right)=\\tfrac12\\left(1\\pm\\tfrac{\\sqrt5}{3}\\right)$, that is $0.8727$ and $0.1273$.<br>'
      +'<b>Solution — (c).</b> $S=-0.8727\\log_{2}0.8727-0.1273\\log_{2}0.1273=0.1714+0.3786=0.550$ bits.<br>'
@@ -31238,7 +31242,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
 
 { id:'D3-15', module:'M3', type:'entangle', src:'L6 · separability and the Schmidt decomposition',
   stem:'A family of two-qubit states, $|\\psi(\\theta)\\rangle=\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$, with $\\theta$ between $0$ and $90^{\\circ}$.',
-  parts:['Give the Schmidt coefficients as functions of $\\theta$.',
+  parts:['Give the squared Schmidt coefficients $\\lambda_{k}$ as functions of $\\theta$.',
          'At which $\\theta$ is the pair maximally entangled, and at which is it a product?',
          'Give the entropy at $\\theta=30^{\\circ}$.'],
   sol:'<b>Given.</b> A one-parameter family, already written in Schmidt form.<br>'
@@ -31247,7 +31251,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Solution — (b).</b> Maximally entangled at $\\theta=45^{\\circ}$, where both are $\\tfrac12$; a product at $\\theta=0$ and $\\theta=90^{\\circ}$, where one of them vanishes and the rank drops to one.<br>'
      +'<b>Solution — (c).</b> At $\\theta=30^{\\circ}$, $\\lambda=\\tfrac34,\\tfrac14$, so $S=-0.75\\log_{2}0.75-0.25\\log_{2}0.25=0.3113+0.5=0.811$ bits.<br>'
      +'<b>Check.</b> The coefficients add to one at every $\\theta$. The entropy is zero at both ends and one bit in the middle, and $0.811$ sits between them, closer to the maximum than $\\theta=30^{\\circ}$ might suggest.',
-  err:'Reporting the Schmidt coefficients as $\\cos\\theta$ and $\\sin\\theta$. Those are the coefficients of the state; the $\\lambda_{k}$ are their squares, and they are the ones that add to one and go into the entropy.',
+  err:'Reporting $\\lambda_{k}$ as $\\cos\\theta$ and $\\sin\\theta$. Those are the Schmidt coefficients themselves, the coefficients of the state; the $\\lambda_{k}$ are their squares, and they are the ones that add to one and go into the entropy.',
   teach:'Ask for the entropy at $\\theta=10^{\\circ}$ as well. It is about $0.20$ bits, which is far more than the $\\sin^{2}10^{\\circ}=0.03$ a student expects, and it shows how slowly entanglement disappears near a product state.' },
 
 /* ---- Bell correlations and CHSH -------------------------------------- */
@@ -31339,7 +31343,7 @@ window.DRILL_M3 = [
   steps:0, blocks:[
   {t:'eyebrow', text:'Module 3 · Practice D3-01 … D3-20'},
   {t:'title', text:'Practice Questions'},
-  {t:'small', html:'Work each question on paper before opening its solution. Every solution ends with a <b>Check</b> step that reaches the answer a second way. In this chapter the cheap checks are: a trace of one, eigenvalues in $[0,1]$, a purity between $1/d$ and one computed both from the entries and from $|\\mathbf{r}|$, Schmidt coefficients that add to one, an entropy that is never negative, and a correlation of two $\\pm1$ observables inside $[-1,1]$.'},
+  {t:'small', html:'Work each question on paper before opening its solution. Every solution ends with a <b>Check</b> step that reaches the answer a second way. In this chapter the cheap checks are: a trace of one, eigenvalues in $[0,1]$, a purity between $1/d$ and one computed both from the entries and from $|\\mathbf{r}|$, squared Schmidt coefficients that add to one, an entropy that is never negative, and a correlation of two $\\pm1$ observables inside $[-1,1]$.'},
   {t:'rule', short:true},
   {t:'drill', module:'M3'}
 ]}
@@ -31980,7 +31984,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   parts:['Give the probability of each of the four branches.',
          'Give the four Bloch vectors Bob\u2019s qubit could carry, and their average.',
          'Say whether Bob can tell that Alice ran the protocol at all, before the bits arrive.'],
-  sol:'<b>Given.</b> The identity $|\\Psi\\rangle = \\tfrac12\\sum_{m_{1}m_{0}}|m_{1}m_{0}\\rangle\\,X^{m_{1}}Z^{m_{0}}|\\psi\\rangle$.<br>'
+  sol:'<b>Given.</b> The identity $|\\Psi\\rangle = \\tfrac12\\sum_{m_{1}m_{0}}\\left(X^{m_{1}}Z^{m_{0}}|\\psi\\rangle\\right)_{2}|m_{1}m_{0}\\rangle_{10}$.<br>'
      +'<b>Method.</b> The branch probability is the squared norm of its term; the Bloch vectors follow from how $X$ and $Z$ act on a vector by conjugation.<br>'
      +'<b>Solution — (a).</b> Each term carries the factor $\\tfrac12$ and a normalised state, so each branch has probability $\\left(\\tfrac12\\right)^{2}=0.25$, for every $|\\psi\\rangle$.<br>'
      +'<b>Solution — (b).</b> $I$ leaves $(r_x,r_y,r_z)$; $Z$ gives $(-r_x,-r_y,r_z)$; $X$ gives $(r_x,-r_y,-r_z)$; $XZ$ gives $(-r_x,r_y,-r_z)$. Each component appears twice with each sign, so the average is $(0,0,0)$.<br>'
@@ -32004,10 +32008,10 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   teach:'This is the sharpest statement in the chapter that the classical channel <b>is</b> the protocol. Halving the classical communication does not halve the quality; it removes the entanglement advantage entirely, to the last decimal place.' },
 
 { id:'D5-13', module:'M5', type:'tele', src:'L9 · teleportation fidelity and experimental claims',
-  stem:'A group reports an average teleportation fidelity of $F_{\\text{avg}}=0.78$ over inputs spread across the sphere, using pairs of singlet fraction $f$ and the relation $F_{\\text{avg}}=(2f+1)/3$.',
+  stem:'A group reports an average teleportation fidelity of $F_{\\text{avg}}=0.78$ over inputs spread across the sphere, using pairs that are the intended Bell state with probability $f$ and the relation $F_{\\text{avg}}=(2f+1)/3$.',
   parts:['Say whether the result beats the classical benchmark.',
-         'Give the singlet fraction the result implies.',
-         'Give the singlet fraction that would be needed for $F_{\\text{avg}}=0.9$, and name two things the report must state besides the fidelity.'],
+         'Give the $f$ the result implies.',
+         'Give the $f$ that would be needed for $F_{\\text{avg}}=0.9$, and name two things the report must state besides the fidelity.'],
   sol:'<b>Given.</b> An averaged fidelity and the relation between it and the quality of the shared pairs.<br>'
      +'<b>Method.</b> Compare against $2/3$; then invert the relation to $f = (3F_{\\text{avg}}-1)/2$.<br>'
      +'<b>Solution — (a).</b> $2/3 = 0.6667$, and $0.78 > 0.6667$, so the result is above the best that measuring and re-preparing can achieve. Entanglement was doing something.<br>'

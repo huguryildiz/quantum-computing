@@ -103,7 +103,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Solution — (b).</b> $|\\psi\\rangle=\\tfrac{1}{5}\\left(3|0\\rangle+4i|1\\rangle\\right)$.<br>'
      +'<b>Solution — (c).</b> $p(0)=\\left|\\tfrac35\\right|^{2}=\\tfrac{9}{25}=0.36$ and $p(1)=\\left|\\tfrac{4i}{5}\\right|^{2}=\\tfrac{16}{25}=0.64$.<br>'
      +'<b>Check.</b> $0.36+0.64=1$, which is what normalising was for. And $9+16=25$ is the same Pythagorean triple as the length, which is the same statement read twice.',
-  err:'Taking $|4i|^{2}=-16$, from $(4i)^{2}=-16$. The squared modulus is $z z^{*}$ and never $z^{2}$; a probability that came out negative is this mistake and no other.',
+  err:'Taking $|4i|^{2}=-16$, from $(4i)^{2}=-16$. The squared modulus is $z z^{*}$ and never $z^{2}$; a probability that came out negative almost always comes from this mistake.',
   teach:'The $3$–$4$–$5$ triangle is chosen so the arithmetic is invisible and the structure is not. Change $4i$ to $4$ and ask what changed: nothing here, and everything in Chapter 2 once a second basis is used.' },
 
 { id:'D1-03', module:'M1', type:'inner', src:'L2 · inner products',
@@ -295,7 +295,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Solution — (b).</b> $e^{X}=e\\,P_++e^{-1}P_-=\\cosh(1)\\,I+\\sinh(1)\\,X$, that is $$e^{X}=\\begin{bmatrix}1.5431&1.1752\\\\ 1.1752&1.5431\\end{bmatrix}.$$'
      +'<b>Solution — (c).</b> Entry by entry it would be $\\begin{bmatrix}e^{0}&e^{1}\\\\ e^{1}&e^{0}\\end{bmatrix}=\\begin{bmatrix}1&2.7183\\\\ 2.7183&1\\end{bmatrix}$, whose eigenvalues are $1\\pm e$, that is $3.7183$ and $-1.7183$. One of them is negative, and $e^{H}$ has eigenvalues $e^{\\lambda_k}$, which are positive for every real $\\lambda_k$. So no Hermitian matrix has that as its exponential.<br>'
      +'<b>Check.</b> The correct answer has eigenvalues $e=2.7183$ and $e^{-1}=0.3679$, both positive, and their product is $1$ — which is $\\det e^{X}=e^{\\operatorname{tr}X}=e^{0}=1$. The wrong answer has determinant $1-e^{2}=-6.389$, and no exponential of a real-trace Hermitian matrix has a negative determinant.',
-  err:'Believing the entrywise answer because it is close for a nearly diagonal matrix. The two agree exactly only when the matrix is diagonal, and a student who tests on a diagonal example learns the wrong lesson.',
+  err:'Believing the entrywise answer because it is close for a nearly diagonal matrix. Even for a diagonal matrix the entrywise rule turns the off-diagonal zeros into $e^{0}=1$, so a student who tests on a diagonal example and exponentiates only its diagonal learns the wrong lesson.',
   teach:'The determinant check in the last line is the fastest way to mark this question, and it is worth teaching for its own sake: $\\det e^{A}=e^{\\operatorname{tr}A}$ holds for every square $A$.' },
 
 /* ---- tensor products --------------------------------------------------- */
@@ -326,7 +326,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Solution — (c).</b> For $|\\alpha\\rangle$: $\\tfrac12\\begin{bmatrix}1&-1\\\\ 1&-1\\end{bmatrix}$, determinant $\\tfrac14\\left[(1)(-1)-(-1)(1)\\right]=0$. For $|\\beta\\rangle$: $\\tfrac{1}{\\sqrt2}\\begin{bmatrix}1&0\\\\ 0&1\\end{bmatrix}$, determinant $\\tfrac12$.<br>'
      +'<b>Check.</b> The determinant test agrees with the argument in (b): it vanishes exactly when the array has rank one, which is exactly when the amplitudes factor as $a_jb_k$. It is the same contradiction, computed rather than argued.',
   err:'Concluding that $|\\beta\\rangle$ is a product because each qubit "is in a superposition of $|0\\rangle$ and $|1\\rangle$". Each qubit alone has no state of its own here, which is what Chapter 3 makes precise.',
-  teach:'Part (c) is the Schmidt rank in two dimensions, three chapters early. Naming it now costs nothing and gives Chapter 3 something to attach to.' },
+  teach:'Part (c) is the Schmidt rank in two dimensions, two chapters early. Naming it now costs nothing and gives Chapter 3 something to attach to.' },
 
 { id:'D1-18', module:'M1', type:'tensor', src:'L2 · tensor products',
   stem:'A register holds $n$ qubits, and a simulator stores each complex amplitude as two double-precision numbers.',

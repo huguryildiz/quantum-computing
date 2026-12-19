@@ -164,7 +164,7 @@ window.C1 = [
 {t:'toc', items:[
  ['1','The mathematics of quantum states',
   'States as complex columns; bras and the inner product; length, orthogonality and overlap; orthonormal bases. Amplitude and phase, and the difference between a global and a relative one. Outer products, projectors and the resolution of the identity. Gram–Schmidt. The tensor product and where the exponential comes from. The adjoint, Hermitian and unitary operators, and the exponential that joins them. Eigenvectors, the spectral theorem and functions of an operator. Dirac notation. Square-integrable functions as vectors, complete bases, Parseval and truncation.',
-  'NC CH2.1 · NC CH2.2.7'],
+  'NC CH2.1 · NC CH2.2.2 · NC CH2.2.7'],
  ['2','States, measurement and dynamics',
   'The Born rule, active and passive transformations, and why choosing a measurement basis is choosing an experiment. Projective measurement, the state it leaves behind, and the instrument behind a general measurement. Observables, means and spreads. Compatibility, the commutator, and the uncertainty relation. The Pauli algebra and a measurement along any direction. Position and momentum, the free particle, the infinite square well, stationary states and why a gate is an exponential. What a finite run of shots is worth.',
   'NC CH2.2, NC CH2.1.3, NC CH2.1.9'],
@@ -217,7 +217,7 @@ window.C1 = [
 {t:'p', text:'A quantum state is written $|\\psi\\rangle$ and is called a <b>ket</b>. Once a basis $\\{|0\\rangle,|1\\rangle\\}$ has been named, the ket is a column of two complex numbers called <b>amplitudes</b>.'},
 
 {t:'eqbox', cap:'a qubit state', tex:'|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle = \\begin{bmatrix}\\alpha\\\\ \\beta\\end{bmatrix}, \\qquad |\\alpha|^{2}+|\\beta|^{2}=1',
- after:'The space these live in is a complex vector space, which means only that adding two states gives a state and multiplying a state by a complex number gives a state. That closure is the whole content of the word <b>superposition</b>. The normalisation is not a mathematical necessity; it is the bookkeeping that makes the probabilities of the next chapter add to one.'},
+ after:'The space these live in is a complex vector space, which means only that adding two state vectors gives a vector in the same space and multiplying one by a complex number does too. A sum of two normalised states need not be normalised; if it is not zero, it is rescaled before it is called a state. That closure is the whole content of the word <b>superposition</b>. The normalisation is not a mathematical necessity; it is the bookkeeping that makes the probabilities of the next chapter add to one.'},
 
 {t:'ex', hd:'Example 1.1 · normalising a ket', rows:[
  ['Given','$|v\\rangle=|0\\rangle+2i|1\\rangle$, which is not of length one.'],
@@ -226,7 +226,7 @@ window.C1 = [
  ['Step 2 · Add for the length','The squared length is the sum of the squared moduli, $\\langle v|v\\rangle$. $$\\|v\\|^{2}=1+4=5,\\qquad\\|v\\|=\\sqrt5$$'],
  ['Step 3 · Divide by the length','Dividing each amplitude by $\\sqrt5$ divides each squared modulus by $5$. $$|\\psi\\rangle=\\tfrac{1}{\\sqrt5}|0\\rangle+\\tfrac{2i}{\\sqrt5}|1\\rangle,\\qquad|\\beta|^{2}=\\tfrac45$$'],
  ['Check','The two probabilities add to one: $|\\alpha|^{2}+|\\beta|^{2}=\\tfrac15+\\tfrac45=1$.'],
- ['Common error','Squaring the amplitude instead of taking its squared modulus. That gives $(2i)^{2}=-4$ and a "length" of $1-4=-3$. A squared modulus is $\\beta^{*}\\beta$, and it is never negative.']]},
+ ['Common error','Squaring the amplitude instead of taking its squared modulus. That gives $(2i)^{2}=-4$ and a "squared length" of $1-4=-3$. A squared modulus is $\\beta^{*}\\beta$, and it is never negative.']]},
 
 {t:'box', kind:'warn', hd:'What a superposition is not', html:'It is not the statement that the qubit is really in $|0\\rangle$ or really in $|1\\rangle$ and that we do not yet know which. That description predicts different numbers, and an interference experiment separates the two. A superposition is one state with two amplitudes, and both of them are there at once.'},
 
@@ -250,14 +250,14 @@ window.C1 = [
 
 {t:'box', kind:'err', hd:'The mistake this section exists to stop', html:'Leaving the conjugate out gives $\\tfrac12\\left[(1)(1)+(i)(-i)\\right]=1$. That is not a small error: an overlap of one says the two are <b>the same state</b>, where the truth is that they are as different as two states can be. In NumPy the conjugating product is <code>np.vdot(a, b)</code>; <code>np.dot(a, b)</code> is the version without it and returns the wrong number without complaint.'},
 
-{t:'p', text:'The inner product of a state with itself gives its length, $\\|a\\|=\\sqrt{\\langle a|a\\rangle}$, and the inner product of two different states says how alike they are. The second is bounded: in any inner-product space the <b>Cauchy–Schwarz inequality</b> holds, $|\\langle a|b\\rangle|\\le\\|a\\|\\,\\|b\\|$. For two normalised states that reads $0\\le|\\langle a|b\\rangle|^{2}\\le1$, and the two ends have names. Zero means <b>orthogonal</b> and a single measurement separates them with certainty. One means the same state up to a phase on the whole vector, and nothing separates them ever.'},
+{t:'p', text:'The inner product of a state with itself gives its squared length, so $\\|a\\|=\\sqrt{\\langle a|a\\rangle}$, and the inner product of two different states says how alike they are. The second is bounded: in any inner-product space the <b>Cauchy–Schwarz inequality</b> holds, $|\\langle a|b\\rangle|\\le\\|a\\|\\,\\|b\\|$. For two normalised states that reads $0\\le|\\langle a|b\\rangle|^{2}\\le1$, and the two ends have names. Zero means <b>orthogonal</b> and a single measurement separates them with certainty. One means the same state up to a phase on the whole vector, and nothing separates them ever.'},
 
 {t:'ex', hd:'Derivation 1.1 · the Cauchy–Schwarz inequality', rows:[
  ['Step 1 · Split b along a unit vector a','Take $\\|a\\|=1$. Define $|b_{\\perp}\\rangle$ as what is left of $|b\\rangle$ after the part along $|a\\rangle$ is removed. It is orthogonal to $|a\\rangle$ because $\\langle a|a\\rangle=1$. $$\\begin{aligned}|b\\rangle&=\\langle a|b\\rangle\\,|a\\rangle+|b_{\\perp}\\rangle\\\\\\langle a|b_{\\perp}\\rangle&=\\langle a|b\\rangle-\\langle a|b\\rangle\\langle a|a\\rangle=0\\end{aligned}$$'],
- ['Step 2 · Add the squared lengths','Expand $\\langle b|b\\rangle$ with the split of Step 1. The two cross terms each contain $\\langle a|b_{\\perp}\\rangle=0$, so only the two squared lengths are left. This is Pythagoras. $$\\|b\\|^{2}=|\\langle a|b\\rangle|^{2}+\\|b_{\\perp}\\|^{2}$$'],
- ['Step 3 · Drop the orthogonal part','The dropped term $\\|b_{\\perp}\\|^{2}$ is not negative. For an $|a\\rangle$ that is not of unit length, apply the result to $|a\\rangle/\\|a\\|$. Equality needs $|b_{\\perp}\\rangle=0$, so the two vectors are parallel. $$|\\langle a|b\\rangle|^{2}\\le\\|b\\|^{2}\\;\\Longrightarrow\\;|\\langle a|b\\rangle|\\le\\|a\\|\\,\\|b\\|$$']]},
+ ['Step 2 · Add the squared lengths','Expand $\\langle b|b\\rangle$ with the split of Step 1. One cross term contains $\\langle a|b_{\\perp}\\rangle=0$ and the other its conjugate, which is also zero, so only the two squared lengths are left. This is Pythagoras. $$\\|b\\|^{2}=|\\langle a|b\\rangle|^{2}+\\|b_{\\perp}\\|^{2}$$'],
+ ['Step 3 · Drop the orthogonal part','The dropped term $\\|b_{\\perp}\\|^{2}$ is not negative. For a non-zero $|a\\rangle$ that is not of unit length, apply the result to $|a\\rangle/\\|a\\|$. Equality needs $|b_{\\perp}\\rangle=0$, so the two vectors are parallel. $$|\\langle a|b\\rangle|^{2}\\le\\|b\\|^{2}\\;\\Longrightarrow\\;|\\langle a|b\\rangle|\\le\\|a\\|\\,\\|b\\|$$']]},
 
-{t:'fig', svg:overlap, cap:'The squared overlap of $|0\\rangle$ with the family $|\\psi(\\theta)\\rangle=\\cos(\\theta/2)|0\\rangle+\\sin(\\theta/2)|1\\rangle$. The three marks are $\\theta=0$, where the states coincide; $\\theta=\\pi/2$, where the overlap is one half; and $\\theta=\\pi$, where they are orthogonal. The half angle is the first sighting of a factor chapter 4 explains.'},
+{t:'fig', svg:overlap, cap:'The squared overlap of $|0\\rangle$ with the family $|\\psi(\\theta)\\rangle=\\cos(\\theta/2)|0\\rangle+\\sin(\\theta/2)|1\\rangle$. The three marks are $\\theta=0$, where the states coincide; $\\theta=\\pi/2$, where the squared overlap is one half; and $\\theta=\\pi$, where they are orthogonal. The half angle is the first sighting of a factor chapter 4 explains.'},
 
 {t:'p', text:'A set $\\{|e_1\\rangle,\\ldots,|e_n\\rangle\\}$ is an <b>orthonormal basis</b> when $\\langle e_i|e_j\\rangle=\\delta_{ij}$ and it spans the space. Every vector then has one expansion in it, and the coefficients are computed rather than guessed. Apply $\\langle e_j|$ to both sides of $|v\\rangle=\\sum_i v_i|e_i\\rangle$:'},
 
@@ -280,7 +280,7 @@ window.C1 = [
 {t:'p', text:'An amplitude is one complex number and it carries two real ones. In Cartesian form it is a real part and an imaginary part; in polar form it is a size and an angle, and Euler\u2019s formula $e^{i\\varphi}=\\cos\\varphi+i\\sin\\varphi$ is the bridge between them.'},
 
 {t:'eqbox', cap:'modulus and phase', tex:'z = x+iy = r\\,e^{i\\varphi}, \\qquad zz^{*} = x^{2}+y^{2} = |z|^{2}',
- after:'Every probability in this course is a $|z|^{2}$, and every interference effect is a difference of two $\\varphi$. The modulus becomes a probability; the phase never becomes a probability on its own, and only ever acts by being added to or subtracted from another phase.'},
+ after:'Every probability in this course is a $|z|^{2}$, and every interference effect is a difference of two $\\varphi$. The squared modulus becomes a probability; the phase never becomes a probability on its own, and only ever acts by being added to or subtracted from another phase.'},
 
 {t:'ex', hd:'Derivation 1.2 · the squared modulus, and a product in polar form', rows:[
  ['Step 1 · The squared modulus','The conjugate flips the sign of the imaginary part. The two cross terms $\\pm ixy$ cancel, and $i^{2}=-1$. $$|z|^{2}=z^{*}z=(x-iy)(x+iy)=x^{2}-i^{2}y^{2}=x^{2}+y^{2}=r^{2}$$'],
@@ -291,9 +291,9 @@ window.C1 = [
  {svg:argand, cap:'A complex number and its conjugate. Conjugation is a reflection in the real axis. It is not a rotation by $\\pi$, which would send $z$ to $-z$ instead.'},
  {svg:phasebars, cap:'After one Hadamard, $|+\\rangle$ and $|-\\rangle$ give opposite certain answers. Before the gate all four bars were one half, which is why the figure shows only the half of the story the relative phase decides.'}]},
 
-{t:'box', kind:'err', hd:'Where the phase gets lost', html:'Computing the phase as $\\arctan(y/x)$ throws the quadrant away: for $z=-1+i$ it returns $-\\pi/4$, which points at $1-i$. The function that keeps the quadrant takes the two arguments separately, $\\operatorname{atan2}(y,x)$, which is <code>np.angle</code> in NumPy. It also survives $x=0$, where the ratio does not exist at all.'},
+{t:'box', kind:'err', hd:'Where the phase gets lost', html:'Computing the phase as $\\arctan(y/x)$ throws the quadrant away: for $z=-1+i$ it returns $-\\pi/4$, which points at $1-i$. The function that keeps the quadrant takes the two arguments separately, $\\operatorname{atan2}(y,x)$, which is <code>np.arctan2(y, x)</code> in NumPy, or <code>np.angle(z)</code> for a complex <code>z</code>. It also survives $x=0$, where the ratio does not exist at all.'},
 
-{t:'p', text:'Now multiply a whole state by a phase and ask what changes. Take any other state $|\\phi\\rangle$ and form the overlap: $\\left|\\langle\\phi|e^{i\\gamma}\\psi\\rangle\\right|^{2}=\\left|e^{i\\gamma}\\right|^{2}\\left|\\langle\\phi|\\psi\\rangle\\right|^{2}=\\left|\\langle\\phi|\\psi\\rangle\\right|^{2}$. Nothing changes, because $|e^{i\\gamma}|=1$, and every number an experiment can produce is of that form.'},
+{t:'p', text:'Now multiply a whole state by a phase and ask what changes. Take any other state $|\\phi\\rangle$ and form the overlap: $\\left|\\langle\\phi|e^{i\\gamma}\\psi\\rangle\\right|^{2}=\\left|e^{i\\gamma}\\right|^{2}\\left|\\langle\\phi|\\psi\\rangle\\right|^{2}=\\left|\\langle\\phi|\\psi\\rangle\\right|^{2}$. Nothing changes, because $|e^{i\\gamma}|=1$. Every probability is built from overlaps of this kind, so the global phase cancels from all of them and no probability changes.'},
 
 {t:'eqbox', cap:'a global phase is not physical', tex:'e^{i\\gamma}|\\psi\\rangle \\;\\equiv\\; |\\psi\\rangle'},
 
@@ -307,13 +307,13 @@ window.C1 = [
  ['Step 1 · Apply H term by term','A gate is linear, so it acts on each term and keeps the coefficients. $$H|\\psi\\rangle=\\tfrac{1}{\\sqrt2}\\left(H|0\\rangle+i\\,H|1\\rangle\\right)=\\tfrac{1}{\\sqrt2}\\left(|{+}\\rangle+i|{-}\\rangle\\right)$$'],
  ['Step 2 · Collect the amplitudes','Write $|{\\pm}\\rangle$ in the $Z$ basis. Then add the coefficients of $|0\\rangle$ and of $|1\\rangle$ separately. $$\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{1}{\\sqrt2}\\left[(|0\\rangle+|1\\rangle)+i(|0\\rangle-|1\\rangle)\\right]=\\tfrac{1+i}{2}|0\\rangle+\\tfrac{1-i}{2}|1\\rangle$$'],
  ['Step 3 · Take the squared moduli','The squared modulus of $1\\pm i$ is $1+1=2$. $$P(0)=\\left|\\tfrac{1+i}{2}\\right|^{2}=\\tfrac{1^{2}+1^{2}}{4}=\\tfrac12,\\qquad P(1)=\\left|\\tfrac{1-i}{2}\\right|^{2}=\\tfrac12$$'],
- ['Check','The two probabilities add to one. The amplitudes $1$ and $i$ are at right angles, so they neither add up fully nor cancel. A relative phase of $1$ would give $P(0)=1$, and a relative phase of $-1$ would give $P(0)=0$.'],
- ['Common error','Dropping the $i$ as "only a phase". It is a relative phase, between the two amplitudes. Without it the state is $|{+}\\rangle$ and $P(0)=1$; with it $P(0)=\\tfrac12$.']]},
+ ['Check','The two probabilities add to one. The amplitudes $1/\\sqrt2$ and $i/\\sqrt2$ are at right angles in the complex plane, so they neither add up fully nor cancel. A relative phase factor of $1$ (phase $0$) would give $P(0)=1$, and a factor of $-1$ (phase $\\pi$) would give $P(0)=0$.'],
+ ['Common error','Dropping the $i$ as "only a phase". It is a relative phase factor between the two amplitudes, a relative phase of $\\pi/2$. Without it the state is $|{+}\\rangle$ and $P(0)=1$; with it $P(0)=\\tfrac12$.']]},
 
-{t:'box', kind:'ok', hd:'The rule to carry forward', html:'A phase on the <b>whole</b> state can always be dropped. A phase <b>between two terms</b> can never be dropped. Interference is the only mechanism any algorithm in this course has, and interference is entirely a statement about relative phase. The trap inside that rule: a phase that is global for one qubit stops being global as soon as that qubit is one branch of a larger superposition, and chapter 6 builds its whole mechanism out of exactly this.'},
+{t:'box', kind:'ok', hd:'The rule to carry forward', html:'A phase on the <b>whole</b> state can always be dropped. A phase <b>between two terms</b> can never be dropped. Interference is the only mechanism any algorithm in this course has, and interference is entirely a statement about relative phase. The trap inside that rule: a phase that is global for one qubit becomes relative as soon as it is applied in only one branch of a larger superposition, and chapter 6 builds its whole mechanism out of exactly this.'},
 
 /* ---- 1.3 ---- */
-{t:'h2', num:'1.3', text:'Outer products, projectors and the identity'},
+{t:'h2', num:'1.3', text:'Outer products and projectors'},
 
 {t:'p', text:'Reverse the order of the row and the column. A column on the left of a row does not contract; it spreads into a square array, and that array is an operator. This is the one construction that turns states into the things that act on states.'},
 
@@ -334,7 +334,7 @@ window.C1 = [
 
 {t:'eq', tex:'P_{u}^{2} = |u\\rangle\\underbrace{\\langle u|u\\rangle}_{=\\,1}\\langle u| = P_{u}'},
 
-{t:'p', text:'An operator with $P^{2}=P$ can only have eigenvalues $0$ and $1$, since $\\lambda^{2}=\\lambda$. Those two numbers are "kept" and "discarded", and in chapter 2 they become the two things a measurement can report. A projector does not preserve length: for $P=|+\\rangle\\langle+|$ and $|v\\rangle=|0\\rangle$ the output $P|0\\rangle=\\tfrac12(|0\\rangle+|1\\rangle)$ has length $1/\\sqrt2$, and the lost length is exactly the probability of the other outcome.'},
+{t:'p', text:'An operator with $P^{2}=P$ can only have eigenvalues $0$ and $1$, since $\\lambda^{2}=\\lambda$. Those two numbers are "discarded" ($0$) and "kept" ($1$), and in chapter 2 they become the two things a measurement can report. A projector does not preserve length: for $P=|+\\rangle\\langle+|$ and $|v\\rangle=|0\\rangle$ the output $P|0\\rangle=\\tfrac12(|0\\rangle+|1\\rangle)$ has length $1/\\sqrt2$. The lost squared length, $1-\\tfrac12=\\tfrac12$, is exactly the probability of the other outcome; the lost length itself, $1-1/\\sqrt2\\approx0.29$, is not a probability.'},
 
 {t:'ex', hd:'Derivation 1.3 · what a projector does to a vector', rows:[
  ['Step 1 · Apply P to a vector','Use the rule for an outer product acting on a vector. The result points along $|u\\rangle$, scaled by the overlap. $$P_{u}|v\\rangle=|u\\rangle\\langle u|v\\rangle=\\langle u|v\\rangle\\,|u\\rangle$$'],
@@ -344,7 +344,7 @@ window.C1 = [
 {t:'p', text:'Now take one projector for each vector of an orthonormal basis and add them. Nothing has been thrown away, so nothing has changed.'},
 
 {t:'eqbox', cap:'the resolution of the identity', tex:'\\sum_{k} |e_{k}\\rangle\\langle e_{k}| = I',
- after:'This is used as a <b>move</b> rather than as a fact. Inserting it turns a statement about a vector into a statement about its coefficients, and it derives the basis expansion of section 1.1 rather than assuming it: $|v\\rangle=I|v\\rangle=\\sum_k|e_k\\rangle\\langle e_k|v\\rangle$. The same move between two bras turns an inner product into a sum, $\\langle a|b\\rangle=\\sum_k\\langle a|e_k\\rangle\\langle e_k|b\\rangle$, and the basis to insert is whichever one makes an object in the expression simple.'},
+ after:'This is used as a <b>move</b> rather than as a fact. Inserting it turns a statement about a vector into a statement about its coefficients, and it derives the basis expansion of section 1.1 rather than assuming it: $|v\\rangle=I|v\\rangle=\\sum_k|e_k\\rangle\\langle e_k|v\\rangle$. The same move between a bra and a ket turns an inner product into a sum, $\\langle a|b\\rangle=\\sum_k\\langle a|e_k\\rangle\\langle e_k|b\\rangle$, and the basis to insert is whichever one makes an object in the expression simple.'},
 
 {t:'ex', hd:'Derivation 1.3 · the resolution of the identity', rows:[
  ['Step 1 · Apply the sum to any vector','Each term is an outer product acting on $|v\\rangle$. The last sum is the expansion of $|v\\rangle$ in the basis, with coefficients $\\langle e_{k}|v\\rangle$. An operator that returns every vector unchanged is $I$. $$\\Big(\\sum_{k}|e_{k}\\rangle\\langle e_{k}|\\Big)|v\\rangle=\\sum_{k}\\langle e_{k}|v\\rangle\\,|e_{k}\\rangle=|v\\rangle$$'],
@@ -382,7 +382,7 @@ window.C1 = [
  ['Check','$\\langle e_{1}|e_{3}\\rangle\\propto-1+1+0=0$, $\\langle e_{2}|e_{3}\\rangle\\propto-1-1+2=0$ and $\\langle e_{1}|e_{2}\\rangle\\propto1-1+0=0$, and each vector has length one. The three form an orthonormal basis.'],
  ['Common error','Subtracting along $v_{1}$ instead of $e_{1}$ in Step 2. That gives $(1,0,1)-(1,1,0)=(0,-1,1)$, which is not orthogonal to $v_{1}$. Project onto the unit vector.']]},
 
-{t:'box', kind:'warn', hd:'Where it breaks on a computer', html:'If two input vectors are nearly parallel, the subtraction cancels almost everything and $u_j$ is a small difference of large numbers. Rounding error, negligible in the inputs, is then a large fraction of the result, and the "orthonormal" vectors come out neither orthogonal nor normal. A QR factorisation computes the same span by a different arithmetic route and loses far less; in NumPy that is <code>np.linalg.qr</code>, and the columns of $Q$ are the orthonormal set. Gram–Schmidt stays the right thing to know because it says <b>what</b> is being computed; QR is the right thing to run because it says how.'},
+{t:'box', kind:'warn', hd:'Where it breaks on a computer', html:'If two input vectors are nearly parallel, the subtraction cancels almost everything and $u_j$ is a small difference of large numbers. Rounding error, negligible in the inputs, is then a large fraction of the result, and the "orthonormal" vectors stay close to unit length but come out far from orthogonal. A QR factorisation computes the same span by a different arithmetic route and loses far less; in NumPy that is <code>np.linalg.qr</code>, and the columns of $Q$ are the orthonormal set. Gram–Schmidt stays the right thing to know because it says <b>what</b> is being computed; QR is the right thing to run because it says how.'},
 
 /* ---- 1.5 ---- */
 {t:'h2', num:'1.5', text:'The tensor product'},
@@ -390,7 +390,7 @@ window.C1 = [
 {t:'p', text:'Two separate systems are described by one state, and the construction that builds it is the <b>tensor product</b>: every product of an entry of the first with an entry of the second.'},
 
 {t:'eqbox', cap:'the tensor product of two columns', tex:'\\begin{bmatrix}a_{1}\\\\a_{2}\\end{bmatrix}\\otimes\\begin{bmatrix}b_{1}\\\\b_{2}\\end{bmatrix} = \\begin{bmatrix}a_{1}b_{1}\\\\a_{1}b_{2}\\\\a_{2}b_{1}\\\\a_{2}b_{2}\\end{bmatrix}',
- after:'Two qubits are therefore described by four numbers and not by two plus two. For matrices the rule is the same block by block: $A\\otimes B$ carries the block $A_{ij}B$ in position $(i,j)$.'},
+ after:'Two qubits are therefore described by four amplitudes, one for each pair of basis states, and not by two plus two. For matrices the rule is the same block by block: $A\\otimes B$ carries the block $A_{ij}B$ in position $(i,j)$.'},
 
 {t:'box', kind:'err', hd:'The convention that fails silently', html:'This course writes a register as $|q_{n-1}\\ldots q_1q_0\\rangle$, and entry $x$ of the column is the amplitude of $|x\\rangle$ read as a binary number. So $|10\\rangle$ means $q_1=1$ and $q_0=0$, and it is entry $2$. Courses that count the other way write the same symbols and mean a different state. Nothing looks wrong when the two are mixed; every number afterwards is simply another problem\u2019s answer.'},
 
@@ -446,7 +446,7 @@ window.C1 = [
 {t:'eqbox', cap:'unitary', tex:'U^{\\dagger}U = I \\qquad\\Longleftrightarrow\\qquad U^{-1}=U^{\\dagger}',
  after:'Three consequences follow at once. Lengths are preserved, so a normalised state stays normalised and the probabilities of chapter 2 keep adding to one. The operator is invertible, so the evolution is reversible. And the columns of $U$ are an orthonormal basis, which is what the condition says entry by entry.'},
 
-{t:'box', kind:'warn', hd:'A determinant of modulus one is not enough', html:'The shear $\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$ has determinant $1$ and is invertible, and it is not unitary: it sends $(0,1)$ to $(1,1)$, of length $\\sqrt2$. Unitarity is a statement about every vector, and the only way to test it is $U^{\\dagger}U=I$.'},
+{t:'box', kind:'warn', hd:'A determinant of modulus one is not enough', html:'The shear $\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$ has determinant $1$ and is invertible, and it is not unitary: it sends $(0,1)$ to $(1,1)$, of length $\\sqrt2$. Unitarity is a statement about every vector, and a unit-modulus determinant is not enough to establish it; the direct test is $U^{\\dagger}U=I$.'},
 
 {t:'ex', hd:'Derivation 1.6 · the column test and the eigenvalues of a unitary', rows:[
  ['Step 1 · Unitary means orthonormal columns','Row $j$ of $U^{\\dagger}$ is column $j$ of $U$, conjugated. So each entry of $U^{\\dagger}U$ is an inner product of two columns. $$\\begin{aligned}(U^{\\dagger}U)_{jk}&=\\sum_{l}U_{lj}^{*}U_{lk}=\\langle\\text{col}_{j}|\\text{col}_{k}\\rangle\\\\U^{\\dagger}U=I&\\iff\\langle\\text{col}_{j}|\\text{col}_{k}\\rangle=\\delta_{jk}\\end{aligned}$$'],
@@ -462,7 +462,7 @@ window.C1 = [
  ['Step 2 · Split the series','Put the even powers $n=2m$ together and the odd powers $n=2m+1$ together. Use $(-i)^{2m}=(-1)^{m}$ and $(-i)^{2m+1}=-i(-1)^{m}$. $$\\begin{aligned}e^{-i\\theta\\sigma/2}&=\\sum_{n}\\frac{(-i\\theta/2)^{n}}{n!}\\sigma^{n}\\\\&=\\Big[\\sum_{m}\\frac{(-1)^{m}(\\theta/2)^{2m}}{(2m)!}\\Big]I-i\\Big[\\sum_{m}\\frac{(-1)^{m}(\\theta/2)^{2m+1}}{(2m+1)!}\\Big]\\sigma\\end{aligned}$$'],
  ['Step 3 · Recognise the cosine and the sine','The two brackets are the power series of $\\cos(\\theta/2)$ and $\\sin(\\theta/2)$. At $\\theta=\\pi$ with $\\sigma=X$ the cosine is $0$ and the sine is $1$. $$e^{-i\\theta\\sigma/2}=\\cos\\!\\left(\\tfrac{\\theta}{2}\\right)I-i\\sin\\!\\left(\\tfrac{\\theta}{2}\\right)\\sigma;\\qquad\\theta=\\pi,\\;\\sigma=X:\\;\\;-iX$$']]},
 
-{t:'fig', svg:halfangle, cap:'The two coefficients over two full turns. At $\\theta=2\\pi$ the cosine is $-1$ and the sine is $0$, so the operator is $-I$: the matrix takes twice as long to come home as the state it acts on. The leftover sign is a global phase and no experiment sees it, which is why the two are consistent.'},
+{t:'fig', svg:halfangle, cap:'The two factors $\\cos(\\theta/2)$ and $\\sin(\\theta/2)$ over two full turns. At $\\theta=2\\pi$ the cosine is $-1$ and the sine is $0$, so the operator is $-I$ and every state is unchanged up to a global phase; the matrix itself returns to $I$ only at $\\theta=4\\pi$. The leftover sign is a global phase and no experiment sees it, which is why the two are consistent.'},
 
 {t:'ex', hd:'Derivation 1.6 · the half angle', rows:[
  ['Step 1 · Put Z into the closed form','$Z=\\operatorname{diag}(1,-1)$, so the sine term enters the two diagonal entries with opposite signs. Euler\u2019s formula turns each entry into a phase. $$\\begin{aligned}R_{z}(\\theta)&=\\cos\\tfrac{\\theta}{2}\\,I-i\\sin\\tfrac{\\theta}{2}\\,Z\\\\&=\\begin{bmatrix}\\cos\\tfrac{\\theta}{2}-i\\sin\\tfrac{\\theta}{2}&0\\\\0&\\cos\\tfrac{\\theta}{2}+i\\sin\\tfrac{\\theta}{2}\\end{bmatrix}=\\begin{bmatrix}e^{-i\\theta/2}&0\\\\0&e^{i\\theta/2}\\end{bmatrix}\\end{aligned}$$'],
@@ -474,7 +474,7 @@ window.C1 = [
 /* ---- 1.7 ---- */
 {t:'h2', num:'1.7', text:'The spectral theorem and functions of an operator'},
 
-{t:'p', text:'Most vectors are turned by an operator; a few come back pointing the same way, scaled by a number. Those are its <b>eigenvectors</b> and the numbers are its <b>eigenvalues</b>, and $(A-\\lambda I)|v\\rangle=0$ has a non-zero solution only when $\\det(A-\\lambda I)=0$. For a $2\\times2$ that is $\\lambda^{2}-(\\operatorname{tr}A)\\lambda+\\det A=0$, whose two coefficients are read straight off the matrix. An eigenvector is a direction rather than a vector: normalising leaves only a phase, and for a quantum state that phase is global and unobservable, so an eigenvector really is one physical state.'},
+{t:'p', text:'Most vectors are turned by an operator; a few come back pointing the same way, scaled by a number. Those are its <b>eigenvectors</b> and the numbers are its <b>eigenvalues</b>, and $(A-\\lambda I)|v\\rangle=0$ has a non-zero solution only when $\\det(A-\\lambda I)=0$. For a $2\\times2$ that is $\\lambda^{2}-(\\operatorname{tr}A)\\lambda+\\det A=0$, whose two coefficients are read straight off the matrix. An eigenvector is a non-zero vector, and every non-zero multiple of it is an eigenvector too: normalising leaves only a phase, and for a quantum state that phase is global and unobservable, so an eigenvector really is one physical state.'},
 
 {t:'ex', hd:'Derivation 1.7 · why an eigenvalue makes the determinant vanish', rows:[
  ['Step 1 · Move everything to one side','Subtract $\\lambda|v\\rangle$ from both sides and write it as $\\lambda I|v\\rangle$. $$A|v\\rangle=\\lambda|v\\rangle\\iff(A-\\lambda I)|v\\rangle=0$$'],
@@ -483,7 +483,7 @@ window.C1 = [
 {t:'p', text:'A Hermitian operator has an orthonormal basis of eigenvectors. Take the projector onto each eigenspace and weight it by that eigenvalue, and the operator comes back.'},
 
 {t:'eqbox', cap:'the spectral decomposition', tex:['A = \\sum_{k}\\lambda_{k}P_{k}, \\qquad P_{k}=|v_{k}\\rangle\\langle v_{k}|', 'P_{j}P_{k} = \\delta_{jk}P_{k}, \\qquad \\sum_{k}P_{k} = I'],
- after:'The second line is the resolution of the identity again, now in the eigenbasis of a particular operator. This is the shape every measurement in chapter 2 has: one outcome per eigenvalue, with $P_k$ deciding both how likely that outcome is and what the state becomes afterwards.'},
+ after:'The second line is the resolution of the identity again, now in the eigenbasis of a particular operator. This is the shape of every projective measurement in chapter 2: one outcome per eigenvalue, with $P_k$ deciding both how likely that outcome is and what the state becomes afterwards. When an eigenvalue repeats, the $P_k$ of its eigenvectors add up to the projector onto its eigenspace, and that sum is what sets the outcome.'},
 
 {t:'ex', hd:'Derivation 1.7 · the spectral decomposition', rows:[
  ['Step 1 · Insert the eigenbasis','A Hermitian matrix has an orthonormal basis of eigenvectors, so its projectors resolve the identity. Then use $A|v_{k}\\rangle=\\lambda_{k}|v_{k}\\rangle$ term by term. $$A=A\\,I=A\\sum_{k}|v_{k}\\rangle\\langle v_{k}|=\\sum_{k}\\left(A|v_{k}\\rangle\\right)\\langle v_{k}|=\\sum_{k}\\lambda_{k}|v_{k}\\rangle\\langle v_{k}|$$'],
@@ -493,7 +493,7 @@ window.C1 = [
 {t:'p', text:'Once an operator is written that way, a function of it means one thing only: apply the function to the eigenvalues and leave the projectors alone.'},
 
 {t:'eqbox', cap:'a function of an operator', tex:'f(A) = \\sum_{k} f(\\lambda_{k})\\,P_{k}',
- after:'This agrees with the obvious definition wherever the obvious one exists, and the derivation below shows why. The definition may then be used for functions with no series at all, such as a square root. The case this course needs constantly is $e^{-iAt}=\\sum_k e^{-i\\lambda_kt}P_k$, which is what makes an evolution operator computable at all.'},
+ after:'This agrees with the obvious definition wherever the obvious one exists, and the derivation below shows why. The definition may then be used for functions with no power series about $0$, such as a square root. The case this course needs constantly is $e^{-iAt}=\\sum_k e^{-i\\lambda_kt}P_k$, which is what makes an evolution operator computable at all.'},
 
 {t:'ex', hd:'Derivation 1.7 · a function of an operator', rows:[
  ['Step 1 · Square the spectral form','Multiply the two sums out and use $P_{j}P_{k}=\\delta_{jk}P_{k}$. Only the terms with $j=k$ survive. $$A^{2}=\\sum_{j,k}\\lambda_{j}\\lambda_{k}\\,P_{j}P_{k}=\\sum_{k}\\lambda_{k}^{2}P_{k}$$'],
@@ -510,7 +510,7 @@ window.C1 = [
  ['Check','$A(1,1)=(3,3)=3(1,1)$. The eigenvalues add to the trace, $3+1=4=2+2$, and multiply to the determinant, $3\\times1=3=4-1$. At $t=0$ both exponentials are one and the sum is $P_++P_-=I$, as any evolution operator must be at zero time.'],
  ['Common error','Exponentiating the entries of $A$ instead of its eigenvalues. The box below shows why that fails.']]},
 
-{t:'box', kind:'err', hd:'A function of an operator is never applied entry by entry', html:'For $X=\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}$ the correct $e^{X}=\\cosh(1)I+\\sinh(1)X$ has entries $1.5431$ and $1.1752$ and eigenvalues $e$ and $e^{-1}$. Exponentiating the entries gives $\\begin{bmatrix}1&e\\\\e&1\\end{bmatrix}$, whose eigenvalues are $1\\pm e$ — one of them negative, so it is not the exponential of any Hermitian matrix. The two agree only for a diagonal matrix, which is why testing on one teaches the wrong lesson.'},
+{t:'box', kind:'err', hd:'A function of an operator is never applied entry by entry', html:'For $X=\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}$ the correct $e^{X}=\\cosh(1)I+\\sinh(1)X$ has entries $1.5431$ and $1.1752$ and eigenvalues $e$ and $e^{-1}$. Exponentiating the entries gives $\\begin{bmatrix}1&e\\\\e&1\\end{bmatrix}$, whose eigenvalues are $1\\pm e$ — one of them negative, so it is not the exponential of any Hermitian matrix. Even for a diagonal matrix the entrywise rule fails, because it turns the off-diagonal zeros into $e^{0}=1$; only exponentiating the diagonal entries, with the zeros kept, gives the right answer, which is why testing on one teaches the wrong lesson.'},
 
 /* ---- 1.8 ---- */
 {t:'h2', num:'1.8', text:'Dirac notation'},
@@ -522,10 +522,10 @@ window.C1 = [
  ['$\\langle\\psi|$','the same column, conjugated and laid on its side','a row'],
  ['$\\langle\\phi|\\psi\\rangle$','row times column','one complex number'],
  ['$|\\phi\\rangle\\langle\\psi|$','column times row','an $n\\times n$ operator'],
- ['$A|\\psi\\rangle$','matrix times column','another state'],
+ ['$A|\\psi\\rangle$','matrix times column','another vector, not always normalised'],
  ['$\\langle\\psi|A|\\psi\\rangle$','row times matrix times column','the expectation value of chapter 2']]},
 
-{t:'p', text:'A matrix product acts on a ket from the right, so the operator written <b>last</b> in a product is applied <b>first</b>: a circuit that runs $H$, then $R_z$, then $H$ is the operator $HR_zH$. Circuit diagrams run left to right and algebra runs right to left, and the two are not in conflict — they are two orders for the same sequence. An operator can also be written entirely in the notation, with no matrix anywhere, by inserting the identity on both sides: $A=\\sum_{j,k}|e_j\\rangle\\langle e_j|A|e_k\\rangle\\langle e_k|$, where $\\langle e_j|A|e_k\\rangle$ is the matrix entry $A_{jk}$. The matrix is not a different object from the operator; it is the operator, read in a basis.'},
+{t:'p', text:'A matrix multiplies a ket from the left, so the operator written <b>last</b>, next to the ket, in a product is applied <b>first</b>: a circuit that runs $H$, then $R_z$, then $H$ is the operator $HR_zH$. Circuit diagrams run left to right and algebra runs right to left, and the two are not in conflict — they are two orders for the same sequence. An operator can also be written entirely in the notation, with no matrix anywhere, by inserting the identity on both sides: $A=\\sum_{j,k}|e_j\\rangle\\langle e_j|A|e_k\\rangle\\langle e_k|$, where $\\langle e_j|A|e_k\\rangle$ is the matrix entry $A_{jk}$. The matrix is not a different object from the operator; it is the operator, read in a basis.'},
 
 {t:'ex', hd:'Example 1.10 · an operator in Dirac notation', rows:[
  ['Given','$X=\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}$ and $|{+}\\rangle=\\tfrac{1}{\\sqrt2}(|0\\rangle+|1\\rangle)$.'],
@@ -537,9 +537,9 @@ window.C1 = [
  ['Common error','Reading $|0\\rangle\\langle1|$ as sending $|0\\rangle$ to $|1\\rangle$. The bra $\\langle1|$ meets the input first, so $|0\\rangle\\langle1|$ sends $|1\\rangle$ to $|0\\rangle$ and sends $|0\\rangle$ to zero.']]},
 
 /* ---- 1.9 ---- */
-{t:'h2', num:'1.9', text:'Function spaces and completeness'},
+{t:'h2', num:'1.9', text:'Functions as vectors'},
 
-{t:'p', text:'A column labels its entries with integers. A function labels them with a continuous coordinate. The same vector-space construction therefore uses an integral in place of a sum. A function belongs to $L^{2}[a,b]$ when its squared modulus has a finite integral, which gives it a finite norm and allows it to be normalised.'},
+{t:'p', text:'A column labels its entries with integers. A function labels them with a continuous coordinate. The same vector-space construction therefore uses an integral in place of a sum. A function belongs to $L^{2}[a,b]$ when its squared modulus has a finite integral, which gives it a finite norm and, when that norm is not zero, allows it to be normalised.'},
 
 {t:'eqbox', cap:'the function-space inner product', tex:['\\langle f|g\\rangle=\\int_a^b f^{*}(x)g(x)\\,\\mathrm dx', '\\|f\\|^{2}=\\int_a^b |f(x)|^{2}\\,\\mathrm dx'],
  after:'For example, $\\sin x/\\sqrt\\pi$ and $\\cos x/\\sqrt\\pi$ are orthonormal on $[-\\pi,\\pi]$. Their curves cross, but orthogonality is decided by the integral of their product.'},
@@ -565,12 +565,12 @@ window.C1 = [
 {t:'h2', num:'1.10', text:'Summary'},
 
 {t:'ul', items:[
- 'A state is a normalised column of complex amplitudes. Its coefficients in a basis are inner products with that basis, and they change when the basis does while the state does not.',
+ 'A state is a normalised column of complex amplitudes. Its coefficients in an orthonormal basis are inner products with that basis, and they change when the basis does while the state does not.',
  'The inner product conjugates its first argument. Nearly every wrong answer in this chapter is a missing conjugate.',
  'A phase on the whole state is not physical and may be dropped. A phase between two terms is physical and may never be dropped.',
  'A ket beside a bra is an operator; the projectors of an orthonormal basis add to the identity, and inserting that identity is a derivation step with a name.',
  'Two systems make one by the tensor product, so dimensions multiply and $n$ qubits carry $2^{n}$ amplitudes. A measurement returns $n$ bits.',
- 'Hermitian means real eigenvalues and an orthonormal eigenbasis, which is what an observable needs. Unitary means every inner product is preserved, which is what a gate needs. The exponential of a Hermitian operator is unitary.',
+ 'Hermitian means real eigenvalues and an orthonormal eigenbasis, which is what an observable needs. Unitary means every inner product is preserved, which is what a gate needs. With $G$ Hermitian and $\\theta$ real, $e^{-i\\theta G}$ is unitary; $e^{G}$ itself is not in general.',
  'A function of an operator acts on its eigenvalues and leaves its projectors alone.',
  'Square-integrable functions are vectors with an integral inner product. In a complete orthonormal basis, Parseval gives both the norm and the exact truncation error.']},
 

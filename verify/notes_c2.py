@@ -621,6 +621,18 @@ def _ex212_back():
     return _se(0.2, 1600)
 
 
+
+def _drive_ceiling_gap():
+    """Largest P(1) from |0> under H = (Ox X + Oy Y + D Z)/2, found by scanning
+    the pulse length, minus (Ox^2 + Oy^2)/Omega^2."""
+    ox, oy, d = 0.7, 0.4, 0.9
+    h = 0.5 * (ox * X + oy * Y + d * Z)
+    om = math.sqrt(ox ** 2 + oy ** 2 + d ** 2)
+    ts = np.linspace(0.0, 2 * math.pi / om, 4001)
+    best = max(abs(inner(KET1, expm(-1j * h * t) @ KET0)) ** 2 for t in ts)
+    return best - (ox ** 2 + oy ** 2) / om ** 2
+
+
 CHECKS = [
     {"name": "2.2 Example 2.4: P(third Z agrees with first) = 1/2",
      "stated": 0.5, "derive": _example_2_4_final_agreement_probability},
@@ -766,6 +778,8 @@ CHECKS = [
      "stated": 0.5, "derive": _ex211_p1},
     {"name": "2.6 Example 2.11: no pulse length gives P(1) above 1/2",
      "stated": 0.5, "derive": _ex211_ceiling, "rtol": 1e-6},
+    {"name": "2.6 driven qubit: P(1) ceiling is (Ox^2+Oy^2)/Omega^2",
+     "stated": 0.0, "derive": _drive_ceiling_gap, "atol": 1e-6},
     {"name": "2.7 Derivation 2.7: SE at p=1/2, N=1000 is 0.0158",
      "stated": 0.0158, "derive": _d27_se_1000},
     {"name": "2.7 Example 2.12: p=0.2, SE=0.01 needs 1600 shots",

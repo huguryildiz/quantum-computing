@@ -230,7 +230,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   parts:['Give the probability of each of the four branches.',
          'Give the four Bloch vectors Bob\u2019s qubit could carry, and their average.',
          'Say whether Bob can tell that Alice ran the protocol at all, before the bits arrive.'],
-  sol:'<b>Given.</b> The identity $|\\Psi\\rangle = \\tfrac12\\sum_{m_{1}m_{0}}|m_{1}m_{0}\\rangle\\,X^{m_{1}}Z^{m_{0}}|\\psi\\rangle$.<br>'
+  sol:'<b>Given.</b> The identity $|\\Psi\\rangle = \\tfrac12\\sum_{m_{1}m_{0}}\\left(X^{m_{1}}Z^{m_{0}}|\\psi\\rangle\\right)_{2}|m_{1}m_{0}\\rangle_{10}$.<br>'
      +'<b>Method.</b> The branch probability is the squared norm of its term; the Bloch vectors follow from how $X$ and $Z$ act on a vector by conjugation.<br>'
      +'<b>Solution — (a).</b> Each term carries the factor $\\tfrac12$ and a normalised state, so each branch has probability $\\left(\\tfrac12\\right)^{2}=0.25$, for every $|\\psi\\rangle$.<br>'
      +'<b>Solution — (b).</b> $I$ leaves $(r_x,r_y,r_z)$; $Z$ gives $(-r_x,-r_y,r_z)$; $X$ gives $(r_x,-r_y,-r_z)$; $XZ$ gives $(-r_x,r_y,-r_z)$. Each component appears twice with each sign, so the average is $(0,0,0)$.<br>'
@@ -254,10 +254,10 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   teach:'This is the sharpest statement in the chapter that the classical channel <b>is</b> the protocol. Halving the classical communication does not halve the quality; it removes the entanglement advantage entirely, to the last decimal place.' },
 
 { id:'D5-13', module:'M5', type:'tele', src:'L9 · teleportation fidelity and experimental claims',
-  stem:'A group reports an average teleportation fidelity of $F_{\\text{avg}}=0.78$ over inputs spread across the sphere, using pairs of singlet fraction $f$ and the relation $F_{\\text{avg}}=(2f+1)/3$.',
+  stem:'A group reports an average teleportation fidelity of $F_{\\text{avg}}=0.78$ over inputs spread across the sphere, using pairs that are the intended Bell state with probability $f$ and the relation $F_{\\text{avg}}=(2f+1)/3$.',
   parts:['Say whether the result beats the classical benchmark.',
-         'Give the singlet fraction the result implies.',
-         'Give the singlet fraction that would be needed for $F_{\\text{avg}}=0.9$, and name two things the report must state besides the fidelity.'],
+         'Give the $f$ the result implies.',
+         'Give the $f$ that would be needed for $F_{\\text{avg}}=0.9$, and name two things the report must state besides the fidelity.'],
   sol:'<b>Given.</b> An averaged fidelity and the relation between it and the quality of the shared pairs.<br>'
      +'<b>Method.</b> Compare against $2/3$; then invert the relation to $f = (3F_{\\text{avg}}-1)/2$.<br>'
      +'<b>Solution — (a).</b> $2/3 = 0.6667$, and $0.78 > 0.6667$, so the result is above the best that measuring and re-preparing can achieve. Entanglement was doing something.<br>'

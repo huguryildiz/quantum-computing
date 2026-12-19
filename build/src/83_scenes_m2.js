@@ -4,14 +4,15 @@
    Chapter 1 built the language. This chapter says what the objects in it are
    for: which operator a laboratory instrument corresponds to, how an amplitude
    becomes a probability, what the state is after a reading has been taken, and
-   why the evolution of a closed system is the exponential of a Hermitian
-   operator.
+   why the evolution of a closed system is the exponential of -it times a
+   Hermitian operator.
 
    Four things in here are the ones students get wrong, and each has a scene of
    its own. An expectation value is an average over repetitions and is very
    often not a value the instrument can return at all. Choosing a measurement
    basis is choosing a different experiment, not a change of coordinates. Two
-   observables that do not commute cannot both be sharp on one state, and that
+   observables that do not commute share no eigenbasis, so not every state can be
+   sharp for both, and that
    is a statement about the state rather than about the clumsiness of the
    apparatus. And a histogram of counts is an estimate with an error bar on it,
    never the distribution itself.
@@ -80,7 +81,7 @@ function figShot(){
 /* One state, three measurements. The bars are computed from the state, so the
    figure cannot disagree with the arithmetic beside it. */
 function figThreeBases(){
-  const th = Math.PI/3, ph = Math.PI/4;
+  const th = Math.PI/3, ph = 0;
   const c = Math.cos(th/2), s = Math.sin(th/2);
   const rx = Math.sin(th)*Math.cos(ph), ry = Math.sin(th)*Math.sin(ph), rz = Math.cos(th);
   const a = P.Axes({w:560,h:250,xr:[0,6.5],yr:[0,1.12],
@@ -290,8 +291,8 @@ function figDrive(){
     a.poly([[0,0],[x,y]],{color:C.grid,width:1.4,dash:'4 4'});
     a.note(x,y,t,{fs:13,color:col,dx:x>0?8:10,dy:y>0?-6:22,tex:true});
   });
-  [0.15,0.5,1.0,2.2].forEach((r,i)=>{
-    const ang = Math.atan2(1, r*2);
+  [4,1,0.5,0].forEach((d,i)=>{
+    const ang = Math.atan(d);
     const col = [C.err,C.h,C.out,C.mid][i];
     a.poly([[0,0],[Math.cos(ang)*1.05, Math.sin(ang)*1.05]],{color:col,width:2.4});
     a.point(Math.cos(ang)*1.05, Math.sin(ang)*1.05,{color:col,r:5});
@@ -671,7 +672,7 @@ const SC = [
   {t:'title', text:'Worked Example: One State, Three Bases'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figThreeBases(),
-      caption:'One state read by three instruments. The figure uses its own state; the steps beside it do the same work for the state in the example.'},
+      caption:'The state of the example read by three instruments. The steps beside it compute these bars.'},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Mixing probabilities instead of amplitudes: $\\tfrac34\\cdot\\tfrac12+\\tfrac14\\cdot\\tfrac12=\\tfrac12$ for $p(+)$. That drops the cross term. Add the amplitudes first, then square.'}]}
   ], right:[
@@ -1070,7 +1071,7 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
       {t:'note', kind:'warn', head:'Not a clumsy apparatus', html:'The reason is not that a measurement kicks the system. No state is an eigenvector of both $X$ and $Z$, so no preparation makes both readings certain.'}]},
   ], right:[
     {t:'eq', key:true, label:'Commutator', tex:'[A,B] = AB - BA',
-      note:'Two observables can both be sharp on one state when they share an eigenbasis. For Hermitian operators that happens exactly when $[A,B]=0$.'},
+      note:'Two observables are both sharp on one state when that state is an eigenvector of both. For Hermitian operators they share a whole eigenbasis exactly when $[A,B]=0$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} [X,Z] &= \\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix} - \\begin{bmatrix}0&1\\\\-1&0\\end{bmatrix} \\\\ &= \\begin{bmatrix}0&-2\\\\2&0\\end{bmatrix} = -2iY \\end{aligned}',
         note:'The first matrix is $XZ$ and the second is $ZX$. The result is not zero, so no state has a sharp $X$ and a sharp $Z$ together.'}]},
@@ -1850,7 +1851,7 @@ realGallery({ id:'m2-real-geiger', nav:'Finite Shots Around Us',
     [{t:'card', head:'Averages', items:[
       {t:'small', html:'$\\langle A\\rangle=\\langle\\psi|A|\\psi\\rangle$ is a mean over repetitions, usually not a possible reading. $\\operatorname{Var}(A)=\\langle A^{2}\\rangle-\\langle A\\rangle^{2}$, and it vanishes exactly on the eigenstates.'}]}],
     [{t:'card', head:'Compatibility', items:[
-      {t:'small', html:'$[A,B]=0$ exactly when the two can both be sharp. Otherwise $\\Delta A\\,\\Delta B\\ge\\tfrac12|\\langle[A,B]\\rangle|$ — a statement about two distributions, not about a clumsy instrument.'}]}],
+      {t:'small', html:'$[A,B]=0$ exactly when the two share an eigenbasis, on every state of which both are sharp. Otherwise $\\Delta A\\,\\Delta B\\ge\\tfrac12|\\langle[A,B]\\rangle|$ — a statement about two distributions, not about a clumsy instrument.'}]}],
     [{t:'card', head:'Evolution', items:[
       {t:'small', html:'$U(t)=e^{-iHt}$, unitary because $H$ is Hermitian. An energy eigenstate is stationary; two of them beat at their difference. A gate is a Hamiltonian run for a chosen time.'}]}]
   ]},
@@ -1861,7 +1862,7 @@ realGallery({ id:'m2-real-geiger', nav:'Finite Shots Around Us',
     ]}
   ]},
   {t:'reveal', at:2, items:[
-    {t:'note', kind:'def', head:'What comes next', html:'Everything here assumed the system is alone and its state is a single vector. Chapter 3 drops both: a system that is one half of a larger one has no vector of its own, and describing it needs the density operator. That is also where a measurement whose result was thrown away finally gets a proper description.'}
+    {t:'note', kind:'def', head:'What comes next', html:'Everything here assumed the system is alone and its state is a single vector. Chapter 3 drops both: a system that is one half of a larger, entangled one has no vector of its own, and describing it needs the density operator. That is also where a measurement whose result was thrown away finally gets a proper description.'}
   ]}
 ]},
 

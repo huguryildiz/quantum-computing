@@ -977,7 +977,7 @@ const SC = [
       {t:'eq', label:'Step 1 · Write both totals', tex:'W_{Q}=\\tfrac{\\pi}{4}\\sqrt N\\cdot4000\\approx3142\\sqrt N,\\qquad W_{C}=\\tfrac{N}{2}\\cdot30=15N',
         note:'Total work is the number of queries times the work in one query, for each method.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · Set them equal', tex:'3142\\sqrt N=15N\\;\\Longrightarrow\\;\\sqrt N=\\frac{3142}{15}\\approx209.4\\;\\Longrightarrow\\;N\\approx4.4\\times10^{4}',
+      {t:'eq', label:'Step 2 · Set them equal', tex:'1000\\pi\\sqrt N=15N\\;\\Longrightarrow\\;\\sqrt N=\\frac{1000\\pi}{15}\\approx209.4\\;\\Longrightarrow\\;N\\approx4.4\\times10^{4}',
         note:'Divide both sides by $15\\sqrt N$, then square.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 3 · Check below the crossing', tex:'N=1024:\\qquad W_{Q}\\approx3142\\times32\\approx1.0\\times10^{5},\\qquad W_{C}=15\\times1024\\approx1.5\\times10^{4}',
@@ -1210,7 +1210,7 @@ const SC = [
     {t:'fig', frame:true, grow:true, svg:()=>figDJ(),
       caption:'Four promised functions on three bits and the mean of their signs. The balanced rows cancel term by term; the promise is what guarantees it.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'The promise is not decoration', html:'For a function that is neither constant nor balanced the amplitude of $0^{n}$ lies between $-1$ and $1$, and no reading proves anything. Stating the promise is part of stating the result.'}]}
+      {t:'note', kind:'err', head:'The promise is not decoration', html:'For a function that is neither constant nor balanced the amplitude of $0^{n}$ lies between $-1$ and $1$. A reading of $0^{n}$ no longer proves it constant, and any other reading, which still rules out constant, no longer proves it balanced. Stating the promise is part of stating the result.'}]}
   ], right:[
     {t:'eq', key:true, label:'The all-zero amplitude', tex:'a_{0^{n}} = \\frac{1}{2^{n}}\\sum_{x\\in\\{0,1\\}^{n}} (-1)^{f(x)}',
       note:'The promise: $f$ is constant, or it is $1$ on exactly half its $2^{n}$ inputs. The circuit is Deutsch\u2019s on $n$ query qubits. A constant $f$ makes the mean $\\pm1$, so $0^{n}$ is read with certainty; a balanced $f$ makes it exactly zero, so $0^{n}$ is never read.'},
@@ -1415,7 +1415,7 @@ const SC = [
       note:'The phase $e^{2\\pi i xk/Q}$ splits into one factor per bit of $x$, so the $Q\\times Q$ matrix factors into a short circuit. Each qubit gets a Hadamard and a controlled rotation from every less significant qubit. Add $\\lfloor n/2\\rfloor$ swaps to restore the bit order; the depth is $O(n)$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'n = 10: \\quad \\tfrac12\\cdot10\\cdot11 = 55 \\text{ gates} + 5 \\text{ swaps}, \\qquad R_{10}: 0.35^{\\circ}',
-        note:'Sixty gates for a matrix with $1024^{2}\\approx10^{6}$ entries. A classical FFT on $1024$ stored numbers costs about $Q\\log_{2}Q = 10240$ operations, for a different task: it prints all $Q$ numbers.'}]},
+        note:'Fifty-five gates and five swaps for a matrix with $1024^{2}\\approx10^{6}$ entries. A classical FFT on $1024$ stored numbers costs about $Q\\log_{2}Q = 10240$ operations, for a different task: it prints all $Q$ numbers.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'The transform on $n = 6$ qubits, swaps not counted.<div class="nsep"></div>How many Hadamards and controlled rotations does it take?',
         ask:{key:'m6-qftcirc', choices:['$21$','$36$','$15$'], answer:0,
@@ -1536,7 +1536,7 @@ const SC = [
       {t:'note', kind:'warn', head:'A superposition of eigenstates gives a sample', html:'With $\\sum_{k}c_{k}|u_{k}\\rangle$ on the bottom wire, the circuit returns $\\varphi_{k}$ with probability $|c_{k}|^{2}$. Order finding relies on exactly that.'}]}
   ], right:[
     {t:'eq', key:true, label:'The counting register', tex:'\\text{control } j \\text{ applies } U^{2^{j}}: \\qquad \\frac{1}{\\sqrt{2^{t}}}\\sum_{k=0}^{2^{t}-1} e^{2\\pi i k\\varphi}\\,|k\\rangle',
-      note:'Control $j$ collects $e^{2\\pi i\\,2^{j}\\varphi}$, so the phase doubles from wire to wire. The register is then the state the Fourier transform makes from the number $2^{t}\\varphi$, and the inverse transform collapses the ramp onto that number. Measuring gives $y$, and $y/2^{t}$ estimates $\\varphi$.'},
+      note:'Control $j$ collects $e^{2\\pi i\\,2^{j}\\varphi}$, so the phase doubles from wire to wire. When $2^{t}\\varphi$ is a whole number, the register is then the state the Fourier transform makes from that number, and the inverse transform collapses the ramp onto that number. Measuring gives $y$, and $y/2^{t}$ estimates $\\varphi$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\varphi = \\tfrac58 = 0.101_{2},\\ t = 3: \\quad \\text{the controls collect } \\tfrac58,\\ \\tfrac14,\\ \\tfrac12 \\text{ of a turn}',
         note:'Doubling shifts the binary point: $2\\varphi = 1.01_{2}$ and $4\\varphi = 10.1_{2}$, and whole turns drop out. The inverse transform reads $y = 5$, the bits $101$.'}]},
@@ -1659,7 +1659,7 @@ const SC = [
         note:'The readings are whole numbers one step apart, taken around a circle, so $2^{t}$ is the same reading as $0$. A whole turn added to $\\delta$ does not change $|a_{y}|$, so $\\delta$ is measured to the nearest reading on that circle.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Two bounds on the sine', tex:'|\\sin\\pi u|\\ge2|u|\\ \\ \\text{for }|u|\\le\\tfrac12,\\qquad|\\sin\\pi\\delta|\\le\\pi|\\delta|',
-        note:'On $[0,\\tfrac12]$ the curve $\\sin\\pi u$ lies above its chord $2u$. For $v\\ge0$, $\\sin v\\le v$, and the sine is odd, so $|\\sin v|\\le|v|$.'}]},
+        note:'On $[0,\\tfrac12]$ the curve $\\sin\\pi u$ lies above its chord $2u$. For $v\\ge0$, $-v\\le\\sin v\\le v$, and the sine is odd, so $|\\sin v|\\le|v|$ for every $v$.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 4 · Combine', tex:'|a_{y}|\\ge\\frac{2\\cdot2^{t}|\\delta|}{2^{t}\\,\\pi|\\delta|}=\\frac{2}{\\pi}\\;\\Longrightarrow\\;P(y)\\ge\\frac{4}{\\pi^{2}}\\approx0.405',
         note:'If $\\delta=0$ the phase is exact and $P(y)=1$. Otherwise use the first bound with $u=2^{t}\\delta$ in the numerator and the second in the denominator. Then $|\\delta|$ and $2^{t}$ cancel, and the bound holds for every $t$.'}]}
@@ -1684,12 +1684,12 @@ const SC = [
         why:'$\\tfrac{1}{64}(0.9511/0.1564)^{2}\\approx0.578$. $0.405$ is only the guaranteed floor, and $0.259$ is the reading $y=3$.'}},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 1 · Where the peak sits', tex:'2^{t}\\varphi=8\\times0.3=2.4:\\qquad\\delta_{2}=0.3-\\tfrac28=0.05,\\qquad\\delta_{3}=0.3-\\tfrac38=-0.075',
-        note:'The two nearest readings are $2$ and $3$. Each $\\delta$ is the distance from the phase to that reading, in turns.'}]},
+        note:'The two nearest readings are $2$ and $3$. Each $\\delta$ is the signed difference between the phase and that reading, in turns.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · The reading 2', tex:'P(2)=\\frac{1}{64}\\left(\\frac{\\sin(0.4\\pi)}{\\sin(0.05\\pi)}\\right)^{2}=\\frac{1}{64}\\left(\\frac{0.9511}{0.1564}\\right)^{2}\\approx\\frac{36.96}{64}\\approx0.578',
+      {t:'eq', label:'Step 2 · The reading 2', tex:'P(2)=\\frac{1}{64}\\left(\\frac{\\sin(0.4\\pi)}{\\sin(0.05\\pi)}\\right)^{2}\\approx\\frac{1}{64}\\left(\\frac{0.9511}{0.1564}\\right)^{2}\\approx\\frac{36.96}{64}\\approx0.578',
         note:'Put $2^{t}\\delta=0.4$ and $\\delta=0.05$ into the formula of the derivation, then square.'}]},
     {t:'reveal', at:3, items:[
-      {t:'eq', label:'Step 3 · The reading 3', tex:'P(3)=\\frac{1}{64}\\left(\\frac{\\sin(0.6\\pi)}{\\sin(0.075\\pi)}\\right)^{2}=\\frac{1}{64}\\left(\\frac{0.9511}{0.2334}\\right)^{2}\\approx0.259',
+      {t:'eq', label:'Step 3 · The reading 3', tex:'P(3)=\\frac{1}{64}\\left(\\frac{\\sin(0.6\\pi)}{\\sin(0.075\\pi)}\\right)^{2}\\approx\\frac{1}{64}\\left(\\frac{0.9511}{0.2334}\\right)^{2}\\approx0.259',
         note:'$\\sin0.6\\pi=\\sin0.4\\pi$, so only the denominator changes. Together the two readings carry about $0.84$, above the guaranteed $8/\\pi^{2}\\approx0.811$.'}]}
   ]}
 ]},
@@ -1733,7 +1733,7 @@ const SC = [
       {t:'note', kind:'ok', head:'Is there an answer at all?', html:'If the estimate of $M$ is zero within its error bar, nothing is marked. A classical machine settles that only by checking all $N$ candidates.'}]}
   ], right:[
     {t:'eq', key:true, label:'Counting', tex:'\\text{eigenvalues } e^{\\pm 2i\\theta} \\;\\Longrightarrow\\; \\text{estimate } \\theta, \\qquad M = N\\sin^{2}\\theta',
-      note:'The best Grover count needs $M$, the number of marked candidates, and $M$ is usually what is unknown. The Grover step turns a plane by $2\\theta$, so its eigenphases carry $\\theta$. The uniform start is a mixture of the two eigenvectors, and $\\pm\\theta$ give the same $M$.'},
+      note:'The best Grover count needs $M$, the number of marked candidates, and $M$ is usually what is unknown. The Grover step turns a plane by $2\\theta$, so its eigenphases carry $\\theta$. The uniform start is a superposition of the two eigenvectors, and $\\pm\\theta$ give the same $M$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'N = 1024,\\ \\theta = 3.6^{\\circ}: \\quad M = 1024\\sin^{2}3.6^{\\circ} = 4.04 \\;\\to\\; 4',
         note:'The search then runs $\\tfrac{\\pi}{4}\\sqrt{1024/4}-\\tfrac12 = 12.07$, so twelve iterations. Counting costs about $\\sqrt{N}$ applications, so counting and then searching is still a square-root method.'}]},
@@ -1767,7 +1767,7 @@ const SC = [
       {t:'eq', label:'Step 2 · The angle of the whole number', tex:'\\theta=\\arcsin\\sqrt{M/N}=\\arcsin\\sqrt{32/2048}=\\arcsin0.125\\approx7.18^{\\circ}',
         note:'Recompute the angle from the rounded $M$. From here on the example assumes that the rounded estimate is the true count.'}]},
     {t:'reveal', at:3, items:[
-      {t:'eq', label:'Step 3 · The iterations', tex:'\\begin{aligned} r_{*}&=\\frac{90^{\\circ}}{2\\theta}-\\tfrac12=\\frac{90^{\\circ}}{14.36^{\\circ}}-\\tfrac12\\approx5.77\\;\\to\\;6 \\\\ P(6)&=\\sin^{2}(13\\theta)\\approx\\sin^{2}93.3^{\\circ}\\approx0.997 \\end{aligned}',
+      {t:'eq', label:'Step 3 · The iterations', tex:'\\begin{aligned} r_{*}&=\\frac{90^{\\circ}}{2\\theta}-\\tfrac12\\approx\\frac{90^{\\circ}}{14.36^{\\circ}}-\\tfrac12\\approx5.77\\;\\to\\;6 \\\\ P(6)&=\\sin^{2}(13\\theta)\\approx\\sin^{2}93.3^{\\circ}\\approx0.997 \\end{aligned}',
         note:'Use the exact angle, with $\\pi/4$ written as $90^{\\circ}/2$. After $r$ iterations the angle from the unmarked direction is $(2r+1)\\theta$.'}]}
   ]}
 ]},
@@ -1915,7 +1915,7 @@ const SC = [
       {t:'note', kind:'warn', head:'The register is twice as long as the number', html:'$Q > N^{2}$ means about $2L$ counting qubits for an $L$-bit $N$, and so twice as many controlled multiplications.'}]}
   ], right:[
     {t:'eq', key:true, label:'Continued fractions', tex:'\\left| \\frac{y}{Q} - \\frac{s}{r} \\right| \\le \\frac{1}{2Q}, \\quad Q > N^{2} \\;\\Longrightarrow\\; \\frac{s}{r} \\text{ is a convergent of } \\frac{y}{Q}',
-      note:'The reading $y/Q$ is close to $s/r$ but never equal, because $Q$ is a power of two. Take the whole part, invert the remainder, repeat: the convergents are the best approximations with small denominators. Keep the last denominator below $N$, and accept it only if $a^{r}\\equiv1$.'},
+      note:'The reading $y/Q$ is close to $s/r$ and in general not equal to it, because $r$ is usually not a power of two. Take the whole part, invert the remainder, repeat: the convergents are the best approximations with small denominators. Keep the last denominator below $N$, and accept it only if $a^{r}\\equiv1$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'N = 21,\\ Q = 512,\\ y = 85: \\quad [0;6,42,2] \\;\\to\\; \\tfrac01,\\ \\tfrac16,\\ \\tfrac{42}{253} \\;\\to\\; r = 6',
         note:'$2^{6} = 64 \\equiv 1 \\pmod{21}$ confirms it. The reading $0.16602$ was never exactly $1/6 = 0.16667$ and did not need to be.'}]},
@@ -2128,7 +2128,7 @@ const SC = [
       {t:'note', kind:'ok', head:'What the result does say', html:'On an ideal fault-tolerant machine factoring takes polynomially many operations, where every known classical method takes subexponentially many. It is a statement about two algorithms, not about the problem.'}]}
   ], right:[
     {t:'eq', key:true, label:'The claim', tex:'\\text{polynomial in } L, \\ \\text{ against } \\ e^{c\\,L^{1/3}(\\log L)^{2/3}} \\text{ for the best known method}',
-      note:'Two of the five components carry the weight. The <b>hardware model</b> is fault tolerant: about $L^{3}$ logical gates, each a code block, and millions of physical qubits for a $2048$-bit modulus. The <b>baseline</b> is the number field sieve, subexponential, and no theorem says factoring is hard.'},
+      note:'Two of the five components carry the weight. The <b>hardware model</b> is fault tolerant: about $L^{3}$ logical gates on logical qubits that are each a code block, and millions of physical qubits for a $2048$-bit modulus. The <b>baseline</b> is the number field sieve, subexponential, and no theorem says factoring is hard.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'1.7\\times10^{10} \\text{ gates} \\times 1\\,\\mu\\text{s} = 1.7\\times10^{4}\\,\\text{s} \\approx 4.8 \\text{ hours}',
         note:'Hours of running, with no parallelism, on millions of physical qubits. The sieve on the same modulus is beyond any assembled effort; which number is finite in practice depends on whether the machine exists.'}]},
@@ -2235,7 +2235,7 @@ const SC = [
     [{t:'card', head:'The mechanism', items:[
       {t:'small', html:'$U_{f}|x\\rangle|{-}\\rangle = (-1)^{f(x)}|x\\rangle|{-}\\rangle$. The superposition is free; the interference is the algorithm.'}]}],
     [{t:'card', head:'Deutsch\u2013Jozsa', items:[
-      {t:'small', html:'The amplitude of $0^{n}$ is $2^{-n}\\sum_{x}(-1)^{f(x)}$: $\\pm1$ constant, exactly $0$ balanced. One query against $2^{n-1}+1$ exact, or $21$ randomised.'}]}],
+      {t:'small', html:'The amplitude of $0^{n}$ is $2^{-n}\\sum_{x}(-1)^{f(x)}$: $\\pm1$ constant, exactly $0$ balanced. One query against $2^{n-1}+1$ exact, or $21$ randomised for an error below $10^{-6}$.'}]}],
     [{t:'card', head:'Transform and estimate', items:[
       {t:'small', html:'$F_{Q}|x\\rangle = Q^{-1/2}\\sum_{k}e^{2\\pi ixk/Q}|k\\rangle$, in $\\tfrac12 n(n+1)$ gates, returning one index. Estimation costs $2^{t}-1$ uses of $U$.'}]}],
     [{t:'card', head:'Order finding', items:[

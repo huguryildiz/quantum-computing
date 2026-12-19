@@ -85,20 +85,20 @@ function figRho(){
    inequality, and the region it cuts out is a half disc. Isotropic, because
    the shape of that region is the claim. */
 function figPhysical(){
-  /* 400 px over an x span of 1.60 and 150 px over a y span of 0.60: both
+  /* 400 px over an x span of 1.60 and 240 px over a y span of 0.96: both
      250 px to the unit, so the boundary is a genuine half circle. */
-  const a = P.Axes({w:480,h:224,xr:[-0.30,1.30],yr:[-0.05,0.55],
+  const a = P.Axes({w:480,h:314,xr:[-0.30,1.30],yr:[-0.05,0.91],
     pad:{l:56,r:24,t:30,b:44},
-    xticksOverride:[0,0.25,0.5,0.75,1], yticksOverride:[0,0.25,0.5],
+    xticksOverride:[0,0.25,0.5,0.75,1], yticksOverride:[0,0.25,0.5,0.75],
     grid:false, zeroAxes:true, arrows:false});
   a.area(p => Math.sqrt(Math.max(0,p*(1-p))), 0, 1, {color:C.dec.in});
   const arc=[]; for(let i=0;i<=160;i++){ const p=i/160; arc.push([p, Math.sqrt(Math.max(0,p*(1-p)))]); }
   a.poly(arc,{color:C.in,width:2.4});
   a.point(0.55,0.20,{color:C.out,r:6});
   a.note(0.55,0.20,'\\text{a state}',{fs:12.5,color:C.out,dx:12,dy:26,tex:true});
-  a.point(0.85,0.45,{color:C.err,r:6});
-  a.note(1.00,0.45,'\\text{not a state}',{fs:12.5,color:C.err,dy:5,tex:true});
-  a.note(1.26,0,'p_{0}',{fs:13,color:C.ink,anchor:'end',dy:34,tex:true});
+  a.point(0.5,0.8,{color:C.err,r:6});
+  a.note(0.5,0.8,'\\text{not a state}',{fs:12.5,color:C.err,dx:12,dy:5,tex:true});
+  a.note(1.26,0,'p',{fs:13,color:C.ink,anchor:'end',dy:34,tex:true});
   a.note(-0.28,0.30,'|c|',{fs:13,color:C.ink,dy:0,tex:true});
   return a.svg();
 }
@@ -141,8 +141,8 @@ function figBall(){
   a.poly([[0,0],mx],{color:C.mid,width:2.6});
   a.point(mx[0],mx[1],{color:C.mid,r:6});
   a.note(mx[0],mx[1],'\\text{mixed}',{fs:13,color:C.mid,dx:10,dy:16,tex:true});
-  a.point(0,0,{color:C.err,r:6});
-  a.note(0,0,'I/2',{fs:13,color:C.err,dx:-10,dy:-12,tex:true,anchor:'end'});
+  a.point(0,0,{color:C.ink,r:6});
+  a.note(0,0,'I/2',{fs:13,color:C.ink,dx:-10,dy:-12,tex:true,anchor:'end'});
   a.note(1.22,0,'x',{fs:13,color:C.muted,dx:6,dy:18,tex:true});
   a.note(0,1.10,'z',{fs:13,color:C.muted,dx:8,tex:true});
   return a.svg();
@@ -682,7 +682,7 @@ const SC = [
       note:'The bra is the conjugate transpose of the ket. A column times a row is a matrix, and entry $jk$ is $c_{j}c_{k}^{*}$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Put in the numbers', tex:'\\begin{aligned}c_{0}&=\\tfrac{1}{\\sqrt2},\\quad c_{1}=\\tfrac{i}{\\sqrt2},\\quad c_{0}c_{1}^{*}=\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{-i}{\\sqrt2}=-\\tfrac{i}{2}\\\\\\rho&=\\tfrac12\\begin{bmatrix}1&-i\\\\i&1\\end{bmatrix}\\end{aligned}',
-        note:'For $|\\psi\\rangle=\\tfrac{1}{\\sqrt2}(|0\\rangle+i|1\\rangle)$. Conjugating $c_{1}=i/\\sqrt2$ gives $-i/\\sqrt2$, and that sign is the relative phase.'}]},
+        note:'For $|\\psi\\rangle=\\tfrac{1}{\\sqrt2}(|0\\rangle+i|1\\rangle)$. Conjugating $c_{1}=i/\\sqrt2$ gives $-i/\\sqrt2$. The relative phase is $+\\pi/2$; the minus sign comes from the conjugation, so the upper-right entry holds the conjugate phase factor.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Check that it is pure', tex:'\\begin{aligned}\\rho^{2}&=\\tfrac14\\begin{bmatrix}1+(-i)(i)&-i-i\\\\i+i&(i)(-i)+1\\end{bmatrix}\\\\&=\\tfrac14\\begin{bmatrix}2&-2i\\\\2i&2\\end{bmatrix}=\\rho\\end{aligned}',
         note:'Square the matrix row by column. The result is $\\rho$ again, and $\\operatorname{Tr}\\rho=\\tfrac12+\\tfrac12=1$. Both hold for every pure state, because $\\langle\\psi|\\psi\\rangle=1$.'}]}
@@ -823,7 +823,7 @@ const SC = [
       note:'Use entry $jk=c_{j}c_{k}^{*}$. For $|{+}i\\rangle=\\tfrac{1}{\\sqrt2}(1,\\,i)$ the top-right entry is $\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{-i}{\\sqrt2}=-\\tfrac{i}{2}$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Average the X-basis pair', tex:'\\tfrac12\\left(|{+}\\rangle\\langle{+}|+|{-}\\rangle\\langle{-}|\\right)=\\tfrac14\\begin{bmatrix}1+1&1-1\\\\1-1&1+1\\end{bmatrix}=\\tfrac12 I',
-        note:'Each weight is $\\tfrac12$ and each matrix carries another $\\tfrac12$. The off-diagonal entries are $+1$ and $-1$, and they cancel.'}]},
+        note:'Each weight is $\\tfrac12$ and each matrix carries another $\\tfrac12$. Inside that factor $\\tfrac12$ the off-diagonal entries are $+1$ and $-1$, and they cancel.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Average the Y-basis pair', tex:'\\tfrac12\\left(|{+}i\\rangle\\langle{+}i|+|{-}i\\rangle\\langle{-}i|\\right)=\\tfrac14\\begin{bmatrix}2&-i+i\\\\i-i&2\\end{bmatrix}=\\tfrac12 I',
         note:'The same cancellation, with $\\pm i$ in place of $\\pm1$. Three preparations, one matrix, so no measurement can tell them apart.'}]}
@@ -927,7 +927,7 @@ const SC = [
       note:'Add the four matrices entry by entry. $X$ fills the off-diagonal with $r_{x}$, $Y$ with $\\mp ir_{y}$, and $Z$ the diagonal with $\\pm r_{z}$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · The purity', tex:'\\begin{aligned}\\operatorname{Tr}\\rho^{2}&=\\tfrac14\\left[(1+r_{z})^{2}+(1-r_{z})^{2}+2(r_{x}^{2}+r_{y}^{2})\\right]\\\\&=\\tfrac14\\left[2+2|\\mathbf{r}|^{2}\\right]=\\tfrac12\\left(1+|\\mathbf{r}|^{2}\\right)\\end{aligned}',
-        note:'Use the purity as the sum of $|\\rho_{jk}|^{2}$. Each off-diagonal entry has $|r_{x}\\pm ir_{y}|^{2}=r_{x}^{2}+r_{y}^{2}$, and the cross terms $\\pm2r_{z}$ cancel.'}]},
+        note:'Use the purity as the sum of $|\\rho_{jk}|^{2}$. The off-diagonal entries are $(r_{x}\\mp ir_{y})/2$; inside the factor $\\tfrac12$, which the purity line carries as $\\tfrac14$, each has $|r_{x}\\mp ir_{y}|^{2}=r_{x}^{2}+r_{y}^{2}$, and the cross terms $\\pm2r_{z}$ cancel.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · The eigenvalues', tex:'\\det\\rho=\\tfrac14\\left(1-|\\mathbf{r}|^{2}\\right)\\;\\Longrightarrow\\;\\lambda=\\tfrac12\\pm\\sqrt{\\tfrac14-\\det\\rho}=\\tfrac12\\left(1\\pm|\\mathbf{r}|\\right)',
         note:'The determinant is $\\tfrac14\\left[(1-r_{z}^{2})-(r_{x}^{2}+r_{y}^{2})\\right]$. The eigenvalue formula is the one from the derivation of physical matrices.'}]}
@@ -1073,7 +1073,7 @@ const SC = [
       {t:'eq', label:'Step 2 · Put in the numbers', tex:'\\rho_{00}=\\tfrac12+\\tfrac12\\cdot\\tfrac12=0.75,\\quad\\rho_{11}=\\tfrac12\\cdot\\tfrac12=0.25,\\quad\\rho_{01}=\\sqrt{0.5}\\cdot\\tfrac12\\approx0.354',
         note:'The trace is $0.75+0.25=1$, so no probability was lost.'}]},
     {t:'reveal', at:3, items:[
-      {t:'eq', label:'Step 3 · The purity', tex:'\\begin{aligned}\\gamma_{\\mathrm{out}}&=0.75^{2}+0.25^{2}+2\\left(\\tfrac{\\sqrt2}{4}\\right)^{2}\\\\&=0.5625+0.0625+0.25=0.875\\end{aligned}',
+      {t:'eq', label:'Step 3 · The purity', tex:'\\begin{aligned}\\operatorname{Tr}\\rho_{\\mathrm{out}}^{2}&=0.75^{2}+0.25^{2}+2\\left(\\tfrac{\\sqrt2}{4}\\right)^{2}\\\\&=0.5625+0.0625+0.25=0.875\\end{aligned}',
         note:'The purity is the sum of $|\\rho_{jk}|^{2}$ over all four entries, and the coherence appears twice. Below one, so the output is mixed.'}]}
   ]}
 ]},
@@ -1155,9 +1155,9 @@ const SC = [
   {t:'title', text:'Relaxation and Dephasing Times'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figT1T2(),
-      caption:'Population and coherence against time, for $T_{2}=1.5\\,T_{1}$. The faint curve is the ceiling $T_{2}=2T_{1}$: no coherence decays more slowly than that.'},
+      caption:'Population and coherence against time, each divided by its value at $t=0$, for $T_{2}=1.5\\,T_{1}$. The faint curve is the ceiling $T_{2}=2T_{1}$: no coherence decays more slowly than that.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'$T_{2}$ and $T_{2}^{*}$ differ', html:'$T_{2}^{*}$ comes from a plain interference run and includes drift of the qubit frequency. A spin echo removes the drift and gives the longer $T_{2}$. Say which one was measured.'}]},
+      {t:'note', kind:'warn', head:'$T_{2}$ and $T_{2}^{*}$ differ', html:'$T_{2}^{*}$ comes from a plain interference run and includes drift of the qubit frequency. A spin echo cancels a frequency offset that stays constant during each run, and the $T_{2}$ it gives can be longer. Say which one was measured.'}]},
   ], right:[
     {t:'eq', key:true, label:'Two decays', tex:'\\begin{aligned} \\rho_{11}(t) &= \\rho_{11}^{\\mathrm{eq}} + \\left[\\rho_{11}(0)-\\rho_{11}^{\\mathrm{eq}}\\right]e^{-t/T_{1}} \\\\ \\rho_{01}(t) &= e^{-t/T_{2}}\\,\\rho_{01}(0) \\end{aligned}',
       note:'$T_{1}$ is how long a population lasts, $T_{2}$ how long a relative phase lasts. Losing population also costs coherence: damping took $\\rho_{01}$ as $\\sqrt{1-\\gamma}$, which is half the rate.'},
@@ -1465,7 +1465,7 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
       note:'The amplitudes of a product come from the ordering derivation. The two products in the determinant are the same four numbers.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Determinant zero gives a product', tex:'\\begin{aligned}c_{0}c_{3}=c_{1}c_{2}&\\;\\Longrightarrow\\;(c_{0},c_{1})=a\\,(c,d),\\;\\;(c_{2},c_{3})=b\\,(c,d)\\\\&\\;\\Longrightarrow\\;|\\psi\\rangle=\\left(a|0\\rangle+b|1\\rangle\\right)\\otimes\\left(c|0\\rangle+d|1\\rangle\\right)\\end{aligned}',
-        note:'A two-by-two matrix with determinant zero has rank one, so both rows are multiples of one row $(c,d)$. Those multiples are the left qubit\u2019s amplitudes.'}]},
+        note:'A non-zero two-by-two matrix with determinant zero has rank one; this one is not zero, because the state is normalised. So both rows are multiples of one row $(c,d)$, taken as a unit row. Those multiples are the left qubit\u2019s amplitudes.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Factor the example', tex:'\\tfrac12\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}:\\quad(c,d)=\\tfrac{1}{\\sqrt2}(1,1),\\;\\;a=b=\\tfrac{1}{\\sqrt2}\\;\\Longrightarrow\\;|{+}\\rangle\\otimes|{+}\\rangle',
         note:'Both rows are $\\tfrac{1}{\\sqrt2}$ times the unit row $\\tfrac{1}{\\sqrt2}(1,1)$. Check: $ac=\\tfrac12$, as in the array.'}]}
@@ -1481,7 +1481,7 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
   {t:'title', text:'The Schmidt Decomposition'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figSchmidt(),
-      caption:'The two Schmidt coefficients of $\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$. At the ends one is zero and the state is a product. Where they are equal the state is maximally entangled.'},
+      caption:'The squared Schmidt coefficients $\\lambda_{1}=\\cos^{2}\\theta$ and $\\lambda_{2}=\\sin^{2}\\theta$ of $\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$. At the ends one is zero and the state is a product. Where they are equal the state is maximally entangled.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Both sides agree', html:'$\\rho_{A}$ and $\\rho_{B}$ have the same non-zero eigenvalues. So one qubit entangled with a thousand others still has at most two Schmidt terms.'}]},
   ], right:[
@@ -1491,7 +1491,7 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
       {t:'eq', label:'Example', tex:'\\begin{aligned} |\\psi\\rangle &= \\tfrac{\\sqrt3}{2}\\,|00\\rangle + \\tfrac12\\,|11\\rangle \\\\ \\lambda &= \\tfrac34, \\ \\tfrac14, \\quad r = 2 \\end{aligned}',
         note:'Already in Schmidt form. Rank two, so entangled but not maximally: $\\rho_{A}=\\operatorname{diag}(0.75,0.25)$ has purity $0.625$.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac{1}{\\sqrt5}\\left(2|00\\rangle+|11\\rangle\\right)$.<div class="nsep"></div>What are its Schmidt coefficients $\\lambda_{k}$?',
+      {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac{1}{\\sqrt5}\\left(2|00\\rangle+|11\\rangle\\right)$.<div class="nsep"></div>What are the squared Schmidt coefficients $\\lambda_{k}$, the eigenvalues of its reduced state?',
         ask:{key:'m3-schmidt', choices:['$\\tfrac45$ and $\\tfrac15$','$\\tfrac{2}{\\sqrt5}$ and $\\tfrac{1}{\\sqrt5}$','$\\tfrac12$ and $\\tfrac12$'], answer:0,
           why:'The amplitudes are $\\sqrt{\\lambda_{k}}$, so square them: $\\tfrac45$ and $\\tfrac15$.'}}]}
   ]}
@@ -1533,7 +1533,7 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
       {t:'note', kind:'err', head:'Two things to state first', html:'The qubit ordering, and which qubits go in the rows. And the rank counts singular values above a stated tolerance: $10^{-16}$ is a zero, not a third term.'}]},
   ], right:[
     {t:'eq', key:true, label:'Reshape, then SVD', tex:'|\\psi\\rangle = \\sum_{i,j} C_{ij}\\,|i\\rangle_{A}|j\\rangle_{B}, \\qquad C = U\\Sigma V^{\\dagger}',
-      note:'Rows are the first system and columns the second. The singular values are the square roots $\\sqrt{\\lambda_{k}}$ and the singular vectors are the two Schmidt bases. Also $\\rho_{A}=CC^{\\dagger}$.'},
+      note:'Rows are the first system and columns the second. The singular values are the square roots $\\sqrt{\\lambda_{k}}$. The Schmidt basis of the first system is the columns of $U$, and that of the second is the columns of $V^{*}$, the complex conjugate of $V$. For a real $C$ the SVD can be chosen real, and then $V^{*}=V$. Also $\\rho_{A}=CC^{\\dagger}$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} c &= \\left(\\tfrac{\\sqrt3}{2},\\,0,\\,0,\\,\\tfrac12\\right) \\\\ C &= \\begin{bmatrix}\\sqrt3/2&0\\\\0&1/2\\end{bmatrix}, \\quad \\lambda = \\tfrac34, \\ \\tfrac14 \\end{aligned}',
         note:'$C$ is already diagonal, so its singular values are $\\sqrt3/2$ and $1/2$. $CC^{\\dagger}=\\operatorname{diag}(0.75,0.25)$ is $\\rho_{A}$ by the block rule too.'}]},
@@ -1555,7 +1555,7 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
     {t:'fig', frame:true, grow:true, svg:()=>figSVD(),
       caption:'The recipe: reshape, then find the singular values of $C$. By hand, the squares of the singular values are the eigenvalues of $CC^{\\dagger}$.'}
   ], right:[
-    {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac{1}{\\sqrt3}\\left(|00\\rangle+|01\\rangle+|11\\rangle\\right)$.<div class="nsep"></div>Find its Schmidt coefficients. What is the larger $\\lambda$?',
+    {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac{1}{\\sqrt3}\\left(|00\\rangle+|01\\rangle+|11\\rangle\\right)$.<div class="nsep"></div>Find the eigenvalues of its reduced state. What is the larger eigenvalue $\\lambda$ of $\\rho_{A}$?',
       ask:{key:'m3-svd-ex', choices:['about $0.873$','$\\tfrac23$','$\\tfrac12$'], answer:0,
         why:'$\\lambda=\\tfrac12\\pm\\tfrac{\\sqrt5}{6}$, from the eigenvalues of $CC^{\\dagger}$. $\\tfrac23$ is $|c_{0}|^{2}+|c_{1}|^{2}$, the probability that $q_{1}$ reads $0$.'}},
     {t:'reveal', at:1, items:[
@@ -1584,7 +1584,7 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
       note:'Use the two-by-two rule from the derivation of physical matrices, $\\lambda=\\tfrac12\\pm\\sqrt{\\tfrac14-\\det}$. And $\\tfrac14-\\tfrac19=\\tfrac{5}{36}$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 4 · The Schmidt coefficients', tex:'\\sqrt{\\lambda_{1}}\\approx0.934,\\qquad\\sqrt{\\lambda_{2}}\\approx0.357,\\qquad r=2',
-        note:'Two non-zero terms, so the state is entangled, though far from maximally: the larger coefficient carries $87\\%$ of the weight.'}]},
+        note:'Two non-zero terms, so the state is entangled, though far from maximally: the larger squared coefficient, $\\lambda_{1}$, carries $87\\%$ of the weight.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'Check', html:'The two $\\lambda$ add to $1$. The singular values multiply to $|\\det C|=\\tfrac13$: $0.934\\times0.357\\approx0.333$. And $\\det C\\neq0$, so the product test also says entangled.'}]}
   ]}
@@ -1613,7 +1613,7 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
   steps:0, slide:true, blocks:[
   {t:'eyebrow', text:'Module 3 · Separability and the Schmidt decomposition'},
   {t:'title', text:'Laboratory F3 — The Product Test on a General State'},
-  {t:'small', html:'Three sliders set the size of $c_{1}$, $c_{2}$ and $c_{3}$ relative to $c_{0}$, and one sets the phase of $c_{3}$; the state is renormalised after every move. The left panel draws the four amplitudes as an array, each point sized by its own size. The right panel is the two Schmidt coefficients from an explicit $2\\times2$ eigenproblem. Find a setting where the determinant is exactly zero and watch one bar go with it.'},
+  {t:'small', html:'Three sliders set the size of $c_{1}$, $c_{2}$ and $c_{3}$ relative to $c_{0}$, and one sets the phase of $c_{3}$; the state is renormalised after every move. The left panel draws the four amplitudes as an array, each point sized by its own size. The right panel is the two squared Schmidt coefficients $\\lambda_{k}$ from an explicit $2\\times2$ eigenproblem. Find a setting where the determinant is exactly zero and watch one bar go with it.'},
   {t:'lab', id:'F3'}
 ]},
 
@@ -1636,14 +1636,14 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
   {t:'title', text:'Entanglement Entropy'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figEntropy(),
-      caption:'The entropy of a two-term Schmidt spectrum, against the larger coefficient. Zero at both ends, where the state is a product, and one bit in the middle.'},
+      caption:'The entropy of a two-term Schmidt spectrum, against $\\lambda_{1}$, with $\\lambda_{2}=1-\\lambda_{1}$. Zero at both ends, where the state is a product, and one bit in the middle.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Only for pure pairs', html:'For a mixed $\\rho_{AB}$, $S(\\rho_{A})$ mixes entanglement with classical noise. A separable noisy state can have a large $S(\\rho_{A})$ and no entanglement at all.'}]},
   ], right:[
     {t:'eq', key:true, label:'Von Neumann entropy', tex:'S(\\rho) = -\\operatorname{Tr}\\left(\\rho\\log_{2}\\rho\\right) = -\\sum_{k}\\lambda_{k}\\log_{2}\\lambda_{k}',
       note:'Zero for a pure state, $\\log_{2}d$ for $I/d$. For a pure pair, $S(\\rho_{A})=S(\\rho_{B})$ is the entanglement in bits. A Bell pair carries one bit, called one <b>ebit</b>.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Example', tex:'\\begin{aligned} S &= -0.75\\log_{2}0.75 - 0.25\\log_{2}0.25 \\\\ &= 0.75(0.415) + 0.25(2) \\approx 0.811 \\end{aligned}',
+      {t:'eq', label:'Example', tex:'\\begin{aligned} S &= -0.75\\log_{2}0.75 - 0.25\\log_{2}0.25 \\\\ &\\approx 0.75(0.415) + 0.25(2) \\approx 0.811 \\end{aligned}',
         note:'For $\\lambda=\\tfrac34,\\tfrac14$: entangled, and worth about four fifths of an ebit.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'Two Bell pairs are shared so that one qubit of each pair is on each side.<div class="nsep"></div>What is $S(\\rho_{A})$?',
@@ -1669,7 +1669,7 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
       {t:'eq', label:'Step 2 · The maximally mixed state', tex:'\\lambda_{k}=\\tfrac1d:\\quad S=-\\sum_{k=1}^{d}\\tfrac1d\\log_{2}\\tfrac1d=-\\log_{2}\\tfrac1d=\\log_{2}d',
         note:'All $d$ terms are equal, so the sum is $d$ times one term. For a qubit, $d=2$ gives one bit.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 3 · The example', tex:'\\begin{aligned}\\log_{2}0.75&=\\log_{2}3-2\\approx-0.415,\\qquad\\log_{2}0.25=-2\\\\S&=0.75(0.415)+0.25(2)\\approx0.311+0.5\\approx0.811\\end{aligned}',
+      {t:'eq', label:'Step 3 · The example', tex:'\\begin{aligned}\\log_{2}0.75&=\\log_{2}3-2\\approx-0.415,\\qquad\\log_{2}0.25=-2\\\\S&\\approx0.75(0.415)+0.25(2)\\approx0.311+0.5\\approx0.811\\end{aligned}',
         note:'Write $0.75=3/4$, so $\\log_{2}0.75=\\log_{2}3-\\log_{2}4$, with $\\log_{2}3\\approx1.585$. The minus signs in $S$ make both terms positive.'}]}
   ]}
 ]},
@@ -1738,7 +1738,7 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
         note:'$Y|0\\rangle=i|1\\rangle$ and $Y|1\\rangle=-i|0\\rangle$, from the columns of $Y$. Both terms pick up $-1$, so the state is an eigenvector with eigenvalue $-1$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Z on both, and the mixture', tex:'\\begin{aligned}Z\\otimes Z\\,|00\\rangle&=|00\\rangle,\\quad Z\\otimes Z\\,|11\\rangle=(-1)^{2}|11\\rangle\\;\\Longrightarrow\\;\\langle Z\\otimes Z\\rangle=1\\\\\\text{mixture: }\\langle X\\otimes X\\rangle&=\\tfrac12\\langle 00|11\\rangle+\\tfrac12\\langle 11|00\\rangle=0\\end{aligned}',
-        note:'The mixture agrees on $Z\\otimes Z$, since each branch has equal bits. On $X\\otimes X$ each branch is sent to the other, which is orthogonal to it, so the mean is $0$. $Y\\otimes Y$ is $0$ the same way.'}]}
+        note:'The mixture agrees on $Z\\otimes Z$, since each branch has equal bits. On $X\\otimes X$ each branch is sent to the other, which is orthogonal to it, so the mean is $0$. The mean of $Y\\otimes Y$ is $0$ the same way.'}]}
   ]}
 ]},
 
@@ -1753,7 +1753,7 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
     {t:'fig', frame:true, grow:true, svg:()=>figChshBox(),
       caption:'The assumption being tested. Whatever fixes a run also fixes all four answers, including the two nobody asked for. That alone traps the combination between $-2$ and $+2$.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'No quantum mechanics used', html:'Only that the four values exist together, and that one party\u2019s answer does not depend on the other party\u2019s setting.'}]},
+      {t:'note', kind:'def', head:'No quantum mechanics used', html:'Only that the four values exist together, that one party\u2019s answer does not depend on the other party\u2019s setting, and that the settings are chosen independently of the values.'}]},
   ], right:[
     {t:'eq', key:true, label:'CHSH combination', tex:'S = \\langle A_{0}B_{0}\\rangle + \\langle A_{0}B_{1}\\rangle + \\langle A_{1}B_{0}\\rangle - \\langle A_{1}B_{1}\\rangle',
       note:'Each party has two settings, and every reading is $\\pm1$. The minus sign on the last term is what makes the bound bite: with four plus signs both theories would reach four.'},
@@ -1785,7 +1785,7 @@ realGallery({ id:'m3-real-crystal', nav:'Separability Around Us',
         note:'$b_{0}$ and $b_{1}$ are each $\\pm1$, so they are either equal or opposite. In each case one bracket is $0$ and the other is $\\pm2$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Average over runs', tex:'S=\\langle A_{0}B_{0}\\rangle+\\langle A_{0}B_{1}\\rangle+\\langle A_{1}B_{0}\\rangle-\\langle A_{1}B_{1}\\rangle=\\overline{s}\\;\\Longrightarrow\\;|S|\\le2',
-        note:'Each correlation is an average of a product over the runs. If the settings are chosen independently of the run, the four averages are over the same runs, and an average of numbers $\\pm2$ stays in $[-2,2]$.'}]}
+        note:'Each correlation is an average of a product, and each pair of settings is measured on different runs. If the settings are chosen independently of the values, the four averages are over the same population of runs, so $S$ is the average of $s$, and an average of numbers $\\pm2$ stays in $[-2,2]$.'}]}
   ]}
 ]},
 
@@ -2019,7 +2019,7 @@ realGallery({ id:'m3-real-telescopes', nav:'Bell Correlations Around Us',
     [{t:'card', head:'Parts of a whole', items:[
       {t:'small', html:'$\\rho_{A}=\\operatorname{Tr}_{B}\\rho_{AB}$, defined by reproducing every measurement on $A$. A pure pair with mixed parts is entangled; the Schmidt rank counts and $S(\\rho_{A})$ weighs, in bits.'}]}],
     [{t:'card', head:'Correlations', items:[
-      {t:'small', html:'The Bell states share one reduced state and differ in every joint correlation. $|S|\\le 2$ for any model with pre-existing values; quantum mechanics reaches $2\\sqrt2$. No choice of setting moves the other party\u2019s distribution.'}]}]
+      {t:'small', html:'The Bell states share one reduced state and differ in their pattern of joint correlations. $|S|\\le 2$ for any model with pre-existing values; quantum mechanics reaches $2\\sqrt2$. No choice of setting moves the other party\u2019s distribution.'}]}]
   ]},
   {t:'reveal', at:1, items:[
     {t:'grid', cols:2, gap:'24px', items:[

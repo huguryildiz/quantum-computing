@@ -467,7 +467,22 @@ def _ex36_plus_reading_state():
 
 
 
+
+def _svd_schmidt_bases_gap():
+    """For a complex amplitude array C = U S V^dagger, sum_k s_k |u_k>|v_k^*>
+    rebuilds the state (row index = first system); returns the error."""
+    rng = np.random.default_rng(7)
+    c = rng.normal(size=(2, 2)) + 1j * rng.normal(size=(2, 2))
+    c /= np.linalg.norm(c)
+    u, sv, vh = np.linalg.svd(c)
+    v = vh.conj().T
+    psi = sum(sv[k] * np.kron(u[:, k], v[:, k].conj()) for k in range(2))
+    return float(np.linalg.norm(psi - c.reshape(4)))
+
+
 CHECKS = [
+    {"name": "3.6 SVD: Schmidt bases are the columns of U and of V*",
+     "stated": 0.0, "derive": _svd_schmidt_bases_gap, "atol": 1e-12},
     {"name": "3.1 Example 3.1: device A gives rho = I/2",
      "stated": 0.0, "derive": _example_3_1_device_a_is_half_identity, "atol": 1e-12},
     {"name": "3.1 Example 3.1: device B gives rho = I/2",

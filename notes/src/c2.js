@@ -11,7 +11,7 @@ const ax=o=>P.Axes(Object.assign({w:700,h:230,pad:{l:58,r:22,t:24,b:40},xtarget:
 /* One state, three instruments. The bars are computed from the state, so the
    three groups are three predictions rather than three drawings. */
 function threebases(){
-  const th=Math.PI/3, ph=Math.PI/4;
+  const th=Math.PI/3, ph=0;
   const rx=Math.sin(th)*Math.cos(ph), ry=Math.sin(th)*Math.sin(ph), rz=Math.cos(th);
   const a=ax({w:700,h:250,xr:[-0.7,5.8],yr:[0,1.12],
     ylabel:'\\text{probability}',pad:{l:58,r:22,t:24,b:56},
@@ -50,7 +50,7 @@ function variance(){
     pad:{l:56,r:22,t:24,b:44},xtarget:4,ytarget:5});
   a.curve(t=>Math.cos(t),{color:C.in,width:2.2});
   a.curve(t=>Math.abs(Math.sin(t)),{color:C.err,width:2.0,dash:'5 4'});
-  a.note(0.28,-0.74,'\\langle Z\\rangle',{fs:13,color:C.in,tex:true});
+  a.note(2.45,-0.6,'\\langle Z\\rangle',{fs:13,color:C.in,tex:true});
   a.note(1.18,1.02,'\\Delta Z',{fs:13,color:C.err,tex:true});
   return a.svg();
 }
@@ -78,8 +78,8 @@ function driveaxis(){
     a.poly([[0,0],[x,y]],{color:C.grid,width:1.3,dash:'4 4'});
     a.note(x,y,t,{fs:13,color:C.muted,dx:x>0?8:10,dy:y>0?-6:22,tex:true});
   });
-  [0.15,0.5,1.0,2.2].forEach((r,i)=>{
-    const ang=Math.atan2(1,r*2), col=[C.err,C.h,C.out,C.mid][i];
+  [4,1,0.5,0].forEach((d,i)=>{
+    const ang=Math.atan(d), col=[C.err,C.h,C.out,C.mid][i];
     a.poly([[0,0],[Math.cos(ang)*1.15,Math.sin(ang)*1.15]],{color:col,width:2.2});
     a.point(Math.cos(ang)*1.15,Math.sin(ang)*1.15,{color:col,r:4});
   });
@@ -89,7 +89,7 @@ function driveaxis(){
 }
 
 /* The standard error of an estimated probability against the shot count, on
-   decade axes. The slope is one half: that is the square root, drawn. */
+   decade axes. The slope is minus one half: that is the square root, drawn. */
 function shots(){
   const a=ax({w:400,h:300,xr:[1,7],yr:[-4,-0.5],
     xlabel:'\\log_{10} N',ylabel:'\\log_{10}\\mathrm{SE}',
@@ -111,7 +111,7 @@ window.C2 = [
 
 {t:'p', text:'Two of the four were already used. The <b>state</b> postulate says a pure state is a normalised vector, with two vectors differing by a global phase describing the same physical state; the <b>composition</b> postulate says two systems combine by the tensor product. This chapter is about the other two: how a state evolves, and what happens when it is read.'},
 
-{t:'box', kind:'ok', hd:'Evolution and measurement', html:'<b>Evolution.</b> A closed system evolves by a unitary operator, and that operator is the exponential of a Hermitian one: $|\\psi(t)\\rangle=e^{-iHt}|\\psi(0)\\rangle$. <b>Measurement.</b> A measurement returns one outcome, with a probability fixed by the state, and it leaves the state changed. Everything in this chapter is one of those two.'},
+{t:'box', kind:'ok', hd:'Evolution and measurement', html:'<b>Evolution.</b> A closed system evolves by a unitary operator, and that operator is $e^{-iHt}$, the exponential of $-it$ times a Hermitian $H$: $|\\psi(t)\\rangle=e^{-iHt}|\\psi(0)\\rangle$. <b>Measurement.</b> A measurement returns one outcome, with a probability fixed by the state, and it can leave the state changed; an eigenstate of the measured observable is left as it was. Everything in this chapter is one of those two.'},
 
 /* ---- 2.1 ---- */
 {t:'h2', num:'2.1', text:'The Born rule'},
@@ -126,7 +126,7 @@ window.C2 = [
  ['Step 2 · Add them up','Write $\\langle n|\\psi\\rangle^{*}$ as $\\langle\\psi|n\\rangle$. The sum in the bracket is the resolution of the identity from chapter 1, and the state is normalised. $$\\begin{aligned}\\sum_{n}p(n)&=\\sum_{n}\\langle\\psi|n\\rangle\\langle n|\\psi\\rangle\\\\&=\\langle\\psi|\\Big(\\sum_{n}|n\\rangle\\langle n|\\Big)|\\psi\\rangle=\\langle\\psi|\\psi\\rangle=1\\end{aligned}$$'],
  ['Step 3 · A phase on one amplitude','The two phase factors cancel. So $3|0\\rangle+4i|1\\rangle$ and $3|0\\rangle+4|1\\rangle$, each over $5$, give the same $\\tfrac{9}{25}$ and $\\tfrac{16}{25}$ in this basis. $$\\left|e^{i\\varphi}c_{n}\\right|^{2}=\\left(e^{-i\\varphi}c_{n}^{*}\\right)\\left(e^{i\\varphi}c_{n}\\right)=|c_{n}|^{2}$$']]},
 
-{t:'box', kind:'err', hd:'The modulus, not the square', html:'$p(n)$ is $|c_{n}|^{2}$ and never $c_{n}^{2}$. For $c=4i/5$ the square is $-16/25$, a negative probability. Squaring the coefficient instead of its modulus is the commonest first error in the subject, and a negative or complex probability is always this mistake and no other.'},
+{t:'box', kind:'err', hd:'The modulus, not the square', html:'$p(n)$ is $|c_{n}|^{2}$ and never $c_{n}^{2}$. For $c=4i/5$ the square is $-16/25$, a negative probability. Squaring the coefficient instead of its modulus is the commonest first error in the subject, and a negative or complex probability almost always comes from this mistake, though other algebra slips can give one too.'},
 
 {t:'ex', hd:'Example 2.1 · Born probabilities', rows:[
  ['Given','$|\\psi\\rangle=\\tfrac{1}{\\sqrt6}\\left(|0\\rangle+(1+2i)|1\\rangle\\right)$, measured in the computational basis.'],
@@ -136,12 +136,12 @@ window.C2 = [
  ['Check','$p(0)+p(1)=\\tfrac16+\\tfrac56=1$. The sum is one because the state was normalised: $1+5=6$ under the root.'],
  ['Common error','Squaring the amplitude instead of its modulus: $(1+2i)^{2}=-3+4i$, which is not even a real number. Always use $|c|^{2}=c^{*}c$.']]},
 
-{t:'p', text:'Two things in this course are both called "changing the basis" and they are not the same. A <b>passive change of coordinates</b> rewrites the same state and the same operator in a different orthonormal basis, and every physical prediction is unchanged. <b>Choosing what to measure</b> is a different matter: an instrument whose outcomes are the $X$ eigenstates is a different instrument from one whose outcomes are the $Z$ eigenstates, and it returns a different distribution from the same state.'},
+{t:'p', text:'Two things in this course are both called "changing the basis" and they are not the same. A <b>passive change of coordinates</b> rewrites the same state and the same operator in a different orthonormal basis, and every physical prediction is unchanged. <b>Choosing what to measure</b> is a different matter: an instrument whose projectors are fixed by the $X$ eigenstates is a different instrument from one whose projectors are fixed by the $Z$ eigenstates, and it can return a different distribution from the same state.'},
 
 {t:'eqbox', cap:'passive coordinates against an active transformation', tex:['|\\psi\\rangle^{\\prime}=V^{\\dagger}|\\psi\\rangle, \\qquad A^{\\prime}=V^{\\dagger}AV, \\qquad \\langle\\psi|A|\\psi\\rangle=\\langle\\psi^{\\prime}|A^{\\prime}|\\psi^{\\prime}\\rangle', '|\\psi\\rangle\\longmapsto U|\\psi\\rangle \\qquad \\text{with the coordinates and } A \\text{ fixed}'],
  after:'The first line changes only the numbers used to describe the same state and observable, so every prediction is invariant. The second is active: a gate or physical evolution moves the state, and its probabilities generally change. Choosing a new measurement basis changes the projectors of the apparatus and is a third operation.'},
 
-{t:'fig', svg:threebases, cap:'One state, read by three different instruments. The three groups are the eigenbases of $Z$, $X$ and $Y$, and the bars are computed from the state itself. Nothing about the state changed between them; the apparatus did.'},
+{t:'fig', svg:threebases, cap:'The state of Example 2.2, read by three different instruments. The three groups are the eigenbases of $Z$, $X$ and $Y$, and the bars are computed from the state itself. Nothing about the state changed between them; the apparatus did.'},
 
 {t:'ex', hd:'Example 2.2 · one state, three bases', rows:[
  ['Given','$|\\psi\\rangle=\\tfrac12\\left(\\sqrt3\\,|0\\rangle+|1\\rangle\\right)$, measured in $Z$, in $X$ and in $Y$.'],
@@ -154,7 +154,7 @@ window.C2 = [
 
 {t:'box', kind:'warn', hd:'And what a change of basis costs', html:'Real hardware measures in one basis only, almost always the computational one. Measuring $X$ means applying a gate that rotates the $X$ eigenstates onto the computational ones and then measuring as usual. A change of measurement basis therefore costs a gate, that gate has an error, and a scheme that needs many bases pays for each of them.'},
 
-{t:'p', text:'Chapter 1 said that an overlap of zero means two states are perfectly distinguishable. The argument is short. If $\\langle a|b\\rangle=0$, measure with $P_{a}=|a\\rangle\\langle a|$ and $I-P_{a}$: on $|a\\rangle$ the first outcome is certain, and on $|b\\rangle$ it has probability $|\\langle a|b\\rangle|^{2}=0$. If they are not orthogonal, every outcome is one both states can produce, and one copy is not enough to be certain. The best guess succeeds with probability $\\tfrac12(1+\\sin\\theta)$, where $\\cos\\theta=|\\langle a|b\\rangle|$, and the derivation below shows where that comes from for two real states.'},
+{t:'p', text:'Chapter 1 said that an overlap of zero means two states are perfectly distinguishable. The argument is short. If $\\langle a|b\\rangle=0$, measure with $P_{a}=|a\\rangle\\langle a|$ and $I-P_{a}$: on $|a\\rangle$ the first outcome is certain, and on $|b\\rangle$ it has probability $|\\langle a|b\\rangle|^{2}=0$. If they are not orthogonal, no measurement tells them apart with certainty from one copy. When each is sent half the time, the best guess succeeds with probability $\\tfrac12(1+\\sin\\theta)$, where $\\cos\\theta=|\\langle a|b\\rangle|$, and the derivation below shows where that comes from for two real states.'},
 
 {t:'ex', hd:'Derivation 2.1 · the best guess between two states', rows:[
  ['Step 1 · Place the basis symmetrically','The two states $|a\\rangle$ and $|b\\rangle$ are real and $\\theta$ apart, and each is sent half the time. The two measurement vectors are $\\pi/2$ apart. Share the leftover angle $\\tfrac{\\pi}{2}-\\theta$ equally between the two sides, and read $m_{a}$ as "guess $a$". $$|m_{a}\\rangle\\perp|m_{b}\\rangle,\\qquad\\angle(a,m_{a})=\\angle(b,m_{b})=\\tfrac12\\left(\\tfrac{\\pi}{2}-\\theta\\right)$$'],
@@ -168,7 +168,7 @@ window.C2 = [
 {t:'p', text:'The Born rule was written for an orthonormal basis. The general form replaces the basis vectors by the projectors of the spectral decomposition, and says the same thing wherever both apply.'},
 
 {t:'eqbox', cap:'a projective measurement', tex:['p(a) = \\langle\\psi|P_{a}|\\psi\\rangle', 'P_{j}P_{k}=\\delta_{jk}P_{k}, \\qquad \\sum_{a}P_{a}=I'],
- after:'The two conditions are not decoration. Orthogonality makes the outcomes exclusive and completeness makes the probabilities add to one; drop either and the numbers stop being a distribution. When every projector has rank one this reduces to $p(a)=|\\langle a|\\psi\\rangle|^{2}$. The new case is a repeated eigenvalue, whose projector has higher rank: the instrument then reports a number and cannot tell apart the states inside that eigenspace.'},
+ after:'The two conditions are not decoration. Orthogonality makes the outcomes exclusive, and completeness, with positivity, makes the probabilities a distribution that adds to one. Drop completeness and the probabilities need not add to one. More generally, positive effects that add up to the identity give a distribution even when they are not orthogonal projectors, as the POVM below shows. When every projector has rank one this reduces to $p(a)=|\\langle a|\\psi\\rangle|^{2}$. The new case is a repeated eigenvalue, whose projector has higher rank: the instrument then reports a number and cannot tell apart the states inside that eigenspace.'},
 
 {t:'ex', hd:'Derivation 2.2 · projector probabilities are a distribution', rows:[
  ['Step 1 · Each probability is a squared length','A projector is Hermitian and squares to itself, so $P_{a}=P_{a}^{\\dagger}P_{a}$. A squared length is never negative. $$p(a)=\\langle\\psi|P_{a}|\\psi\\rangle=\\langle\\psi|P_{a}^{\\dagger}P_{a}|\\psi\\rangle=\\left\\|P_{a}|\\psi\\rangle\\right\\|^{2}\\ge0$$'],
@@ -178,7 +178,7 @@ window.C2 = [
 {t:'p', text:'A measurement also changes the state. Given the outcome $a$, what is left is the projected state, put back to length one.'},
 
 {t:'eqbox', cap:'the update rule', tex:'|\\psi_{a}\\rangle = \\frac{P_{a}|\\psi\\rangle}{\\sqrt{p(a)}}',
- after:'The division is the renormalisation chapter 1 deliberately did not do: a projector shortens a state, and the length it removes is the probability of the other outcomes. Measure the same observable again immediately and $P_{a}|\\psi_{a}\\rangle=|\\psi_{a}\\rangle$, so the same reading comes back with certainty. That is what makes a reading mean something, and it is what the word <b>projective</b> names.'},
+ after:'The division is the renormalisation chapter 1 deliberately did not do: a projector shortens a state, and the squared length it removes, $1-\\|P_{a}|\\psi\\rangle\\|^{2}$, is the probability of the other outcomes. Measure the same observable again immediately and $P_{a}|\\psi_{a}\\rangle=|\\psi_{a}\\rangle$, so the same reading comes back with certainty. That is what makes a reading mean something, and it is what the word <b>projective</b> names.'},
 
 {t:'ex', hd:'Example 2.3 · a degenerate reading', rows:[
  ['Given','$A=\\operatorname{diag}(1,1,-1)$ is measured on $|\\psi\\rangle=\\tfrac{1}{\\sqrt3}\\left(|0\\rangle+|1\\rangle+|2\\rangle\\right)$, and the reading is $+1$.'],
@@ -201,7 +201,7 @@ window.C2 = [
 {t:'p', text:'A projective measurement is not the most general one an apparatus can perform. The general form keeps only what is needed for the probabilities to be a distribution: a set of positive operators called <b>effects</b> that add to the identity, with $p(m)=\\langle\\psi|E_{m}|\\psi\\rangle$. Projectors are the special case. Effects need not be orthogonal and there need not be as many of them as the space has dimensions.'},
 
 {t:'eqbox', cap:'a POVM gives probabilities and an instrument gives the state', tex:['E_m=\\sum_{\\alpha}M_{m\\alpha}^{\\dagger}M_{m\\alpha}, \\qquad p(m)=\\operatorname{Tr}(\\rho E_m)', '\\rho_m=\\frac{\\sum_{\\alpha}M_{m\\alpha}\\rho M_{m\\alpha}^{\\dagger}}{p(m)}'],
- after:'The effects alone do not determine the conditional state. Two devices can have the same POVM and disturb the system differently because their instruments differ. A projective measurement is the special case $M_m=P_m$.'},
+ after:'Here $\\rho$ is the density operator of chapter 3. For a pure state $\\rho=|\\psi\\rangle\\langle\\psi|$, and $\\operatorname{Tr}(\\rho E_m)=\\langle\\psi|E_m|\\psi\\rangle$, the form of the paragraph above. The effects alone do not determine the conditional state. Two devices can have the same POVM and disturb the system differently because their instruments differ. A projective measurement is the special case $M_m=P_m$.'},
 
 {t:'ex', hd:'Example 2.5 · a readout that sometimes lies', rows:[
  ['Given','A symmetric assignment error $\\epsilon$: $E_{0}=(1-\\epsilon)|0\\rangle\\langle0|+\\epsilon|1\\rangle\\langle1|$ and $E_{1}=I-E_{0}$. For the numbers, $\\epsilon=0.05$ and a measured frequency $p_{\\text{rep}}=0.77$.'],
@@ -212,10 +212,10 @@ window.C2 = [
  ['Check','$E_{0}=\\operatorname{diag}(1-\\epsilon,\\epsilon)$ and $E_{1}=\\operatorname{diag}(\\epsilon,1-\\epsilon)$ have no negative eigenvalue and add to $I$, so they form a POVM. Neither squares to itself unless $\\epsilon$ is $0$ or $1$. At $\\epsilon=0$ the line is $q$; at $\\epsilon=\\tfrac12$ it is $\\tfrac12$ whatever $q$ is, and the instrument has stopped reporting anything about the state.'],
  ['Common error','Reporting the measured $0.77$ as the probability. The readout error biases it by $0.03$ below the true $0.8$, and more shots do not remove that bias.']]},
 
-{t:'box', kind:'warn', hd:'Inverting the calibration is not free', html:'That line can be inverted to recover $q$, which is what readout-error mitigation does. Dividing by $1-2\\epsilon$ removes the bias and multiplies the statistical error by the same factor. The correction is exact in expectation and noisier in practice, and a report that gives the corrected number without the widened error bar has not reported the measurement it made.'},
+{t:'box', kind:'warn', hd:'Inverting the calibration is not free', html:'That line can be inverted to recover $q$, which is what readout-error mitigation does. Dividing by $1-2\\epsilon$ removes the bias and multiplies the statistical error by $1/(1-2\\epsilon)$. The correction is exact in expectation and noisier in practice, and a report that gives the corrected number without the widened error bar has not reported the measurement it made.'},
 
 /* ---- 2.3 ---- */
-{t:'h2', num:'2.3', text:'Observables, expectation values and variance'},
+{t:'h2', num:'2.3', text:'Observables'},
 
 {t:'p', text:'An observable is a Hermitian operator, its eigenvalues are the numbers an instrument can report, and its projectors say how often. The average of many readings is one sandwich, and that it agrees with the average is a calculation rather than a definition: expand $A$ spectrally and use the Born rule on each term.'},
 
@@ -245,7 +245,7 @@ window.C2 = [
 /* ---- 2.4 ---- */
 {t:'h2', num:'2.4', text:'Compatibility and uncertainty'},
 
-{t:'p', text:'Two observables can both be sharp on one state exactly when they share an eigenbasis, and there is a test for that which needs no eigenvectors: the commutator $[A,B]=AB-BA$ vanishes. One direction is immediate, since diagonal matrices commute; the other is the theorem, and it holds for Hermitian operators in finite dimensions.'},
+{t:'p', text:'Two observables are both sharp on one state when that state is an eigenvector of both. They share a whole eigenbasis, so that both are sharp on every state of it, exactly when a test that needs no eigenvectors is passed: the commutator $[A,B]=AB-BA$ vanishes. One direction is immediate, since diagonal matrices commute; the other is the theorem, and it holds for Hermitian operators in finite dimensions.'},
 
 {t:'ex', hd:'Derivation 2.4 · a shared eigenbasis means the commutator vanishes', rows:[
  ['Step 1 · Write both in the shared basis','If every $|k\\rangle$ is an eigenvector of both, both operators are diagonal in that basis. $$A=\\sum_{k}a_{k}|k\\rangle\\langle k|,\\qquad B=\\sum_{k}b_{k}|k\\rangle\\langle k|$$'],
@@ -255,10 +255,10 @@ window.C2 = [
 {t:'p', text:'The commutator does more than answer yes or no. It bounds how sharp two readings can be at once, on any state at all. The proof is the Cauchy–Schwarz inequality of chapter 1, applied to the two shifted operators $A-\\langle A\\rangle I$ and $B-\\langle B\\rangle I$.'},
 
 {t:'eqbox', cap:'the Robertson relation', tex:'\\Delta A \\,\\Delta B \\;\\ge\\; \\tfrac12\\left|\\langle [A,B]\\rangle\\right|',
- after:'For $X$ and $Z$ the commutator is $-2iY$, so the bound is $\\left|\\langle Y\\rangle\\right|$ — a number that depends on the state. On $|0\\rangle$ it is zero and the relation says nothing, correctly, since $\\Delta Z=0$ there makes the left side zero too. On $|{+}i\\rangle$ it is one, and the product of the two spreads is also one: the relation is saturated and no state does better.'},
+ after:'For $X$ and $Z$ the commutator is $-2iY$, so the bound is $\\left|\\langle Y\\rangle\\right|$ — a number that depends on the state. On $|0\\rangle$ it is zero and the relation says nothing, correctly, since $\\Delta Z=0$ there makes the left side zero too. On $|{+}i\\rangle$ it is one, and the product of the two spreads is also one: the relation is saturated: on this state the product equals the bound.'},
 
 {t:'ex', hd:'Derivation 2.4 · the Robertson relation', rows:[
- ['Step 1 · Two shifted states','Shift each operator by its mean and apply it to the state. $A-\\langle A\\rangle$ is Hermitian, so $\\langle f|f\\rangle=\\langle(A-\\langle A\\rangle)^{2}\\rangle=\\langle A^{2}\\rangle-\\langle A\\rangle^{2}$. $$\\begin{aligned}|f\\rangle&=(A-\\langle A\\rangle)|\\psi\\rangle,\\quad|g\\rangle=(B-\\langle B\\rangle)|\\psi\\rangle\\\\\\langle f|f\\rangle&=\\operatorname{Var}(A),\\quad\\langle g|g\\rangle=\\operatorname{Var}(B)\\end{aligned}$$'],
+ ['Step 1 · Two shifted vectors','Shift each operator by its mean and apply it to the state. The two vectors need not be normalised, and either can be zero. $A-\\langle A\\rangle$ is Hermitian, so $\\langle f|f\\rangle=\\langle(A-\\langle A\\rangle)^{2}\\rangle=\\langle A^{2}\\rangle-\\langle A\\rangle^{2}$. $$\\begin{aligned}|f\\rangle&=(A-\\langle A\\rangle)|\\psi\\rangle,\\quad|g\\rangle=(B-\\langle B\\rangle)|\\psi\\rangle\\\\\\langle f|f\\rangle&=\\operatorname{Var}(A),\\quad\\langle g|g\\rangle=\\operatorname{Var}(B)\\end{aligned}$$'],
  ['Step 2 · Cauchy-Schwarz, then keep the imaginary part','For any complex number, $|z|^{2}=(\\operatorname{Re}z)^{2}+(\\operatorname{Im}z)^{2}\\ge(\\operatorname{Im}z)^{2}$. $\\langle g|f\\rangle$ is the conjugate of $\\langle f|g\\rangle$, so their difference is $2i\\operatorname{Im}\\langle f|g\\rangle$. $$\\begin{aligned}\\operatorname{Var}(A)\\operatorname{Var}(B)&\\ge\\left|\\langle f|g\\rangle\\right|^{2}\\ge\\left(\\operatorname{Im}\\langle f|g\\rangle\\right)^{2}\\\\&=\\tfrac14\\left|\\langle f|g\\rangle-\\langle g|f\\rangle\\right|^{2}\\end{aligned}$$'],
  ['Step 3 · The difference is the commutator','Multiply out both products. Every term that contains a number $\\langle A\\rangle$ or $\\langle B\\rangle$ appears in both and cancels. $$\\begin{aligned}\\langle f|g\\rangle-\\langle g|f\\rangle&=\\langle\\psi|(A-\\langle A\\rangle)(B-\\langle B\\rangle)-(B-\\langle B\\rangle)(A-\\langle A\\rangle)|\\psi\\rangle\\\\&=\\langle[A,B]\\rangle\\end{aligned}$$'],
  ['Step 4 · Take the square root','Both sides of Step 2 are not negative, so the square root keeps the inequality. $$\\Delta A\\,\\Delta B\\ge\\tfrac12\\left|\\langle[A,B]\\rangle\\right|$$']]},
@@ -277,7 +277,7 @@ window.C2 = [
 /* ---- 2.5 ---- */
 {t:'h2', num:'2.5', text:'The Pauli algebra'},
 
-{t:'p', text:'Three matrices carry almost all of the one-qubit course. Each is Hermitian, so each is an observable; each is also unitary, so each is a gate. That coincidence is particular to them, and it is why they appear on both sides of every calculation here.'},
+{t:'p', text:'Three matrices carry almost all of the one-qubit course. Each is Hermitian, so each is an observable; each is also unitary, so each is a gate. Every Hermitian matrix whose square is $I$ is both, the Hadamard among them; the Paulis are the three that matter here, and that is why they appear on both sides of every calculation here.'},
 
 {t:'table', head:['Observable','$+1$ eigenstate','$-1$ eigenstate'], rows:[
  ['$X=\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}$','$|+\\rangle=\\tfrac{1}{\\sqrt2}(1,1)$','$|-\\rangle=\\tfrac{1}{\\sqrt2}(1,-1)$'],
@@ -301,14 +301,14 @@ window.C2 = [
  ['Find','$XYZ$ and $H^{2}$, using the product rule alone.'],
  ['Step 1 · The last two first','$Y\\to Z$ follows the cycle, so the sign is $+i$. $$YZ=iX$$'],
  ['Step 2 · Finish the triple product','A number moves freely past an operator, and every Pauli squares to $I$. $$XYZ=X(iX)=i\\,X^{2}=i\\,I$$'],
- ['Step 3 · The square of a sum','Expand without changing the order of any product. Here $XZ=-iY$ and $ZX=+iY$. The two cross terms anticommute and cancel. $$\\begin{aligned}H^{2}&=\\tfrac12\\left(X^{2}+XZ+ZX+Z^{2}\\right)\\\\&=\\tfrac12\\left(I-iY+iY+I\\right)=I\\end{aligned}$$'],
+ ['Step 3 · The square of a sum','Expand without changing the order of any product. Here $XZ=-iY$ and $ZX=+iY$. $X$ and $Z$ anticommute, so the two cross terms cancel. $$\\begin{aligned}H^{2}&=\\tfrac12\\left(X^{2}+XZ+ZX+Z^{2}\\right)\\\\&=\\tfrac12\\left(I-iY+iY+I\\right)=I\\end{aligned}$$'],
  ['Check','$H^{2}=I$ says that the Hadamard gate is its own inverse, which matches chapter 1, where $H$ sent $|{\\pm}\\rangle$ back to $|0\\rangle$ and $|1\\rangle$.'],
  ['Common error','Writing $XZ=iY$. The step $X\\to Z$ goes against the cycle, so $XZ=-iY$ and $ZX=+iY$. With the wrong sign the two do not cancel in Step 3.']]},
 
-{t:'p', text:'An instrument can be aimed along any direction. For a unit vector $\\mathbf{n}$ the observable is $\\mathbf{n}\\cdot\\boldsymbol\\sigma$, its square is the identity, its eigenvalues are again $\\pm1$, and its projectors are one line: $P_{\\pm}=\\tfrac12(I\\pm\\mathbf{n}\\cdot\\boldsymbol\\sigma)$. Collecting the three Pauli means of the state into a real vector $r_{a}=\\langle\\sigma_{a}\\rangle$ turns every single-qubit measurement question into a dot product.'},
+{t:'p', text:'An instrument can be aimed along any direction. For a unit vector $\\mathbf{n}$ the observable is $\\mathbf{n}\\cdot\\boldsymbol\\sigma$, its square is the identity, its eigenvalues are again $\\pm1$, and its projectors are one line: $P_{\\pm}=\\tfrac12(I\\pm\\mathbf{n}\\cdot\\boldsymbol\\sigma)$. Collecting the three Pauli means of the state into a real vector $r_{a}=\\langle\\sigma_{a}\\rangle$ turns every one-qubit projective measurement question into a dot product.'},
 
 {t:'eqbox', cap:'a measurement along a direction', tex:'p(\\pm) = \\tfrac12\\left(1 \\pm \\mathbf{n}\\cdot\\mathbf{r}\\right)',
- after:'A pure state has $|\\mathbf{r}|=1$, so three numbers describe it completely, and they are measurable: run the circuit three times over, once in each basis. Writing $\\mathbf{n}\\cdot\\mathbf{r}=\\cos\\alpha$ gives $p(+)=\\cos^{2}(\\alpha/2)$, and $\\alpha$ is the angle between two <b>vectors</b> — twice the angle between the corresponding states. Two orthogonal states sit at opposite ends of the sphere, not at a right angle. That factor of two is the double cover of chapter 1, appearing as geometry.'},
+ after:'A pure state has $|\\mathbf{r}|=1$, so three numbers describe it completely, and they are measurable: run the circuit three times over, once in each basis. Writing $\\mathbf{n}\\cdot\\mathbf{r}=\\cos\\alpha$ gives $p(+)=\\cos^{2}(\\alpha/2)$, and $\\alpha$ is the angle between two <b>vectors</b> — twice the angle between the corresponding states. Two orthogonal states sit at opposite ends of the sphere, not at a right angle. That factor of two is the double cover of chapter 4, appearing here first as geometry.'},
 
 {t:'ex', hd:'Derivation 2.5 · a measurement along a direction', rows:[
  ['Step 1 · Square with the product rule','$n_{i}n_{j}$ does not change when $i$ and $j$ swap, and $\\varepsilon_{ijk}$ changes sign, so every cross term cancels with its partner. $$\\begin{aligned}(\\mathbf{n}\\cdot\\boldsymbol\\sigma)^{2}&=\\sum_{i,j}n_{i}n_{j}\\,\\sigma_{i}\\sigma_{j}=\\sum_{i,j}n_{i}n_{j}\\left(\\delta_{ij}I+i\\sum_{k}\\varepsilon_{ijk}\\sigma_{k}\\right)\\\\&=|\\mathbf{n}|^{2}I=I\\end{aligned}$$'],
@@ -321,7 +321,7 @@ window.C2 = [
  ['Step 1 · The Bloch vector of the state','$|+\\rangle$ is the $+1$ eigenstate of $X$, so $\\langle X\\rangle=1$ and the other two means are zero. $$\\mathbf{r}=\\left(\\langle X\\rangle,\\langle Y\\rangle,\\langle Z\\rangle\\right)=(1,0,0)$$'],
  ['Step 2 · Use the formula','The angle between $\\mathbf{n}$ and $\\mathbf{r}$ is $30^{\\circ}$, and $\\cos30^{\\circ}=\\sqrt3/2$. $$p(+)=\\tfrac12\\left(1+\\tfrac{\\sqrt3}{2}\\right)=\\tfrac{2+\\sqrt3}{4}\\approx0.933$$'],
  ['Step 3 · Check with the eigenvector','The $+1$ eigenvector is $(\\cos30^{\\circ},\\sin30^{\\circ})$, at half the $60^{\\circ}$ tilt. The Born rule on it gives the same number. $$\\begin{aligned}\\mathbf{n}\\cdot\\boldsymbol\\sigma&=\\begin{bmatrix}\\tfrac12&\\tfrac{\\sqrt3}{2}\\\\\\tfrac{\\sqrt3}{2}&-\\tfrac12\\end{bmatrix},\\quad|n_{+}\\rangle=\\begin{bmatrix}\\tfrac{\\sqrt3}{2}\\\\\\tfrac12\\end{bmatrix}\\\\\\left|\\langle n_{+}|+\\rangle\\right|^{2}&=\\tfrac{(\\sqrt3+1)^{2}}{8}=\\tfrac{2+\\sqrt3}{4}\\end{aligned}$$'],
- ['Check','The two routes of Steps 2 and 3 agree. The number also matches $p(+)$ in Example 2.2, because $|n_{+}\\rangle$ is the state of that example and an overlap does not care which of the two states is called the instrument.'],
+ ['Check','The two routes of Steps 2 and 3 agree. The number also matches $p(+)$ in Example 2.2, because $|n_{+}\\rangle$ is the state of that example and a squared overlap does not care which of the two states is called the instrument.'],
  ['Common error','Taking $\\cos^{2}$ of the angle between the vectors: $\\cos^{2}30^{\\circ}=\\tfrac34$. The state angle is half the vector angle, so the right value is $\\cos^{2}15^{\\circ}\\approx0.933$.']]},
 
 /* ---- 2.6 ---- */
@@ -351,12 +351,12 @@ window.C2 = [
 {t:'p', text:'A closed system evolves by a differential equation with one operator in it, the <b>Hamiltonian</b>. With $\\hbar=1$, and for a Hamiltonian that does not depend on time, the solution is the exponential of chapter 1 and no new mathematics is needed.'},
 
 {t:'eqbox', cap:'closed-system evolution', tex:['i\\,\\frac{\\mathrm{d}}{\\mathrm{d}t}|\\psi(t)\\rangle = H\\,|\\psi(t)\\rangle', '|\\psi(t)\\rangle = U(t)|\\psi(0)\\rangle, \\qquad U(t)=e^{-iHt}'],
- after:'$H$ is Hermitian because it is the observable called energy, and the exponential of a Hermitian operator is unitary. So the evolution preserves every inner product and the probabilities keep adding to one at every time, and nothing had to be imposed to make that true. Replacing $H$ by $H+cI$ multiplies $U$ by a global phase, so only energy <b>differences</b> are physical.'},
+ after:'$H$ is Hermitian because it is the observable called energy, and $e^{-iHt}$ with $H$ Hermitian and $t$ real is unitary. So the evolution preserves every inner product and the probabilities keep adding to one at every time, and nothing had to be imposed to make that true. Replacing $H$ by $H+cI$ multiplies $U$ by a global phase, so only energy <b>differences</b> are physical.'},
 
 {t:'ex', hd:'Derivation 2.6 · the exponential solves the equation and keeps the length', rows:[
  ['Step 1 · Differentiate the exponential','Differentiate the power series term by term. Multiply by $i$: then $i\\frac{\\mathrm d}{\\mathrm dt}|\\psi(t)\\rangle=H|\\psi(t)\\rangle$, the Schrödinger equation. $$\\begin{aligned}\\frac{\\mathrm d}{\\mathrm dt}e^{-iHt}&=\\frac{\\mathrm d}{\\mathrm dt}\\sum_{n}\\frac{(-iHt)^{n}}{n!}\\\\&=-iH\\sum_{n\\ge1}\\frac{(-iHt)^{n-1}}{(n-1)!}=-iH\\,e^{-iHt}\\end{aligned}$$'],
  ['Step 2 · The adjoint undoes it','The adjoint conjugates $-i$ and takes $H^{\\dagger}=H$. Both exponents are multiples of the same $H$, so they add like numbers. $$U^{\\dagger}=\\left(e^{-iHt}\\right)^{\\dagger}=e^{iH^{\\dagger}t}=e^{iHt},\\qquad U^{\\dagger}U=e^{iHt}e^{-iHt}=I$$'],
- ['Step 3 · The length is kept','Move $U$ across the inner product. For $H=\\tfrac{\\omega}{2}Z$, $U=\\operatorname{diag}(e^{-i\\omega t/2},e^{i\\omega t/2})$, and each entry has modulus one. $$\\langle\\psi(t)|\\psi(t)\\rangle=\\langle\\psi(0)|U^{\\dagger}U|\\psi(0)\\rangle=\\langle\\psi(0)|\\psi(0)\\rangle=1$$']]},
+ ['Step 3 · The length is kept','Move $U$ across the inner product. For $H=\\tfrac{\\omega}{2}Z$, $U=\\operatorname{diag}(e^{-i\\omega t/2},e^{i\\omega t/2})$, and each diagonal entry has modulus one; the off-diagonal entries are zero. $$\\langle\\psi(t)|\\psi(t)\\rangle=\\langle\\psi(0)|U^{\\dagger}U|\\psi(0)\\rangle=\\langle\\psi(0)|\\psi(0)\\rangle=1$$']]},
 
 {t:'p', text:'Start in an eigenstate of the Hamiltonian and the exponential returns a phase, $|E_{n}(t)\\rangle=e^{-iE_{n}t}|E_{n}\\rangle$. That is a global phase, so no probability changes ever: such a state is <b>stationary</b>, and the name is exact. Start in a superposition of two of them and each term picks up its own phase; pulling out the first as a global one leaves a relative phase turning at the difference $E_{2}-E_{1}$.'},
 
@@ -374,7 +374,7 @@ window.C2 = [
 {t:'p', text:'A qubit driven by an engineered field has, in the frame the drive defines, a Hamiltonian built from the three Pauli operators and nothing else. Since $(\\mathbf{n}\\cdot\\boldsymbol\\sigma)^{2}=I$, the closed form applies at once, and a gate is not a separate kind of object bolted onto the theory: it is what a Hamiltonian does for a chosen length of time.'},
 
 {t:'eqbox', cap:'a driven qubit', tex:['H = \\tfrac12\\left(\\Omega_{x}X+\\Omega_{y}Y+\\Delta Z\\right) = \\tfrac{\\Omega}{2}\\,\\mathbf{n}\\cdot\\boldsymbol\\sigma', 'U(t) = \\cos\\!\\left(\\tfrac{\\Omega t}{2}\\right)I - i\\sin\\!\\left(\\tfrac{\\Omega t}{2}\\right)\\mathbf{n}\\cdot\\boldsymbol\\sigma'],
- after:'Three knobs, three properties of one rotation. The <b>pulse area</b> $\\Omega t$ sets the angle turned through, so a $\\pi$ pulse is a bit flip and a $\\pi/2$ pulse makes an even superposition. The <b>phase of the drive</b> chooses an axis in the equator. The <b>detuning</b> tilts that axis towards $z$, and the population can then reach only $(\\Omega_{x}/\\Omega)^{2}$.'},
+ after:'Three knobs, three properties of one rotation. The <b>pulse area</b> $\\Omega t$ sets the angle turned through, so on resonance a $\\pi$ pulse exchanges the populations of $|0\\rangle$ and $|1\\rangle$, and a $\\pi/2$ pulse takes $|0\\rangle$ to an even superposition. The <b>phase of the drive</b> chooses an axis in the equator. The <b>detuning</b> tilts that axis towards $z$, and the population of $|1\\rangle$, starting from $|0\\rangle$, can then reach only $(\\Omega_{x}^{2}+\\Omega_{y}^{2})/\\Omega^{2}$.'},
 
 {t:'ex', hd:'Example 2.11 · a detuned pulse', rows:[
  ['Given','A drive with $\\Omega_{y}=0$ and $\\Delta=\\Omega_{x}>0$, and a pulse with $\\Omega t=\\pi$, acting on $|0\\rangle$.'],
@@ -387,7 +387,7 @@ window.C2 = [
 
 {t:'figrow', n:2, items:[
  {svg:driveaxis, cap:'The axis the drive turns the qubit about, for four detunings at one drive strength. On resonance it lies in the equator and the drive moves the population fully; far off it lies almost along $z$ and the drive barely tips the state at all.'},
- {svg:shots, cap:'The standard error of an estimated probability against the shot count, on decade axes. The slope is one half in both cases: that is the square root, drawn. A rare outcome is cheaper in absolute terms and dearer in relative ones.'}]},
+ {svg:shots, cap:'The standard error of an estimated probability against the shot count, on decade axes. The slope is $-\\tfrac12$ in both cases: that is the square root, drawn. A rare outcome is cheaper in absolute terms and dearer in relative ones.'}]},
 
 {t:'box', kind:'warn', hd:'Where a gate error comes from', html:'A pulse a few per cent too long turns through a few per cent too much: a <b>coherent</b> error, the same every time, which accumulates over a circuit rather than averaging away. A residual detuning does the same about a slightly wrong axis. Both are calibration failures rather than noise, and both are why chapter 5 counts depth.'},
 
@@ -422,14 +422,14 @@ window.C2 = [
  'A measurement returns one outcome with probability $p(a)=\\langle\\psi|P_{a}|\\psi\\rangle$, and leaves the state $P_{a}|\\psi\\rangle$ put back to length one. The outcomes are the eigenvalues, not the eigenvectors.',
  'Choosing a measurement basis is choosing an experiment, not a coordinate system. On real hardware it costs a gate.',
  'An expectation value is a mean over repetitions and is usually not a reading any instrument can return. A variance vanishes exactly on the eigenstates.',
- 'Two observables can both be sharp exactly when they commute; otherwise $\\Delta A\\,\\Delta B\\ge\\tfrac12|\\langle[A,B]\\rangle|$, which is a statement about two distributions and not about a clumsy apparatus.',
+ 'Two observables have a common eigenbasis exactly when they commute; otherwise $\\Delta A\\,\\Delta B\\ge\\tfrac12|\\langle[A,B]\\rangle|$, which is a statement about two distributions and not about a clumsy apparatus.',
  'The three Pauli operators are Hermitian and unitary at once, square to the identity, and multiply by one cyclic rule.',
  'A closed system evolves by $U(t)=e^{-iHt}$. An energy eigenstate is stationary; two of them beat at their difference; a gate is a Hamiltonian run for a chosen time.',
  'A histogram of counts is an estimate with an error bar of $\\sqrt{p(1-p)/N}$, and never the distribution itself.']},
 
 {t:'box', kind:'err', hd:'Four errors that cost a whole question', html:'Squaring an amplitude instead of its modulus. Reporting an expectation value as though an instrument could return it. Reading the uncertainty relation as a statement about disturbing the system. And treating a histogram of counts as the distribution rather than as an estimate of it.'},
 
-{t:'box', kind:'ok', hd:'What comes next', html:'Everything here assumed the system is alone and its state is a single vector. Chapter 3 drops both: a system that is one half of a larger one has no vector of its own, and describing it needs the density operator. That is also where a measurement whose result was thrown away finally gets a proper description.'}
+{t:'box', kind:'ok', hd:'What comes next', html:'Everything here assumed the system is alone and its state is a single vector. Chapter 3 drops both: a system that is one half of a larger, entangled one has no vector of its own, and describing it needs the density operator. That is also where a measurement whose result was thrown away finally gets a proper description.'}
 
 ];
 })();

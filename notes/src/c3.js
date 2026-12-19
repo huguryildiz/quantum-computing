@@ -9,21 +9,21 @@ const P=PLOT, C=P.COL;
 const ax=o=>P.Axes(Object.assign({w:700,h:230,pad:{l:58,r:22,t:24,b:40},xtarget:6,ytarget:4},o));
 
 /* Which qubit matrices are states. Isotropic, because the shape of the region
-   is the claim: 400 px over an x span of 1.60 and 150 px over a y span of
-   0.60, both 250 px to the unit. */
+   is the claim: 400 px over an x span of 1.60 and 240 px over a y span of
+   0.96, both 250 px to the unit. */
 function physical(){
-  const a=P.Axes({w:480,h:224,xr:[-0.30,1.30],yr:[-0.05,0.55],
+  const a=P.Axes({w:480,h:314,xr:[-0.30,1.30],yr:[-0.05,0.91],
     pad:{l:56,r:24,t:30,b:44},
-    xticksOverride:[0,0.25,0.5,0.75,1],yticksOverride:[0,0.25,0.5],
+    xticksOverride:[0,0.25,0.5,0.75,1],yticksOverride:[0,0.25,0.5,0.75],
     grid:false,zeroAxes:true,arrows:false});
   a.area(p=>Math.sqrt(Math.max(0,p*(1-p))),0,1,{color:C.dec.in});
   const arc=[]; for(let i=0;i<=160;i++){ const p=i/160; arc.push([p,Math.sqrt(Math.max(0,p*(1-p)))]); }
   a.poly(arc,{color:C.in,width:2.2});
   a.point(0.55,0.20,{color:C.out,r:5});
   a.note(0.55,0.20,'\\text{a state}',{fs:12,color:C.out,dx:12,dy:26,tex:true});
-  a.point(0.85,0.45,{color:C.err,r:5});
-  a.note(1.00,0.45,'\\text{not a state}',{fs:12,color:C.err,dy:5,tex:true});
-  a.note(1.26,0,'p_{0}',{fs:12,color:C.ink,anchor:'end',dy:34,tex:true});
+  a.point(0.5,0.8,{color:C.err,r:5});
+  a.note(0.5,0.8,'\\text{not a state}',{fs:12,color:C.err,dx:12,dy:5,tex:true});
+  a.note(1.26,0,'p',{fs:12,color:C.ink,anchor:'end',dy:34,tex:true});
   a.note(-0.28,0.30,'|c|',{fs:12,color:C.ink,tex:true});
   return a.svg();
 }
@@ -47,8 +47,8 @@ function ball(){
   a.poly([[0,0],mx],{color:C.mid,width:2.4});
   a.point(mx[0],mx[1],{color:C.mid,r:5});
   a.note(mx[0],mx[1],'\\text{mixed}',{fs:12,color:C.mid,dx:10,dy:16,tex:true});
-  a.point(0,0,{color:C.err,r:5});
-  a.note(0,0,'I/2',{fs:12,color:C.err,dx:-10,dy:-12,tex:true,anchor:'end'});
+  a.point(0,0,{color:C.ink,r:5});
+  a.note(0,0,'I/2',{fs:12,color:C.ink,dx:-10,dy:-12,tex:true,anchor:'end'});
   a.note(1.22,0,'x',{fs:12,color:C.muted,dx:6,dy:18,tex:true});
   a.note(0,1.10,'z',{fs:12,color:C.muted,dx:8,tex:true});
   return a.svg();
@@ -99,7 +99,7 @@ function times(){
   return a.svg();
 }
 
-/* The two Schmidt coefficients of the standard one-parameter family. */
+/* The two squared Schmidt coefficients of the standard one-parameter family. */
 function schmidt(){
   const a=ax({w:420,h:290,xr:[0,Math.PI/2],yr:[0,1.10],
     xlabel:'\\theta',ylabel:'\\lambda',
@@ -159,7 +159,7 @@ window.C3 = [
 
 {t:'ex', hd:'Derivation 3.1 · the density matrix of a pure state', rows:[
  ['Step 1 · Multiply the column by the row','The bra is the conjugate transpose of the ket, and a column times a row is a matrix whose entry $jk$ is $c_{j}c_{k}^{*}$. $$\\begin{aligned}|\\psi\\rangle\\langle\\psi|&=\\begin{bmatrix}c_{0}\\\\c_{1}\\end{bmatrix}\\begin{bmatrix}c_{0}^{*}&c_{1}^{*}\\end{bmatrix}\\\\&=\\begin{bmatrix}|c_{0}|^{2}&c_{0}c_{1}^{*}\\\\c_{1}c_{0}^{*}&|c_{1}|^{2}\\end{bmatrix}\\end{aligned}$$'],
- ['Step 2 · Put in the numbers','Take $|\\psi\\rangle=\\tfrac{1}{\\sqrt2}(|0\\rangle+i|1\\rangle)$. Conjugating $c_{1}=i/\\sqrt2$ gives $-i/\\sqrt2$, and that sign is the relative phase. $$\\begin{aligned}c_{0}&=\\tfrac{1}{\\sqrt2},\\quad c_{1}=\\tfrac{i}{\\sqrt2},\\quad c_{0}c_{1}^{*}=\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{-i}{\\sqrt2}=-\\tfrac{i}{2}\\\\\\rho&=\\tfrac12\\begin{bmatrix}1&-i\\\\i&1\\end{bmatrix}\\end{aligned}$$'],
+ ['Step 2 · Put in the numbers','Take $|\\psi\\rangle=\\tfrac{1}{\\sqrt2}(|0\\rangle+i|1\\rangle)$. Conjugating $c_{1}=i/\\sqrt2$ gives $-i/\\sqrt2$. The relative phase is $+\\pi/2$; the minus sign comes from the conjugation, so the upper-right entry holds the conjugate phase factor. $$\\begin{aligned}c_{0}&=\\tfrac{1}{\\sqrt2},\\quad c_{1}=\\tfrac{i}{\\sqrt2},\\quad c_{0}c_{1}^{*}=\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{-i}{\\sqrt2}=-\\tfrac{i}{2}\\\\\\rho&=\\tfrac12\\begin{bmatrix}1&-i\\\\i&1\\end{bmatrix}\\end{aligned}$$'],
  ['Step 3 · Check that it is pure','Square the matrix row by column. The result is $\\rho$ again, and $\\operatorname{Tr}\\rho=\\tfrac12+\\tfrac12=1$; both hold for every pure state, because $\\langle\\psi|\\psi\\rangle=1$. $$\\begin{aligned}\\rho^{2}&=\\tfrac14\\begin{bmatrix}1+(-i)(i)&-i-i\\\\i+i&(i)(-i)+1\\end{bmatrix}\\\\&=\\tfrac14\\begin{bmatrix}2&-2i\\\\2i&2\\end{bmatrix}=\\rho\\end{aligned}$$']]},
 
 {t:'p', text:'Not every square matrix is a state. Three conditions are needed, and each protects a probability: Hermiticity makes every expectation value real, positivity makes every probability non-negative, and unit trace makes them add to one. Together the eigenvalues of $\\rho$ are a probability distribution.'},
@@ -192,7 +192,7 @@ window.C3 = [
  ['Given','Device A emits $|{+}\\rangle$ or $|{-}\\rangle$, each with probability $\\tfrac12$. Device B emits $|0\\rangle$ or $|1\\rangle$, each with probability $\\tfrac12$. Device C emits $|{+}i\\rangle$ or $|{-}i\\rangle$, each with probability $\\tfrac12$.'],
  ['Find','The density matrix of each device, and whether any measurement separates them.'],
  ['Step 1 · Write each outer product','Use entry $jk=c_{j}c_{k}^{*}$, from the derivation of the density matrix of a pure state. For $|{+}i\\rangle=\\tfrac{1}{\\sqrt2}(1,\\,i)$ the top-right entry is $\\tfrac{1}{\\sqrt2}\\cdot\\tfrac{-i}{\\sqrt2}=-\\tfrac{i}{2}$. $$\\begin{aligned}|{\\pm}\\rangle\\langle{\\pm}|&=\\tfrac12\\begin{bmatrix}1&\\pm1\\\\\\pm1&1\\end{bmatrix}\\\\|{\\pm}i\\rangle\\langle{\\pm}i|&=\\tfrac12\\begin{bmatrix}1&\\mp i\\\\\\pm i&1\\end{bmatrix}\\end{aligned}$$'],
- ['Step 2 · Average the X-basis pair','Each weight is $\\tfrac12$ and each matrix carries another $\\tfrac12$. The off-diagonal entries are $+1$ and $-1$, and they cancel. $$\\tfrac12\\left(|{+}\\rangle\\langle{+}|+|{-}\\rangle\\langle{-}|\\right)=\\tfrac14\\begin{bmatrix}1+1&1-1\\\\1-1&1+1\\end{bmatrix}=\\tfrac12 I$$'],
+ ['Step 2 · Average the X-basis pair','Each weight is $\\tfrac12$ and each matrix carries another $\\tfrac12$. Inside that factor $\\tfrac12$ the off-diagonal entries are $+1$ and $-1$, and they cancel. $$\\tfrac12\\left(|{+}\\rangle\\langle{+}|+|{-}\\rangle\\langle{-}|\\right)=\\tfrac14\\begin{bmatrix}1+1&1-1\\\\1-1&1+1\\end{bmatrix}=\\tfrac12 I$$'],
  ['Step 3 · Average the Y-basis pair','The same cancellation happens, with $\\pm i$ in place of $\\pm1$. $$\\tfrac12\\left(|{+}i\\rangle\\langle{+}i|+|{-}i\\rangle\\langle{-}i|\\right)=\\tfrac14\\begin{bmatrix}2&-i+i\\\\i-i&2\\end{bmatrix}=\\tfrac12 I$$'],
  ['Step 4 · Compare the three','Device B has no off-diagonal entries to cancel. All three matrices are equal, and every prediction is $\\operatorname{Tr}(\\rho E)$, so every probability of every outcome of every measurement agrees, on any number of copies. $$\\tfrac12\\left(|0\\rangle\\langle 0|+|1\\rangle\\langle 1|\\right)=\\tfrac12 I$$'],
  ['Check','Try $X$ on device A. It emits $X$ eigenstates, but which one is a fair coin, so the $X$ reading is a coin as well — exactly as it is for device B.'],
@@ -201,7 +201,7 @@ window.C3 = [
 {t:'box', kind:'warn', hd:'Where this is misread', html:'"The qubit really was in $|0\\rangle$ or $|1\\rangle$, we just do not know which" is a story, not a fact, and device A shows it is not forced. Nothing in the mathematics picks a preferred decomposition and no experiment does either. The matrix is the physics; the ensemble behind it is a description of a laboratory.'},
 
 /* ---- 3.2 ---- */
-{t:'h2', num:'3.2', text:'Purity and the Bloch ball'},
+{t:'h2', num:'3.2', text:'Purity and the ball of states'},
 
 {t:'p', text:'The single most useful number about a density operator is the trace of its square. It is one exactly for pure states, where $\\rho^{2}=\\rho$ and the rank is one, and it is $1/d$ for the maximally mixed state $I/d$. It needs no diagonalisation: it is the sum of the squared moduli of all the entries.'},
 
@@ -220,7 +220,7 @@ window.C3 = [
 
 {t:'ex', hd:'Derivation 3.2 · purity and eigenvalues from the Bloch vector', rows:[
  ['Step 1 · Write the Pauli form as a matrix','Add the four matrices entry by entry. $X$ fills the off-diagonal with $r_{x}$, $Y$ with $\\mp ir_{y}$, and $Z$ the diagonal with $\\pm r_{z}$. $$\\begin{aligned}\\rho&=\\tfrac12\\left(I+r_{x}X+r_{y}Y+r_{z}Z\\right)\\\\&=\\tfrac12\\begin{bmatrix}1+r_{z}&r_{x}-ir_{y}\\\\r_{x}+ir_{y}&1-r_{z}\\end{bmatrix}\\end{aligned}$$'],
- ['Step 2 · The purity','Use the purity as the sum of $|\\rho_{jk}|^{2}$. Each off-diagonal entry has $|r_{x}\\pm ir_{y}|^{2}=r_{x}^{2}+r_{y}^{2}$, and the cross terms $\\pm2r_{z}$ cancel. $$\\begin{aligned}\\operatorname{Tr}\\rho^{2}&=\\tfrac14\\left[(1+r_{z})^{2}+(1-r_{z})^{2}+2(r_{x}^{2}+r_{y}^{2})\\right]\\\\&=\\tfrac14\\left[2+2|\\mathbf{r}|^{2}\\right]=\\tfrac12\\left(1+|\\mathbf{r}|^{2}\\right)\\end{aligned}$$'],
+ ['Step 2 · The purity','Use the purity as the sum of $|\\rho_{jk}|^{2}$. The off-diagonal entries are $(r_{x}\\mp ir_{y})/2$; inside the factor $\\tfrac12$, which the purity line carries as $\\tfrac14$, each has $|r_{x}\\mp ir_{y}|^{2}=r_{x}^{2}+r_{y}^{2}$, and the cross terms $\\pm2r_{z}$ cancel. $$\\begin{aligned}\\operatorname{Tr}\\rho^{2}&=\\tfrac14\\left[(1+r_{z})^{2}+(1-r_{z})^{2}+2(r_{x}^{2}+r_{y}^{2})\\right]\\\\&=\\tfrac14\\left[2+2|\\mathbf{r}|^{2}\\right]=\\tfrac12\\left(1+|\\mathbf{r}|^{2}\\right)\\end{aligned}$$'],
  ['Step 3 · The eigenvalues','The determinant is $\\tfrac14\\left[(1-r_{z}^{2})-(r_{x}^{2}+r_{y}^{2})\\right]$. Put it into the eigenvalue formula from the derivation of positivity in section 3.1. At $|\\mathbf{r}|=1$ the smaller eigenvalue reaches $0$, which is why the rim is the edge. $$\\begin{aligned}\\det\\rho&=\\tfrac14\\left(1-|\\mathbf{r}|^{2}\\right)\\\\\\lambda&=\\tfrac12\\pm\\sqrt{\\tfrac14-\\det\\rho}=\\tfrac12\\left(1\\pm|\\mathbf{r}|\\right)\\end{aligned}$$']]},
 
 {t:'fig', svg:ball, cap:'A flat cross-section through the ball of qubit states. A pure state reaches the rim, a mixed one falls short, and $I/2$ sits at the centre with no direction at all.'},
@@ -244,7 +244,7 @@ window.C3 = [
 {t:'p', text:'Two elementary qubit channels carry almost all of the practice. <b>Amplitude damping</b> describes a qubit in its upper level emitting and falling to the lower one, with $\\gamma$ the probability that the emission happens. <b>Dephasing</b>, in its phase-flip form, applies $Z$ with probability $p$ and does nothing otherwise.'},
 
 {t:'eqbox', cap:'amplitude damping', tex:['K_{0}=\\begin{bmatrix}1&0\\\\0&\\sqrt{1-\\gamma}\\end{bmatrix}, \\qquad K_{1}=\\begin{bmatrix}0&\\sqrt{\\gamma}\\\\0&0\\end{bmatrix}', '\\rho_{11}\\mapsto(1-\\gamma)\\rho_{11}, \\qquad \\rho_{01}\\mapsto\\sqrt{1-\\gamma}\\,\\rho_{01}'],
- after:'$K_{1}$ is not a matrix any unitary could be: it sends $|1\\rangle$ to $|0\\rangle$ and $|0\\rangle$ to nothing, describing the branch in which a photon was emitted, and that branch is not reversible because the photon is gone. The two branches together do preserve the trace. At $\\gamma=1$ every state becomes $|0\\rangle$, which is why this is the model of relaxation towards a cold equilibrium.'},
+ after:'$K_{1}$ is not a matrix any unitary could be: it sends $|1\\rangle$ to $\\sqrt{\\gamma}\\,|0\\rangle$ and $|0\\rangle$ to the zero vector, describing the branch in which a photon was emitted, and that branch is not reversible because the photon is gone. The two branches together do preserve the trace. At $\\gamma=1$ every state becomes $|0\\rangle$, which is why this is the model of relaxation towards a cold equilibrium.'},
 
 {t:'ex', hd:'Derivation 3.3 · amplitude damping entry by entry', rows:[
  ['Step 1 · The term that keeps the qubit','$K_{0}=\\operatorname{diag}(1,\\sqrt{1-\\gamma})$ is diagonal, so entry $jk$ is multiplied by $d_{j}d_{k}$. The upper level appears twice in $\\rho_{11}$ and once in $\\rho_{01}$. $$K_{0}\\rho K_{0}^{\\dagger}=\\begin{bmatrix}\\rho_{00}&\\sqrt{1-\\gamma}\\,\\rho_{01}\\\\\\sqrt{1-\\gamma}\\,\\rho_{10}&(1-\\gamma)\\,\\rho_{11}\\end{bmatrix}$$'],
@@ -256,7 +256,7 @@ window.C3 = [
  ['Find','The output density matrix and its purity.'],
  ['Step 1 · Write the input and the map','Every entry of $|{+}\\rangle\\langle{+}|$ is $\\tfrac12$. The map on each entry is the one just derived. $$\\begin{aligned}\\rho&=\\tfrac12\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}\\\\\\rho_{00}&\\to\\rho_{00}+\\gamma\\rho_{11},\\quad\\rho_{11}\\to(1-\\gamma)\\rho_{11},\\quad\\rho_{01}\\to\\sqrt{1-\\gamma}\\,\\rho_{01}\\end{aligned}$$'],
  ['Step 2 · Put in the numbers','Apply each rule with $\\gamma=\\tfrac12$. The trace is $0.75+0.25=1$, so no probability was lost. $$\\rho_{00}=\\tfrac12+\\tfrac12\\cdot\\tfrac12=0.75,\\quad\\rho_{11}=\\tfrac12\\cdot\\tfrac12=0.25,\\quad\\rho_{01}=\\sqrt{0.5}\\cdot\\tfrac12\\approx0.354$$'],
- ['Step 3 · The purity','Add $|\\rho_{jk}|^{2}$ over all four entries; the coherence appears twice, and $\\sqrt{0.5}\\cdot\\tfrac12=\\tfrac{\\sqrt2}{4}$. $$\\begin{aligned}\\gamma_{\\mathrm{out}}&=0.75^{2}+0.25^{2}+2\\left(\\tfrac{\\sqrt2}{4}\\right)^{2}\\\\&=0.5625+0.0625+0.25=0.875\\end{aligned}$$'],
+ ['Step 3 · The purity','Add $|\\rho_{jk}|^{2}$ over all four entries; the coherence appears twice, and $\\sqrt{0.5}\\cdot\\tfrac12=\\tfrac{\\sqrt2}{4}$. $$\\begin{aligned}\\operatorname{Tr}\\rho_{\\mathrm{out}}^{2}&=0.75^{2}+0.25^{2}+2\\left(\\tfrac{\\sqrt2}{4}\\right)^{2}\\\\&=0.5625+0.0625+0.25=0.875\\end{aligned}$$'],
  ['Check','The purity is below one, so the output is mixed: the state has moved inside the ball and towards $|0\\rangle$, where all the population ends up at $\\gamma=1$.'],
  ['Common error','Multiplying the coherence by $1-\\gamma$, like the population. That gives $\\rho_{01}=0.25$ and a purity of $0.75$. The coherence carries one factor of the amplitude, so it takes the square root.']]},
 
@@ -275,12 +275,12 @@ window.C3 = [
 {t:'box', kind:'warn', hd:'Decoherence is basis-dependent and often misstated', html:'The phase-flip channel destroys coherence <b>in the $Z$ basis</b> and does nothing at all to a state already diagonal there: a qubit sitting in $|0\\rangle$ is untouched by any amount of dephasing. "The environment destroys superpositions" is only true once the basis is named, and naming it is what the engineering of a qubit is about.'},
 
 /* ---- 3.4 ---- */
-{t:'h2', num:'3.4', text:'Relaxation and dephasing times'},
+{t:'h2', num:'3.4', text:'Relaxation and dephasing'},
 
 {t:'p', text:'Applied continuously rather than once, the two channels give two exponentials with two time constants. $T_{1}$ is how long a population survives and $T_{2}$ how long a relative phase does, and they are not independent: losing the population also destroys the coherence, at half the rate, which is the same $\\sqrt{1-\\gamma}$ seen above.'},
 
 {t:'eqbox', cap:'the two decays, and the inequality between them', tex:['\\rho_{11}(t)=\\rho_{11}^{\\mathrm{eq}}+\\left[\\rho_{11}(0)-\\rho_{11}^{\\mathrm{eq}}\\right]e^{-t/T_{1}}, \\qquad \\rho_{01}(t)=e^{-t/T_{2}}\\rho_{01}(0)', '\\frac{1}{T_{2}}=\\frac{1}{2T_{1}}+\\frac{1}{T_{\\phi}} \\qquad\\Longrightarrow\\qquad T_{2}\\le 2T_{1}'],
- after:'Equality holds when there is no pure dephasing at all, so $T_{2}=2T_{1}$ is the best a qubit can do and every real device is below it. These are the time constants of a Markovian model in which the environment has no memory: reporting a $T_{1}$ and a $T_{2}$ is reporting the parameters of a fitted model, and a decay that is not exponential does not have them.'},
+ after:'Here $T_{\\phi}$ is the time constant of pure dephasing, the loss of phase that moves no population. Equality holds when there is no pure dephasing at all, so $T_{2}=2T_{1}$ is the best a qubit can do and every real device is below it. These are the time constants of a Markovian model in which the environment has no memory: reporting a $T_{1}$ and a $T_{2}$ is reporting the parameters of a fitted model, and a decay that is not exponential does not have them.'},
 
 {t:'ex', hd:'Derivation 3.4 · the rate formula for T2', rows:[
  ['Step 1 · Damping over a time interval','Take the qubit cold enough that $\\rho_{11}^{\\mathrm{eq}}=0$. Then the population rule $(1-\\gamma)\\rho_{11}$ of amplitude damping is the $T_{1}$ decay. $$1-\\gamma(t)=e^{-t/T_{1}}\\;\\Longrightarrow\\;\\rho_{11}(t)=e^{-t/T_{1}}\\,\\rho_{11}(0)$$'],
@@ -288,9 +288,9 @@ window.C3 = [
  ['Step 3 · Add pure dephasing','Dephasing multiplies the coherence by its own factor and leaves the populations alone. Exponentials multiply, so the rates add. $$\\begin{aligned}\\rho_{01}(t)&=e^{-t/(2T_{1})}\\,e^{-t/T_{\\phi}}\\,\\rho_{01}(0)=e^{-t/T_{2}}\\,\\rho_{01}(0)\\\\\\frac{1}{T_{2}}&=\\frac{1}{2T_{1}}+\\frac{1}{T_{\\phi}}\\ge\\frac{1}{2T_{1}}\\;\\Longrightarrow\\;T_{2}\\le2T_{1}\\end{aligned}$$'],
  ['Step 4 · An example','Take $T_{1}=100\\,\\mu\\text{s}$ and $T_{\\phi}=200\\,\\mu\\text{s}$. The result is half the ceiling $2T_{1}=200\\,\\mu\\text{s}$. $$\\frac{1}{T_{2}}=\\frac{1}{200}+\\frac{1}{200}=\\frac{1}{100}\\;\\Longrightarrow\\;T_{2}=100\\,\\mu\\text{s}$$']]},
 
-{t:'fig', svg:times, cap:'The population and the coherence against time, in units of $T_{1}$, for a device with $T_{2}=1.5\\,T_{1}$. The faint curve is the ceiling $T_{2}=2T_{1}$: no coherence may decay more slowly than that, whatever else is done.'},
+{t:'fig', svg:times, cap:'The population $\\rho_{11}$ and the coherence $|\\rho_{01}|$ against time, in units of $T_{1}$, each divided by its value at $t=0$, for a device with $T_{2}=1.5\\,T_{1}$. The faint curve is the ceiling $T_{2}=2T_{1}$: no coherence may decay more slowly than that, whatever else is done.'},
 
-{t:'box', kind:'warn', hd:'$T_{2}$ and $T_{2}^{*}$ are different measurements', html:'$T_{2}^{*}$ is the decay seen in a plain interference experiment, and it includes drift of the qubit frequency between one run and the next. A spin echo reverses that drift and returns a longer $T_{2}$. Quoting one where the other was measured overstates or understates the device by a large factor, and the two are routinely confused.'},
+{t:'box', kind:'warn', hd:'$T_{2}$ and $T_{2}^{*}$ are different measurements', html:'$T_{2}^{*}$ is the decay seen in a plain interference experiment, and it includes drift of the qubit frequency between one run and the next. A spin echo cancels a frequency offset that stays constant during each run, and the $T_{2}$ it returns can be longer than $T_{2}^{*}$. Quoting one where the other was measured overstates or understates the device by a large factor, and the two are routinely confused.'},
 
 /* ---- 3.5 ---- */
 {t:'h2', num:'3.5', text:'Composite systems and the partial trace'},
@@ -332,7 +332,7 @@ window.C3 = [
 {t:'box', kind:'warn', hd:'A partial trace cannot be undone', html:'Two very different joint states can share a reduced state: the Bell pair and the classical mixture $\\tfrac12|00\\rangle\\langle00|+\\tfrac12|11\\rangle\\langle11|$ both give $I/2$ on each side. So $\\rho_{A}$ and $\\rho_{B}$ together do not determine $\\rho_{AB}$, and everything that distinguishes those two joint states lives in the correlations the partial trace threw away.'},
 
 /* ---- 3.6 ---- */
-{t:'h2', num:'3.6', text:'Separability, the Schmidt decomposition and entropy'},
+{t:'h2', num:'3.6', text:'Separability and the Schmidt decomposition'},
 
 {t:'p', text:'A bipartite pure state is <b>separable</b> when it is a product and <b>entangled</b> when it is not. For two qubits the test is one determinant, and it vanishes exactly when the four amplitudes factor as $ac,\\,ad,\\,bc,\\,bd$. So $\\tfrac{1}{\\sqrt2}(|01\\rangle+|11\\rangle)$ is $|{+}\\rangle\\otimes|1\\rangle$, while $\\tfrac{1}{\\sqrt2}(|00\\rangle+|11\\rangle)$ is no product at all, for any choice of the two single-qubit states.'},
 
@@ -341,27 +341,30 @@ window.C3 = [
 
 {t:'ex', hd:'Derivation 3.6 · the product test', rows:[
  ['Step 1 · A product has determinant zero','Write the four amplitudes as an array, rows for $q_{1}$ and columns for $q_{0}$. The amplitudes of a product come from the derivation of the product of two qubit states in section 3.5, and the two products in the determinant are the same four numbers. $$\\begin{bmatrix}c_{0}&c_{1}\\\\c_{2}&c_{3}\\end{bmatrix}=\\begin{bmatrix}ac&ad\\\\bc&bd\\end{bmatrix},\\qquad(ac)(bd)-(ad)(bc)=0$$'],
- ['Step 2 · Determinant zero gives a product','A two-by-two matrix with determinant zero has rank one, so both rows are multiples of one row $(c,d)$. Those multiples are the amplitudes of the left qubit. $$\\begin{aligned}c_{0}c_{3}=c_{1}c_{2}&\\;\\Longrightarrow\\;(c_{0},c_{1})=a\\,(c,d),\\;\\;(c_{2},c_{3})=b\\,(c,d)\\\\&\\;\\Longrightarrow\\;|\\psi\\rangle=\\left(a|0\\rangle+b|1\\rangle\\right)\\otimes\\left(c|0\\rangle+d|1\\rangle\\right)\\end{aligned}$$'],
- ['Step 3 · Factor an example','Take $c=\\tfrac12(1,1,1,1)$, whose determinant is $\\tfrac14-\\tfrac14=0$. Both rows are $\\tfrac{1}{\\sqrt2}$ times the unit row $\\tfrac{1}{\\sqrt2}(1,1)$; check: $ac=\\tfrac12$, as in the array. $$\\tfrac12\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}:\\quad(c,d)=\\tfrac{1}{\\sqrt2}(1,1),\\;\\;a=b=\\tfrac{1}{\\sqrt2}\\;\\Longrightarrow\\;|{+}\\rangle\\otimes|{+}\\rangle$$']]},
+ ['Step 2 · Determinant zero gives a product','A non-zero two-by-two matrix with determinant zero has rank one; this one is not zero, because the state is normalised. So both rows are multiples of one row $(c,d)$, taken as a unit row. Those multiples are the amplitudes of the left qubit. $$\\begin{aligned}c_{0}c_{3}=c_{1}c_{2}&\\;\\Longrightarrow\\;(c_{0},c_{1})=a\\,(c,d),\\;\\;(c_{2},c_{3})=b\\,(c,d)\\\\&\\;\\Longrightarrow\\;|\\psi\\rangle=\\left(a|0\\rangle+b|1\\rangle\\right)\\otimes\\left(c|0\\rangle+d|1\\rangle\\right)\\end{aligned}$$'],
+ ['Step 3 · Factor an example','Take the amplitudes $\\tfrac12(1,1,1,1)$; the determinant of their $2\\times2$ array is $\\tfrac14-\\tfrac14=0$. Both rows are $\\tfrac{1}{\\sqrt2}$ times the unit row $\\tfrac{1}{\\sqrt2}(1,1)$; check: $ac=\\tfrac12$, as in the array. $$\\tfrac12\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}:\\quad(c,d)=\\tfrac{1}{\\sqrt2}(1,1),\\;\\;a=b=\\tfrac{1}{\\sqrt2}\\;\\Longrightarrow\\;|{+}\\rangle\\otimes|{+}\\rangle$$']]},
 
 {t:'ex', hd:'Derivation 3.6 · the reduced states from the Schmidt form', rows:[
  ['Step 1 · Form the joint operator','Multiply the Schmidt sum by its own bra. Each term of the double sum is already split into an $A$ factor and a $B$ factor. $$\\rho_{AB}=\\sum_{k,l}\\sqrt{\\lambda_{k}\\lambda_{l}}\\;|u_{k}\\rangle\\langle u_{l}|\\otimes|v_{k}\\rangle\\langle v_{l}|$$'],
  ['Step 2 · Trace out each side','Use the one-term rule of Example 3.3. The $v_{k}$ are orthonormal, so $\\langle v_{l}|v_{k}\\rangle$ is $1$ when $l=k$ and $0$ otherwise; the same with the $u_{k}$ gives $\\rho_{B}$. Both have the eigenvalues $\\lambda_{k}$. $$\\begin{aligned}\\rho_{A}&=\\sum_{k,l}\\sqrt{\\lambda_{k}\\lambda_{l}}\\,|u_{k}\\rangle\\langle u_{l}|\\,\\langle v_{l}|v_{k}\\rangle=\\sum_{k}\\lambda_{k}|u_{k}\\rangle\\langle u_{k}|\\\\\\rho_{B}&=\\sum_{k}\\lambda_{k}|v_{k}\\rangle\\langle v_{k}|\\end{aligned}$$'],
  ['Step 3 · An example','Take $\\tfrac{\\sqrt3}{2}|00\\rangle+\\tfrac12|11\\rangle$, already in Schmidt form with $\\sqrt{\\lambda_{1}}=\\tfrac{\\sqrt3}{2}$ and $\\sqrt{\\lambda_{2}}=\\tfrac12$. Two terms, so the state is entangled; the purity is above one half, so not maximally. $$\\rho_{A}=\\begin{bmatrix}\\tfrac34&0\\\\0&\\tfrac14\\end{bmatrix},\\quad\\operatorname{Tr}\\rho_{A}^{2}=\\tfrac{9}{16}+\\tfrac{1}{16}=0.625$$']]},
 
-{t:'p', text:'The decomposition is computed with a singular value decomposition. Write the amplitudes as a matrix instead of a column, rows indexed by the first system and columns by the second; then $C=U\\Sigma V^{\\dagger}$ is the Schmidt decomposition, the singular values are $\\sqrt{\\lambda_k}$, and the two sets of singular vectors are the two Schmidt bases. Nothing has to be derived twice: $\\rho_{A}=CC^{\\dagger}$, and the singular values of $C$ are the square roots of the eigenvalues of $CC^{\\dagger}$ by definition.'},
+{t:'p', text:'The decomposition is computed with a singular value decomposition. Write the amplitudes as a matrix instead of a column, rows indexed by the first system and columns by the second; then $C=U\\Sigma V^{\\dagger}$ is the Schmidt decomposition and the singular values are $\\sqrt{\\lambda_k}$. The Schmidt basis of the first system is the columns of $U$, and that of the second is the columns of $V^{*}$, the complex conjugate of $V$, because $C=\\sum_k s_k\\,u_k v_k^{\\dagger}$. For a real $C$, as in Example 3.4, the SVD can be chosen real, and then $V^{*}=V$. Nothing has to be derived twice: $\\rho_{A}=CC^{\\dagger}$, and the singular values of $C$ are the square roots of the eigenvalues of $CC^{\\dagger}$ by definition.'},
 
 {t:'ex', hd:'Example 3.4 · a Schmidt decomposition by hand', rows:[
  ['Given','$|\\psi\\rangle=\\tfrac{1}{\\sqrt3}\\left(|00\\rangle+|01\\rangle+|11\\rangle\\right)$.'],
- ['Find','Its Schmidt coefficients $\\lambda_{k}$ and the singular values $\\sqrt{\\lambda_{k}}$.'],
+ ['Find','The eigenvalues $\\lambda_{k}$ of its reduced state, and its Schmidt coefficients, the singular values $\\sqrt{\\lambda_{k}}$.'],
  ['Step 1 · Reshape the amplitudes','Rows are the values of $q_{1}$ and columns the values of $q_{0}$: entry $C_{ij}$ is the amplitude of $|ij\\rangle$. $$c=\\tfrac{1}{\\sqrt3}\\left(1,\\,1,\\,0,\\,1\\right)\\;\\Longrightarrow\\;C=\\tfrac{1}{\\sqrt3}\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$$'],
  ['Step 2 · Form the reduced state','$C^{\\dagger}$ is the conjugate transpose; the entries are real, so it is the transpose. The trace is $\\tfrac23+\\tfrac13=1$, as a state needs. $$\\rho_{A}=CC^{\\dagger}=\\tfrac13\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}\\begin{bmatrix}1&0\\\\1&1\\end{bmatrix}=\\tfrac13\\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}$$'],
  ['Step 3 · The eigenvalues','Use the two-by-two rule $\\lambda=\\tfrac12\\pm\\sqrt{\\tfrac14-\\det}$ from section 3.1, with $\\tfrac14-\\tfrac19=\\tfrac{5}{36}$. $$\\begin{aligned}\\det\\rho_{A}&=\\tfrac19(2\\cdot1-1\\cdot1)=\\tfrac19\\\\\\lambda&=\\tfrac12\\pm\\sqrt{\\tfrac14-\\tfrac19}=\\tfrac12\\pm\\tfrac{\\sqrt5}{6}\\approx0.873,\\;0.127\\end{aligned}$$'],
- ['Step 4 · The Schmidt coefficients','Take square roots. Two non-zero terms, so the state is entangled, though far from maximally: the larger coefficient carries $87\\%$ of the weight. $$\\sqrt{\\lambda_{1}}\\approx0.934,\\qquad\\sqrt{\\lambda_{2}}\\approx0.357,\\qquad r=2$$'],
+ ['Step 4 · The Schmidt coefficients','Take square roots. Two non-zero terms, so the state is entangled, though far from maximally: the larger squared coefficient, $\\lambda_{1}$, carries $87\\%$ of the weight. $$\\sqrt{\\lambda_{1}}\\approx0.934,\\qquad\\sqrt{\\lambda_{2}}\\approx0.357,\\qquad r=2$$'],
  ['Check','The two $\\lambda$ add to $1$. The singular values multiply to $|\\det C|=\\tfrac13$: $0.934\\times0.357\\approx0.333$. And $\\det C\\neq0$, so the product test also says entangled.'],
  ['Common error','Putting $q_{0}$ in the rows. That gives $C^{\\mathsf T}$. The singular values do not change, but the two Schmidt bases swap sides, and every later step names the wrong qubit. A second slip is to answer $\\tfrac23$: that is $|c_{0}|^{2}+|c_{1}|^{2}$, the probability that $q_{1}$ reads $0$, not an eigenvalue.']]},
 
 {t:'box', kind:'err', hd:'Two things to state before reshaping', html:'The qubit ordering, and which qubits go into the rows. Reshaping the wrong way round transposes $C$, which leaves the singular values alone and swaps the two Schmidt bases — so the entanglement number looks right while the states attached to it belong to the other system. And the rank is the count of singular values above a stated tolerance: a value of $10^{-16}$ is a zero, and calling it a third Schmidt term is reporting rounding.'},
+
+/* ---- 3.7 ---- */
+{t:'h2', num:'3.7', text:'Entropy'},
 
 {t:'p', text:'The rank counts; the entropy weighs. The von Neumann entropy is the Shannon entropy of the eigenvalues of $\\rho$, in bits, and for a <b>pure</b> bipartite state the entropy of either reduced state is the amount of entanglement the pair carries. A maximally entangled pair of qubits carries one bit, called one <b>ebit</b>, and it is the unit every protocol in chapter 5 is priced in.'},
 
@@ -371,14 +374,14 @@ window.C3 = [
 {t:'ex', hd:'Derivation 3.6 · the entropy at its two ends, and one value between', rows:[
  ['Step 1 · A pure state','$\\log_{2}1=0$. The term $0\\log_{2}0$ is taken as $0$, its limit, because $x\\log_{2}x\\to0$ as $x\\to0$. $$\\lambda=(1,0,\\ldots,0):\\quad S=-1\\log_{2}1-0\\log_{2}0=0$$'],
  ['Step 2 · The maximally mixed state','All $d$ terms are equal, so the sum is $d$ times one term. For a qubit, $d=2$ gives one bit. $$\\lambda_{k}=\\tfrac1d:\\quad S=-\\sum_{k=1}^{d}\\tfrac1d\\log_{2}\\tfrac1d=-\\log_{2}\\tfrac1d=\\log_{2}d$$'],
- ['Step 3 · An example','Take $\\lambda=\\tfrac34,\\tfrac14$, the spectrum of the Schmidt example above. Write $0.75=3/4$, so $\\log_{2}0.75=\\log_{2}3-\\log_{2}4$ with $\\log_{2}3\\approx1.585$; the minus signs in $S$ make both terms positive. $$\\begin{aligned}\\log_{2}0.75&=\\log_{2}3-2\\approx-0.415,\\qquad\\log_{2}0.25=-2\\\\S&=0.75(0.415)+0.25(2)\\approx0.311+0.5\\approx0.811\\end{aligned}$$']]},
+ ['Step 3 · An example','Take $\\lambda=\\tfrac34,\\tfrac14$, the spectrum of either reduced state of $\\tfrac{\\sqrt3}{2}|00\\rangle+\\tfrac12|11\\rangle$ from the derivation of the reduced states above. Write $0.75=3/4$, so $\\log_{2}0.75=\\log_{2}3-\\log_{2}4$ with $\\log_{2}3\\approx1.585$; the minus signs in $S$ make both terms positive. $$\\begin{aligned}\\log_{2}0.75&=\\log_{2}3-2\\approx-0.415,\\qquad\\log_{2}0.25=-2\\\\S&\\approx0.75(0.415)+0.25(2)\\approx0.311+0.5\\approx0.811\\end{aligned}$$']]},
 
 {t:'figrow', n:2, items:[
- {svg:schmidt, cap:'The two Schmidt coefficients of $\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$. At the ends one of them is zero, the rank is one, and the state is a product; where they are equal the pair is maximally entangled.'},
- {svg:entropy, cap:'The entanglement entropy of a two-term Schmidt spectrum, against the larger coefficient. Zero at both ends, where the state is a product, and one bit in the middle.'}]},
+ {svg:schmidt, cap:'The squared Schmidt coefficients $\\lambda_{1}=\\cos^{2}\\theta$ and $\\lambda_{2}=\\sin^{2}\\theta$ of $\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$. At the ends one of them is zero, the rank is one, and the state is a product; where they are equal the pair is maximally entangled.'},
+ {svg:entropy, cap:'The entanglement entropy of a two-term Schmidt spectrum, against $\\lambda_{1}$, with $\\lambda_{2}=1-\\lambda_{1}$. Zero at both ends, where the state is a product, and one bit in the middle.'}]},
 
-/* ---- 3.7 ---- */
-{t:'h2', num:'3.7', text:'Bell correlations, CHSH and no signalling'},
+/* ---- 3.8 ---- */
+{t:'h2', num:'3.8', text:'Bell correlations'},
 
 {t:'p', text:'Four maximally entangled two-qubit states are used constantly, and together they are an orthonormal basis of the four-dimensional space. Every one of them has $\\rho_{A}=\\rho_{B}=I/2$, so no measurement on one qubit tells them apart; what separates them is entirely in the joint correlations.'},
 
@@ -388,17 +391,17 @@ window.C3 = [
 {t:'ex', hd:'Derivation 3.7 · the three correlations of a Bell state', rows:[
  ['Step 1 · X on both qubits','$X$ flips a bit, so the two terms of $|\\Phi^{+}\\rangle$ swap, and a sum does not change when its terms swap. An eigenvector with eigenvalue $1$ has mean $1$. $$\\begin{aligned}X\\otimes X\\,|00\\rangle&=|11\\rangle,\\quad X\\otimes X\\,|11\\rangle=|00\\rangle\\\\&\\Longrightarrow\\;X\\otimes X\\,|\\Phi^{+}\\rangle=|\\Phi^{+}\\rangle,\\;\\;\\langle X\\otimes X\\rangle=1\\end{aligned}$$'],
  ['Step 2 · Y on both qubits','$Y|0\\rangle=i|1\\rangle$ and $Y|1\\rangle=-i|0\\rangle$, from the columns of $Y$. Both terms pick up $-1$, so the state is an eigenvector with eigenvalue $-1$. $$\\begin{aligned}Y\\otimes Y\\,|00\\rangle&=(i)(i)\\,|11\\rangle=-|11\\rangle,\\quad Y\\otimes Y\\,|11\\rangle=(-i)(-i)\\,|00\\rangle=-|00\\rangle\\\\&\\Longrightarrow\\;\\langle Y\\otimes Y\\rangle=-1\\end{aligned}$$'],
- ['Step 3 · Z on both, and the mixture','Each term has equal bits, so $Z\\otimes Z$ gives $+1$, and the classical mixture agrees. On $X\\otimes X$ each branch of the mixture is sent to the other, which is orthogonal to it, so the mean is $0$; $Y\\otimes Y$ is $0$ the same way. $$\\begin{aligned}Z\\otimes Z\\,|00\\rangle&=|00\\rangle,\\quad Z\\otimes Z\\,|11\\rangle=(-1)^{2}|11\\rangle\\;\\Longrightarrow\\;\\langle Z\\otimes Z\\rangle=1\\\\\\text{mixture: }\\langle X\\otimes X\\rangle&=\\tfrac12\\langle 00|11\\rangle+\\tfrac12\\langle 11|00\\rangle=0\\end{aligned}$$']]},
+ ['Step 3 · Z on both, and the mixture','Each term has equal bits, so $Z\\otimes Z$ gives $+1$, and the classical mixture agrees. On $X\\otimes X$ each branch of the mixture is sent to the other, which is orthogonal to it, so the mean is $0$; the mean of $Y\\otimes Y$ is $0$ the same way. $$\\begin{aligned}Z\\otimes Z\\,|00\\rangle&=|00\\rangle,\\quad Z\\otimes Z\\,|11\\rangle=(-1)^{2}|11\\rangle\\;\\Longrightarrow\\;\\langle Z\\otimes Z\\rangle=1\\\\\\text{mixture: }\\langle X\\otimes X\\rangle&=\\tfrac12\\langle 00|11\\rangle+\\tfrac12\\langle 11|00\\rangle=0\\end{aligned}$$']]},
 
 {t:'p', text:'That is not yet a proof that no such model works, because a cleverer one might be built. The argument that closes it uses two measurements on each side, each returning $\\pm1$, combined into one number with the fourth term subtracted. Suppose every run carries definite values $a_0,a_1,b_0,b_1\\in\\{\\pm1\\}$, fixed before the settings are chosen. The derivation after the box shows that this assumption alone bounds the combination.'},
 
 {t:'eqbox', cap:'the CHSH combination and its classical bound', tex:['S=\\langle A_{0}B_{0}\\rangle+\\langle A_{0}B_{1}\\rangle+\\langle A_{1}B_{0}\\rangle-\\langle A_{1}B_{1}\\rangle', '\\left|S\\right|\\le2 \\qquad \\text{for every local model with pre-existing values}'],
- after:'No quantum mechanics went into that derivation. It uses only that the four numbers exist together, which is what "the values were there before anyone looked" means. The minus sign is what makes the bound bite: with four plus signs the classical bound would be four and so would the quantum one.'},
+ after:'No quantum mechanics went into that derivation. It uses only three things. The four numbers exist together in each run, which is what "the values were there before anyone looked" means. One party\u2019s value does not depend on the other party\u2019s setting. And the settings are chosen independently of the values. The minus sign is what makes the bound bite: with four plus signs the classical bound would be four and so would the quantum one.'},
 
 {t:'ex', hd:'Derivation 3.7 · the classical bound', rows:[
  ['Step 1 · Group one run','Take out $a_{0}$ from the first two terms and $a_{1}$ from the last two. This needs all four values in the same run, which is the assumption. $$\\begin{aligned}s&=a_{0}b_{0}+a_{0}b_{1}+a_{1}b_{0}-a_{1}b_{1}\\\\&=a_{0}\\left(b_{0}+b_{1}\\right)+a_{1}\\left(b_{0}-b_{1}\\right)\\end{aligned}$$'],
  ['Step 2 · Check the two cases','$b_{0}$ and $b_{1}$ are each $\\pm1$, so they are either equal or opposite. In each case one bracket is $0$ and the other is $\\pm2$. $$\\begin{aligned}b_{0}=b_{1}:&\\quad s=a_{0}(\\pm2)+a_{1}(0)=\\pm2\\\\b_{0}=-b_{1}:&\\quad s=a_{0}(0)+a_{1}(\\pm2)=\\pm2\\end{aligned}$$'],
- ['Step 3 · Average over runs','Each correlation is an average of a product over the runs. If the settings are chosen independently of the run, the four averages are over the same runs, and an average of numbers $\\pm2$ stays in $[-2,2]$. $$S=\\langle A_{0}B_{0}\\rangle+\\langle A_{0}B_{1}\\rangle+\\langle A_{1}B_{0}\\rangle-\\langle A_{1}B_{1}\\rangle=\\overline{s}\\;\\Longrightarrow\\;|S|\\le2$$']]},
+ ['Step 3 · Average over runs','Each correlation is an average of a product, and each pair of settings is measured on different runs. If the settings are chosen independently of the values, the four averages are over the same population of runs, so $S$ is the average of $s$, and an average of numbers $\\pm2$ stays in $[-2,2]$. $$S=\\langle A_{0}B_{0}\\rangle+\\langle A_{0}B_{1}\\rangle+\\langle A_{1}B_{0}\\rangle-\\langle A_{1}B_{1}\\rangle=\\overline{s}\\;\\Longrightarrow\\;|S|\\le2$$']]},
 
 {t:'ex', hd:'Derivation 3.7 · the correlation for two measurement directions', rows:[
  ['Step 1 · Expand both directions','$\\mathbf{n}\\cdot\\boldsymbol\\sigma=n_{x}X+n_{y}Y+n_{z}Z$. The tensor product and the mean are both linear, so nine terms appear. $$\\langle(\\mathbf{n}\\cdot\\boldsymbol\\sigma)\\otimes(\\mathbf{m}\\cdot\\boldsymbol\\sigma)\\rangle=\\sum_{a,b\\in\\{x,y,z\\}}n_{a}m_{b}\\,\\langle\\sigma_{a}\\otimes\\sigma_{b}\\rangle$$'],
@@ -431,15 +434,15 @@ window.C3 = [
 
 {t:'box', kind:'ok', hd:'Where the correlation actually appears', html:'Only when the two records are brought together and compared, which needs an ordinary classical channel and travels no faster than one. Entanglement is a resource that makes two records agree in ways no classical preparation could; it is not a wire. Every protocol in chapter 5 that uses a Bell pair also sends classical bits, and that is why. "Measuring one qubit instantly collapses the other" describes a bookkeeping step: two parties who have not spoken hold different descriptions of the same pair, and both are correct, because a description is a statement about what its holder can predict.'},
 
-/* ---- 3.8 ---- */
-{t:'h2', num:'3.8', text:'Summary'},
+/* ---- 3.9 ---- */
+{t:'h2', num:'3.9', text:'Summary'},
 
 {t:'ul', items:[
  'A density operator is Hermitian, positive semidefinite and of unit trace, and every prediction is $\\operatorname{Tr}(\\rho A)$. It does not remember which preparation produced it, and two ensembles giving the same matrix are separated by no experiment.',
  'Purity $\\operatorname{Tr}\\rho^{2}$ runs from $1/d$ to one. For a qubit, $\\rho=\\tfrac12(I+\\mathbf{r}\\cdot\\boldsymbol\\sigma)$ with $|\\mathbf{r}|\\le1$, and the states form a solid ball.',
  'A channel is $\\sum_k K_k\\rho K_k^{\\dagger}$ with $\\sum_k K_k^{\\dagger}K_k=I$: a unitary on a larger system with the rest ignored. Damping moves populations, dephasing moves only coherences, and $T_{2}\\le2T_{1}$.',
  'The partial trace is defined by reproducing every measurement on one system. A pure pair with mixed parts is entangled; the Schmidt rank counts and $S(\\rho_A)$ weighs, in bits.',
- 'The Bell states share one reduced state and differ in every joint correlation. $|S|\\le2$ for any model with pre-existing values, and quantum mechanics reaches $2\\sqrt2$.',
+ 'The Bell states share one reduced state and differ in their pattern of joint correlations. $|S|\\le2$ for any model with pre-existing values, and quantum mechanics reaches $2\\sqrt2$.',
  'No choice of local measurement moves the other party\u2019s distribution, so entanglement carries no message on its own.']},
 
 {t:'box', kind:'err', hd:'Four errors that cost a whole question', html:'Treating a mixture as a superposition. Checking Hermiticity and trace and calling the result a state. Swapping the two partial traces, so $\\rho_{A}$ is computed where $\\rho_{B}$ was asked for. And reading a Bell violation as communication.'},

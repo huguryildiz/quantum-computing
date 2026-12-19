@@ -46,7 +46,7 @@ CONTENT.DRILLTYPES.M3 = [
   { k:'entangle', name:'Separability, Schmidt rank and entropy',
     asks:'A bipartite pure state is given. Decide whether it factors, and if not, say by how much it is entangled.',
     method:['For two qubits the test is one determinant: the state is a product exactly when $c_0c_3-c_1c_2=0$.',
-            'For the amount, reshape the amplitudes into $C$ and take its singular values. Their squares are the Schmidt coefficients, and the count of non-zero ones is the rank.',
+            'For the amount, reshape the amplitudes into $C$ and take its singular values. They are the Schmidt coefficients, their squares $\\lambda_k$ are the eigenvalues of $\\rho_A$, and the count of non-zero ones is the rank.',
             'The entropy is $S=-\\sum_k\\lambda_k\\log_2\\lambda_k$, in bits, and it is what "how much entanglement" means for a pure pair.',
             'Check that the $\\lambda_k$ add to one, that $S=0$ exactly when the state factors, and that $S$ never exceeds one bit for two qubits.'],
     go:'m3-schmidt' },
@@ -220,12 +220,12 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   stem:'Two qubits are in the state $|\\psi\\rangle=\\tfrac12\\left(|00\\rangle+|01\\rangle+|10\\rangle-|11\\rangle\\right)$.',
   parts:['Give the reduced state of the first qubit.',
          'Decide whether the state is entangled, using the amplitude test.',
-         'Give the Schmidt coefficients and the entanglement entropy in bits.'],
+         'Give the squared Schmidt coefficients $\\lambda_{k}$ and the entanglement entropy in bits.'],
   sol:'<b>Given.</b> Four equal amplitudes with one sign changed.<br>'
      +'<b>Method.</b> Reshape, then $\\rho_{A}=CC^{\\dagger}$; the determinant of $C$ answers (b) at the same time.<br>'
      +'<b>Solution — (a).</b> $C=\\tfrac12\\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix}$, so $CC^{\\dagger}=\\tfrac14\\begin{bmatrix}2&0\\\\0&2\\end{bmatrix}=\\tfrac12 I$.<br>'
      +'<b>Solution — (b).</b> $c_{0}c_{3}-c_{1}c_{2}=\\tfrac12\\left(-\\tfrac12\\right)-\\tfrac12\\left(\\tfrac12\\right)=-\\tfrac12\\ne0$, so the state is entangled.<br>'
-     +'<b>Solution — (c).</b> $\\rho_{A}=I/2$ has eigenvalues $\\tfrac12,\\tfrac12$, so the Schmidt coefficients are $\\lambda=\\tfrac12,\\tfrac12$ and $S=-2\\left(\\tfrac12\\log_{2}\\tfrac12\\right)=1$ bit.<br>'
+     +'<b>Solution — (c).</b> $\\rho_{A}=I/2$ has eigenvalues $\\tfrac12,\\tfrac12$, so the squared Schmidt coefficients are $\\lambda=\\tfrac12,\\tfrac12$ and $S=-2\\left(\\tfrac12\\log_{2}\\tfrac12\\right)=1$ bit.<br>'
      +'<b>Check.</b> One bit is the maximum for two qubits, and it goes with a maximally mixed reduced state — which is what (a) gave. The three answers are the same fact three times.',
   err:'Deciding the state is a product because the four amplitudes have equal size. Sign matters: with all four positive the state is $|{+}\\rangle\\otimes|{+}\\rangle$ and the determinant is zero, and one sign change makes it maximally entangled.',
   teach:'Set the all-plus version first, get the product, then flip the last sign. The two states look almost identical on the page and are as far apart as two-qubit states get.' },
@@ -263,10 +263,10 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
 { id:'D3-14', module:'M3', type:'entangle', src:'L6 · computing Schmidt decompositions with an SVD',
   stem:'Two qubits are in the pure state $|\\psi\\rangle=\\tfrac{1}{\\sqrt6}\\left(|00\\rangle+|01\\rangle+2|10\\rangle\\right)$.',
   parts:['Write the coefficient matrix and give $\\rho_{A}$.',
-         'Give the two Schmidt coefficients.',
+         'Give the two squared Schmidt coefficients $\\lambda_{\\pm}$.',
          'Give the entanglement entropy in bits.'],
   sol:'<b>Given.</b> Three non-zero amplitudes, already normalised since $1+1+4=6$.<br>'
-     +'<b>Method.</b> Reshape into $C$, form $\\rho_{A}=CC^{\\dagger}$, and take its eigenvalues; those are the Schmidt coefficients.<br>'
+     +'<b>Method.</b> Reshape into $C$, form $\\rho_{A}=CC^{\\dagger}$, and take its eigenvalues; those are the squared Schmidt coefficients.<br>'
      +'<b>Solution — (a).</b> $C=\\tfrac{1}{\\sqrt6}\\begin{bmatrix}1&1\\\\2&0\\end{bmatrix}$, so $\\rho_{A}=CC^{\\dagger}=\\tfrac16\\begin{bmatrix}2&2\\\\2&4\\end{bmatrix}$.<br>'
      +'<b>Solution — (b).</b> The trace is one and the determinant is $\\left(8-4\\right)/36=\\tfrac19$, so $\\lambda_{\\pm}=\\tfrac12\\left(1\\pm\\sqrt{1-\\tfrac49}\\right)=\\tfrac12\\left(1\\pm\\tfrac{\\sqrt5}{3}\\right)$, that is $0.8727$ and $0.1273$.<br>'
      +'<b>Solution — (c).</b> $S=-0.8727\\log_{2}0.8727-0.1273\\log_{2}0.1273=0.1714+0.3786=0.550$ bits.<br>'
@@ -276,7 +276,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
 
 { id:'D3-15', module:'M3', type:'entangle', src:'L6 · separability and the Schmidt decomposition',
   stem:'A family of two-qubit states, $|\\psi(\\theta)\\rangle=\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$, with $\\theta$ between $0$ and $90^{\\circ}$.',
-  parts:['Give the Schmidt coefficients as functions of $\\theta$.',
+  parts:['Give the squared Schmidt coefficients $\\lambda_{k}$ as functions of $\\theta$.',
          'At which $\\theta$ is the pair maximally entangled, and at which is it a product?',
          'Give the entropy at $\\theta=30^{\\circ}$.'],
   sol:'<b>Given.</b> A one-parameter family, already written in Schmidt form.<br>'
@@ -285,7 +285,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Solution — (b).</b> Maximally entangled at $\\theta=45^{\\circ}$, where both are $\\tfrac12$; a product at $\\theta=0$ and $\\theta=90^{\\circ}$, where one of them vanishes and the rank drops to one.<br>'
      +'<b>Solution — (c).</b> At $\\theta=30^{\\circ}$, $\\lambda=\\tfrac34,\\tfrac14$, so $S=-0.75\\log_{2}0.75-0.25\\log_{2}0.25=0.3113+0.5=0.811$ bits.<br>'
      +'<b>Check.</b> The coefficients add to one at every $\\theta$. The entropy is zero at both ends and one bit in the middle, and $0.811$ sits between them, closer to the maximum than $\\theta=30^{\\circ}$ might suggest.',
-  err:'Reporting the Schmidt coefficients as $\\cos\\theta$ and $\\sin\\theta$. Those are the coefficients of the state; the $\\lambda_{k}$ are their squares, and they are the ones that add to one and go into the entropy.',
+  err:'Reporting $\\lambda_{k}$ as $\\cos\\theta$ and $\\sin\\theta$. Those are the Schmidt coefficients themselves, the coefficients of the state; the $\\lambda_{k}$ are their squares, and they are the ones that add to one and go into the entropy.',
   teach:'Ask for the entropy at $\\theta=10^{\\circ}$ as well. It is about $0.20$ bits, which is far more than the $\\sin^{2}10^{\\circ}=0.03$ a student expects, and it shows how slowly entanglement disappears near a product state.' },
 
 /* ---- Bell correlations and CHSH -------------------------------------- */
@@ -377,7 +377,7 @@ window.DRILL_M3 = [
   steps:0, blocks:[
   {t:'eyebrow', text:'Module 3 · Practice D3-01 … D3-20'},
   {t:'title', text:'Practice Questions'},
-  {t:'small', html:'Work each question on paper before opening its solution. Every solution ends with a <b>Check</b> step that reaches the answer a second way. In this chapter the cheap checks are: a trace of one, eigenvalues in $[0,1]$, a purity between $1/d$ and one computed both from the entries and from $|\\mathbf{r}|$, Schmidt coefficients that add to one, an entropy that is never negative, and a correlation of two $\\pm1$ observables inside $[-1,1]$.'},
+  {t:'small', html:'Work each question on paper before opening its solution. Every solution ends with a <b>Check</b> step that reaches the answer a second way. In this chapter the cheap checks are: a trace of one, eigenvalues in $[0,1]$, a purity between $1/d$ and one computed both from the entries and from $|\\mathbf{r}|$, squared Schmidt coefficients that add to one, an entropy that is never negative, and a correlation of two $\\pm1$ observables inside $[-1,1]$.'},
   {t:'rule', short:true},
   {t:'drill', module:'M3'}
 ]}

@@ -523,7 +523,7 @@ function figTensor(){
   return growBlocks({w:520,h:216,items:boxLabelsCentred(items)});
 }
 
-/* Why the exponential of a Hermitian operator is unitary, drawn as what it
+/* Why e^{-i theta G}, with G Hermitian and theta real, is unitary, drawn as what it
    does to the eigenvalues: a real number goes in, a number of modulus one
    comes out. */
 function figGenerator(){
@@ -692,7 +692,7 @@ const SC = [
       {t:'note', kind:'warn', head:'Not one or the other', html:'A superposition is one state with two amplitudes. It is not a qubit that is secretly $|0\\rangle$ or $|1\\rangle$; the interferometer of Chapter 0 tells the two ideas apart.'}]},
   ], right:[
     {t:'eq', key:true, label:'Ket', tex:'|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle = \\begin{bmatrix}\\alpha\\\\ \\beta\\end{bmatrix}, \\qquad \\alpha,\\beta\\in\\mathbb{C}',
-      note:'Adding two states, or scaling one by a complex number, gives a state. That closure is what <b>superposition</b> means.'},
+      note:'Adding two state vectors, or scaling one by a complex number, gives a vector of the same space; a non-zero result is rescaled to a state. That closure is what <b>superposition</b> means.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Normalisation', tex:'|\\alpha|^{2} + |\\beta|^{2} = 1',
         note:'Divide a column by its length to get the state. $(2+i,\\,1-3i)$ has squared length $5+10=15$, so its probabilities are $\\tfrac13$ and $\\tfrac23$.'}]},
@@ -790,7 +790,7 @@ const SC = [
     {t:'fig', frame:true, grow:true, svg:()=>figOverlap(),
       caption:'The squared overlap of $|0\\rangle$ with $|\\psi(\\theta)\\rangle=\\cos(\\theta/2)|0\\rangle+\\sin(\\theta/2)|1\\rangle$ is $\\cos^{2}(\\theta/2)$: $1$ at $\\theta=0$, one half at $\\theta=\\pi/2$, $0$ at $\\theta=\\pi$.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'An overlap is an angle', html:'An overlap of one half is the cosine of an angle. Turning it into a chance of a correct guess needs the measurement rules of Chapter 2.'}]},
+      {t:'note', kind:'warn', head:'An overlap is an angle', html:'A squared overlap of one half is the squared cosine of an angle. Turning it into a chance of a correct guess needs the measurement rules of Chapter 2.'}]},
   ], right:[
     {t:'eq', tex:'\\|a\\| = \\sqrt{\\langle a|a\\rangle}, \\qquad \\langle a|b\\rangle = 0 \\;\\Longleftrightarrow\\; \\text{orthogonal}'},
     {t:'eq', key:true, label:'Cauchy-Schwarz', tex:'|\\langle a|b\\rangle| \\le \\|a\\|\\,\\|b\\|',
@@ -819,7 +819,7 @@ const SC = [
       note:'Take $\\|a\\|=1$. Define $|b_{\\perp}\\rangle$ as what is left after removing the part along $|a\\rangle$. It is orthogonal to $|a\\rangle$ because $\\langle a|a\\rangle=1$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Add the squared lengths', tex:'\\|b\\|^{2}=|\\langle a|b\\rangle|^{2}+\\|b_{\\perp}\\|^{2}',
-        note:'Expand $\\langle b|b\\rangle$ with the split of Step 1. The two cross terms each contain $\\langle a|b_{\\perp}\\rangle=0$, so only the two squared lengths are left. This is Pythagoras.'}]},
+        note:'Expand $\\langle b|b\\rangle$ with the split of Step 1. One cross term contains $\\langle a|b_{\\perp}\\rangle=0$ and the other its conjugate, also zero, so only the two squared lengths are left. This is Pythagoras.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Drop the orthogonal part', tex:'|\\langle a|b\\rangle|^{2}\\le\\|b\\|^{2}\\;\\Longrightarrow\\;|\\langle a|b\\rangle|\\le\\|a\\|\\,\\|b\\|',
         note:'$\\|b_{\\perp}\\|^{2}\\ge0$. For an $|a\\rangle$ that is not of unit length, apply this to $|a\\rangle/\\|a\\|$. Equality needs $|b_{\\perp}\\rangle=0$: the two vectors are parallel.'}]}
@@ -901,7 +901,7 @@ const SC = [
     {t:'fig', frame:true, grow:true, svg:()=>figComplex(),
       caption:'A complex number, its modulus $r$, its phase $\\varphi$ and its conjugate. Conjugation is a reflection in the real axis. It is not a rotation by $\\pi$, which would give $-z$.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'Where the phase gets lost', html:'$\\arctan(y/x)=\\arctan(-1)=-\\pi/4$ points at $1-i$, not at $-1+i$. Use $\\operatorname{atan2}(y,x)$, which is <code>np.angle</code> in NumPy.'}]},
+      {t:'note', kind:'err', head:'Where the phase gets lost', html:'$\\arctan(y/x)=\\arctan(-1)=-\\pi/4$ points at $1-i$, not at $-1+i$. Use $\\operatorname{atan2}(y,x)$, which is <code>np.arctan2(y, x)</code> in NumPy, or <code>np.angle(z)</code> for a complex <code>z</code>.'}]},
   ], right:[
     {t:'eq', key:true, label:'Polar form', tex:'z = x + iy = r\\,e^{i\\varphi}, \\qquad r=|z|=\\sqrt{x^{2}+y^{2}}',
       note:'$zz^{*}=|z|^{2}$. The modulus becomes a probability; the phase acts only against another phase.'},
@@ -971,9 +971,9 @@ const SC = [
   {t:'title', text:'Worked Example: A Relative Phase Through a Hadamard'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figPhaseBars(),
-      caption:'The relative phase decides the output. A phase of $1$ gives $P(0)=1$, a phase of $-1$ gives $P(0)=0$, and $i$ gives $\\tfrac12$, worked out here.'},
+      caption:'The relative phase decides the output. A relative phase factor of $1$ gives $P(0)=1$, a factor of $-1$ gives $P(0)=0$, and $i$ gives $\\tfrac12$, worked out here.'},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Dropping the $i$ as "only a phase". It is a relative phase, between the two amplitudes. Without it the state is $|{+}\\rangle$ and $P(0)=1$; with it $P(0)=\\tfrac12$.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'Dropping the $i$ as "only a phase". It is a relative phase factor between the two amplitudes, a relative phase of $\\pi/2$. Without it the state is $|{+}\\rangle$ and $P(0)=1$; with it $P(0)=\\tfrac12$.'}]}
   ], right:[
     {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac{1}{\\sqrt2}\\left(|0\\rangle+i|1\\rangle\\right)$ goes through a Hadamard, $H|0\\rangle=|{+}\\rangle$ and $H|1\\rangle=|{-}\\rangle$.<div class="nsep"></div>What is $P(0)$ at the output?',
       ask:{key:'m1-phase-ex', choices:['$\\tfrac12$','$1$','$0$'], answer:0,
@@ -986,7 +986,7 @@ const SC = [
         note:'Write $|{\\pm}\\rangle$ in the $Z$ basis, then add the coefficients of $|0\\rangle$ and of $|1\\rangle$ separately.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 3 · The probability', tex:'P(0)=\\left|\\tfrac{1+i}{2}\\right|^{2}=\\tfrac{1^{2}+1^{2}}{4}=\\tfrac12,\\qquad P(1)=\\left|\\tfrac{1-i}{2}\\right|^{2}=\\tfrac12',
-        note:'The squared modulus of $1\\pm i$ is $1+1=2$. The two amplitudes $1$ and $i$ are at right angles, so they neither add up fully nor cancel.'}]}
+        note:'The squared modulus of $1\\pm i$ is $1+1=2$. The two amplitudes $1/\\sqrt2$ and $i/\\sqrt2$ are at right angles in the complex plane, so they neither add up fully nor cancel.'}]}
   ]}
 ]},
 
@@ -1076,7 +1076,7 @@ const SC = [
       {t:'eq', label:'Applied twice', tex:'P_{u}^{2} = |u\\rangle\\underbrace{\\langle u|u\\rangle}_{=\\,1}\\langle u| = P_{u}',
         note:'So an eigenvalue satisfies $\\lambda^{2}=\\lambda$: only $0$ (discarded) and $1$ (kept).'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'A projector shortens a state', html:'In the figure $P|0\\rangle$ has length $1/\\sqrt2$, not $1$. The lost length is the probability of the other outcome. Renormalising is a separate step, taken in Chapter 2.'}]},
+      {t:'note', kind:'err', head:'A projector shortens a state', html:'In the figure $P|0\\rangle$ has length $1/\\sqrt2$, not $1$. The lost squared length, $1-\\tfrac12=\\tfrac12$, is the probability of the other outcome. Renormalising is a separate step, taken in Chapter 2.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$P=|1\\rangle\\langle 1|$ and $|v\\rangle=\\tfrac{\\sqrt3}{2}|0\\rangle+\\tfrac12|1\\rangle$.<div class="nsep"></div>What is the length of $P|v\\rangle$?',
         ask:{key:'m1-proj', choices:['$\\tfrac12$','$\\tfrac{\\sqrt3}{2}$','$1$'], answer:0,
@@ -1576,7 +1576,7 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
 
 /* ---------------------------------------------------------------- 1.6.4 -- */
 { id:'m1-gen', module:'M1', nav:'Hermitian Generators of Unitaries', title:'Hermitian Generators of Unitaries',
-  objective:'Show that the exponential of a Hermitian operator is unitary and derive its closed form for a Pauli.',
+  objective:'Show that a Hermitian operator times minus i and a real angle exponentiates to a unitary, and derive its closed form for a Pauli.',
   keywords:'generator exponential unitary family pauli series even odd terms closed form cosine sine',
   src:'L3 · Hermitian generators produce unitary transformations', steps:3, slide:true, blocks:[
   {t:'eyebrow', text:'Module 1 · Hermitian and unitary operators'},
@@ -1631,7 +1631,7 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
   {t:'title', text:'The Half Angle'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figHalfAngle(),
-      caption:'The two coefficients over two full turns. At $\\theta=2\\pi$ the operator is $-I$; at $\\theta=4\\pi$ it is $I$ again. On one branch of a superposition that $-1$ becomes a relative phase, and Chapter 5 uses it.'},
+      caption:'The factors $\\cos(\\theta/2)$ and $\\sin(\\theta/2)$ over two full turns. At $\\theta=2\\pi$ the operator is $-I$; at $\\theta=4\\pi$ it is $I$ again. On one branch of a superposition that $-1$ becomes a relative phase, and Chapters 4 and 5 use it.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Not a typing accident', html:'The operator has period $4\\pi$ and the state has period $2\\pi$. They agree because $-1$ on the whole state is a global phase, which is not physical.'}]},
   ], right:[
@@ -1747,7 +1747,7 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
   {t:'title', text:'The Spectral Theorem'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figSpectral(),
-      caption:'An operator taken apart into eigenvalues and projectors, and put back together exactly. In Chapter 2 each projector becomes one outcome of a measurement.'}
+      caption:'An operator taken apart into eigenvalues and projectors, and put back together exactly. In Chapter 2 each eigenvalue becomes one outcome of a measurement, with the sum of its projectors.'}
   ], right:[
     {t:'eq', key:true, label:'Spectral decomposition', tex:'A = \\sum_{k}\\lambda_{k}P_{k}, \\qquad P_{k}=|v_{k}\\rangle\\langle v_{k}|',
       note:'A Hermitian operator has an orthonormal eigenbasis; weight each projector by its eigenvalue.'},
@@ -1948,7 +1948,7 @@ realGallery({ id:'m1-real-spectral', nav:'The Spectral Theorem Around Us', title
       {t:'note', kind:'err', head:'Finite at every point is not enough', html:'A function can be finite at each point and still have an infinite squared norm on an unbounded interval. The integral of $|f|^{2}$ decides membership.'}]},
   ], right:[
     {t:'eq', key:true, label:'Inner product of functions', tex:'\\langle f|g\\rangle = \\int_{a}^{b} f^{*}(x)\\,g(x)\\,\\mathrm{d}x, \\qquad \\|f\\|^{2}=\\int_{a}^{b}|f(x)|^{2}\\,\\mathrm{d}x',
-      note:'The sum over entries becomes an integral. A function whose $\\|f\\|^{2}$ is finite belongs to $L^{2}[a,b]$ and can be normalised and used as a state.'},
+      note:'The sum over entries becomes an integral. A function whose $\\|f\\|^{2}$ is finite belongs to $L^{2}[a,b]$ and, if it is not zero, can be normalised and used as a state.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned}\\langle u|v\\rangle &= \\tfrac{1}{\\pi}\\int_{-\\pi}^{\\pi}\\sin x\\cos x\\,\\mathrm{d}x = 0 \\\\ \\|u\\|^{2} &= \\tfrac{1}{\\pi}\\int_{-\\pi}^{\\pi}\\sin^{2}x\\,\\mathrm{d}x = 1\\end{aligned}',
         note:'The product $\\sin x\\cos x$ is odd on a symmetric interval, so its integral vanishes.'}]},
@@ -2113,11 +2113,11 @@ realGallery({ id:'m1-real-functions', nav:'Functions as Vectors Around Us', titl
     caption:'Three moves, in the order they are usually needed. Each one turns an expression you cannot evaluate into a sum of expressions you can, and every derivation in the next five chapters is some sequence of them.'},
   {t:'grid', cols:4, gap:'20px', items:[
     [{t:'card', head:'States', items:[
-      {t:'small', html:'A state is a normalised column of complex amplitudes. Its coefficients in a basis are inner products with that basis, and they change when the basis does while the state does not.'}]}],
+      {t:'small', html:'A state is a normalised column of complex amplitudes. Its coefficients in an orthonormal basis are inner products with that basis, and they change when the basis does while the state does not.'}]}],
     [{t:'card', head:'Phase', items:[
       {t:'small', html:'A phase on the whole state is not physical and may be dropped. A phase between two terms is physical and may never be dropped. Every interference effect in this course is the second kind.'}]}],
     [{t:'card', head:'Operators', items:[
-      {t:'small', html:'Hermitian means real eigenvalues and an orthonormal eigenbasis, which is what an observable needs. Unitary means every inner product is preserved, which is what a gate needs. The exponential of a Hermitian operator is unitary.'}]}],
+      {t:'small', html:'Hermitian means real eigenvalues and an orthonormal eigenbasis, which is what an observable needs. Unitary means every inner product is preserved, which is what a gate needs. With $G$ Hermitian and $\\theta$ real, $e^{-i\\theta G}$ is unitary; $e^{G}$ itself is not in general.'}]}],
     [{t:'card', head:'Composition', items:[
       {t:'small', html:'Two systems make one by the tensor product, so dimensions multiply and $n$ qubits carry $2^{n}$ amplitudes. That is the whole origin of the exponential, and it buys nothing until the readout is arranged.'}]}]
   ]},
@@ -2128,7 +2128,7 @@ realGallery({ id:'m1-real-functions', nav:'Functions as Vectors Around Us', titl
     ]}
   ]},
   {t:'reveal', at:2, items:[
-    {t:'note', kind:'def', head:'What comes next', html:'Chapter 2 adds the physics this chapter deliberately left out: which operator a laboratory instrument corresponds to, how an amplitude becomes a probability, what the state is after a measurement, and why the evolution of a closed system is the exponential of a Hermitian operator. Every one of those is a sentence about objects defined here.'}
+    {t:'note', kind:'def', head:'What comes next', html:'Chapter 2 adds the physics this chapter deliberately left out: which operator a laboratory instrument corresponds to, how an amplitude becomes a probability, what the state is after a measurement, and why the evolution of a closed system is the exponential of $-it$ times a Hermitian operator. Every one of those is a sentence about objects defined here.'}
   ]}
 ]}
 ,

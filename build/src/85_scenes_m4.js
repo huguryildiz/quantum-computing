@@ -226,9 +226,9 @@ function figCover(){
   const a = P.Axes({w:560,h:250,xr:[0,4],yr:[-1.25,1.25],
     xlabel:'\\alpha/\\pi', ylabel:'\\operatorname{Re}\\,\\langle0|R_{z}(\\alpha)|0\\rangle',
     pad:{l:78,r:24,t:30,b:46}, xtarget:4, ytarget:4});
-  a.curve(u => Math.cos(Math.PI*u/2), {color:C.in, width:2.4});
-  a.point(2,-1,{color:C.err,r:6});
-  a.note(2,-1,'\\text{a full turn gives } -I',{fs:12.5,color:C.err,dx:10*LS(),dy:18*LS(),tex:true});
+  a.curve(u => Math.cos(Math.PI*u/2), {color:C.mid, width:2.4});
+  a.point(2,-1,{color:C.h,r:6});
+  a.note(2,-1,'\\text{a full turn gives } -I',{fs:12.5,color:C.h,dx:10*LS(),dy:18*LS(),tex:true});
   a.point(4,1,{color:C.out,r:6});
   a.note(3.92,1,'\\text{two turns give } I',{fs:12.5,color:C.out,dy:-10,anchor:'end',tex:true});
   return a.svg();
@@ -306,9 +306,10 @@ function figHad(){
   a.poly([[0,0],[1,0]],{color:C.out,width:2.6});
   a.point(1,0,{color:C.out,r:6});
   a.note(1,0,'|{+}\\rangle',{fs:13,color:C.out,dx:8*LS(),dy:24*LS(),tex:true});
-  /* the half turn takes the top of the circle round to the right of it */
-  const sw=[]; for(let i=0;i<=40;i++){ const t=Math.PI/2*(1-i/40);
-    sw.push([1.12*Math.cos(t),1.12*Math.sin(t)]); }
+  /* the real orbit of z under the half turn, through (1/2, -1/sqrt2, 1/2):
+     it leaves the page plane */
+  const sw=[]; for(let i=0;i<=60;i++){ const t=Math.PI*i/60;
+    sw.push(pj((1-Math.cos(t))/2,-Math.sin(t)*R2,(1+Math.cos(t))/2)); }
   a.poly(sw,{color:C.mid,width:1.6,dash:'3 4'});
   a.note(1.80,0.44,'\\text{a half turn about}',{fs:12.5,color:C.muted,tex:true});
   a.note(1.80,0.04,'\\text{the diagonal exchanges}',{fs:12.5,color:C.muted,tex:true});
@@ -328,7 +329,7 @@ function figPhaseGate(){
   put(0,   '|{+}\\rangle',    C.in,  10, 24,'start');
   put(45,  'T|{+}\\rangle',   C.mid, 10, -6,'start');
   put(90,  'S|{+}\\rangle',   C.out,  0,-12,'middle');
-  put(180, 'Z|{+}\\rangle',   C.err,-10, 24,'end');
+  put(180, 'Z|{+}\\rangle',   C.out,-10, 24,'end');
   a.note(1.32,0,'x',{fs:13,color:C.muted,dy:-10,tex:true});
   a.note(1.90,-0.50,'\\text{every phase gate is a}',{fs:12.5,color:C.muted,tex:true});
   a.note(1.90,-0.90,'\\text{turn about } z',{fs:12.5,color:C.muted,tex:true});
@@ -786,15 +787,15 @@ const SC = [
   {t:'title', text:'The Bloch Sphere'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:()=>figSphere(),
-      caption:'One state on the sphere. The page is the $x$&#8211;$z$ plane, drawn undistorted, so $\\theta$ is drawn at its real size. The north pole is $|0\\rangle$ and the south pole is $|1\\rangle$.'},
+      caption:'One state on the sphere. The page is the $x$&#8211;$z$ plane, drawn undistorted, so an angle inside that plane is drawn at its real size. This state lies off it, so its $\\theta$ arc is foreshortened. The north pole is $|0\\rangle$ and the south pole is $|1\\rangle$.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'At a pole the azimuth means nothing', html:'At $\\theta=0$ the state is $|0\\rangle$ for every $\\varphi$, because $\\sin 0=0$ leaves nothing for the phase to multiply. Like longitude at the North Pole, $\\varphi$ is not defined there.'}]},
   ], right:[
     {t:'eq', key:true, label:'Two angles', tex:'\\begin{aligned} |\\psi\\rangle &= \\cos\\tfrac{\\theta}{2}\\,|0\\rangle + e^{i\\varphi}\\sin\\tfrac{\\theta}{2}\\,|1\\rangle \\\\ \\mathbf{r} &= \\left(\\sin\\theta\\cos\\varphi,\\;\\sin\\theta\\sin\\varphi,\\;\\cos\\theta\\right) \\end{aligned}',
       note:'A global phase makes the first amplitude real, so two real numbers are left: $0\\le\\theta\\le\\pi$ and $0\\le\\varphi<2\\pi$. The vector $\\mathbf{r}$ holds the three Pauli means and has length one. The angle is halved because $|\\psi\\rangle$ and $-|\\psi\\rangle$ are the same state.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Example', tex:'\\begin{aligned} \\theta = 60^{\\circ},\\ \\varphi = 135^{\\circ}: \\quad |\\psi\\rangle &= 0.8660\\,|0\\rangle + 0.5\\,e^{i3\\pi/4}|1\\rangle \\\\ \\mathbf{r} &= (-0.6124,\\ 0.6124,\\ 0.5) \\end{aligned}',
-        note:'$0.6124^{2}+0.6124^{2}+0.5^{2}=1$, so the point is on the surface. And $p(0)=\\cos^{2}30^{\\circ}=0.75$, which is $\\tfrac12(1+r_{z})$.'}]},
+      {t:'eq', label:'Example', tex:'\\begin{aligned} \\theta = 60^{\\circ},\\ \\varphi = 135^{\\circ}: \\quad |\\psi\\rangle &= 0.8660\\,|0\\rangle + 0.5\\,e^{i3\\pi/4}|1\\rangle \\\\ \\mathbf{r} &\\approx (-0.6124,\\ 0.6124,\\ 0.5) \\end{aligned}',
+        note:'$0.6124^{2}+0.6124^{2}+0.5^{2}\\approx1$, exactly $\\tfrac38+\\tfrac38+\\tfrac14=1$, so the point is on the surface. And $p(0)=\\cos^{2}30^{\\circ}=0.75$, which is $\\tfrac12(1+r_{z})$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=\\tfrac12|0\\rangle+\\tfrac{\\sqrt3}{2}|1\\rangle$.<div class="nsep"></div>What is $r_{z}$?',
         ask:{key:'m4-sphere', choices:['$-0.5$','$0.5$','$0.866$'], answer:0,
@@ -820,7 +821,7 @@ const SC = [
         note:'$X$ and $Y$ only swap or mix the two amplitudes, so their means come from this one product. $2\\sin u\\cos u=\\sin2u$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · The X and Y means', tex:'\\langle X\\rangle=2\\operatorname{Re}(\\alpha^{*}\\beta)=\\sin\\theta\\cos\\varphi,\\qquad\\langle Y\\rangle=2\\operatorname{Im}(\\alpha^{*}\\beta)=\\sin\\theta\\sin\\varphi',
-        note:'$\\langle X\\rangle=\\alpha^{*}\\beta+\\beta^{*}\\alpha$ and $\\langle Y\\rangle=-i\\alpha^{*}\\beta+i\\beta^{*}\\alpha$. The three means are the spherical coordinates of a point at polar angle $\\theta$ and azimuth $\\varphi$.'}]}
+        note:'$\\langle X\\rangle=\\alpha^{*}\\beta+\\beta^{*}\\alpha$ and $\\langle Y\\rangle=-i\\alpha^{*}\\beta+i\\beta^{*}\\alpha$. The three means are the Cartesian components of the point whose spherical coordinates are the polar angle $\\theta$ and the azimuth $\\varphi$.'}]}
   ]}
 ]},
 
@@ -861,7 +862,7 @@ const SC = [
   {t:'title', text:'The Six Cardinal States'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:()=>figCardinal(),
-      caption:'The six states. The frame is isotropic, so a pair that looks opposite on the page is opposite in the data.'},
+      caption:'The six states. The frame is isotropic, so the $x$ and $z$ axes really are at right angles on the page. Read whether two points are opposite from their coordinates, not from the drawing.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Superposition depends on the basis', html:'$|{+}\\rangle$ is a superposition in the $Z$ basis and an eigenstate in the $X$ basis. "The qubit is in a superposition" says nothing until the basis is named.'}]},
   ], right:[
@@ -888,7 +889,7 @@ const SC = [
     {t:'fig', frame:true, grow:true, svg:()=>figHalf(),
       caption:'The overlap against the angle on the sphere. It is one half at a right angle and zero only at the far side.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'A right angle is not orthogonality', html:'Two states are orthogonal, and can be told apart in one reading, exactly when their points are <b>opposite</b>. Two points at a right angle are as hard to tell apart as a coin toss.'}]},
+      {t:'note', kind:'err', head:'A right angle is not orthogonality', html:'Two states are orthogonal, and can be told apart in one reading, exactly when their points are <b>opposite</b>. Two points at a right angle have squared overlap $\\tfrac12$: a reading in the basis of one is a fair coin on the other.'}]},
   ], right:[
     {t:'eq', key:true, label:'Overlap', tex:'\\left|\\langle\\chi|\\psi\\rangle\\right|^{2} = \\frac{1+\\mathbf{r}\\cdot\\mathbf{s}}{2} = \\cos^{2}\\frac{\\Theta}{2}',
       note:'For two pure states with Bloch vectors $\\mathbf{r}$ and $\\mathbf{s}$ at an angle $\\Theta$. It comes from chapter 3: the overlap is $\\operatorname{Tr}(\\rho_{\\psi}\\rho_{\\chi})$, and multiplying out $\\tfrac12(I+\\mathbf{r}\\cdot\\boldsymbol\\sigma)$ and $\\tfrac12(I+\\mathbf{s}\\cdot\\boldsymbol\\sigma)$ leaves the dot product.'},
@@ -938,7 +939,7 @@ const SC = [
       {t:'note', kind:'err', head:'A control makes a global phase relative', html:'Apply the phase only in the branch where a control qubit is $|1\\rangle$. Now it sits <b>between two branches</b>, and the control can see it. Every algorithm in chapter 6 uses this move.'}]},
   ], right:[
     {t:'eq', key:true, label:'Two phases', tex:'\\begin{aligned} e^{i\\gamma}|\\psi\\rangle \\;&\\longmapsto\\; \\text{the same } \\mathbf{r} \\\\ \\cos\\tfrac{\\theta}{2}|0\\rangle + e^{i\\varphi}\\sin\\tfrac{\\theta}{2}|1\\rangle \\;&\\longmapsto\\; \\text{turned by } \\varphi \\text{ about } z \\end{aligned}',
-      note:'A global phase leaves $\\rho$ unchanged, so it leaves the point unchanged. A phase between the two amplitudes moves the point round the equator by that angle. At $\\varphi=\\pi$ it has carried $|{+}\\rangle$ all the way to $|{-}\\rangle$.'},
+      note:'A global phase leaves $\\rho$ unchanged, so it leaves the point unchanged. A phase between the two amplitudes turns the point about the $z$ axis by that angle, at a fixed height. At $\\varphi=\\pi$ it has carried $|{+}\\rangle$ all the way to $|{-}\\rangle$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} |{+}\\rangle,\\ i|{+}\\rangle \\;&\\longmapsto\\; \\mathbf{r} = (1,0,0) \\\\ |{-}\\rangle \\;&\\longmapsto\\; \\mathbf{r} = (-1,0,0) \\end{aligned}',
         note:'$i|{+}\\rangle$ multiplies both amplitudes by $i$; $|{-}\\rangle$ multiplies only the second by $-1$. An $X$ reading tells $|{+}\\rangle$ from $|{-}\\rangle$ every time, and never tells $|{+}\\rangle$ from $i|{+}\\rangle$.'}]},
@@ -985,7 +986,7 @@ const SC = [
       {t:'note', kind:'warn', head:'A $2\\pi$ turn is not nothing for a gate', html:'It changes nothing for <b>that qubit alone</b>. Inside a larger circuit it is $-I$, and $-I$ on one branch of a superposition is a sign that survives into the interference.'}]},
   ], right:[
     {t:'eq', key:true, label:'A full turn', tex:'\\begin{aligned} R_{\\mathbf{n}}(\\alpha) &= \\cos\\tfrac{\\alpha}{2}\\,I - i\\sin\\tfrac{\\alpha}{2}\\,\\mathbf{n}\\cdot\\boldsymbol\\sigma \\\\ R_{\\mathbf{n}}(2\\pi) &= -I, \\qquad R_{\\mathbf{n}}(4\\pi) = +I \\end{aligned}',
-      note:'The angle is halved inside, so a turn of $2\\pi$ on the sphere is a turn of $\\pi$ in the amplitudes. The Bloch vector is back after $2\\pi$; the state has a minus sign and returns only after $4\\pi$. $U$ and $-U$ turn the sphere the same way: the map from gates to rotations is two to one.'},
+      note:'The angle is halved inside, so a turn of $2\\pi$ on the sphere is a turn of $\\pi$ in the amplitudes. The Bloch vector is back after $2\\pi$; the state vector has a minus sign, the physical state is unchanged, and the vector returns only after $4\\pi$. $U$ and $-U$ turn the sphere the same way: the map from the rotation operators $R_{\\mathbf{n}}(\\alpha)$ to rotations is two to one.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} R_{z}(2\\pi)\\,|{+}\\rangle &= -|{+}\\rangle \\\\ \\text{controlled:} \\quad |{+}\\rangle_{t}\\,|{+}\\rangle_{c} &\\longmapsto |{+}\\rangle_{t}\\,|{-}\\rangle_{c} \\end{aligned}',
         note:'Alone, nothing measurable changes: $-|{+}\\rangle$ has the same $\\rho$. Apply the same gate to a target $t$ only in the $|1\\rangle$ branch of a control $c$ in $|{+}\\rangle$, and the control turns into $|{-}\\rangle$, which an $X$ reading sees.'}]},
@@ -1115,7 +1116,7 @@ REAL_NMR,
       {t:'note', kind:'err', head:'"$X$ is a bit flip" is half the story', html:'$X$ flips $|0\\rangle$ and $|1\\rangle$ and leaves $|{+}\\rangle$ and $|{-}\\rangle$ where they are. $Z$ does nothing to $|0\\rangle$ or $|1\\rangle$. Which gate looks like a flip depends on the basis.'}]},
   ], right:[
     {t:'eq', key:true, label:'Half turns', tex:'R_{x}(\\pi) = -iX, \\qquad R_{y}(\\pi) = -iY, \\qquad R_{z}(\\pi) = -iZ',
-      note:'At $\\alpha=\\pi$ the cosine vanishes. So each Pauli gate is a <b>half turn about its own axis</b>, up to a phase nobody can see. A half turn fixes the two points on the axis and sends every other point to the far side.'},
+      note:'At $\\alpha=\\pi$ the cosine vanishes. So each Pauli gate is a <b>half turn about its own axis</b>, up to a phase nobody can see. A half turn keeps the component along its axis and reverses the part across it; only a point at a right angle to the axis goes to its opposite.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'X|{-}\\rangle = X\\,\\tfrac{1}{\\sqrt2}\\left(|0\\rangle-|1\\rangle\\right) = \\tfrac{1}{\\sqrt2}\\left(-|0\\rangle+|1\\rangle\\right) = -|{-}\\rangle',
         note:'$|{-}\\rangle$ is at $-\\hat{x}$, on the axis of the turn, so it cannot move. The minus sign is a global phase, as the picture says.'}]},
@@ -1137,7 +1138,7 @@ REAL_NMR,
     {t:'fig', frame:true, svg:()=>figHad(),
       caption:'The axis of the Hadamard sits at $45^{\\circ}$ between $x$ and $z$. The half turn about it carries $|0\\rangle$ to $|{+}\\rangle$.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'$H$ does not create superpositions', html:'It makes one from $|0\\rangle$ and removes one from $|{+}\\rangle$: $H|{+}\\rangle=|0\\rangle$. It is its own inverse, so it only swaps the two bases.'}]},
+      {t:'note', kind:'err', head:'$H$ does not create superpositions', html:'It makes one from $|0\\rangle$ and removes one from $|{+}\\rangle$: $H|{+}\\rangle=|0\\rangle$. What it does to $|0\\rangle,|1\\rangle$ and $|{+}\\rangle,|{-}\\rangle$ makes it a swap of the two bases.'}]},
   ], right:[
     {t:'eq', key:true, label:'Hadamard', tex:'\\begin{aligned} H &= \\tfrac{1}{\\sqrt2}\\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix} = \\frac{X+Z}{\\sqrt2} \\\\ HXH &= Z, \\qquad HZH = X, \\qquad HYH = -Y \\end{aligned}',
       note:'A gate of the form $\\mathbf{n}\\cdot\\boldsymbol\\sigma$ is a half turn about $\\mathbf{n}$, so $H$ is a half turn about $(\\hat{x}+\\hat{z})/\\sqrt2$. It swaps $x$ with $z$ and reverses $y$. So measuring $X$ is the same as applying $H$ and then measuring $Z$.'},
@@ -1212,12 +1213,12 @@ REAL_NMR,
     {t:'fig', frame:true, svg:()=>figPhaseGate(),
       caption:'The equator seen from above, with $|{+}\\rangle$ carried round by $T$, by $S$ and by $Z$. The angles on the page are the angles in the data.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'No effect on $|0\\rangle$ or $|1\\rangle$', html:'Both poles sit on the axis of the turn, so a phase gate never changes a $Z$ probability. Its effect shows only after a later gate, usually a Hadamard, moves the state off the axis.'}]},
+      {t:'note', kind:'warn', head:'No effect on $|0\\rangle$ or $|1\\rangle$', html:'Both poles sit on the axis of the turn, so a phase gate never changes a $Z$ probability. On a basis state its phase is global and never shows. On a superposition it writes a relative phase, which a later gate, usually a Hadamard, turns into $Z$ probabilities.'}]},
   ], right:[
     {t:'eq', key:true, label:'Phase gates', tex:'\\begin{aligned} P(\\varphi) &= \\begin{bmatrix}1&0\\\\0&e^{i\\varphi}\\end{bmatrix} = e^{i\\varphi/2}\\,R_{z}(\\varphi) \\\\ S &= P\\!\\left(\\tfrac{\\pi}{2}\\right), \\quad T = P\\!\\left(\\tfrac{\\pi}{4}\\right), \\quad S^{2}=Z, \\quad T^{2}=S \\end{aligned}',
       note:'A phase gate is a turn about $z$ by $\\varphi$, with a global phase nobody can see. $S$ is a quarter turn and $T$ an eighth. $S$ is a Clifford gate and cheap to correct; $T$ is not, which is why the last section of the chapter singles it out.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Example', tex:'\\begin{aligned} T|{+}\\rangle &= \\tfrac{1}{\\sqrt2}\\left(|0\\rangle + e^{i\\pi/4}|1\\rangle\\right) \\\\ \\mathbf{r} &= (0.7071,\\ 0.7071,\\ 0) \\end{aligned}',
+      {t:'eq', label:'Example', tex:'\\begin{aligned} T|{+}\\rangle &= \\tfrac{1}{\\sqrt2}\\left(|0\\rangle + e^{i\\pi/4}|1\\rangle\\right) \\\\ \\mathbf{r} &= (\\tfrac{1}{\\sqrt2},\\ \\tfrac{1}{\\sqrt2},\\ 0)\\approx(0.7071,\\ 0.7071,\\ 0) \\end{aligned}',
         note:'Here $\\theta=90^{\\circ}$ and $\\varphi=45^{\\circ}$. The length is still one, and $r_{z}=0$, so a $Z$ reading is still a fair coin, as a turn about $z$ requires.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$S$ is applied three times to $|{+}\\rangle$.<div class="nsep"></div>Which state comes out?',
@@ -1264,7 +1265,7 @@ REAL_IONTRAP,
 
 /* ---------------------------------------------------------------- code --- */
 { id:'m4-code-rotations', module:'M4', nav:'Gates as Rotations in Code', title:'Gates as Rotations in Code',
-  objective:'Build a rotation from its exponential, check the Pauli gates as half turns, and follow the phase gates round the equator.',
+  objective:'Build a rotation from its exponential, check the Pauli gates as half turns, and follow the phase gates as turns about z.',
   keywords:'code qiskit numpy program rotation exponential eigh pauli half turn hadamard phase gate S T run',
   slide:true, steps:0, budget:'a code page: the programs print their own results', blocks:[
   {t:'eyebrow', text:'Module 4 · Single-qubit gates as rotations'},
@@ -1457,7 +1458,7 @@ REAL_IONTRAP,
     {t:'fig', frame:true, grow:true, svg:()=>figRev(),
       caption:'Two kinds of classical gate. AND erases two of its four inputs; CNOT only relabels them. A quantum gate has to be of the second kind.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'Erasing a bit costs energy', html:'Landauer\u2019s argument ties the erasure of one bit to a minimum heat of $k_{B}T\\ln 2$. Inside a quantum circuit erasure is not allowed at all, because a unitary cannot erase.'}]},
+      {t:'note', kind:'def', head:'Erasing a bit costs energy', html:'Landauer\u2019s argument ties the erasure of one unknown, equally likely bit to a minimum heat of $k_{B}T\\ln 2$. Inside a quantum circuit erasure is not allowed at all, because a unitary cannot erase.'}]},
   ], right:[
     {t:'eq', key:true, label:'Reversible embedding', tex:'\\begin{aligned} (a,\\,b) \\;&\\longmapsto\\; (a,\\;a\\oplus b) \\\\ |x\\rangle|y\\rangle \\;&\\longmapsto\\; |x\\rangle\\,|y\\oplus f(x)\\rangle \\end{aligned}',
       note:'AND sends four inputs to two outputs, so it cannot be undone and no unitary does it. The fix keeps the input beside the answer. The first line is its own inverse: it is the CNOT. The second works for any $f$, and chapter 6 calls it an oracle.'},
@@ -1545,7 +1546,7 @@ REAL_IONTRAP,
         note:'The CNOT flips the ancilla only in the branch $x=1$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 2 · Hadamard with the ancilla dirty', tex:'\\tfrac12\\left[|0\\rangle_{r}\\left(|0\\rangle_{a}+|1\\rangle_{a}\\right)+|1\\rangle_{r}\\left(|0\\rangle_{a}-|1\\rangle_{a}\\right)\\right],\\qquad p(0)=\\left\\|\\tfrac12\\left(|0\\rangle_{a}+|1\\rangle_{a}\\right)\\right\\|^{2}=\\tfrac12',
-        note:'Expand $H|0\\rangle$ and $H|1\\rangle$ and group by the register. The two $|0\\rangle_{r}$ terms sit beside different ancilla states, so they cannot cancel or add.'}]},
+        note:'Expand $H|0\\rangle$ and $H|1\\rangle$ and group by the register. The two $|0\\rangle_{r}$ terms sit beside orthogonal ancilla states, so they do not interfere: their probabilities add, $\\tfrac14+\\tfrac14$.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 3 · Restart from Step 1 and uncompute first', tex:'\\tfrac{1}{\\sqrt2}\\left(|00\\rangle+|11\\rangle\\right)\\;\\xrightarrow{\\;\\text{CNOT}\\;}\\;|{+}\\rangle_{r}|0\\rangle_{a}\\;\\xrightarrow{\\;H\\;}\\;|0\\rangle_{r}|0\\rangle_{a},\\qquad p(0)=1',
         note:'Take the state after Step 1, not the one after Step 2. The second CNOT clears the ancilla in both branches. The register is a product with it again, and the interference is back.'}]}
@@ -1598,7 +1599,7 @@ REAL_IONTRAP,
     {t:'fig', frame:true, grow:true, svg:()=>figCnot(),
       caption:'The circuit symbol and the permutation it performs. $q_{0}$ is drawn at the top, so this is $\\mathrm{CNOT}_{0\\to 1}$: the filled dot is the control and the crossed circle the target.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'ok', head:'Phase kickback, three chapters early', html:'The target was prepared in an eigenstate of $X$, so the gate wrote a phase onto the control instead. Chapter 6 uses exactly this, on a larger register.'}]},
+      {t:'note', kind:'ok', head:'Phase kickback, two chapters early', html:'The target was prepared in an eigenstate of $X$, so the gate wrote a phase onto the control instead. Chapter 6 uses exactly this, on a larger register.'}]},
   ], right:[
     {t:'eq', key:true, label:'CNOT', tex:'\\begin{aligned} &|c\\rangle|t\\rangle \\;\\longmapsto\\; |c\\rangle\\,|c\\oplus t\\rangle \\\\ &\\mathrm{CNOT}_{0\\to 1} = \\begin{bmatrix}1&0&0&0\\\\0&0&0&1\\\\0&0&1&0\\\\0&1&0&0\\end{bmatrix}, \\quad \\mathrm{CNOT}_{1\\to 0} = \\begin{bmatrix}1&0&0&0\\\\0&1&0&0\\\\0&0&0&1\\\\0&0&1&0\\end{bmatrix} \\end{aligned}',
       note:'The subscript reads control to target, in the basis order $|00\\rangle,|01\\rangle,|10\\rangle,|11\\rangle$. The first exchanges the second and fourth basis states, the second exchanges the third and fourth. A CNOT matrix without a named control and target is not yet a gate.'},
@@ -1627,7 +1628,7 @@ REAL_IONTRAP,
       note:'The right factor acts on $q_{0}$, the control. When it is $|0\\rangle$ the target gets $I$; when it is $|1\\rangle$ the target gets $X$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Rebuild the columns', tex:'|00\\rangle\\mapsto|00\\rangle,\\quad|01\\rangle\\mapsto|11\\rangle,\\quad|10\\rangle\\mapsto|10\\rangle,\\quad|11\\rangle\\mapsto|01\\rangle',
-        note:'Write $|q_{1}q_{0}\\rangle$. The two strings with $q_{0}=1$ swap, which is the exchange of entries $1$ and $3$ in the matrix.'}]},
+        note:'Write $|q_{1}q_{0}\\rangle$. The two strings with $q_{0}=1$ swap: the gate exchanges basis states $1$ and $3$, counting from $0$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Phase kickback', tex:'\\mathrm{CNOT}_{0\\to1}\\,|{-}\\rangle\\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)=\\alpha|{-}\\rangle|0\\rangle+\\beta\\left(X|{-}\\rangle\\right)|1\\rangle=|{-}\\rangle\\left(\\alpha|0\\rangle-\\beta|1\\rangle\\right)',
         note:'Apply each term of Step 1 to its branch. $X|{-}\\rangle=-|{-}\\rangle$, and the sign is moved onto the $|1\\rangle$ branch of the control.'}]}
@@ -1766,7 +1767,7 @@ REAL_CHIP,
       {t:'note', kind:'err', head:'A circuit is not proof of entanglement', html:'On real hardware the output is entangled only if the gates were good enough. Showing it needs readings in more than one basis, with the uncertainty reported.'}]},
   ], right:[
     {t:'eq', key:true, label:'Local gates', tex:'\\left(U_{A}\\otimes U_{B}\\right)\\sum_{k}\\sqrt{\\lambda_{k}}\\,|u_{k}\\rangle|v_{k}\\rangle = \\sum_{k}\\sqrt{\\lambda_{k}}\\,\\left(U_{A}|u_{k}\\rangle\\right)\\left(U_{B}|v_{k}\\rangle\\right)',
-      note:'A local gate turns the two Schmidt bases of chapter 3 and leaves the $\\lambda_{k}$ alone, so the entropy cannot change. <b>No one-qubit work creates entanglement.</b> A gate that acts on both qubits at once is needed, and one CNOT is enough.'},
+      note:'A local gate turns the two Schmidt bases of chapter 3 and leaves the $\\lambda_{k}$ alone, so the entropy cannot change. <b>No one-qubit work creates entanglement.</b> A two-qubit gate that entangles some product input is needed (SWAP acts on both qubits and entangles nothing), and one CNOT is enough.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} |00\\rangle \\;\\xrightarrow{\\;I\\otimes R_{y}(\\theta)\\;}\\; &\\cos\\tfrac{\\theta}{2}|00\\rangle + \\sin\\tfrac{\\theta}{2}|01\\rangle \\\\ \\xrightarrow{\\;\\mathrm{CNOT}_{0\\to 1}\\;}\\; &\\cos\\tfrac{\\theta}{2}|00\\rangle + \\sin\\tfrac{\\theta}{2}|11\\rangle \\end{aligned}',
         note:'At $\\theta=90^{\\circ}$ this is $|\\Phi^{+}\\rangle$ and $S=1$ bit. At $\\theta=60^{\\circ}$, $\\lambda=0.75$ and $0.25$, so $S=0.8113$ bits. At $\\theta=0$ the same gate makes a product: a gate is entangling if it entangles <b>some</b> input.'}]},
@@ -1801,7 +1802,7 @@ REAL_CHIP,
         note:'The state is already in Schmidt form, so tracing out one qubit leaves the squared coefficients on the diagonal.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 3 · The entropy', tex:'S=-\\tfrac34\\log_{2}\\tfrac34-\\tfrac14\\log_{2}\\tfrac14\\approx0.311+0.5=0.811\\text{ bits}',
-        note:'$-\\tfrac14\\log_{2}\\tfrac14=\\tfrac12$ exactly, and $-\\tfrac34\\log_{2}\\tfrac34\\approx0.311$. Less than one bit: the pair is entangled, but not maximally.'}]}
+        note:'$-\\tfrac14\\log_{2}\\tfrac14=\\tfrac12$ exactly, and $-\\tfrac34\\log_{2}\\tfrac34\\approx0.311$. Between zero and one bit: the pair is entangled, but not maximally.'}]}
   ]}
 ]},
 
@@ -1835,7 +1836,7 @@ REAL_CHIP,
   {t:'title', text:'Universal Gate Sets'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figUniv(),
-      caption:'The two claims. The exact one needs every one-qubit gate; the approximate one needs four gates and a length budget. Both need one entangling gate.'},
+      caption:'The two claims. The exact one needs every one-qubit gate; the approximate one uses four fixed gates and a length budget, and other finite sets also work. Both need an entangling gate.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Universal does not mean fast', html:'Every unitary can be approximated, but almost none by a <b>short</b> circuit: a generic $n$-qubit unitary needs a circuit exponential in $n$. Universality makes a machine programmable, not fast.'}]},
   ], right:[
@@ -1843,7 +1844,7 @@ REAL_CHIP,
       note:'Four fixed gates make only countably many circuits, and the unitaries are not countable, so the second claim can only be approximate. The Solovay&#8211;Kitaev result says the length grows like a power of $\\log(1/\\varepsilon)$: accuracy is bought with depth.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} S\\,X\\,S^{\\dagger} &= Y \\\\ T\\,X\\,T^{\\dagger} &= \\tfrac{1}{\\sqrt2}\\left(X+Y\\right) \\end{aligned}',
-        note:'$H$, $S$ and CNOT send Pauli operators to Pauli operators. They form the Clifford group, and Clifford circuits can be simulated classically. $T$ sends $X$ to a mixture of two Paulis: it is the cheapest gate that leaves the group.'}]},
+        note:'$H$, $S$ and CNOT send Pauli operators to Pauli operators. They form the Clifford group, and Clifford circuits can be simulated classically. $T$ sends $X$ to a linear combination of two Paulis: it is the gate of the set that leaves the group, and in a fault-tolerant machine the costly one.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'A machine offers only $H$, $S$ and CNOT.<div class="nsep"></div>Is its gate set universal?',
         ask:{key:'m4-univ', choices:['No: every circuit is a Clifford circuit','Yes, exactly','Yes, to any accuracy'], answer:0,
@@ -1959,7 +1960,7 @@ REAL_CHIP,
     [{t:'card', head:'Two qubits', items:[
       {t:'small', html:'$|q_{1}q_{0}\\rangle$ with $x=2q_{1}+q_{0}$; a gate on one qubit is $A\\otimes I$ or $I\\otimes A$. CNOT permutes, CZ writes a phase, SWAP costs three CNOTs, and a circuit reads left to right while its matrices multiply right to left.'}]}],
     [{t:'card', head:'What is enough', items:[
-      {t:'small', html:'No local gate changes the Schmidt coefficients, so one entangling gate is needed and one is enough. Every one-qubit gate plus CNOT is exactly universal; $H,S,T$ and CNOT reach any accuracy, paid for in depth.'}]}]
+      {t:'small', html:'No local gate changes the Schmidt coefficients, so an entangling gate is needed, and one kind is enough. Every one-qubit gate plus CNOT is exactly universal; $H,S,T$ and CNOT reach any accuracy, paid for in depth.'}]}]
   ]},
   {t:'reveal', at:1, items:[
     {t:'grid', cols:2, gap:'24px', items:[

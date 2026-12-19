@@ -609,7 +609,29 @@ def _crossover_root_n(t_q=10e-6, t_c=10e-9):
     return _bisect(lambda s: (math.pi / 4) * s * t_q - (s * s / 2) * t_c, 10.0, 1e7)
 
 
+
+def _deferred_with_hadamard_gap():
+    """Largest gap between the two circuits when a Hadamard on q0 follows the
+    reading in one and the CNOT in the other; ket order |q1 q0>."""
+    th, ph = 2.1, 1.0
+    q0 = np.array([math.cos(th / 2), np.exp(1j * ph) * math.sin(th / 2)])
+    hd = np.array([[1, 1], [1, -1]]) / math.sqrt(2)
+    psi = np.kron(np.array([1, 0]), q0)                 # |0>_1 (x) q0
+    cnot = np.eye(4)[[0, 3, 2, 1]]                      # control q0, target q1
+    a = np.kron(np.eye(2), hd) @ (cnot @ psi)           # CNOT, H on q0, read
+    pa = np.abs(a) ** 2
+    pb = np.zeros(4)
+    for m in (0, 1):                                    # read q0 first
+        branch = q0[m] * np.eye(2)[m]
+        after = hd @ branch                             # H on the read wire
+        q1 = np.eye(2)[m]                               # X on q1 where m = 1
+        pb += np.abs(np.kron(q1, after)) ** 2
+    return float(np.max(np.abs(pa - pb)))
+
+
 CHECKS = [
+    {"name": "5.2 deferred measurement: a Hadamard after the reading or after the CNOT gives equal counts",
+     "stated": 0.0, "derive": _deferred_with_hadamard_gap, "atol": 1e-12},
     # ---- 5.1 Example 5.2 ---------------------------------------------------
     {"name": "Ex 5.2 the chain circuit builds GHZ on 16 qubits", "stated": 0.0,
      "derive": _ex52_chain_result, "atol": 1e-12},

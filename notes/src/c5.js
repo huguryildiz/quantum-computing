@@ -298,10 +298,10 @@ window.C5 = [
 {t:'p', text:'A measurement need not be the last thing a circuit does, and once it is not, one question decides whether the circuit can be rearranged: does anything after the measurement act on the measured wire? If a qubit is measured and its result only ever <b>controls</b> later gates, the measurement can be pushed to the end and the classical control replaced by a quantum one, with identical counts. The reason is short: a control acts differently on the two branches of the control qubit and does nothing to mix them, so whether the branches were separated first makes no difference to any later count.'},
 
 {t:'eqbox', cap:'deferred measurement', tex:'\\text{measure } q_{0},\\ \\text{then } X^{m}\\ \\text{on } q_{1} \\;\\equiv\\; \\mathrm{CNOT}_{0\\to1},\\ \\text{then measure } q_{0}',
- after:'Put a Hadamard on $q_{0}$ <b>after</b> the measurement and the two circuits stop agreeing at once, because the measurement destroyed the phase that Hadamard needed. The rule is about a measured wire used as a control and nothing else, and a barrier in a compiled circuit is the mark that tells an optimiser it may not move an instruction across a particular place.'},
+ after:'Put a Hadamard on $q_{0}$ <b>after</b> the measurement and the final reading of $q_{0}$ is no longer the reading $m$ that controlled the gate. The deferred circuit still agrees if the same Hadamard follows its CNOT: the joint counts on $q_{1}q_{0}$ are equal, because $q_{1}$ still holds $m$. What fails is treating a reading of $q_{0}$ taken after the Hadamard as $m$. The rule is about a measured wire used as a control and nothing else, and a barrier in a compiled circuit is the mark that tells an optimiser it may not move an instruction across a particular place.'},
 
 {t:'ex', hd:'Derivation 5.2 · deferred measurement', rows:[
- ['Step 1 · Control first, measure last','Put a general state $\\alpha|0\\rangle+\\beta|1\\rangle$ on $q_{0}$. The CNOT flips $q_{1}$ only in the term where $q_{0}=1$. Then both qubits are read. $$\\begin{aligned}&\\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)_{0}|0\\rangle_{1}\\;\\xrightarrow{\\;\\mathrm{CNOT}_{0\\to1}\\;}\\;\\alpha|00\\rangle+\\beta|11\\rangle\\\\&P(00)=|\\alpha|^{2},\\qquad P(11)=|\\beta|^{2}\\end{aligned}$$'],
+ ['Step 1 · Control first, measure last','Put a general state $\\alpha|0\\rangle+\\beta|1\\rangle$ on $q_{0}$. The CNOT flips $q_{1}$ only in the term where $q_{0}=1$. Then both qubits are read. $$\\begin{aligned}&|0\\rangle_{1}\\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)_{0}\\;\\xrightarrow{\\;\\mathrm{CNOT}_{0\\to1}\\;}\\;\\alpha|00\\rangle+\\beta|11\\rangle\\\\&P(00)=|\\alpha|^{2},\\qquad P(11)=|\\beta|^{2}\\end{aligned}$$'],
  ['Step 2 · Measure first, then switch the gate','The reading of $q_{0}$ leaves it in the state that was read. The switched $X$ then makes $q_{1}$ agree. The strings and the probabilities are the same as in Step 1. $$\\begin{aligned}m=0:&\\quad|\\alpha|^{2},\\;|00\\rangle\\\\m=1:&\\quad|\\beta|^{2},\\;X\\text{ on }q_{1}\\to|11\\rangle\\end{aligned}$$'],
  ['Step 3 · Show why it always works','Write the CNOT as a sum over the two values of the control. The projector of the reading picks one branch of the gate. So the gate acts on each branch separately, and the reading may happen before it or after it. $$\\begin{aligned}\\mathrm{CNOT}_{0\\to1}&=I\\otimes|0\\rangle\\langle0|+X\\otimes|1\\rangle\\langle1|\\\\\\left(I\\otimes|m\\rangle\\langle m|\\right)\\mathrm{CNOT}_{0\\to1}&=X^{m}\\otimes|m\\rangle\\langle m|\\end{aligned}$$']]},
 
@@ -335,7 +335,7 @@ window.C5 = [
 
 {t:'fig', svg:claim, cap:'The five. The last one is where most claims fail, and it fails in a particular way: the quantum method is compared against the obvious classical method rather than the best one.'},
 
-{t:'box', kind:'err', hd:'A query count is not a runtime', html:'Almost every quantum speedup in a textbook is stated as a count of <b>queries</b> to a black box. That is a real and provable statement, and it is not a time. One quantum query is a whole circuit, deep and error-corrected, running for microseconds; one classical query is a memory read taking nanoseconds. A ratio of query counts and a ratio of runtimes can point in opposite directions, and section 5.7 works an example where they do.'},
+{t:'box', kind:'err', hd:'A query count is not a runtime', html:'Almost every quantum speedup in a textbook is stated as a count of <b>queries</b> to a black box. That is a real and provable statement, and it is not a time. One quantum query is a whole circuit, deep and error-corrected, running for microseconds; one classical query is a memory read taking nanoseconds. A ratio of query counts and a ratio of runtimes can point in opposite directions, and section 5.6 works an example where they do.'},
 
 {t:'h3', text:'From physical qubits to logical qubits'},
 
@@ -353,12 +353,12 @@ window.C5 = [
 {t:'box', kind:'err', hd:'Logical resources are not hardware resources', html:'A count of logical qubits and logical gates is only the first line of a hardware estimate. The estimate must name the code and distance, physical error assumptions, ancillas and routing. It must also name the correction-cycle time and target failure probability. Error correction expands both space and time, sometimes by many orders of magnitude.'},
 
 /* ---- 5.4 ---- */
-{t:'h2', num:'5.4', text:'Ramsey interference'},
+{t:'h2', num:'5.4', text:'Interference in a circuit'},
 
 {t:'p', text:'Every algorithm in this course and the next works by arranging a relative phase and then converting it into a probability. The smallest circuit that does both is three gates long and is worth being able to write from memory.'},
 
 {t:'eqbox', cap:'a phase written between two Hadamards', tex:['|0\\rangle \\;\\xrightarrow{\\;H\\;}\\; \\tfrac{1}{\\sqrt2}\\left(|0\\rangle+|1\\rangle\\right) \\;\\xrightarrow{\\;P(\\varphi)\\;}\\; \\tfrac{1}{\\sqrt2}\\left(|0\\rangle+e^{i\\varphi}|1\\rangle\\right)', '\\xrightarrow{\\;H\\;}\\; \\tfrac12\\left(1+e^{i\\varphi}\\right)|0\\rangle + \\tfrac12\\left(1-e^{i\\varphi}\\right)|1\\rangle, \\qquad p(0) = \\cos^{2}\\frac{\\varphi}{2}'],
- after:'The middle state has probability one half on each outcome for every $\\varphi$, so measuring there learns nothing about the phase at all. The second Hadamard is what makes the phase readable, and it does so by bringing the two amplitudes into the same outcome so that they can add or cancel. Replace $P(\\varphi)$ by a wait of duration $t$ and the phase becomes $\\Delta\\omega\\,t$, so the counts oscillate as the wait grows and their shrinking amplitude is the $T_{2}$ of chapter 3. The most common measurement made on a real qubit is this circuit with a dial on the middle gate.'},
+ after:'The middle state has probability one half on each outcome for every $\\varphi$, so measuring there learns nothing about the phase at all. The second Hadamard is what makes the phase readable, and it does so by bringing the two amplitudes into the same outcome so that they can add or cancel. Replace $P(\\varphi)$ by a wait of duration $t$ and the phase becomes $\\Delta\\omega\\,t$, so the counts oscillate as the wait grows and the decay of their amplitude gives the $T_{2}^{*}$ of chapter 3; an echo in the middle is needed to measure $T_{2}$. The most common measurement made on a real qubit is this circuit with a dial on the middle gate.'},
 
 {t:'ex', hd:'Example 5.4 · a phase from the counts', rows:[
  ['Given','The Hadamard sandwich is run $2000$ times and reads $0$ in $1500$ of them. The phase lies in $0\\le\\varphi\\le180^{\\circ}$.'],
@@ -381,7 +381,7 @@ window.C5 = [
  ['Given','An electron spin with $\\gamma=1.76\\times10^{11}\\ \\text{rad s}^{-1}\\text{T}^{-1}$ is exposed for $t=1\\ \\mu\\text{s}$, and the fraction of zeros is $P(0)=0.75$. The phase is known to lie between $0$ and $180^{\\circ}$; the field writes it as $\\varphi=\\gamma Bt$.'],
  ['Find','The field $B$, and the shots that the fraction cost.'],
  ['Step 1 · Invert the fringe','Take the positive root, because $\\varphi/2$ lies between $0$ and $90^{\\circ}$. $$\\begin{aligned}\\cos^{2}\\tfrac{\\varphi}{2}=0.75\\ \\Rightarrow\\ \\cos\\tfrac{\\varphi}{2}&=\\tfrac{\\sqrt3}{2}\\\\\\tfrac{\\varphi}{2}=30^{\\circ},\\quad\\varphi&=60^{\\circ}=\\tfrac{\\pi}{3}\\end{aligned}$$'],
- ['Step 2 · Invert the phase','The phase must be in radians here, because $\\gamma$ is in radians per second per tesla. $$B=\\frac{\\varphi}{\\gamma t}=\\frac{1.047}{1.76\\times10^{11}\\times10^{-6}}\\approx5.9\\times10^{-6}\\ \\text{T}$$'],
+ ['Step 2 · Invert the phase','The phase must be in radians here, because $\\gamma$ is in radians per second per tesla. $$B=\\frac{\\varphi}{\\gamma t}\\approx\\frac{1.047}{1.76\\times10^{11}\\times10^{-6}}\\approx5.9\\times10^{-6}\\ \\text{T}$$'],
  ['Step 3 · What the fraction cost','Each shot returns one bit, so $P(0)=0.75$ is itself an estimate. At $P=0.75$, about $1900$ independent shots give a standard error of $0.01$. $$\\sigma_{P}=\\sqrt{\\frac{P(1-P)}{N}}\\le0.01\\ \\Rightarrow\\ N\\ge\\frac{0.75\\times0.25}{10^{-4}}=1875$$'],
  ['Common error','Forgetting that the fringe repeats. $P(0)=0.75$ also fits $\\varphi=-60^{\\circ}$ and $\\varphi=300^{\\circ}$. The answer is unique only because the phase is known to lie between $0$ and $180^{\\circ}$.']]},
 
@@ -404,13 +404,13 @@ window.C5 = [
 
 {t:'p', text:'The protocol is one algebraic identity, and it is worth doing in full once, because every claim about teleportation is read straight off the last line. Write $|\\psi\\rangle=\\alpha|0\\rangle+\\beta|1\\rangle$ on $q_{0}$ and the shared pair on $q_{1}$ and $q_{2}$, with kets written $|q_{2}q_{1}q_{0}\\rangle$ throughout.'},
 
-{t:'eqbox', cap:'step one: the starting state, multiplied out', tex:'|\\Psi_{0}\\rangle = \\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)_{0} \\otimes \\tfrac{1}{\\sqrt2}\\left(|00\\rangle+|11\\rangle\\right)_{21} = \\tfrac{1}{\\sqrt2}\\Big[\\alpha\\left(|000\\rangle+|110\\rangle\\right) + \\beta\\left(|001\\rangle+|111\\rangle\\right)\\Big]'},
+{t:'eqbox', cap:'step one: the starting state, multiplied out', tex:'|\\Psi_{0}\\rangle = \\tfrac{1}{\\sqrt2}\\left(|00\\rangle+|11\\rangle\\right)_{21} \\otimes \\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)_{0} = \\tfrac{1}{\\sqrt2}\\Big[\\alpha\\left(|000\\rangle+|110\\rangle\\right) + \\beta\\left(|001\\rangle+|111\\rangle\\right)\\Big]'},
 
 {t:'eqbox', cap:'step two: the CNOT from $q_{0}$ to $q_{1}$ flips $q_{1}$ where $q_{0}=1$', tex:'|\\Psi_{1}\\rangle = \\tfrac{1}{\\sqrt2}\\Big[\\alpha\\left(|000\\rangle+|110\\rangle\\right) + \\beta\\left(|011\\rangle+|101\\rangle\\right)\\Big]'},
 
 {t:'eqbox', cap:'step three: the Hadamard on $q_{0}$ splits every term', tex:'\\begin{aligned}|\\Psi_{2}\\rangle = \\tfrac12\\Big[&\\;\\alpha|000\\rangle+\\alpha|001\\rangle+\\alpha|110\\rangle+\\alpha|111\\rangle \\\\ &+ \\beta|010\\rangle-\\beta|011\\rangle+\\beta|100\\rangle-\\beta|101\\rangle\\Big]\\end{aligned}'},
 
-{t:'eqbox', cap:'step four: collect the terms by what Alice will read', tex:'|\\Psi_{2}\\rangle = \\tfrac12 \\sum_{m_{1},m_{0}\\in\\{0,1\\}} |m_{1}m_{0}\\rangle_{10} \\otimes X^{m_{1}}Z^{m_{0}}|\\psi\\rangle_{2}',
+{t:'eqbox', cap:'step four: collect the terms by what Alice will read', tex:'|\\Psi_{2}\\rangle = \\tfrac12 \\sum_{m_{1},m_{0}\\in\\{0,1\\}} \\left(X^{m_{1}}Z^{m_{0}}|\\psi\\rangle\\right)_{2} \\otimes |m_{1}m_{0}\\rangle_{10}',
  after:'That is the identity. It is exact, it holds for every $\\alpha$ and $\\beta$, and nothing in it depends on knowing what they are — which is the point, because Alice does not. One warning about how to read it: before Alice measures, the four terms are a superposition and not four alternatives that have already happened. Treating them as four equally likely cases gives the right number for every question in this course and is the wrong description of the state, in exactly the way chapter 3 separated a superposition from a mixture.'},
 
 {t:'p', text:'Since $X$ and $Z$ are their own inverses, undoing the operator is immediate: Bob applies $X^{m_{1}}$ and then $Z^{m_{0}}$. Four bit patterns, four corrections, and the choice is made by the bits and by nothing else.'},
@@ -441,13 +441,13 @@ window.C5 = [
 {t:'p', text:'The same average is the reason nothing is sent. Chapter 3 proved that no local operation on one half of an entangled pair changes the other half\u2019s reduced state, and here that theorem becomes a circuit — the one everybody first suspects of sending something instantly.'},
 
 {t:'eqbox', cap:'what Bob holds before the bits arrive', tex:'\\rho_{B} = \\tfrac14\\sum_{m_{1},m_{0}} X^{m_{1}}Z^{m_{0}}\\,\\rho\\,Z^{m_{0}}X^{m_{1}} = \\frac{I}{2}',
- after:'The right-hand side has no $\\rho$ in it. Whatever Alice was sending, whatever she did, and whether or not she ran the protocol at all, Bob\u2019s qubit is maximally mixed until two classical bits reach him. The sum is easiest to check in the Bloch picture: $X$ flips the signs of $r_{y}$ and $r_{z}$, $Z$ flips $r_{x}$ and $r_{y}$, and $XZ$ flips $r_{x}$ and $r_{z}$, so each component appears twice with each sign and the four vectors add to zero. Alice\u2019s measurement changes what <b>she</b> can say about Bob\u2019s qubit; it changes nothing he can observe, and that is why the theory and relativity do not collide.'},
+ after:'The right-hand side has no $\\rho$ in it. Whatever Alice was sending, whatever she did, and whether or not she ran the protocol at all, Bob\u2019s qubit is maximally mixed until the classical bits reach him; even one bit alone can already change his conditional state. The sum is easiest to check in the Bloch picture: $X$ flips the signs of $r_{y}$ and $r_{z}$, $Z$ flips $r_{x}$ and $r_{y}$, and $XZ$ flips $r_{x}$ and $r_{z}$, so each component appears twice with each sign and the four vectors add to zero. Alice\u2019s measurement changes what <b>she</b> can say about Bob\u2019s qubit; it changes nothing he can observe, and that is why the theory and relativity do not collide.'},
 
 {t:'p', text:'The account is short and exact. Moving one unknown qubit consumes one shared entangled pair and two classical bits, and destroys the original; nothing is reusable, and a second qubit needs a second pair. Saying that a laboratory has <b>done</b> this needs a number, because a noisy apparatus produces something that resembles the input, and the number is the fidelity $F(\\psi)=\\langle\\psi|\\rho_{\\text{out}}|\\psi\\rangle$.'},
 
 {t:'box', kind:'def', hd:'Why this is a quantum-network primitive', html:'A quantum network first distributes an entangled pair across a link. Teleportation then consumes that pair and two classical bits to move a state between nodes without sending the data qubit through the link. Teleportation does not create the pair, remove loss or extend the link by itself. A repeater needs entanglement generation, verification and link joining around it.'},
 
-{t:'box', kind:'err', hd:'A best-case fidelity is not a result', html:'One fidelity on one input proves nothing: a machine that always outputs $|0\\rangle$ scores $F=1$ whenever the input happened to be $|0\\rangle$. The claim has to be an average over inputs covering the sphere, and it has to beat $2/3$ — what measuring the qubit and preparing a new one achieves with no entanglement at all. With pairs of singlet fraction $f$ the optimum is $F_{\\text{avg}}=(2f+1)/3$, which meets both ends correctly: $f=0.5$ gives exactly $2/3$ and $f=1$ gives $1$. A report must also state the unconditional success rate, what was discarded and by what rule, and a confidence interval.'},
+{t:'box', kind:'err', hd:'A best-case fidelity is not a result', html:'One fidelity on one input proves nothing: a machine that always outputs $|0\\rangle$ scores $F=1$ whenever the input happened to be $|0\\rangle$. The claim has to be an average over inputs covering the sphere, and it has to beat $2/3$ — what measuring the qubit and preparing a new one achieves with no entanglement at all. With pairs whose probability of being the intended Bell state is $f$, the optimum is $F_{\\text{avg}}=(2f+1)/3$, which meets both ends correctly: $f=0.5$ gives exactly $2/3$ and $f=1$ gives $1$. A report must also state the unconditional success rate, what was discarded and by what rule, and a confidence interval.'},
 
 {t:'ex', hd:'Derivation 5.5 · the average fidelity of teleportation', rows:[
  ['Step 1 · Choose an error model','Let $f$ be the probability that the pair is the intended Bell state. Each of the other three Bell states is the intended one with $X$, $Y$ or $Z$ on Bob\u2019s qubit. So after the correction it leaves that Pauli as an error. $$\\begin{aligned}&\\text{with probability }f:\\;F=1\\\\&\\text{with probability }1-f:\\;\\text{one of }X,Y,Z\\text{, each equally likely}\\end{aligned}$$'],
@@ -520,8 +520,8 @@ window.C5 = [
 
 {t:'box', kind:'err', hd:'More iterations are not better', html:'Past $r_{*}$ the rotation carries the vector beyond $|G\\rangle$ and the success probability falls; at about $2r_{*}$ it is back where it started. Running "as many as the time allows" is therefore worse than running the right number, and it fails in a way that looks like a broken machine — a flat distribution over every outcome — produced by a perfect machine following a bad plan. When $M$ is not known the fix is not more iterations: it is a randomised schedule of iteration counts, or estimating $M$ first.'},
 
-/* ---- 5.7 ---- */
-{t:'h2', num:'5.7', text:'The Grover speedup'},
+/* ---- 5.6, continued ---- */
+{t:'h3', text:'The Grover speedup'},
 
 {t:'p', text:'The result is real and it is provable. About $\\tfrac{\\pi}{4}\\sqrt{N}$ queries find a marked candidate among $N$, where a classical search needs about $N/2$, and it is optimal: no quantum algorithm in this model does better than order $\\sqrt{N}$, so the quadratic saving is the end of the story rather than the beginning of it. Written out against the five components, three of them turn out to be doing heavy work.'},
 
@@ -534,7 +534,7 @@ window.C5 = [
  ['Given','$N=1024$ with one marked candidate, an oracle circuit taking $10\\,\\mu\\text{s}$ per call, and a classical processor evaluating the same predicate in $10\\,\\text{ns}$.'],
  ['Find','The two query counts and the two runtimes.'],
  ['Step 1 · Count the queries','Grover needs about $\\tfrac{\\pi}{4}\\sqrt N$ queries. A classical scan checks half the list on average. $$\\tfrac{\\pi}{4}\\sqrt{1024}\\approx25,\\qquad\\tfrac{1024}{2}=512$$'],
- ['Step 2 · Multiply by the time of one query','The query count saves about twenty times. The time goes the other way: the classical run is about fifty times faster. $$25\\times10\\,\\mu\\text{s}=250\\,\\mu\\text{s},\\qquad512\\times10\\,\\text{ns}=5.1\\,\\mu\\text{s}$$'],
+ ['Step 2 · Multiply by the time of one query','The query count saves about twenty times. The time goes the other way: the classical run is about fifty times faster. $$25\\times10\\,\\mu\\text{s}=250\\,\\mu\\text{s},\\qquad512\\times10\\,\\text{ns}=5.12\\,\\mu\\text{s}\\approx5.1\\,\\mu\\text{s}$$'],
  ['Check','Both ratios are correct. The crossing point is the $N$ at which $\\sqrt{N}$ slow queries beat $N$ fast ones, and Example 5.11 finds that $N$.'],
  ['Common error','Reporting the query saving as a speedup. A speedup is a ratio of times, and here the times point the other way.']]},
 
@@ -549,8 +549,8 @@ window.C5 = [
 
 {t:'box', kind:'ok', hd:'What the result does say, stated fairly', html:'For a problem with genuinely no structure, where the predicate is cheap to build as a reversible circuit and the data never has to be loaded, a quantum computer needs quadratically fewer evaluations of that predicate, and this is optimal. That is a strong theorem. It is a theorem about a count, and turning it into a statement about a wall clock needs every one of the other four components filled in.'},
 
-/* ---- 5.8 ---- */
-{t:'h2', num:'5.8', text:'Summary'},
+/* ---- 5.7 ---- */
+{t:'h2', num:'5.7', text:'Summary'},
 
 {t:'ul', items:[
  'A circuit is a program: prepare $|0\\rangle^{\\otimes n}$, apply gates from a fixed set, measure in the computational basis, repeat. Depth is layers and is what a coherence time is spent against; the gate count is a different number and only accidentally equal to it.',
@@ -559,7 +559,7 @@ window.C5 = [
  'A probability from $N$ shots carries $\\sqrt{p(1-p)/N}$, which shrinks as $1/\\sqrt N$. Device error does not shrink at all, so a large disagreement is never a reason for more shots.',
  'A measured control may be deferred to the end of a circuit; a gate on the measured wire may not cross the measurement. A compiler rewrites gates exactly and routes them at three CNOTs per SWAP, and two runs of it need not agree.',
  'A logical qubit is an encoded block of physical data qubits and check ancillas. Syndromes guide corrections. Below the threshold, more distance can suppress logical error, while the encoding and correction cycles expand both space and time.',
- 'Teleportation: $|\\Psi\\rangle = \\tfrac12\\sum_{m_{1}m_{0}}|m_{1}m_{0}\\rangle\\,X^{m_{1}}Z^{m_{0}}|\\psi\\rangle$, four branches of probability $\\tfrac14$ for every input, so $\\rho_{B}=I/2$ until two classical bits arrive. A network consumes one distributed pair and those two bits to move one state between nodes.',
+ 'Teleportation: $|\\Psi\\rangle = \\tfrac12\\sum_{m_{1}m_{0}}\\left(X^{m_{1}}Z^{m_{0}}|\\psi\\rangle\\right)_{2}|m_{1}m_{0}\\rangle_{10}$, four branches of probability $\\tfrac14$ for every input, so $\\rho_{B}=I/2$ until the classical bits arrive. A network consumes one distributed pair and those two bits to move one state between nodes.',
  'Grover: $\\sin\\theta=\\sqrt{M/N}$, one iteration is a rotation by $2\\theta$, and $P(r)=\\sin^{2}((2r+1)\\theta)$ with $r_{*}=\\tfrac{\\pi}{4\\theta}-\\tfrac12$. Past the optimum the probability falls. Quadratic in queries, optimal in that model, and silent about time.']},
 
 {t:'box', kind:'err', hd:'Four errors that cost a whole question', html:'Reporting a gate count where a depth was asked for. Reading a printed bit string in the wrong direction. Saying that teleportation finished before the classical bits arrived. And running more Grover iterations than the optimum, which lowers the success probability rather than raising it.'},

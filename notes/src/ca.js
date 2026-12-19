@@ -26,7 +26,7 @@ window.CA = [
 
 {t:'p', lead:true, text:'Every formula the course establishes, in the order the course establishes it. Nothing here is derived and nothing here is new: each entry names the section that develops it, and the argument is in that section. Read this page to check a result you already understand, never to meet one for the first time.'},
 
-{t:'p', text:'Four conventions are in force throughout and are not repeated under each entry. A register of $n$ qubits is written $|q_{n-1}\\ldots q_1q_0\\rangle$, and entry $x$ of its column of amplitudes is the amplitude of $|x\\rangle$ with $x$ read as a binary number. A phase on the whole state is not physical; a phase between two terms is. The inner product conjugates its first argument. And $\\hbar=1$, so a Hamiltonian is in angular frequency, evolution is $U(t)=e^{-iHt}$, and a logarithm of a probability is taken base two.'},
+{t:'p', text:'Four conventions are in force throughout and are not repeated under each entry. A register of $n$ qubits is written $|q_{n-1}\\ldots q_1q_0\\rangle$, and entry $x$ of its column of amplitudes is the amplitude of $|x\\rangle$ with $x$ read as a binary number. A phase on the whole state is not physical; a phase between two terms is. The inner product conjugates its first argument. And $\\hbar=1$, so a Hamiltonian is in angular frequency, evolution is $U(t)=e^{-iHt}$, and a logarithm of a probability is taken base two. The position, momentum and square-well entries of chapter 2 are the one exception: they keep $\\hbar$ so that they match their usual physical form.'},
 
 /* ============================================================= chapter 1 */
 {t:'h2', num:'A.1', text:'Chapter 1 · The mathematics of quantum states'},
@@ -116,7 +116,7 @@ window.CA = [
 {t:'eqbox', cap:'closed-system evolution', tex:['i\\,\\frac{\\mathrm{d}}{\\mathrm{d}t}|\\psi(t)\\rangle = H\\,|\\psi(t)\\rangle', '|\\psi(t)\\rangle = U(t)|\\psi(0)\\rangle, \\qquad U(t)=e^{-iHt}'],
  after:'Replacing $H$ by $H+cI$ multiplies $U$ by a global phase, so only energy differences are physical. Chapter 2, section 2.6.'},
 
-{t:'eqbox', cap:'a driven qubit', tex:['H = \\tfrac12\\left(\\Omega_{x}X+\\Omega_{y}Y+\\Delta Z\\right) = \\tfrac{\\Omega}{2}\\,\\mathbf{n}\\cdot\\boldsymbol\\sigma, \\qquad \\Omega = \\sqrt{\\Omega_{x}^{2}+\\Omega_{y}^{2}+\\Delta^{2}}', 'U(t) = \\cos\\!\\left(\\tfrac{\\Omega t}{2}\\right)I - i\\sin\\!\\left(\\tfrac{\\Omega t}{2}\\right)\\mathbf{n}\\cdot\\boldsymbol\\sigma, \\qquad p_{\\max} = \\left(\\frac{\\Omega_{x}}{\\Omega}\\right)^{2}'],
+{t:'eqbox', cap:'a driven qubit', tex:['H = \\tfrac12\\left(\\Omega_{x}X+\\Omega_{y}Y+\\Delta Z\\right) = \\tfrac{\\Omega}{2}\\,\\mathbf{n}\\cdot\\boldsymbol\\sigma, \\qquad \\Omega = \\sqrt{\\Omega_{x}^{2}+\\Omega_{y}^{2}+\\Delta^{2}}', 'U(t) = \\cos\\!\\left(\\tfrac{\\Omega t}{2}\\right)I - i\\sin\\!\\left(\\tfrac{\\Omega t}{2}\\right)\\mathbf{n}\\cdot\\boldsymbol\\sigma, \\qquad p_{\\max} = \\frac{\\Omega_{x}^{2}+\\Omega_{y}^{2}}{\\Omega^{2}}'],
  after:'Pulse area sets the angle, drive phase sets the axis in the equator, and detuning tilts that axis towards $z$. Chapter 2, section 2.6.'},
 
 {t:'eqbox', cap:'what a finite run is worth', tex:'K\\sim\\mathrm{Binomial}(N,p), \\qquad \\mathrm{SE}\\!\\left(\\tfrac{K}{N}\\right)=\\sqrt{\\frac{p(1-p)}{N}} \\ \\le\\ \\frac{1}{2\\sqrt{N}}',
@@ -161,13 +161,13 @@ window.CA = [
  after:'The Schmidt rank $r$ is one exactly when the pair is a product. Chapter 3, section 3.6.'},
 
 {t:'eqbox', cap:'entanglement entropy', tex:'S(\\rho)=-\\operatorname{Tr}\\left(\\rho\\log_{2}\\rho\\right)=-\\sum_{k}\\lambda_{k}\\log_{2}\\lambda_{k}, \\qquad S(\\rho_{A})=S(\\rho_{B})',
- after:'Zero for a product and one bit for a Bell state. Chapter 3, section 3.6.'},
+ after:'Zero for a product and one bit for a Bell state. Chapter 3, section 3.7.'},
 
 {t:'eqbox', cap:'the Bell states', tex:['|\\Phi^{\\pm}\\rangle=\\frac{|00\\rangle\\pm|11\\rangle}{\\sqrt2}, \\qquad |\\Psi^{\\pm}\\rangle=\\frac{|01\\rangle\\pm|10\\rangle}{\\sqrt2}', '\\text{for } |\\Phi^{+}\\rangle: \\quad \\langle X\\otimes X\\rangle=1, \\qquad \\langle Y\\otimes Y\\rangle=-1, \\qquad \\langle Z\\otimes Z\\rangle=1'],
- after:'All four share the same reduced state $I/2$ and differ only in their joint correlations. Chapter 3, section 3.7.'},
+ after:'All four share the same reduced state $I/2$ and differ only in their joint correlations. Chapter 3, section 3.8.'},
 
 {t:'eqbox', cap:'CHSH, and the two ceilings', tex:['S=\\langle A_{0}B_{0}\\rangle+\\langle A_{0}B_{1}\\rangle+\\langle A_{1}B_{0}\\rangle-\\langle A_{1}B_{1}\\rangle', '\\left|S\\right|\\le2 \\ \\text{ for pre-existing values}, \\qquad \\left|S\\right|\\le2\\sqrt2 \\ \\text{ for quantum states}'],
- after:'Both bounds are theorems. A measured value above two is what rules out the first model. Chapter 3, section 3.7.'},
+ after:'Both bounds are theorems. A measured value above two is what rules out the first model. Chapter 3, section 3.8.'},
 
 {t:'page'},
 
@@ -175,52 +175,52 @@ window.CA = [
 {t:'h2', num:'A.4', text:'Chapter 4 · The Bloch sphere and quantum gates'},
 
 {t:'eqbox', cap:'a pure qubit state, and the point it names', tex:['|\\psi(\\theta,\\varphi)\\rangle = \\cos\\frac{\\theta}{2}\\,|0\\rangle + e^{i\\varphi}\\sin\\frac{\\theta}{2}\\,|1\\rangle, \\qquad 0\\le\\theta\\le\\pi, \\quad 0\\le\\varphi<2\\pi', '\\mathbf{r} = \\left(\\sin\\theta\\cos\\varphi,\\;\\sin\\theta\\sin\\varphi,\\;\\cos\\theta\\right), \\qquad |\\mathbf{r}|=1'],
- after:'At a pole the azimuth means nothing, because $\\sin 0=0$ leaves nothing for the phase to multiply. Chapter 4, section 4.1.'},
+ after:'At a pole the azimuth means nothing, because one amplitude is zero and the phase has nothing to be relative to. Chapter 4, section 4.1.'},
 
 {t:'eqbox', cap:'the overlap of two pure states', tex:'\\left|\\langle\\chi|\\psi\\rangle\\right|^{2} = \\frac{1+\\mathbf{r}\\cdot\\mathbf{s}}{2} = \\cos^{2}\\frac{\\Theta}{2}',
  after:'Orthogonal states sit at opposite points; points at a right angle overlap with probability one half. Chapter 4, section 4.1.'},
 
 {t:'eqbox', cap:'a full turn is not the identity', tex:'R_{\\mathbf{n}}(2\\pi) = -I, \\qquad R_{\\mathbf{n}}(4\\pi) = +I',
- after:'$U$ and $-U$ give the same rotation of the sphere, so the map from gates to rotations is two to one. Chapter 4, section 4.2.'},
+ after:'$U$ and $-U$ give the same rotation of the sphere, so the map from the rotation operators $R_{\\mathbf{n}}(\\alpha)$ to rotations is two to one. Chapter 4, section 4.1.'},
 
 {t:'eqbox', cap:'the rotation operator', tex:['R_{\\mathbf{n}}(\\alpha) = e^{-i\\alpha\\,\\mathbf{n}\\cdot\\boldsymbol\\sigma/2} = \\cos\\frac{\\alpha}{2}\\,I - i\\sin\\frac{\\alpha}{2}\\;\\mathbf{n}\\cdot\\boldsymbol\\sigma', '\\text{every } 2\\times2 \\text{ unitary} = e^{i\\gamma}R_{\\mathbf{n}}(\\alpha) \\ \\text{ for some } \\gamma,\\ \\mathbf{n},\\ \\alpha'],
- after:'Rotation is not one family of one-qubit gates among many; it is all of them. Chapter 4, section 4.3.'},
+ after:'Rotation is not one family of one-qubit gates among many; it is all of them. Chapter 4, section 4.2.'},
 
 {t:'eqbox', cap:'the Pauli gates as rotations', tex:['R_{x}(\\pi) = -iX, \\qquad R_{y}(\\pi) = -iY, \\qquad R_{z}(\\pi) = -iZ', '\\begin{aligned} X&:\\; |0\\rangle\\leftrightarrow|1\\rangle, \\qquad |{+}\\rangle \\text{ and } |{-}\\rangle \\text{ fixed} \\\\ Z&:\\; |{+}\\rangle\\leftrightarrow|{-}\\rangle, \\qquad |0\\rangle \\text{ and } |1\\rangle \\text{ fixed}\\end{aligned}'],
- after:'Which gate looks like a flip depends entirely on the basis the state is written in. Chapter 4, section 4.3.'},
+ after:'Which gate looks like a flip depends entirely on the basis the state is written in. Chapter 4, section 4.2.'},
 
 {t:'eqbox', cap:'the Hadamard', tex:['H = \\frac{1}{\\sqrt2}\\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix} = \\frac{X+Z}{\\sqrt2}, \\qquad H^{2}=I', 'HXH = Z, \\qquad HZH = X, \\qquad HYH = -Y'],
- after:'Measuring $X$ is applying $H$ and then measuring $Z$, which is the only reading a machine offers. Chapter 4, section 4.3.'},
+ after:'Measuring $X$ is applying $H$ and then measuring $Z$, which is the only reading a machine offers. Chapter 4, section 4.2.'},
 
 {t:'eqbox', cap:'the phase family', tex:['P(\\varphi) = \\begin{bmatrix}1&0\\\\0&e^{i\\varphi}\\end{bmatrix} = e^{i\\varphi/2}\\,R_{z}(\\varphi)', 'S = P\\!\\left(\\tfrac{\\pi}{2}\\right), \\qquad T = P\\!\\left(\\tfrac{\\pi}{4}\\right), \\qquad S^{2}=Z, \\quad T^{2}=S'],
- after:'$S$ is a Clifford gate and cheap to correct for; $T$ is not, and that difference sets the cost of fault tolerance. Chapter 4, section 4.3.'},
+ after:'$S$ is a Clifford gate and cheap to correct for; $T$ is not, and that difference sets the cost of fault tolerance. Chapter 4, section 4.2.'},
 
 {t:'eqbox', cap:'the order a circuit multiplies in', tex:['U_{1} \\text{ first},\\; U_{2} \\text{ next},\\; U_{3} \\text{ last} \\qquad\\Longrightarrow\\qquad U = U_{3}\\,U_{2}\\,U_{1}', '\\left(A\\otimes I\\right)\\left(I\\otimes B\\right) = A\\otimes B = \\left(I\\otimes B\\right)\\left(A\\otimes I\\right)'],
- after:'Gates on different qubits always commute; gates sharing a qubit usually do not. Chapter 4, section 4.4.'},
+ after:'Gates on different qubits always commute; gates sharing a qubit usually do not. Chapter 4, section 4.3.'},
 
 {t:'eqbox', cap:'the Euler decomposition, and the gate with three dials', tex:['U = e^{i\\alpha}\\,R_{z}(\\phi)\\,R_{y}(\\theta)\\,R_{z}(\\lambda)', 'U(\\theta,\\phi,\\lambda) = \\begin{bmatrix} \\cos\\frac{\\theta}{2} & -e^{i\\lambda}\\sin\\frac{\\theta}{2} \\\\[2pt] e^{i\\phi}\\sin\\frac{\\theta}{2} & e^{i(\\phi+\\lambda)}\\cos\\frac{\\theta}{2}\\end{bmatrix}'],
- after:'$H=U(\\tfrac{\\pi}{2},0,\\pi)$, $X=U(\\pi,0,\\pi)$ and $P(\\varphi)=U(0,\\varphi,0)$. Chapter 4, section 4.4.'},
+ after:'$H=U(\\tfrac{\\pi}{2},0,\\pi)$, $X=U(\\pi,0,\\pi)$ and $P(\\varphi)=U(0,\\varphi,0)$. Chapter 4, section 4.3.'},
 
 {t:'eqbox', cap:'reversible embeddings and the oracle pattern', tex:['(a,\\,b) \\longmapsto (a,\\;a\\oplus b) \\qquad \\text{is exactly CNOT}', '|x\\rangle|y\\rangle \\longmapsto |x\\rangle\\,|y\\oplus f(x)\\rangle \\qquad \\text{for any } f'],
- after:'AND needs a third wire, $(a,b,c)\\mapsto(a,b,c\\oplus ab)$, which is the Toffoli gate. Chapter 4, section 4.5.'},
+ after:'AND needs a third wire, $(a,b,c)\\mapsto(a,b,c\\oplus ab)$, which is the Toffoli gate. Chapter 4, section 4.4.'},
 
 {t:'eqbox', cap:'a reversible half adder', tex:'(a,b,0,0)\\longmapsto(a,b,a\\oplus b,ab)',
- after:'Two CNOTs write the sum and one Toffoli writes the carry. Preserving the inputs makes the map invertible. Chapter 4, section 4.5.'},
+ after:'Two CNOTs write the sum and one Toffoli writes the carry. Preserving the inputs makes the map invertible. Chapter 4, section 4.4.'},
 
 {t:'eqbox', cap:'compute, copy out, uncompute', tex:'V_{f}^{\\dagger}\\;\\left(\\text{copy}\\right)\\;V_{f} \\;:\\; |x\\rangle|0\\rangle|y\\rangle \\;\\longmapsto\\; |x\\rangle|0\\rangle|y\\oplus f(x)\\rangle',
- after:'An ancilla that leaves in a state depending on $x$ stays entangled with the register, and the interference at the end does not happen. Chapter 4, section 4.5.'},
+ after:'An ancilla that leaves in a state depending on $x$ stays entangled with the register, and the interference at the end does not happen. Chapter 4, section 4.4.'},
 
 {t:'eqbox', cap:'a one-qubit gate on a named qubit', tex:['\\text{on } q_{0}: \\; I\\otimes A, \\qquad \\text{on } q_{1}: \\; A\\otimes I', '\\left(I\\otimes X\\right)|10\\rangle = |11\\rangle, \\qquad \\left(X\\otimes I\\right)|10\\rangle = |00\\rangle'],
- after:'Both are valid gates and they do different things. Nothing in the mathematics protects a reader who picks the wrong one. Chapter 4, section 4.6.'},
+ after:'Both are valid gates and they do different things. Nothing in the mathematics protects a reader who picks the wrong one. Chapter 4, section 4.5.'},
 
 {t:'eqbox', cap:'the two CNOT matrices, in the basis order $|00\\rangle,|01\\rangle,|10\\rangle,|11\\rangle$', tex:['\\mathrm{CNOT}:\\; |c\\rangle|t\\rangle \\longmapsto |c\\rangle|c\\oplus t\\rangle', '\\mathrm{CNOT}_{0\\to 1} = \\begin{bmatrix}1&0&0&0\\\\0&0&0&1\\\\0&0&1&0\\\\0&1&0&0\\end{bmatrix}, \\qquad \\mathrm{CNOT}_{1\\to 0} = \\begin{bmatrix}1&0&0&0\\\\0&1&0&0\\\\0&0&0&1\\\\0&0&1&0\\end{bmatrix}'],
- after:'The subscript reads control to target. Chapter 4, section 4.6.'},
+ after:'The subscript reads control to target. Chapter 4, section 4.5.'},
 
 {t:'eqbox', cap:'CZ and SWAP', tex:['\\mathrm{CZ} = \\operatorname{diag}(1,1,1,-1) = \\left(H\\otimes I\\right)\\,\\mathrm{CNOT}_{0\\to 1}\\,\\left(H\\otimes I\\right)', '\\mathrm{SWAP} = \\mathrm{CNOT}_{0\\to 1}\\;\\mathrm{CNOT}_{1\\to 0}\\;\\mathrm{CNOT}_{0\\to 1}'],
- after:'Three two-qubit gates to move a state one step across a chip, which is what routing costs. Chapter 4, section 4.6.'},
+ after:'Three two-qubit gates to move a state one step across a chip, which is what routing costs. Chapter 4, section 4.5.'},
 
 {t:'eqbox', cap:'making a Bell pair, and two universal sets', tex:['|00\\rangle \\xrightarrow{\\;I\\otimes R_{y}(\\theta)\\;} \\cos\\tfrac{\\theta}{2}|00\\rangle + \\sin\\tfrac{\\theta}{2}|01\\rangle \\xrightarrow{\\;\\mathrm{CNOT}_{0\\to 1}\\;} \\cos\\tfrac{\\theta}{2}|00\\rangle + \\sin\\tfrac{\\theta}{2}|11\\rangle', '\\left\\{\\text{every one-qubit gate}\\right\\}\\cup\\left\\{\\mathrm{CNOT}\\right\\} \\ \\text{exactly}, \\qquad \\left\\{H,\\;S,\\;T,\\;\\mathrm{CNOT}\\right\\} \\ \\text{to any } \\varepsilon>0'],
- after:'A gate is entangling if it entangles some input, not every input. The price of $\\varepsilon$ is a length growing like a power of $\\log(1/\\varepsilon)$. Chapter 4, section 4.7.'},
+ after:'A gate is entangling if it entangles some input, not every input. The price of $\\varepsilon$ is a length growing like a power of $\\log(1/\\varepsilon)$. Chapter 4, sections 4.6 and 4.7.'},
 
 {t:'page'},
 
@@ -251,8 +251,8 @@ window.CA = [
 {t:'eqbox', cap:'turning a phase into counts', tex:['|0\\rangle \\;\\xrightarrow{\\;H\\;}\\; \\tfrac{1}{\\sqrt2}\\left(|0\\rangle+|1\\rangle\\right) \\;\\xrightarrow{\\;P(\\varphi)\\;}\\; \\tfrac{1}{\\sqrt2}\\left(|0\\rangle+e^{i\\varphi}|1\\rangle\\right)', '\\xrightarrow{\\;H\\;}\\; \\tfrac12\\left(1+e^{i\\varphi}\\right)|0\\rangle + \\tfrac12\\left(1-e^{i\\varphi}\\right)|1\\rangle, \\qquad p(0) = \\cos^{2}\\frac{\\varphi}{2}'],
  after:'Measuring in the middle learns nothing; the second Hadamard is what makes the phase readable. Chapter 5, section 5.4.'},
 
-{t:'eqbox', cap:'teleportation, as one identity', tex:'|\\Psi_{2}\\rangle = \\tfrac12 \\sum_{m_{1},m_{0}\\in\\{0,1\\}} |m_{1}m_{0}\\rangle_{10} \\otimes X^{m_{1}}Z^{m_{0}}|\\psi\\rangle_{2}',
- after:'Exact, and independent of $\\alpha$ and $\\beta$. Bob applies $Z^{m_{0}}$ and then $X^{m_{1}}$ to undo it. Chapter 5, section 5.5.'},
+{t:'eqbox', cap:'teleportation, as one identity', tex:'|\\Psi_{2}\\rangle = \\tfrac12 \\sum_{m_{1},m_{0}\\in\\{0,1\\}} \\left(X^{m_{1}}Z^{m_{0}}|\\psi\\rangle\\right)_{2} \\otimes |m_{1}m_{0}\\rangle_{10}',
+ after:'Exact, and independent of $\\alpha$ and $\\beta$. Bob applies $X^{m_{1}}$ and then $Z^{m_{0}}$ to undo it. Chapter 5, section 5.5.'},
 
 {t:'eqbox', cap:'what Bob holds before the bits arrive', tex:'\\rho_{B} = \\tfrac14\\sum_{m_{1},m_{0}} X^{m_{1}}Z^{m_{0}}\\,\\rho\\,Z^{m_{0}}X^{m_{1}} = \\frac{I}{2}',
  after:'No $\\rho$ on the right-hand side, which is why the protocol sends nothing ahead of the two classical bits. Chapter 5, section 5.5.'},
@@ -266,7 +266,7 @@ window.CA = [
 {t:'eqbox', cap:'the Grover success probability, and where it peaks', tex:['P_{\\text{good}}(r) = \\sin^{2}\\!\\big((2r+1)\\theta\\big)', 'r_{*} = \\frac{\\pi}{4\\theta} - \\frac12, \\qquad r_{*} \\approx \\frac{\\pi}{4}\\sqrt{\\frac{N}{M}} \\ \\text{ when } M \\ll N'],
  after:'Each iteration adds a fixed angle $2\\theta$, and a right angle has to be reached. Iterating past $r_{*}$ makes the answer less likely. Chapter 5, section 5.6.'},
 
-{t:'box', kind:'ok', hd:'What a resource claim must name', html:'The task, the input model, the accuracy, the hardware model, and the classical baseline it is measured against. A claim missing one of the five is not yet a claim, and a query count is not a runtime. Chapter 5, section 5.7.'},
+{t:'box', kind:'ok', hd:'What a resource claim must name', html:'The task, the input model, the accuracy, the hardware model, and the classical baseline it is measured against. A claim missing one of the five is not yet a claim, and a query count is not a runtime. Chapter 5, section 5.3.'},
 
 {t:'page'},
 
@@ -292,7 +292,7 @@ window.CA = [
  after:'Costs $2^{t}-1$ applications of $U$ against $\\tfrac12 t(t+1)$ gates in the inverse transform. Chapter 6, section 6.5.'},
 
 {t:'eqbox', cap:'the two floors, and how many counting qubits to take', tex:['P(\\text{nearest}) \\ge \\frac{4}{\\pi^{2}} \\approx 0.405, \\qquad P(\\text{two nearest}) \\ge \\frac{8}{\\pi^{2}} \\approx 0.811', 't = n + \\left\\lceil \\log_{2}\\!\\left(2 + \\frac{1}{2\\varepsilon}\\right) \\right\\rceil'],
- after:'Neither floor moves as the register grows: extra qubits buy accuracy and never confidence. Chapter 6, section 6.5.'},
+ after:'Neither floor moves as the register grows: the extra qubits buy confidence, not a higher floor. Chapter 6, section 6.5.'},
 
 {t:'eqbox', cap:'order finding', tex:['U_{a}\\,|y\\rangle = |\\,a\\,y \\bmod N\\,\\rangle, \\qquad U_{a}\\,|u_{s}\\rangle = e^{2\\pi i s/r}\\,|u_{s}\\rangle', '\\frac{1}{\\sqrt r}\\sum_{s=0}^{r-1}|u_{s}\\rangle = |1\\rangle, \\qquad |u_{s}\\rangle = \\frac{1}{\\sqrt r}\\sum_{k=0}^{r-1} e^{-2\\pi i sk/r}\\,|a^{k} \\bmod N\\rangle'],
  after:'The order sits in the denominators of the eigenphases, and starting the work register in the state one costs a single gate. Chapter 6, section 6.6.'},
@@ -304,7 +304,7 @@ window.CA = [
  after:'Needs $r$ even and $a^{r/2} \\not\\equiv -1 \\bmod N$; a random $a$ satisfies both at least half the time. Chapter 6, section 6.7.'},
 
 {t:'eqbox', cap:'where the work is', tex:'\\text{modular exponentiation } O(L^{3}), \\qquad \\text{transform } O(L^{2}), \\qquad \\text{everything else classical}',
- after:'The arithmetic is the algorithm, and the quantum step exists only to supply the exponent that makes the algebra apply. Chapter 6, section 6.7.'}
+ after:'The arithmetic is the algorithm, and the quantum step exists only to supply the exponent that makes the algebra apply. Chapter 6, section 6.6.'}
 
 ];
 

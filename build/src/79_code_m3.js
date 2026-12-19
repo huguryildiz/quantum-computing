@@ -585,7 +585,7 @@ for name, c in states.items():
   title:'Schmidt coefficients from a singular value decomposition',
   what:'Reshapes $\\tfrac{1}{\\sqrt3}(|00\\rangle+|01\\rangle+|11\\rangle)$ into a two-by-two matrix, takes its singular values, and checks them against the eigenvalues of $\\rho_{A}$. The last line rebuilds the state from the two Schmidt terms.',
   try:'Use the Bell pair. Predict the singular values before you run it.',
-  out:'singular values = 0.9342, 0.3568\nSchmidt coefficients = 0.8727, 0.1273\neigenvalues of rho_A = 0.8727, 0.1273\nmax |rebuilt - c| = 0.0000',
+  out:'singular values = 0.9342, 0.3568\nsquared Schmidt coefficients = 0.8727, 0.1273\neigenvalues of rho_A = 0.8727, 0.1273\nmax |rebuilt - c| = 0.0000',
   qk:`import numpy as np
 from qiskit.quantum_info import Statevector, partial_trace
 
@@ -593,7 +593,7 @@ psi = Statevector(np.array([1, 1, 0, 1]) / np.sqrt(3))
 C = psi.data.reshape(2, 2)                  # rows: left qubit, columns: right
 U, s, Vh = np.linalg.svd(C)
 print(f'singular values = {s[0]:.4f}, {s[1]:.4f}')
-print(f'Schmidt coefficients = {s[0]**2:.4f}, {s[1]**2:.4f}')
+print(f'squared Schmidt coefficients = {s[0]**2:.4f}, {s[1]**2:.4f}')
 
 lam = np.linalg.eigvalsh(partial_trace(psi, [0]).data)[::-1]
 print(f'eigenvalues of rho_A = {lam[0]:.4f}, {lam[1]:.4f}')
@@ -607,7 +607,7 @@ c = np.array([1, 1, 0, 1]) / np.sqrt(3)     # (|00> + |01> + |11>)/sqrt3
 C = c.reshape(2, 2)                         # rows: left qubit, columns: right
 U, s, Vh = np.linalg.svd(C)
 print(f'singular values = {s[0]:.4f}, {s[1]:.4f}')
-print(f'Schmidt coefficients = {s[0]**2:.4f}, {s[1]**2:.4f}')
+print(f'squared Schmidt coefficients = {s[0]**2:.4f}, {s[1]**2:.4f}')
 
 lam = np.linalg.eigvalsh(C @ C.conj().T)[::-1]     # rho_A = C C^dagger
 print(f'eigenvalues of rho_A = {lam[0]:.4f}, {lam[1]:.4f}')
@@ -679,7 +679,7 @@ for name, c in pairs.items():
 
 'entropy-curve': {
   title:'Entropy along a family of pairs',
-  what:'Follows $\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$ from a product at $\\theta=0$ to a Bell pair at $\\theta=\\pi/4$, printing the larger Schmidt coefficient and the entropy.',
+  what:'Follows $\\cos\\theta\\,|00\\rangle+\\sin\\theta\\,|11\\rangle$ from a product at $\\theta=0$ to a Bell pair at $\\theta=\\pi/4$, printing the larger squared Schmidt coefficient $\\lambda_{1}$ and the entropy.',
   try:'Continue to $\\theta=\\pi/2$. Predict what the entropy does after $\\pi/4$.',
   out:'theta = 0      lambda1 = 1.0000   S = 0.0000 bits\ntheta = pi/12  lambda1 = 0.9330   S = 0.3546 bits\ntheta = pi/8   lambda1 = 0.8536   S = 0.6009 bits\ntheta = pi/4   lambda1 = 0.5000   S = 1.0000 bits',
   qk:`import numpy as np

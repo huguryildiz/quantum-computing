@@ -752,11 +752,11 @@ function figRealFringe(){
    envelope: the same curve the note beside m5-ramsey names but never draws. */
 function figRealDecay(){
   const T2=1, domega=6*Math.PI;
-  const a = P.Axes(EXG({xr:[0,2.2],yr:[-1.08,1.08],xlabel:'t/T_{2}',ylabel:'p(0)-p(1)'}));
+  const a = P.Axes(EXG({xr:[0,2.2],yr:[-1.08,1.08],xlabel:'t/T_{2}^{*}',ylabel:'p(0)-p(1)'}));
   a.curve(t=>Math.exp(-t/T2),{color:C.muted,dash:'4 4',n:300});
   a.curve(t=>-Math.exp(-t/T2),{color:C.muted,dash:'4 4',n:300});
   a.curve(t=>Math.exp(-t/T2)*Math.cos(domega*t),{color:C.in,n:900});
-  a.note(1.55,0.55,'e^{-t/T_{2}}',{tex:true,fs:12.5,color:C.muted});
+  a.note(1.55,0.55,'e^{-t/T_{2}^{*}}',{tex:true,fs:12.5,color:C.muted});
   return a.svg();
 }
 
@@ -893,7 +893,7 @@ const SC = [
   {t:'title', text:'Reading Circuit Diagrams'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figOrder(),
-      caption:'One state, named three ways. $q_{0}$ is drawn at the top, and its reading is the <b>last</b> digit of the ket, the lowest bit of the index and the last character of the printed string.'},
+      caption:'One state, named four ways. $q_{0}$ is drawn at the top, and its reading is the <b>last</b> digit of the ket, the lowest bit of the index and the last character of the printed string.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'A palindrome hides the error', html:'Reading $101$ backwards gives $101$ again. Try $100$ against $001$: both are legal states, and every number computed from the wrong one is wrong with no symptom.'}]},
   ], right:[
@@ -1066,7 +1066,7 @@ const SC = [
     {t:'fig', frame:true, grow:true, svg:()=>figMeasure(),
       caption:'The same circuit twice. On the left the control is measured last; on the right it is measured first and its bit switches the $X$. Every outcome has the same probability in both.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'A gate on the measured wire may not cross', html:'Put a Hadamard on $q_{0}$ after the measurement and the two circuits stop agreeing: the measurement destroyed the phase the Hadamard needed. A barrier marks a place a compiler may not move a gate across.'}]},
+      {t:'note', kind:'err', head:'A gate on the measured wire changes its reading', html:'Put a Hadamard on $q_{0}$ after the measurement and the final reading of $q_{0}$ is no longer the $m$ that controlled the gate. With the same Hadamard after the CNOT in the deferred circuit, the joint counts still agree. A barrier marks a place a compiler may not move a gate across.'}]},
   ], right:[
     {t:'eq', key:true, label:'Deferred measurement', tex:'\\text{measure } q_{0},\\ \\text{then } X^{m}\\ \\text{on } q_{1} \\;\\equiv\\; \\mathrm{CNOT}_{0\\to1},\\ \\text{then measure } q_{0}',
       note:'If a measured qubit is only used to <b>control</b> later gates, the measurement can move to the end and the classical control becomes a quantum one. A control acts on each branch of the control qubit separately and never mixes them, so measuring first changes no count.'},
@@ -1091,7 +1091,7 @@ const SC = [
     {t:'fig', frame:true, grow:true, svg:()=>figMeasure(),
       caption:'The two circuits. Step 1 runs the left one, Step 2 the right one, for a general state on $q_{0}$.'}
   ], right:[
-    {t:'eq', label:'Step 1 · Control first, measure last', tex:'\\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)_{0}|0\\rangle_{1}\\;\\xrightarrow{\\;\\mathrm{CNOT}_{0\\to1}\\;}\\;\\alpha|00\\rangle+\\beta|11\\rangle,\\qquad P(00)=|\\alpha|^{2},\\;P(11)=|\\beta|^{2}',
+    {t:'eq', label:'Step 1 · Control first, measure last', tex:'|0\\rangle_{1}\\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)_{0}\\;\\xrightarrow{\\;\\mathrm{CNOT}_{0\\to1}\\;}\\;\\alpha|00\\rangle+\\beta|11\\rangle,\\qquad P(00)=|\\alpha|^{2},\\;P(11)=|\\beta|^{2}',
       note:'The CNOT flips $q_{1}$ only in the term where $q_{0}=1$. Then both qubits are read. The figure draws only the readout of $q_{0}$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Measure first, switch the gate', tex:'m=0:\\;|\\alpha|^{2},\\;|00\\rangle;\\qquad m=1:\\;|\\beta|^{2},\\;X\\text{ on }q_{1}\\to|11\\rangle',
@@ -1144,12 +1144,12 @@ realGallery({ id:'m5-real-run', nav:'Running a Circuit Around Us',
 
 /* ---------------------------------------------------------------- 5.L4 --- */
 { id:'m5-lab-j2', module:'M5', nav:'Laboratory J2 — Deferred Measurement', title:'Laboratory J2 — Deferred Measurement',
-  objective:'Let the reader compare measuring first against measuring last and find the one gate that breaks the equivalence.',
+  objective:'Let the reader compare measuring first against measuring last, then see what a gate on an already-read wire changes.',
   keywords:'laboratory deferred measurement principle mid circuit measurement equivalence hadamard breaks it joint distribution',
   steps:0, slide:true, blocks:[
   {t:'eyebrow', text:'Module 5 · Running a circuit'},
   {t:'title', text:'Laboratory J2 — Deferred Measurement'},
-  {t:'small', html:'Choose the state on $q_{0}$, then compare two circuits: the CNOT run first and both qubits read at the end, against $q_{0}$ read first with $X$ on $q_{1}$ switched by its bit. Both are simulated from the actual amplitudes. Two things to find: with the extra switch off the two joint distributions agree exactly, for every input; turn on the Hadamard placed on $q_{0}$ after its own reading, and they stop agreeing, because the measurement has already thrown away the phase that gate needed.'},
+  {t:'small', html:'Choose the state on $q_{0}$, then compare two circuits: the CNOT run first and both qubits read at the end, against $q_{0}$ read first with $X$ on $q_{1}$ switched by its bit. Both are simulated from the actual amplitudes. Two things to find: with the extra switch off the two joint distributions agree exactly, for every input; turn on the Hadamard placed on $q_{0}$ after its own reading, in the second circuit only, and they stop agreeing, because the two are now different circuits and the final reading of $q_{0}$ is no longer the bit that set the $X$.'},
   {t:'lab', id:'J2'}
 ]},
 
@@ -1361,7 +1361,7 @@ realGallery({ id:'m5-real-run', nav:'Running a Circuit Around Us',
     {t:'fig', frame:true, grow:true, svg:()=>figRamsey(),
       caption:'The output of the three-gate circuit against the phase written in the middle. This is the fringe of chapter 0, made by a circuit instead of an interferometer.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'Why this circuit measures $T_{2}$', html:'Replace $P(\\varphi)$ by a wait $t$, so $\\varphi=\\Delta\\omega\\,t$ and the counts oscillate. The coherence decays as $e^{-t/T_{2}}$, and here that decay is the shrinking size of the oscillation.'}]},
+      {t:'note', kind:'def', head:'Why this circuit measures $T_{2}^{*}$', html:'Replace $P(\\varphi)$ by a wait $t$, so $\\varphi=\\Delta\\omega\\,t$ and the counts oscillate. The coherence decays as $e^{-t/T_{2}^{*}}$, and here that decay is the shrinking size of the oscillation. An echo in the middle is needed to measure $T_{2}$.'}]},
   ], right:[
     {t:'eq', key:true, label:'Hadamard sandwich', tex:'\\begin{aligned} |0\\rangle &\\xrightarrow{\\;H\\;} \\tfrac{1}{\\sqrt2}\\left(|0\\rangle+|1\\rangle\\right) \\xrightarrow{\\;P(\\varphi)\\;} \\tfrac{1}{\\sqrt2}\\left(|0\\rangle+e^{i\\varphi}|1\\rangle\\right) \\\\ &\\xrightarrow{\\;H\\;} \\tfrac12\\left(1+e^{i\\varphi}\\right)|0\\rangle + \\tfrac12\\left(1-e^{i\\varphi}\\right)|1\\rangle \\\\ p(0) &= \\cos^{2}\\tfrac{\\varphi}{2} \\end{aligned}',
       note:'Every algorithm here arranges a relative phase and then turns it into a probability. The middle state gives one half on each outcome for every $\\varphi$, so a reading there learns nothing. The second Hadamard brings both amplitudes into one outcome, where they add or cancel.'},
@@ -1411,7 +1411,7 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
   photo:['m5_clock','A caesium-fountain atomic-clock laboratory, with the vacuum chamber and optics that launch and interrogate the atoms','A caesium fountain clock counts the ticks of a caesium transition with a Ramsey sequence, the same phase-to-probability step as the circuit here.'],
   figs:[
     [figRealFringe, 'The fringe $p(0)=\\cos^{2}(\\varphi/2)$ against the phase between the two Hadamards, repeating every $360^{\\circ}$.'],
-    [figRealDecay, 'With a small detuning the phase grows with the wait time, so the fringe repeats in $t$. It sits inside a decaying envelope $e^{-t/T_{2}}$, and that envelope is what a coherence time measures.']
+    [figRealDecay, 'With a small detuning the phase grows with the wait time, so the fringe repeats in $t$. It sits inside a decaying envelope $e^{-t/T_{2}^{*}}$, and that envelope is what this coherence time measures; an echo is needed for $T_{2}$.']
   ],
   notes:[
     {t:'note', kind:'def', head:'A clock reads a fringe, not a clock face', html:'An atomic clock steers a probe frequency until the fringe sits at its steepest point, then counts the oscillations of that frequency. The fringe is the fixed point it is locked to.'},
@@ -1513,10 +1513,10 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'The sum is not a mixture yet', html:'Before Alice reads, the four terms are a superposition, not four things that have already happened. Chapter 3 separated a superposition from a mixture, and the difference holds here too.'}]},
   ], right:[
-    {t:'eq', key:true, label:'Steps 1 and 2', tex:'\\begin{aligned} |\\Psi_{0}\\rangle &= \\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)_{0} \\otimes \\tfrac{1}{\\sqrt2}\\left(|00\\rangle+|11\\rangle\\right)_{21} \\\\ &= \\tfrac{1}{\\sqrt2}\\Big[\\alpha\\left(|000\\rangle+|110\\rangle\\right) + \\beta\\left(|001\\rangle+|111\\rangle\\right)\\Big] \\\\ |\\Psi_{1}\\rangle &= \\tfrac{1}{\\sqrt2}\\Big[\\alpha\\left(|000\\rangle+|110\\rangle\\right) + \\beta\\left(|011\\rangle+|101\\rangle\\right)\\Big] \\end{aligned}',
+    {t:'eq', key:true, label:'Steps 1 and 2', tex:'\\begin{aligned} |\\Psi_{0}\\rangle &= \\tfrac{1}{\\sqrt2}\\left(|00\\rangle+|11\\rangle\\right)_{21} \\otimes \\left(\\alpha|0\\rangle+\\beta|1\\rangle\\right)_{0} \\\\ &= \\tfrac{1}{\\sqrt2}\\Big[\\alpha\\left(|000\\rangle+|110\\rangle\\right) + \\beta\\left(|001\\rangle+|111\\rangle\\right)\\Big] \\\\ |\\Psi_{1}\\rangle &= \\tfrac{1}{\\sqrt2}\\Big[\\alpha\\left(|000\\rangle+|110\\rangle\\right) + \\beta\\left(|011\\rangle+|101\\rangle\\right)\\Big] \\end{aligned}',
       note:'Multiply out the product, then let $\\mathrm{CNOT}_{0\\to1}$ flip $q_{1}$ where $q_{0}=1$: only the $\\beta$ terms change.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Steps 3 and 4', tex:'\\begin{aligned} |\\Psi_{2}\\rangle = \\tfrac12\\Big[&\\;\\alpha|000\\rangle+\\alpha|001\\rangle+\\alpha|110\\rangle+\\alpha|111\\rangle \\\\ &+ \\beta|010\\rangle-\\beta|011\\rangle+\\beta|100\\rangle-\\beta|101\\rangle\\Big] \\\\ = \\tfrac12 &\\sum_{m_{1},m_{0}} |m_{1}m_{0}\\rangle_{10} \\otimes X^{m_{1}}Z^{m_{0}}|\\psi\\rangle_{2} \\end{aligned}',
+      {t:'eq', label:'Steps 3 and 4', tex:'\\begin{aligned} |\\Psi_{2}\\rangle = \\tfrac12\\Big[&\\;\\alpha|000\\rangle+\\alpha|001\\rangle+\\alpha|110\\rangle+\\alpha|111\\rangle \\\\ &+ \\beta|010\\rangle-\\beta|011\\rangle+\\beta|100\\rangle-\\beta|101\\rangle\\Big] \\\\ = \\tfrac12 &\\sum_{m_{1},m_{0}} \\left(X^{m_{1}}Z^{m_{0}}|\\psi\\rangle\\right)_{2} \\otimes |m_{1}m_{0}\\rangle_{10} \\end{aligned}',
         note:'$H$ on $q_{0}$ gives eight terms. Group them by $(q_{1},q_{0})=(m_{1},m_{0})$: what is left on $q_{2}$ is $|\\psi\\rangle$ with a Pauli in front, for every $\\alpha$ and $\\beta$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$|\\psi\\rangle=0.6\\,|0\\rangle+0.8\\,|1\\rangle$, and Alice reads $m_{1}m_{0}=10$.<div class="nsep"></div>What does Bob hold before any correction?',
@@ -1953,7 +1953,7 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
     {t:'eq', key:true, label:'Two counts', tex:'Q_{\\text{quantum}} \\approx \\tfrac{\\pi}{4}\\sqrt{N}, \\qquad Q_{\\text{classical}} \\approx \\tfrac{N}{2}',
       note:'The result is real and provable, and no quantum algorithm does better than order $\\sqrt{N}$ in this model. Three components carry heavy weight. The <b>input model</b>: loading $N$ records into a quantum memory takes $N$ steps. The <b>hardware</b>: $\\sqrt{N}$ oracle calls need error correction. The <b>baseline</b>: real problems are rarely unstructured.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Example', tex:'\\begin{aligned} N = 1024: \\quad \\text{quantum } &25 \\times 10\\,\\mu\\text{s} = 250\\,\\mu\\text{s} \\\\ \\text{classical } &512 \\times 10\\,\\text{ns} = 5.1\\,\\mu\\text{s} \\end{aligned}',
+      {t:'eq', label:'Example', tex:'\\begin{aligned} N = 1024: \\quad \\text{quantum } &25 \\times 10\\,\\mu\\text{s} = 250\\,\\mu\\text{s} \\\\ \\text{classical } &512 \\times 10\\,\\text{ns} = 5.12\\,\\mu\\text{s} \\approx 5.1\\,\\mu\\text{s} \\end{aligned}',
         note:'Twenty times fewer queries, and fifty times slower. Both ratios are correct and they point in opposite directions. The honest question is the $N$ at which $\\sqrt{N}$ slow queries beat $N/2$ fast ones.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'The same query times, $10\\,\\mu\\text{s}$ and $10\\,\\text{ns}$, at $N=2^{20}$ with one marked item.<div class="nsep"></div>Which run finishes first?',
@@ -2095,7 +2095,7 @@ realGallery({ id:'m5-real-grover', nav:'Grover Search Around Us',
   ]},
   {t:'reveal', at:1, items:[
     {t:'grid', cols:2, gap:'24px', items:[
-      [{t:'note', kind:'ok', head:'Five lines to be able to write without looking', html:'$\\mathrm{SE}=\\sqrt{p(1-p)/N}$ &nbsp;·&nbsp; $U_{f}|x\\rangle|{-}\\rangle=(-1)^{f(x)}|x\\rangle|{-}\\rangle$ &nbsp;·&nbsp; $|\\Psi\\rangle=\\tfrac12\\sum|m_{1}m_{0}\\rangle X^{m_{1}}Z^{m_{0}}|\\psi\\rangle$ &nbsp;·&nbsp; $\\sin\\theta=\\sqrt{M/N}$ &nbsp;·&nbsp; $P(r)=\\sin^{2}((2r+1)\\theta)$.'}],
+      [{t:'note', kind:'ok', head:'Five lines to be able to write without looking', html:'$\\mathrm{SE}=\\sqrt{p(1-p)/N}$ &nbsp;·&nbsp; $U_{f}|x\\rangle|{-}\\rangle=(-1)^{f(x)}|x\\rangle|{-}\\rangle$ &nbsp;·&nbsp; $|\\Psi\\rangle=\\tfrac12\\sum\\left(X^{m_{1}}Z^{m_{0}}|\\psi\\rangle\\right)|m_{1}m_{0}\\rangle$ &nbsp;·&nbsp; $\\sin\\theta=\\sqrt{M/N}$ &nbsp;·&nbsp; $P(r)=\\sin^{2}((2r+1)\\theta)$.'}],
       [{t:'note', kind:'warn', head:'Four errors that cost a whole question', html:'Reporting a gate count where a depth was asked for. Reading a printed bit string backwards. Saying teleportation finished before the bits arrived. Running more Grover iterations than the optimum.'}]
     ]}
   ]},
@@ -2122,8 +2122,8 @@ realGallery({ id:'m5-real-grover', nav:'Grover Search Around Us',
             'Build it again as a tree, starting the $H$ at the middle qubit and letting independent CNOTs share a layer.',
             'For $n=4,8,16,32$, print the depth of each version and check both give the same final amplitudes.'],
      look:'The gate count is $n$ for both circuits every time. The chain’s depth equals its gate count; the tree’s grows only as $1+\\log_2 n$. At $n=32$ the two depths already differ by a factor of five, and the amplitudes never do.'},
-    {title:'Watch a measurement forget a phase', glyph:G.defer,
-     aim:'Simulate the deferred-measurement circuit both ways and find the one gate that breaks the equivalence.',
+    {title:'Defer a measurement, then act on the read wire', glyph:G.defer,
+     aim:'Simulate the deferred-measurement circuit both ways, then see what a gate on an already-read wire changes.',
      learn:['Projecting a state onto a measurement outcome and renormalising the branch that survives.',
             'Why a qubit used only to control later gates can be measured at the very end with no change of statistics.',
             'What is different about a gate applied to a qubit after it has already been read.'],
@@ -2131,7 +2131,7 @@ realGallery({ id:'m5-real-grover', nav:'Grover Search Around Us',
             'Circuit A: apply $\\mathrm{CNOT}_{0\\to1}$, then read both qubits; record $P(q_1q_0)$ over the four outcomes.',
             'Circuit B: read $q_0$ first, giving $m_0$; project and renormalise; apply $X$ on $q_1$ only where $m_0=1$; read both.',
             'Check A and B agree for every $\\theta,\\varphi$ you try, then insert a Hadamard on $q_0$ in circuit B, after its own reading, and compare again.'],
-     look:'Without the extra Hadamard the two distributions match to rounding error, whatever $\\theta$ and $\\varphi$ are. With it they disagree, and the gap changes with $\\varphi$ — the reading has already thrown away the phase the Hadamard needed, and no rule says a gate may cross a measurement of its own wire.'},
+     look:'Without the extra Hadamard the two distributions match to rounding error, whatever $\\theta$ and $\\varphi$ are. With it they disagree, but the gap depends on $\\theta$ and not on $\\varphi$: circuit A has no Hadamard, so the two are now different circuits. The final reading of $q_0$ in B is no longer the bit $m_0$ that set the $X$; the same Hadamard after the CNOT in A would make the joint counts agree again.'},
     {title:'Send a state where fidelity is the only judge', glyph:G.shots,
      aim:'Run the teleportation circuit for many random input states and report the fidelity, not one good example.',
      learn:['Building the three-qubit teleportation circuit as index-pairing gates on eight amplitudes.',

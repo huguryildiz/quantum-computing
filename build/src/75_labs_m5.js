@@ -598,8 +598,8 @@ Object.assign(LABS, (function(){
        controlled X on q1, or apply the CNOT first and measure q0 last. Both
        are simulated as eight, sorry, four amplitudes and their outcome
        statistics are compared. Turning on a Hadamard placed on q0 after its
-       own measurement breaks the equivalence, and the laboratory shows
-       exactly how much it breaks it by.
+       own measurement, in circuit B only, makes the two circuits different,
+       and the laboratory shows by how much.
    J3 · Routing on a line — the reader places two qubits on a chip whose
        qubits sit in a line and asks for a CNOT between them. The laboratory
        builds the actual SWAP sequence, applies it and the CNOT to a real
@@ -827,9 +827,10 @@ Object.assign(LABS, (function(){
 
      Both are simulated as four amplitudes and the reader compares the two
      distributions directly. A third switch adds a Hadamard on q0 after its
-     own measurement in circuit B — a gate on a wire that has already been
-     read — and the two distributions stop agreeing, because the measurement
-     threw away the phase that gate needed.
+     own measurement in circuit B only — a gate on a wire that has already been
+     read. The two distributions then differ because the circuits differ; the
+     gap depends on theta and not on phi, and the same Hadamard after the
+     CNOT in circuit A would restore the agreement.
      ======================================================================= */
   const J2 = (() => {
     let st = { theta:120, phi:60, hAfter:0 };
@@ -917,14 +918,15 @@ Object.assign(LABS, (function(){
         <div><dt>Largest disagreement</dt><dd class="${maxDiff<1e-9?'okv':'warnv'}">${fmt(maxDiff,5)}</dd></div>`;
 
       const verdict = st.hAfter
-        ? `<div class="note err"><span class="note-h">A gate crossed the reading, and the equivalence broke</span>
-             The Hadamard now runs on ${T('q_{0}',false)} after it has already been measured, so it
-             acts on a basis state rather than on ${T('|\\psi\\rangle',false)}, and the phase between
-             ${T('\\alpha',false)} and ${T('\\beta',false)} that it needed is gone. The two
-             distributions disagree by ${T(fmt(maxDiff,4),false)}, which the right-hand curve shows
-             growing and shrinking with ${T('\\varphi',false)} rather than sitting at zero. Nothing
-             here contradicts deferred measurement: the rule only ever covered a qubit used to
-             control later gates, never one still operated on afterwards.</div>`
+        ? `<div class="note err"><span class="note-h">A gate on the read wire: the two are now different circuits</span>
+             The Hadamard now runs on ${T('q_{0}',false)} after it has been read, so the final reading
+             of ${T('q_{0}',false)} is no longer the bit ${T('m_{0}',false)} that switched the
+             ${T('X',false)}. Circuit A has no Hadamard, and the two distributions disagree by
+             ${T(fmt(maxDiff,4),false)}. The gap depends on ${T('\\theta',false)} and not on
+             ${T('\\varphi',false)}, so the right-hand curve is flat: the CNOT had already copied the
+             bit onto ${T('q_{1}',false)}, so a Hadamard on ${T('q_{0}',false)} alone cannot see the phase in either circuit.
+             The same Hadamard after the CNOT in A would make the joint counts agree again;
+             deferred measurement still holds.</div>`
         : maxDiff < 1e-9
         ? `<div class="note ok"><span class="note-h">The two circuits agree, exactly</span>
              Measuring ${T('q_{0}',false)} first and switching ${T('X',false)} on ${T('q_{1}',false)}

@@ -254,7 +254,7 @@ window.C6 = [
  ['Given','A search over $N$ items with one marked. The quantum method needs $\\tfrac{\\pi}{4}\\sqrt N$ queries at $4000$ gates each. The classical scan needs $N/2$ queries at $30$ operations each.'],
  ['Find','The $N$ above which the quantum method does less work.'],
  ['Step 1 · Write both totals','Total work is the number of queries times the work in one query, for each method. $$W_{Q}=\\tfrac{\\pi}{4}\\sqrt N\\cdot4000\\approx3142\\sqrt N,\\qquad W_{C}=\\tfrac{N}{2}\\cdot30=15N$$'],
- ['Step 2 · Set them equal','Divide both sides by $15\\sqrt N$, then square. $$\\begin{aligned}3142\\sqrt N&=15N\\\\\\sqrt N&=\\frac{3142}{15}\\approx209.4\\\\N&\\approx4.4\\times10^{4}\\end{aligned}$$'],
+ ['Step 2 · Set them equal','Keep $\\tfrac{\\pi}{4}\\cdot4000=1000\\pi$ exact. Divide both sides by $15\\sqrt N$, then square. $$\\begin{aligned}1000\\pi\\sqrt N&=15N\\\\\\sqrt N&=\\frac{1000\\pi}{15}\\approx209.4\\\\N&\\approx4.4\\times10^{4}\\end{aligned}$$'],
  ['Step 3 · Check below the crossing','Below the crossing the classical scan does less work. These are the numbers of the paragraph above. $$\\begin{aligned}N=1024:\\quad W_{Q}&\\approx3142\\times32\\approx1.0\\times10^{5}\\\\W_{C}&=15\\times1024\\approx1.5\\times10^{4}\\end{aligned}$$'],
  ['Check','The ratio at $N=1024$ is about $6.5$, the "six times worse" of the paragraph above.'],
  ['Common error','Comparing query counts alone. At $N=1024$, $25$ queries against $512$ looks like a win, but one quantum query here costs more than $100$ times the work of a classical one.']]},
@@ -335,7 +335,7 @@ window.C6 = [
  ['Check','Every shot reads $101$. The amplitude of $000$ is $0$, as a balanced function requires.'],
  ['Common error','Writing the bits left to right as $x_{0}x_{1}x_{2}$. The course writes $q_{2}q_{1}q_{0}$, so for $f=x_{0}\\oplus x_{1}$ the reading is $011$, not $110$.']]},
 
-{t:'box', kind:'err', hd:'The promise is not decoration', html:'Drop it and the algorithm is worthless. For a function that is neither constant nor balanced the amplitude of $0^{n}$ is some number between $-1$ and $1$, so a reading of $0^{n}$ no longer proves anything and a reading of something else no longer proves anything either. A function on four bits returning $1$ on six of its sixteen inputs gives an amplitude of $0.25$ and a probability of $0.0625$, and neither reading licenses a conclusion.'},
+{t:'box', kind:'err', hd:'The promise is not decoration', html:'Drop it and the algorithm loses its one-query guarantee. For a function that is neither constant nor balanced the amplitude of $0^{n}$ is some number between $-1$ and $1$, so a reading of $0^{n}$ no longer proves the function constant. A reading of something else still proves it is not constant, since that amplitude is exactly zero for a constant $f$, but it no longer proves the function balanced. A function on four bits returning $1$ on six of its sixteen inputs gives an amplitude of $0.25$ and a probability of $0.0625$, and neither reading says which of the two promised classes the function is in, because it is in neither.'},
 
 {t:'p', text:'What the separation is, stated carefully. A classical algorithm that must never be wrong has to keep asking until the answer is forced: in the worst case it sees $2^{n-1}$ equal values and still cannot tell, so it needs $2^{n-1}+1$ queries against the quantum circuit\u2019s one. That is a genuine exponential separation, and it is a separation between <b>exact</b> query complexities <b>under a promise</b>.'},
 
@@ -399,7 +399,7 @@ window.C6 = [
 /* ---- 6.5 ---- */
 {t:'h2', num:'6.5', text:'Phase estimation'},
 
-{t:'p', text:'One controlled $U$ put a phase onto one control qubit. Use $t$ control qubits, and let control $j$ apply $U$ raised to the power $2^{j}$, so that the phase it collects is doubled each time. The counting register is then exactly the state the Fourier transform produces from the number $2^{t}\\varphi$, so applying the <b>inverse</b> transform collapses the phase ramp onto the number that produced it.'},
+{t:'p', text:'One controlled $U$ put a phase onto one control qubit. Use $t$ control qubits, and let control $j$ apply $U$ raised to the power $2^{j}$, so that the phase it collects is doubled each time. When $2^{t}\\varphi$ is a whole number $m$, the counting register is then exactly $F|m\\rangle$, the state the Fourier transform produces from that number, so applying the <b>inverse</b> transform collapses the phase ramp onto the number that produced it.'},
 
 {t:'eqbox', cap:'what the counting register holds before the inverse transform', tex:'\\frac{1}{\\sqrt{2^{t}}}\\sum_{k=0}^{2^{t}-1} e^{2\\pi i k\\varphi}\\,|k\\rangle',
  after:'Measuring the $t$ qubits gives an integer $y$, and $y/2^{t}$ estimates $\\varphi$. The powers are powers of two because a $t$-bit binary fraction is $\\varphi \\approx 0.b_{1}b_{2}\\ldots b_{t}$ and multiplying by $2^{j}$ shifts the binary point $j$ places: the control that applies $U^{2^{j}}$ is reading one bit of the answer. The circuit is a binary expansion written in phases, and the inverse transform is the machine that reads a binary expansion out of phases.'},
@@ -411,7 +411,7 @@ window.C6 = [
 
 {t:'fig', svg:qpecirc, cap:'Three counting qubits, three controlled powers and the inverse transform. The eigenstate on the bottom wire is unchanged from beginning to end.'},
 
-{t:'p', text:'Take first the case where the phase happens to be a $t$-bit binary fraction, $\\varphi = m/2^{t}$. Then the counting register holds exactly the transform of $|m\\rangle$, the inverse transform returns $|m\\rangle$, and the other $2^{t}-1$ outcomes have amplitude exactly zero. It is worth seeing why: the amplitude of outcome $y$ is a geometric sum, and away from $y=m$ its terms are $2^{t}$ unit vectors spread evenly round the circle, which add to nothing. That is the cancellation of section 6.2, complete rather than approximate \u2014 and it is the special case, because almost every real number is not a $t$-bit fraction.'},
+{t:'p', text:'Take first the case where the phase happens to be a $t$-bit binary fraction, $\\varphi = m/2^{t}$. Then the counting register holds exactly the transform of $|m\\rangle$, the inverse transform returns $|m\\rangle$, and the other $2^{t}-1$ outcomes have amplitude exactly zero. It is worth seeing why: the amplitude of outcome $y$ is a geometric sum, and away from $y=m$ its terms are $2^{t}$ unit vectors that go evenly round the circle, some directions repeated, and they add to nothing. That is the cancellation of section 6.2, complete rather than approximate \u2014 and it is the special case, because almost every real number is not a $t$-bit fraction.'},
 
 {t:'ex', hd:'Derivation 6.5 · exact phase estimation', rows:[
  ['Step 1 · Write the amplitude of a reading','The inverse transform has the conjugate phase $e^{-2\\pi iky/2^{t}}$. Collect the two phases of each term into one power of $\\omega$. $$\\begin{aligned}a_{y}&=\\frac{1}{2^{t}}\\sum_{k=0}^{2^{t}-1}e^{2\\pi i\\,k\\varphi}e^{-2\\pi i\\,ky/2^{t}}=\\frac{1}{2^{t}}\\sum_{k=0}^{2^{t}-1}\\omega^{k}\\\\\\omega&=e^{2\\pi i\\delta},\\qquad\\delta=\\varphi-\\frac{y}{2^{t}}\\end{aligned}$$'],
@@ -420,12 +420,12 @@ window.C6 = [
  ['Check','With $t=3$ and $\\varphi=3/8$, the reading $3$ has probability one and the other seven readings have probability exactly zero.']]},
 
 {t:'eqbox', cap:'the general case', tex:'P(y) = \\frac{1}{2^{2t}}\\left|\\frac{\\sin\\!\\big(\\pi\\,2^{t}\\delta\\big)}{\\sin(\\pi\\delta)}\\right|^{2}, \\qquad \\delta = \\varphi - \\frac{y}{2^{t}}',
- after:'Two guarantees follow and both are worth remembering: the single nearest outcome carries at least $4/\\pi^{2}\\approx0.405$, and the two nearest together at least $8/\\pi^{2}\\approx0.811$. Neither floor moves as the register grows. To get $n$ correct bits with failure probability at most $\\varepsilon$, take $t = n + \\lceil \\log_{2}(2 + 1/2\\varepsilon) \\rceil$ counting qubits: the extra qubits are cheap, since halving the failure probability adds about one, while accuracy is expensive, because each extra bit of $n$ doubles the applications of $U$.'},
+ after:'At $\\delta=0$ the ratio reads $0/0$; there $P(y)=1$, the exact case above. Two guarantees follow and both are worth remembering: the single nearest outcome carries at least $4/\\pi^{2}\\approx0.405$, and the two nearest together at least $8/\\pi^{2}\\approx0.811$. Neither floor moves as the register grows. To get $n$ correct bits with failure probability at most $\\varepsilon$, take $t = n + \\lceil \\log_{2}(2 + 1/2\\varepsilon) \\rceil$ counting qubits: the extra qubits are cheap, since halving the failure probability adds about one, while accuracy is expensive, because each extra bit of $n$ doubles the applications of $U$.'},
 
 {t:'ex', hd:'Derivation 6.5 · the floor on the nearest reading', rows:[
  ['Step 1 · Take the modulus of the sum','Start from the geometric sum of the exact case. Use $|1-e^{i\\alpha}|=2|\\sin(\\alpha/2)|$ in the numerator and in the denominator. $$\\begin{aligned}|a_{y}|&=\\frac{1}{2^{t}}\\left|\\frac{1-e^{2\\pi i\\,2^{t}\\delta}}{1-e^{2\\pi i\\delta}}\\right|\\\\&=\\frac{\\left|\\sin\\!\\big(\\pi\\,2^{t}\\delta\\big)\\right|}{2^{t}\\left|\\sin(\\pi\\delta)\\right|}\\end{aligned}$$'],
  ['Step 2 · Choose the nearest reading','The readings are whole numbers one step apart, taken around a circle, so $2^{t}$ is the same reading as $0$. A whole turn added to $\\delta$ does not change $|a_{y}|$, so $\\delta$ is measured to the nearest reading on that circle. $$\\begin{aligned}\\tilde y&=\\operatorname{round}\\big(2^{t}\\varphi\\big),\\quad y=\\tilde y\\bmod2^{t},\\quad\\delta=\\varphi-\\frac{\\tilde y}{2^{t}}\\\\\\left|2^{t}\\delta\\right|&\\le\\tfrac12\\end{aligned}$$'],
- ['Step 3 · Bound the two sines','On $[0,\\tfrac12]$ the curve $\\sin\\pi u$ lies above its chord $2u$. For $v\\ge0$, $\\sin v\\le v$, and the sine is odd, so $|\\sin v|\\le|v|$. $$|\\sin\\pi u|\\ge2|u|\\ \\ \\text{for }|u|\\le\\tfrac12,\\qquad|\\sin\\pi\\delta|\\le\\pi|\\delta|$$'],
+ ['Step 3 · Bound the two sines','On $[0,\\tfrac12]$ the curve $\\sin\\pi u$ lies above its chord $2u$. For $v\\ge0$, $-v\\le\\sin v\\le v$, and the sine is odd, so $|\\sin v|\\le|v|$ for every $v$. $$|\\sin\\pi u|\\ge2|u|\\ \\ \\text{for }|u|\\le\\tfrac12,\\qquad|\\sin\\pi\\delta|\\le\\pi|\\delta|$$'],
  ['Step 4 · Combine','If $\\delta=0$ the phase is exact and $P(y)=1$. Otherwise use the first bound with $u=2^{t}\\delta$ in the numerator and the second in the denominator. Then $|\\delta|$ and $2^{t}$ cancel, and the bound holds for every $t$. $$\\begin{aligned}|a_{y}|&\\ge\\frac{2\\cdot2^{t}|\\delta|}{2^{t}\\,\\pi|\\delta|}=\\frac{2}{\\pi}\\\\P(y)&\\ge\\frac{4}{\\pi^{2}}\\approx0.405\\end{aligned}$$']]},
 
 {t:'fig', svg:qpedist, cap:'The same phase read with three counting qubits and with six. The peak sharpens onto a finer grid and the tails shrink, and at no register size does one outcome carry all the probability.'},
@@ -433,9 +433,9 @@ window.C6 = [
 {t:'ex', hd:'Example 6.6 · a phase that fits nothing', rows:[
  ['Given','$\\varphi = 0.3$ and $t=3$, so $2^{t}\\varphi = 2.4$.'],
  ['Find','The two most likely readings and their probabilities.'],
- ['Step 1 · Find where the peak sits','The two nearest readings are $2$ and $3$. Each $\\delta$ is the distance from the phase to that reading, in turns. $$\\begin{aligned}2^{t}\\varphi&=8\\times0.3=2.4\\\\\\delta_{2}&=0.3-\\tfrac28=0.05\\\\\\delta_{3}&=0.3-\\tfrac38=-0.075\\end{aligned}$$'],
- ['Step 2 · Compute the reading 2','Put $2^{t}\\delta=0.4$ and $\\delta=0.05$ into the formula of the general case, then square. $$\\begin{aligned}P(2)&=\\frac{1}{64}\\left(\\frac{\\sin(0.4\\pi)}{\\sin(0.05\\pi)}\\right)^{2}=\\frac{1}{64}\\left(\\frac{0.9511}{0.1564}\\right)^{2}\\\\&\\approx\\frac{36.96}{64}\\approx0.578\\end{aligned}$$'],
- ['Step 3 · Compute the reading 3','$\\sin0.6\\pi=\\sin0.4\\pi$, so only the denominator changes. $$P(3)=\\frac{1}{64}\\left(\\frac{\\sin(0.6\\pi)}{\\sin(0.075\\pi)}\\right)^{2}=\\frac{1}{64}\\left(\\frac{0.9511}{0.2334}\\right)^{2}\\approx0.259$$'],
+ ['Step 1 · Find where the peak sits','The two nearest readings are $2$ and $3$. Each $\\delta$ is the signed difference between the phase and that reading, in turns. $$\\begin{aligned}2^{t}\\varphi&=8\\times0.3=2.4\\\\\\delta_{2}&=0.3-\\tfrac28=0.05\\\\\\delta_{3}&=0.3-\\tfrac38=-0.075\\end{aligned}$$'],
+ ['Step 2 · Compute the reading 2','Put $2^{t}\\delta=0.4$ and $\\delta=0.05$ into the formula of the general case, then square. $$\\begin{aligned}P(2)&=\\frac{1}{64}\\left(\\frac{\\sin(0.4\\pi)}{\\sin(0.05\\pi)}\\right)^{2}\\approx\\frac{1}{64}\\left(\\frac{0.9511}{0.1564}\\right)^{2}\\\\&\\approx\\frac{36.96}{64}\\approx0.578\\end{aligned}$$'],
+ ['Step 3 · Compute the reading 3','$\\sin0.6\\pi=\\sin0.4\\pi$, so only the denominator changes. $$P(3)=\\frac{1}{64}\\left(\\frac{\\sin(0.6\\pi)}{\\sin(0.075\\pi)}\\right)^{2}\\approx\\frac{1}{64}\\left(\\frac{0.9511}{0.2334}\\right)^{2}\\approx0.259$$'],
  ['Check','Together $0.837$, above the guaranteed $8/\\pi^{2}\\approx0.811$ as it must be. The remaining $0.163$ is spread over the other six outcomes, and a run that lands there returns a badly wrong phase with no warning attached.'],
  ['Common error','Rounding $2.4$ to $2$ and treating the reading as certain. A phase that is not a three-bit fraction always spreads, and here about one run in six lands on neither neighbour.']]},
 
@@ -450,14 +450,14 @@ window.C6 = [
  ['Find','The number of marked items, and the number of Grover iterations the search should run.'],
  ['Step 1 · Find the marked count','$M$ is a whole number, so round the estimate. $$M=N\\sin^{2}\\theta\\approx2048\\times0.01571\\approx32.2\\;\\to\\;M=32$$'],
  ['Step 2 · Recompute the angle from the whole number','From here on the example assumes that the rounded estimate is the true count. $$\\theta=\\arcsin\\sqrt{M/N}=\\arcsin\\sqrt{32/2048}=\\arcsin0.125\\approx7.18^{\\circ}$$'],
- ['Step 3 · Find the iterations','Use the exact angle, with $\\pi/4$ written as $90^{\\circ}/2$. After $r$ iterations the angle from the unmarked direction is $(2r+1)\\theta$. $$\\begin{aligned}r_{*}&=\\frac{90^{\\circ}}{2\\theta}-\\tfrac12=\\frac{90^{\\circ}}{14.36^{\\circ}}-\\tfrac12\\approx5.77\\;\\to\\;6\\\\P(6)&=\\sin^{2}(13\\theta)\\approx\\sin^{2}93.3^{\\circ}\\approx0.997\\end{aligned}$$'],
+ ['Step 3 · Find the iterations','Use the exact angle, with $\\pi/4$ written as $90^{\\circ}/2$. After $r$ iterations the angle from the unmarked direction is $(2r+1)\\theta$. $$\\begin{aligned}r_{*}&=\\frac{90^{\\circ}}{2\\theta}-\\tfrac12\\approx\\frac{90^{\\circ}}{14.36^{\\circ}}-\\tfrac12\\approx5.77\\;\\to\\;6\\\\P(6)&=\\sin^{2}(13\\theta)\\approx\\sin^{2}93.3^{\\circ}\\approx0.997\\end{aligned}$$'],
  ['Check','Six iterations turn the state $3.3^{\\circ}$ past the right angle, and the success probability is still $0.997$.'],
  ['Common error','Using the count for one marked item, $\\tfrac{\\pi}{4}\\sqrt{2048}\\approx36$ iterations. With $32$ marked items that turns the state far past the target.']]},
 
 /* ---- 6.6 ---- */
 {t:'h2', num:'6.6', text:'Order finding'},
 
-{t:'p', text:'Fix a composite $N$ and a number $a$ with no factor in common with it. The <b>order</b> of $a$ modulo $N$ is the smallest positive $r$ with $a^{r}\\equiv1$. Because $a$ and $N$ share no factor, multiplying by $a$ is a permutation of $0,1,\\ldots,N-1$ \u2014 nothing is lost and nothing collides \u2014 and a permutation is a unitary, so it is a legal gate. The work register holds $m$ qubits with $2^{m}\\ge N$, and the basis states above $N$ are completed as any permutation, usually the identity.'},
+{t:'p', text:'Fix a composite $N$ and a number $a$ with no factor in common with it. The <b>order</b> of $a$ modulo $N$ is the smallest positive $r$ with $a^{r}\\equiv1$. Because $a$ and $N$ share no factor, multiplying by $a$ is a permutation of $0,1,\\ldots,N-1$ \u2014 nothing is lost and nothing collides \u2014 and a permutation is a unitary, so it is a legal gate. The work register holds $m$ qubits with $2^{m}\\ge N$, and the basis states from $N$ to $2^{m}-1$ are completed as any permutation, usually the identity.'},
 
 {t:'eqbox', cap:'the multiplier, and what its eigenphases carry', tex:['U_{a}\\,|y\\rangle = |\\,a\\,y \\bmod N\\,\\rangle', 'U_{a}\\,|u_{s}\\rangle = e^{2\\pi i s/r}\\,|u_{s}\\rangle, \\qquad |u_{s}\\rangle = \\frac{1}{\\sqrt r}\\sum_{k=0}^{r-1} e^{-2\\pi i sk/r}\\,|a^{k} \\bmod N\\rangle'],
  after:'The order sits in the denominators of the eigenphases, and phase estimation reads eigenphases: that is the whole reduction. One obstacle remains \u2014 preparing $|u_{s}\\rangle$ needs $r$, which is what is being looked for \u2014 and the way round it is that the $r$ eigenvectors add up to something trivial. Since $r^{-1/2}\\sum_{s}|u_{s}\\rangle = |1\\rangle$, starting the work register in the state one costs a single gate, and the circuit then samples one eigenphase $s/r$ with $s$ uniform on $0,\\ldots,r-1$. The limitation of section 6.2 has become the preparation.'},
@@ -476,7 +476,7 @@ window.C6 = [
 
 {t:'box', kind:'err', hd:'"Shor\u2019s algorithm is the quantum Fourier transform" is the wrong summary', html:'At two thousand bits the arithmetic is about two thousand times the transform. What makes the algorithm work is that modular exponentiation can be done coherently and reversibly, so the phase information survives it; what makes it expensive is that the same modular exponentiation has to be done coherently and reversibly. Chapter 4\u2019s ancillas and uncomputing are where that cost comes from.'},
 
-{t:'p', text:'The measurement returns an integer $y$, and $y/Q$ is close to some $s/r$ \u2014 but $Q$ is a power of two and $r$ is not, so it never equals it. What is needed is a way to find a fraction with a small denominator near a given number, and that is an old classical algorithm: repeatedly take the whole part and invert the remainder. The fractions this builds, the <b>convergents</b>, are the best approximations with small denominators, and the one wanted is the last whose denominator is below $N$.'},
+{t:'p', text:'The measurement returns an integer $y$, and $y/Q$ is close to some $s/r$ \u2014 but in general it does not equal it, because $r$ is usually not a power of two. When $r$ is a power of two, as for $a=2$ and $N=15$ with $r=4$, a reading can equal $s/r$ exactly. What is needed is a way to find a fraction with a small denominator near a given number, and that is an old classical algorithm: repeatedly take the whole part and invert the remainder. The fractions this builds, the <b>convergents</b>, are the best approximations with small denominators, and the one wanted is the last whose denominator is below $N$.'},
 
 {t:'eqbox', cap:'why the reading is enough', tex:'\\left| \\frac{y}{Q} - \\frac{s}{r} \\right| \\le \\frac{1}{2Q}, \\qquad Q > N^{2} \\;\\Longrightarrow\\; \\frac{s}{r} \\text{ is the only such fraction}',
  after:'The uniqueness needs $Q>N^{2}$, so the counting register carries about $2L$ qubits for an $L$-bit $N$. That is not a detail: it doubles the counting register and doubles the number of controlled modular multiplications, and it is where the qubit counts in published resource estimates come from. The candidate is then confirmed by computing $a^{r} \\bmod N$ once, which is fast, and rejected if the answer is not one.'},
@@ -484,10 +484,10 @@ window.C6 = [
 {t:'ex', hd:'Example 6.8 · one reading, one order', rows:[
  ['Given','$N=21$, $a=2$, $t=9$ so $Q=512$, and a reading of $y=427$.'],
  ['Find','The order.'],
- ['Step 1 · Expand the fraction','$427/512=0.833984$. Take the whole part, invert the remainder, repeat. These are the division steps of Euclid’s algorithm on $427$ and $512$. $$\\begin{aligned}512&=1\\cdot427+85,&427&=5\\cdot85+2\\\\85&=42\\cdot2+1,&2&=2\\cdot1\\end{aligned}$$ $$\\frac{427}{512}=[0;1,5,42,2]$$'],
+ ['Step 1 · Expand the fraction','$427/512\\approx0.833984$. Take the whole part, invert the remainder, repeat. These are the division steps of Euclid’s algorithm on $427$ and $512$. $$\\begin{aligned}512&=1\\cdot427+85,&427&=5\\cdot85+2\\\\85&=42\\cdot2+1,&2&=2\\cdot1\\end{aligned}$$ $$\\frac{427}{512}=[0;1,5,42,2]$$'],
  ['Step 2 · List the convergents','Each convergent is the fraction cut off after one more term. Keep the last one whose denominator is below $N=21$. $$\\tfrac01,\\ \\tfrac11,\\ \\tfrac56,\\ \\tfrac{211}{253},\\ \\tfrac{427}{512}\\;\\Longrightarrow\\;r=6\\text{ is the candidate}$$'],
  ['Step 3 · Confirm the candidate','No proper divisor of $6$ gives $1$, so the order is exactly $6$. $$2^{6}=64=3\\cdot21+1\\equiv1,\\qquad2^{1}\\equiv2,\\ 2^{2}\\equiv4,\\ 2^{3}\\equiv8$$'],
- ['Check','The true fraction is $5/6 = 0.833333$, and the reading missed it by $0.00065$ — below $1/2Q = 0.00098$, exactly as the bound promises. The reading was never exact and did not need to be.'],
+ ['Check','The true fraction is $5/6\\approx0.833333$, and the reading missed it by $0.00065$ — below $\\tfrac{1}{2Q}\\approx0.00098$, exactly as the bound promises. The reading was never exact and did not need to be.'],
  ['Common error','Stopping at the first small denominator. $\\tfrac11$ comes before $\\tfrac56$, and $2^{1}=2\\not\\equiv1$. Keep going while the denominator stays below $N$.']]},
 
 {t:'p', text:'A run can fail in four ways, and all four are detected by arithmetic that costs nothing. The measurement can land on $s=0$, which says nothing about $r$. The values $s$ and $r$ can share a factor, so the convergent is a proper divisor of $r$ and the check fails. The order can turn out odd, so there is no square root to take. And $a^{r/2}$ can be $-1$ modulo $N$, in which case both greatest common divisors come out trivial. The first two are repaired by running the circuit again; the last two by choosing a different $a$.'},
@@ -495,7 +495,7 @@ window.C6 = [
 {t:'box', kind:'ok', hd:'A failure that announces itself is not a real problem', html:'For $N=pq$ the probability that the order is even and its half power is not $-1$ is at least a half, so a constant number of attempts suffices and the repetition costs a factor rather than an exponent. What makes this tolerable is that success is <b>checkable</b>: multiply the candidate factors and see whether they give $N$. Compare Deutsch\u2013Jozsa or Grover, where a wrong answer looks exactly like a right one and the confidence has to come from the analysis instead.'},
 
 /* ---- 6.7 ---- */
-{t:'h2', num:'6.7', text:'Factoring'},
+{t:'h2', num:'6.7', text:'Factoring and period finding'},
 
 {t:'p', text:'The reduction from factoring to order finding is a page of school algebra. Suppose the order $r$ of $a$ is even. Then $a^{r}-1 \\equiv 0$, so the product of $a^{r/2}-1$ and $a^{r/2}+1$ is divisible by $N$ \u2014 and provided $a^{r/2}\\not\\equiv\\pm1$, neither factor is divisible by $N$ on its own. The prime factors of $N$ must therefore be split between the two.'},
 
@@ -529,35 +529,35 @@ window.C6 = [
 
 {t:'box', kind:'warn', hd:'What a small demonstration shows', html:'Fifteen has been factored on hardware many times, and the circuits used are almost always simplified using knowledge of the answer: a multiplier built for a known order is not the general circuit. A demonstration at this size shows that the pieces fit together. It is not evidence about what a large number would cost, and the difference between the two is about ten orders of magnitude.'},
 
-{t:'p', text:'RSA publishes a modulus $N=pq$ and keeps the factorisation secret; anyone who can factor $N$ has the private key. Diffie\u2013Hellman and elliptic-curve schemes rest on the discrete logarithm, which the same machinery solves. Symmetric ciphers and hash functions are in a different position: the best known quantum attack is Grover, a square root, and doubling the key length restores the margin. Their security was never a proof in either case \u2014 it is the absence of a known efficient attack at the sizes in use, and that is what changed when the attack became known and only the machine was missing.'},
+{t:'p', text:'RSA publishes a modulus $N=pq$ and keeps the factorisation secret; anyone who can factor $N$ has the private key. Diffie\u2013Hellman and elliptic-curve schemes rest on the discrete logarithm, which the same machinery solves. Symmetric ciphers and hash functions are in a different position: the best known quantum attack is Grover, a square root, and doubling the key length, or for a hash function the output length, restores the margin. Their security was never a proof in either case \u2014 it is the absence of a known efficient attack at the sizes in use, and that is what changed when the attack became known and only the machine was missing.'},
 
 {t:'box', kind:'err', hd:'The migration deadline is set by the data, not by the machine', html:'Traffic can be recorded today at negligible cost and decrypted whenever a capable machine exists. So the question for any particular secret is how long it has to hold, and a secret that must last twenty years is already exposed. A <b>post-quantum</b> scheme is a classical algorithm \u2014 it runs on ordinary computers \u2014 chosen because it rests on a problem for which no efficient quantum attack is known. It is not quantum cryptography, which is a different subject about distributing keys over physical channels.'},
 
-/* ---- 6.8 ---- */
-{t:'h2', num:'6.8', text:'The Shor speedup'},
+/* ---- 6.7, continued ---- */
+{t:'h3', text:'The Shor speedup'},
 
 {t:'p', text:'Chapter 5 said a resource claim names five things. Written out for factoring, two of the five carry almost all the weight.'},
 
 {t:'fig', svg:claim, cap:'The claim against the five. The two in the error tone are the ones usually left unstated, and they are the ones that decide whether any of this happens on a real machine.'},
 
 {t:'ul', items:[
- '<b>Hardware model.</b> The logical circuit is about $L^{3}$ gates, but every logical gate is a code block of many physical qubits with rounds of error correction. Published estimates for a two-thousand-bit modulus run to millions of physical qubits and hours of running time.',
+ '<b>Hardware model.</b> The logical circuit is about $L^{3}$ gates, but every logical qubit is a code block of many physical qubits, and every logical gate needs rounds of error correction. Published estimates for a two-thousand-bit modulus run to millions of physical qubits and hours of running time.',
  '<b>Baseline.</b> The general number field sieve takes about $e^{c\\,L^{1/3}(\\log L)^{2/3}}$ operations, which is subexponential and not exponential. So the gap is superpolynomial rather than exponential, and it is a gap against the best <b>known</b> classical algorithm.']},
 
 {t:'box', kind:'ok', hd:'What the result does say, stated fairly', html:'On an ideal fault-tolerant quantum computer, factoring takes a number of operations polynomial in the bit length, where every known classical method takes subexponentially many. That is a genuine and important separation and the strongest known statement of its kind. It is a statement about two algorithms, not about the difficulty of the problem: no theorem says factoring is hard, and a fast classical factoring algorithm would remove the separation without making any of the quantum mechanics wrong.'},
 
 {t:'p', text:'One last placing. Nothing in the order-finding circuit used the fact that the operation was multiplication; it used that some function repeats, with distinct values within one period. Given a circuit for such a function, the same construction returns the period. Order finding is the case $f(x)=a^{x}\\bmod N$, the discrete logarithm is another case, and all of them are instances of one statement about hidden structure in a commutative group. That is where nearly all the known superpolynomial quantum speedups live. Grover is the conspicuous exception, and it is an exception because unstructured search has no such structure to find \u2014 which is exactly why its saving is only a square root.'},
 
-/* ---- 6.9 ---- */
-{t:'h2', num:'6.9', text:'Summary'},
+/* ---- 6.8 ---- */
+{t:'h2', num:'6.8', text:'Summary'},
 
 {t:'ul', items:[
  'Phase kickback is the one mechanism: $U_{f}|x\\rangle|{-}\\rangle=(-1)^{f(x)}|x\\rangle|{-}\\rangle$, and with any unitary, a controlled $U$ acting on one of its eigenstates puts $e^{2\\pi i\\varphi}$ on the control.',
  'A superposition costs one layer of Hadamards and buys nothing on its own. Every gain comes from making the unwanted amplitudes cancel before the measurement.',
- 'Deutsch\u2013Jozsa: the amplitude of $0^{n}$ is $2^{-n}\\sum_{x}(-1)^{f(x)}$, which is $\\pm1$ for a constant function and exactly $0$ for a balanced one. One query against $2^{n-1}+1$ exact classical queries, and against about $21$ randomised ones whatever $n$ is.',
+ 'Deutsch\u2013Jozsa: the amplitude of $0^{n}$ is $2^{-n}\\sum_{x}(-1)^{f(x)}$, which is $\\pm1$ for a constant function and exactly $0$ for a balanced one. One query against $2^{n-1}+1$ exact classical queries, and against about $21$ randomised ones for an error below $10^{-6}$, whatever $n$ is.',
  'The transform $F_{Q}|x\\rangle = Q^{-1/2}\\sum_{k}e^{2\\pi ixk/Q}|k\\rangle$ costs $\\tfrac12 n(n+1)$ gates and returns one index, never a spectrum.',
  'Phase estimation costs $2^{t}-1$ applications of $U$ against $\\tfrac12 t(t+1)$ gates in the inverse transform. A phase that is a $t$-bit fraction is read with certainty; otherwise the two nearest readings carry at least $8/\\pi^{2}$, and $t = n + \\lceil\\log_{2}(2+1/2\\varepsilon)\\rceil$ buys $n$ bits at confidence $1-\\varepsilon$.',
- 'Order finding: $U_{a}|y\\rangle=|ay \\bmod N\\rangle$ has eigenphases $s/r$, and the state one is their equal superposition. Continued fractions recover $r$ from a reading, one modular exponentiation confirms it, and $\\gcd(a^{r/2}\\pm1,N)$ gives the factors.',
+ 'Order finding: $U_{a}|y\\rangle=|ay \\bmod N\\rangle$ has eigenphases $s/r$, and the state one is the equal superposition of the eigenstates $|u_{s}\\rangle$. Continued fractions recover $r$ from a reading, one modular exponentiation confirms it, and $\\gcd(a^{r/2}\\pm1,N)$ gives the factors.',
  'Modular exponentiation is order $L^{3}$ and the transform is order $L^{2}$, so the arithmetic is the algorithm\u2019s cost. Everything around order finding \u2014 the base, the continued fractions, the checks, the repeats \u2014 is classical.']},
 
 {t:'box', kind:'err', hd:'Four errors that cost a whole question', html:'Calling a query count a runtime. Quoting the Deutsch\u2013Jozsa separation without the words "exact" and "promised". Saying that the Fourier transform returns the spectrum. And treating the classical work around order finding as the expensive part of factoring.'},
