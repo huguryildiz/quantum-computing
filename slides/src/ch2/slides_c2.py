@@ -129,7 +129,7 @@ slide(S21, 'Example 2.2: one state, three bases (2/2)',
   col(step(3, r'The $Y$ basis. The bra of $|{+}i\rangle=(|0\rangle+i|1\rangle)/\sqrt2$ carries $-i$. The state has no imaginary part, so both $Y$ outcomes have probability $\tfrac12$', r'\langle{+}i|\psi\rangle=\tfrac{1}{\sqrt2}\cdot\tfrac{\sqrt3-i}{2},\qquad p({+}i)=\tfrac{3+1}{8}=\tfrac12', f=False, st='', fs=40),
       step('✓', r'Check: in each basis the two probabilities add to one. The most certain answer comes from $X$: $0.933$, against $0.75$ in $Z$ and $0.5$ in $Y$', st='margin-top:36px')),
   box('Common error', [r'Mixing probabilities instead of amplitudes:', '<div class="M" style="font-size:38px;margin:14px 0">' + esc(r'p(+)\ne\tfrac34\cdot\tfrac12+\tfrac14\cdot\tfrac12=\tfrac12') + '</div>', r'That drops the cross term. Add the amplitudes first, then square.'], kind='red'), gap=50, al='center'),
- 'Notes p. 38–39, Example 2.2 (step 3, check, common error). [inv 2.10]', 38),
+ 'Notes p. 39, Example 2.2 (step 3, check, common error). [inv 2.10]', 38),
 
 slide(S21, 'And what a change of basis costs',
  li(r'Real hardware measures in <b>one</b> basis only, almost always the computational one.', f=False)
@@ -157,7 +157,7 @@ slide(S21, 'Derivation 2.1: the best guess between two states (2/2)',
       after=r'At $\theta=\pi/4$: $\tfrac12\left(1+\tfrac{\sqrt2}{2}\right)\approx0.854$. At $\theta=\pi/2$: $1$. At $\theta=0$: $\tfrac12$, a blind guess.')
  + step(4, r'Why the symmetric choice is best. Put the basis at angle $u$ beyond $|a\rangle$ and $c-u$ beyond $|b\rangle$, with $c=\tfrac{\pi}{2}-\theta$. The chance is largest at $u=c/2$, the symmetric choice of Step 1',
       r'p_{\text{correct}}(u)=\tfrac12+\tfrac12\cos c\,\cos(2u-c)', fs=44, st='margin-top:40px'),
- 'Notes p. 39, Derivation 2.1 “the best guess between two states” (steps 3 and 4). [inv 2.12]', 39),
+ 'Notes p. 39–40, Derivation 2.1 “the best guess between two states” (steps 3 and 4). [inv 2.12]', 39),
 ]
 
 # ---------------------------------------------------------------- part 2: 2.2
@@ -213,7 +213,7 @@ slide(S22, 'Example 2.4: three measurements in a row (1/2)',
   given(r'A qubit in $|0\rangle$. Measure $Z$, then $X$, then $Z$ again.', r'the probability that the third reading agrees with the first.'),
   col(step(1, r'The first $Z$ reading. The state is the $+1$ eigenstate of $Z$, so the reading is $+1$ with certainty and the state stays $|0\rangle$', r'p_{1}(+1)=|\langle0|0\rangle|^{2}=1', st='', fs=44),
       step(2, r'The $X$ reading. Each $X$ outcome has probability one half. The update rule leaves $|+\rangle$ or $|-\rangle$', r'p_{2}(\pm)=|\langle\pm|0\rangle|^{2}=\tfrac12', st='margin-top:36px', fs=44)), gap=50, al='center'),
- 'Notes p. 41, Example 2.4 (given, find, steps 1 and 2). [inv 2.18]', 40),
+ 'Notes p. 41–42, Example 2.4 (given, find, steps 1 and 2). [inv 2.18]', 40),
 
 slide(S22, 'Example 2.4: three measurements in a row (2/2)',
  step(3, r'The second $Z$ reading. From either $|+\rangle$ or $|-\rangle$ the reading $+1$ has probability one half. Add over the two branches of Step 2',
@@ -221,7 +221,7 @@ slide(S22, 'Example 2.4: three measurements in a row (2/2)',
  + grid('1fr 1fr',
      step('✓', r'Check: leave out the middle measurement and the answer is $1$, because an immediate repeat is certain. The whole difference is that $Z$ and $X$ do not commute, $ZX\ne XZ$; no noise was added anywhere', st=''),
      box('Common error', r'Thinking the middle reading only “looks” at the qubit. It changes the state to $|\pm\rangle$, and that change lowers the answer from $1$ to $\tfrac12$.', kind='red'), gap=50, al='center', st='margin-top:40px'),
- 'Notes p. 41, Example 2.4 (step 3, check, common error). [inv 2.18]', 41),
+ 'Notes p. 42, Example 2.4 (step 3, check, common error). [inv 2.18]', 41),
 
 slide(S22, 'Generalised measurements: POVMs',
  grid('1fr 600px',
@@ -245,13 +245,13 @@ slide(S22, 'Example 2.5: a readout that sometimes lies (2/3)',
  + step(3, r'Correct a measured number. Put in the two numbers. The sampling error bar on $0.77$ is also divided by $0.9$, so it grows by about $11\%$',
       r'\epsilon=0.05,\;p_{\text{rep}}=0.77:\qquad q=\frac{0.77-0.05}{0.9}=0.8', fs=48, st='margin-top:44px')
  + result(r'q=0.8', st='margin-top:40px;align-self:flex-start'),
- 'Notes p. 42, Example 2.5 (steps 2 and 3). [inv 2.20]', 41),
+ 'Notes p. 43, Example 2.5 (steps 2 and 3). [inv 2.20]', 41),
 
 slide(S22, 'Example 2.5: a readout that sometimes lies (3/3)',
  grid('1fr 600px',
   step('✓', r'Check: $E_{0}=\operatorname{diag}(1-\epsilon,\epsilon)$ and $E_{1}=\operatorname{diag}(\epsilon,1-\epsilon)$ have no negative eigenvalue and add to $I$, so they form a POVM. Neither squares to itself unless $\epsilon$ is $0$ or $1$. At $\epsilon=0$ the line is $q$. At $\epsilon=\tfrac12$ it is $\tfrac12$ whatever $q$ is: the instrument reports nothing about the state', f=False, st=''),
   box('Common error', r'Reporting the measured $0.77$ as the probability. The readout error biases it $0.03$ below the true $0.8$, and more shots do not remove that bias.', kind='red'), gap=56, al='center'),
- 'Notes p. 42–43, Example 2.5 (check, common error). [inv 2.20]', 42),
+ 'Notes p. 43, Example 2.5 (check, common error). [inv 2.20]', 42),
 
 slide(S22, 'Inverting the calibration is not free',
  li(r'The line $p_{\text{rep}}=\epsilon+(1-2\epsilon)q$ can be inverted to recover $q$. That is what <b>readout-error mitigation</b> does.', f=False)
@@ -299,7 +299,7 @@ slide(S23, 'Example 2.6: a spread computed two ways (1/2)',
   given(r'$|\psi\rangle=\tfrac{1}{\sqrt5}\left(2|0\rangle+|1\rangle\right)$, on which $\langle X\rangle=\tfrac45$ (Derivation 2.3).', r'$\operatorname{Var}(X)$ and $\Delta X$.'),
   col(step(1, r'The two averages. $X^{2}=I$, and the sandwich of $I$ is the squared length of the state', r'\langle X^{2}\rangle=\langle I\rangle=1,\qquad\langle X\rangle^{2}=\left(\tfrac45\right)^{2}=\tfrac{16}{25}', st='', fs=42),
       step(2, r'Subtract and take the root. The standard deviation has the same units as the readings', r'\operatorname{Var}(X)=1-\tfrac{16}{25}=\tfrac{9}{25},\qquad\Delta X=\tfrac35', st='margin-top:36px', fs=42)), gap=50, al='center'),
- 'Notes p. 44, Example 2.6 (given, find, steps 1 and 2). Same data as site scene m2-var-ex. [inv 2.27]', 43),
+ 'Notes p. 44–45, Example 2.6 (given, find, steps 1 and 2). Same data as site scene m2-var-ex. [inv 2.27]', 43),
 
 slide(S23, 'Example 2.6: a spread computed two ways (2/2)',
  step(3, r'Check from the distribution. Weight the squared distance of each reading from the mean by $p(+)=\tfrac{9}{10}$ and $p(-)=\tfrac{1}{10}$',
@@ -307,7 +307,7 @@ slide(S23, 'Example 2.6: a spread computed two ways (2/2)',
  + grid('1fr 1fr',
      step('✓', r'Check: the two routes agree. The variance is between $0$ and $1$, as it must be for readings of $\pm1$', st=''),
      box('Common error', r'Writing $\langle X^{2}\rangle=\langle X\rangle^{2}=\tfrac{16}{25}$. Then the variance is zero, which would mean every reading is the same. Square the matrix first: $X^{2}=I$.', kind='red'), gap=50, al='center', st='margin-top:44px'),
- 'Notes p. 44–45, Example 2.6 (step 3, check, common error). [inv 2.27]', 44),
+ 'Notes p. 45, Example 2.6 (step 3, check, common error). [inv 2.27]', 44),
 
 slide(S23, 'An expectation value is not a reading',
  li(r'An instrument measuring $Z$ returns $+1$ or $-1$. It never returns $0.6$, and no single shot ever will.', f=False)
@@ -470,7 +470,7 @@ slide(S25, 'Example 2.9: a tilted instrument (2/2)',
   col(step(3, r'Check with the eigenvector. The $+1$ eigenvector is $(\cos30^{\circ},\sin30^{\circ})$, at half the $60^{\circ}$ tilt. The Born rule on it gives the same number', r'\begin{aligned}\mathbf{n}\cdot\boldsymbol\sigma&=\begin{bmatrix}\tfrac12&\tfrac{\sqrt3}{2}\\\tfrac{\sqrt3}{2}&-\tfrac12\end{bmatrix},\quad|n_{+}\rangle=\begin{bmatrix}\tfrac{\sqrt3}{2}\\\tfrac12\end{bmatrix}\\\left|\langle n_{+}|+\rangle\right|^{2}&=\tfrac{(\sqrt3+1)^{2}}{8}=\tfrac{2+\sqrt3}{4}\end{aligned}', f=False, st='', fs=38),
       step('✓', r'Check: the two routes agree. The number also matches $p(+)$ of Example 2.2: $|n_{+}\rangle$ is the state of that example, and the squared overlap does not change when the two states swap roles', st='margin-top:30px')),
   box('Common error', r'Taking $\cos^{2}$ of the angle between the vectors: $\cos^{2}30^{\circ}=\tfrac34$. The state angle is half the vector angle, so the right value is $\cos^{2}15^{\circ}\approx0.933$.', kind='red'), gap=50, al='center'),
- 'Notes p. 50–51, Example 2.9 (step 3, check, common error). [inv 2.42]', 50),
+ 'Notes p. 51, Example 2.9 (step 3, check, common error). [inv 2.42]', 50),
 ]
 
 
@@ -589,7 +589,7 @@ slide(S26, 'Example 2.11: a detuned pulse (2/2)',
  + grid('1fr 1fr',
      step('✓', r'Check: the general formula at $\Omega t=\pi$ gives $\tfrac12\cdot\sin^{2}\tfrac{\pi}{2}=\tfrac12$, the same as Step 3', st=''),
      box('Common error', r'Timing the pulse from the drive alone, $\Omega_{x}t=\pi$, as if on resonance. With detuning the rate is $\Omega$, not $\Omega_{x}$, and the axis is tilted: no pulse length gives $P(1)$ above $\tfrac12$.', kind='red'), gap=50, al='center', st='margin-top:44px'),
- 'Notes p. 55–56, Example 2.11 (step 3, check, common error). [inv 2.53]', 55),
+ 'Notes p. 55, Example 2.11 (step 3, check, common error). [inv 2.53]', 55),
 
 slide(S26, 'The axis the drive turns about',
  grid('760px 1fr',
@@ -653,7 +653,7 @@ slide(S27, 'Example 2.12: planning the shot count (2/2)',
  + grid('1fr 1fr',
      step('✓', r'Check: put $N=1600$ back into the formula', r'\sqrt{0.16/1600}=\sqrt{0.0001}=0.01', st='', fs=40),
      box('Common error', r'Doubling the shots to halve the error. The error falls as $1/\sqrt{N}$, so halving it takes four times the shots.', kind='red'), gap=50, al='center', st='margin-top:44px'),
- 'Notes p. 57–58, Example 2.12 (step 3, check, common error). [inv 2.60]', 57),
+ 'Notes p. 57, Example 2.12 (step 3, check, common error). [inv 2.60]', 57),
 
 slide(S27, 'Sampling error is not noise',
  grid('1fr 1fr',

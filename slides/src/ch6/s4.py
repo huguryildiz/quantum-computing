@@ -33,13 +33,13 @@ slide(S66, 'Derivation 6.6: the eigenphases of modular multiplication (1/2)',
       r'U_{a}|u_{s}\rangle=\frac{1}{\sqrt r}\sum_{k=0}^{r-1}e^{-2\pi i\,sk/r}\,|a^{k+1}\bmod N\rangle', f=False, st='', fs=46)
  + step(2, r"Shift the index. Put $k'=k+1$. The term $k'=r$ is the same state as $k'=0$, because $a^{r}\equiv1$, and its phase agrees since $e^{-2\pi is}=1$. The factor $e^{2\pi is/r}$ comes out of every term",
       r"\begin{aligned}U_{a}|u_{s}\rangle&=\frac{1}{\sqrt r}\sum_{k'=0}^{r-1}e^{-2\pi i\,s(k'-1)/r}\,|a^{k'}\bmod N\rangle\\&=e^{2\pi i\,s/r}\,|u_{s}\rangle\end{aligned}", fs=44, st='margin-top:30px'),
- r'Notes p. 155–156, Derivation 6.6 “the eigenphases of modular multiplication” (steps 1 and 2). [inv 6.46]', 153),
+ r'Notes p. 155, Derivation 6.6 “the eigenphases of modular multiplication” (steps 1 and 2). [inv 6.46]', 153),
 
 slide(S66, 'Derivation 6.6: the eigenphases of modular multiplication (2/2)',
  step(3, r'Add the eigenvectors in an equal superposition. Swap the two sums. The inner sum is $r$ when $k=0$ and $0$ otherwise, because $r$ points evenly spaced on a circle add to zero. Only $|a^{0}\rangle=|1\rangle$ is left',
       r'\frac{1}{\sqrt r}\sum_{s=0}^{r-1}|u_{s}\rangle=\frac1r\sum_{k=0}^{r-1}\Big(\sum_{s=0}^{r-1}e^{-2\pi i\,sk/r}\Big)|a^{k}\bmod N\rangle=|1\rangle', f=False, st='', fs=44)
  + chk(r'Check: for $a=2$ and $N=15$ the order is $4$, and the four eigenphases are $0$, $\tfrac14$, $\tfrac12$ and $\tfrac34$', st='margin-top:44px'),
- r'Notes p. 155, Derivation 6.6 “the eigenphases of modular multiplication” (step 3 and check). [inv 6.46]', 154),
+ r'Notes p. 156, Derivation 6.6 “the eigenphases of modular multiplication” (step 3 and check). [inv 6.46]', 154),
 
 slide(S66, 'Powers of two modulo fifteen',
  grid('800px 1fr',
@@ -86,7 +86,7 @@ slide(S66, 'Example 6.8: one reading, one order (1/2)',
   given(r'$N=21$, $a=2$, $t=9$ so $Q=512$, and a reading of $y=427$.', r'the order.'),
   step(1, r'Expand the fraction. $427/512\approx0.833984$. Take the whole part, invert the remainder, repeat. These are the division steps of Euclid’s algorithm on $427$ and $512$',
        r'\begin{aligned}512&=1\cdot427+85\\427&=5\cdot85+2\\85&=42\cdot2+1\\2&=2\cdot1\\\frac{427}{512}&=[0;1,5,42,2]\end{aligned}', f=False, st='', fs=44), gap=50, al='center'),
- r'Notes p. 158–159, Example 6.8 (given, find, step 1). Same data as site scene m6-cf-ex. [inv 6.51]', 156),
+ r'Notes p. 158, Example 6.8 (given, find, step 1). Same data as site scene m6-cf-ex. [inv 6.51]', 156),
 
 slide(S66, 'Example 6.8: one reading, one order (2/2)',
  step(2, r'List the convergents. Each convergent is the fraction cut off after one more term. Keep the last one whose denominator is below $N=21$',
@@ -177,7 +177,7 @@ slide(S67, 'Example 6.10: fifteen, and the base that fails (1/2)',
            r'2^{0},2^{1},2^{2},2^{3},2^{4}\equiv1,2,4,8,1\;\Longrightarrow\;r=4', f=False, st='', fs=42),
       step(2, r'Take the two gcds for $a=2$. The order is even, and $2^{2}=4$ is not $-1$ modulo fifteen',
            r'\begin{aligned}\gcd(4-1,15)&=\gcd(3,15)=3\\\gcd(4+1,15)&=\gcd(5,15)=5\end{aligned}', fs=42, st='margin-top:30px')), gap=50, al='center'),
- r'Notes p. 160, Example 6.10 (given, find, steps 1 and 2). The same data is on site scene m6-shor15. [inv 6.58]', 158),
+ r'Notes p. 160–161, Example 6.10 (given, find, steps 1 and 2). The same data is on site scene m6-shor15. [inv 6.58]', 158),
 
 slide(S67, 'Example 6.10: fifteen, and the base that fails (2/2)',
  step(3, r'Try $a=14$. The order is even, but the half power is $-1$, so both divisors come out trivial',
@@ -185,7 +185,7 @@ slide(S67, 'Example 6.10: fifteen, and the base that fails (2/2)',
  + grid('1fr 1fr',
      chk(r'Check: $3\times5=15$. And $a=14$ is not a rare accident: of the eight numbers below fifteen coprime to it, two are useless, one because its order is odd and one for the reason above. The procedure has to be ready to discard a base and pick another'),
      err(r'Taking $\gcd(14-1,15)=1$ and $\gcd(14+1,15)=15$ as an answer. Both are trivial, and the base has to be replaced.'), gap=50, al='center', st='margin-top:36px'),
- r'Notes p. 160–161, Example 6.10 (step 3, check, common error). [inv 6.58]', 159),
+ r'Notes p. 161, Example 6.10 (step 3, check, common error). [inv 6.58]', 159),
 
 slide(S67, 'What a small demonstration shows',
  li(r'Fifteen has been factored on hardware many times.', f=False)

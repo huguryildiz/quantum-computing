@@ -5,7 +5,7 @@
 | Title | EE 5XX · Ch. 3 · Mixed States and Entanglement |
 | Slug | `5c17fd25-3495-4cae-a5e8-f30288aaa354` |
 | URL | https://claude.ai/artifact/CNapkxpgPVQjJRDNNtzVz3 |
-| Version | `1797675935-22fe` |
+| Version | `1797754231-3911` |
 | Slides | 93 |
 | Type | Slides (`3e9dc3d6-8a10-4143-ac0b-5af4f2b03a61`) |
 | Cover logo | `/_blob/27c01cd5e7410429f818f0da45af9b77` (this artifact's own upload of `src/tedu-logo.png`; left 1632 px, top 72 px, 160 × 160; add to the converted cover on every republish) |
@@ -102,5 +102,6 @@ Two rounds, Codex (`gpt-6.3-astra`, medium) and Gemini (`gemini-4-neon-medium`),
 | Gemini 1 | 2 slide rows (11, 72) | — | 2 |
 | Codex 2 | 8 slide rows (8, 21, 25, 46, 48, 50, 68, 71) | 8 | — |
 | Gemini 2 | none | — | — |
+| Codex 2, rerun with one row per slide | 93 rows: 51 OK, 42 ISSUE | page references on the flagged slides; statements on 59 and 62 | added qualifiers on 3, 5, 12, 19, 29, 32, 39, 40, 42, 46, 48, 55, 64, 68, 73, 74, 78, 79, 85, 89, 90, 91 |
 
-Rejected, with the reason: recolouring the figures on slides 11, 27, 39, 45, 72 and 83, because each keeps the colour roles of the notes' own figure (on 11, 27, 39, 45 and 72 the text part of the finding was fixed, and the centre of the ball is drawn in neutral ink). Gemini's labels leaving the plot on 11 and 72 were rejected because the rendered drawings keep every label inside the frame. Added qualifiers or framing on 3, 5, 13, 19, 40, 55, 56, 59, 88 and 89 were rejected because the slides keep the notes' framing for the stated setting. Locality and setting independence on 77 and 84 were rejected because slide 78 states the independence and slide 90 says "local". Codex raised 8, 48 and 50 again in round 2; the wording was then fixed. The cover logo on the live page was not checked in a browser; its markup matches the Ch. 2 cover. The four review outputs and both prompts are kept in the shared session notes (`ch3-reviews/`).
+Rejected, with the reason: recolouring the figures on slides 11, 27, 39, 45, 72 and 83, because each keeps the colour roles of the notes' own figure (on 11, 27, 39, 45 and 72 the text part of the finding was fixed, and the centre of the ball is drawn in neutral ink). Gemini's labels leaving the plot on 11 and 72 were rejected because the rendered drawings keep every label inside the frame. Added qualifiers or framing on 3, 5, 13, 19, 40, 55, 56, 59, 88 and 89 were rejected because the slides keep the notes' framing for the stated setting. Locality and setting independence on 77 and 84 were rejected because slide 78 states the independence and slide 90 says "local". Codex raised 8, 48 and 50 again in round 2; the wording was then fixed. The cover logo on the live page was not checked in a browser; its markup matches the Ch. 2 cover. The rerun of Codex round 2 used the 93-slide deck and asked for one row per slide; its page findings led to a check of every "Notes p." reference in all six decks against the page of each cited step (78 corrected). Slide 59 now says the determinant test is for pure states only, and slide 62 says the two reduced states share their non-zero eigenvalues. The other findings ask for added qualifiers on statements that follow the notes, as in round 1. The four review outputs and both prompts are kept in the shared session notes (`ch3-reviews/`).

@@ -148,7 +148,7 @@ slide(S62, 'Derivation 6.2: phase kickback (1/2)',
       r'U_{f}\,|x\rangle|{-}\rangle=|x\rangle\,\frac{|f(x)\rangle-|1\oplus f(x)\rangle}{\sqrt2}', f=False, st='', fs=46)
  + step(2, r'Take the two cases. When $f(x)=1$ the two terms change places, and that changes the sign of the difference',
       r'\begin{aligned}f(x)=0:&\quad\frac{|0\rangle-|1\rangle}{\sqrt2}=|{-}\rangle\\f(x)=1:&\quad\frac{|1\rangle-|0\rangle}{\sqrt2}=-|{-}\rangle\end{aligned}', fs=46, st='margin-top:36px'),
- r'Notes p. 139–140, Derivation 6.2 “phase kickback” (steps 1 and 2). [inv 6.9]', 137),
+ r'Notes p. 139, Derivation 6.2 “phase kickback” (steps 1 and 2). [inv 6.9]', 137),
 
 slide(S62, 'Derivation 6.2: phase kickback (2/2)',
  step(3, r'Write one formula, then a superposition. The target factor is the same in every term, so it stays a separate factor',
@@ -186,7 +186,7 @@ slide(S62, 'Derivation 6.2: phase kickback from an eigenstate (2/2)',
  step(3, r'Read the phase with a Hadamard. Apply $H$ to the control and use $|1+e^{i\alpha}|^{2}=2+2\cos\alpha=4\cos^{2}(\alpha/2)$',
       r'\begin{aligned}H:\quad&\tfrac12\big(1+e^{2\pi i\varphi}\big)|0\rangle+\tfrac12\big(1-e^{2\pi i\varphi}\big)|1\rangle\\P(0)&=\tfrac14\left|1+e^{2\pi i\varphi}\right|^{2}=\cos^{2}(\pi\varphi)\end{aligned}', f=False, st='', fs=46)
  + chk(r'Check: for $\varphi=\tfrac18$, $P(0)=\cos^{2}22.5^{\circ}\approx0.854$', st='margin-top:44px'),
- r'Notes p. 140–141, Derivation 6.2 “phase kickback from an eigenstate” (step 3 and check). [inv 6.12]', 139),
+ r'Notes p. 141, Derivation 6.2 “phase kickback from an eigenstate” (step 3 and check). [inv 6.12]', 139),
 
 slide(S62, 'A query on a superposition, measured at once, is a coin toss',
  li(r'One layer of Hadamards on $n$ qubits produces every input at once. One query produces every output at once.', f=False)

@@ -94,7 +94,7 @@
  <div class="stage" style="">
   <div class="nstep" style=""><span class="n">3</span><div><p class="ann" style="margin-bottom:6px">Repeat <span class="m">r</span> times. The start sits at <span class="m">\theta</span>, and each iteration adds the same <span class="m">2\theta</span></p><div class="M" style="font-size:48px;margin:0;">\theta\;\to\;3\theta\;\to\;5\theta\;\to\;\cdots\;\to\;(2r+1)\theta</div></div></div><div class="nstep f" style="margin-top:34px"><span class="n">4</span><div><p class="ann" style="margin-bottom:6px">Write the diffusion in the computational basis. Use <span class="m">D=2|s\rangle\langle s|-I</span>, where every entry of <span class="m">|s\rangle</span> is <span class="m">1/\sqrt N</span>. Each amplitude is reflected about the mean <span class="m">\bar{c}</span></p><div class="M" style="font-size:46px;margin:0;">\left(D\,c\right)_{x}=2\cdot\frac{1}{\sqrt N}\sum_{y}\frac{1}{\sqrt N}c_{y}-c_{x}=2\bar{c}-c_{x}</div></div></div>
  </div>
- <aside>Notes p. 131–132, Derivation 5.6 (steps 3 and 4). [inv 5.55]</aside>
+ <aside>Notes p. 131, Derivation 5.6 (steps 3 and 4). [inv 5.55]</aside>
 </section>
 <section class="slide" data-p="130">
  <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Circuits and Protocols</p><p class="eb">Grover Search</p></div><h2>The success probability, and where it peaks</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
@@ -122,7 +122,7 @@
  <div class="stage" style="">
   <div class="nstep f" style=""><span class="n">✓</span><div><p class="ann" style="margin-bottom:6px">Check: a second iteration gives <span class="m">P(2)=\sin^{2}(5\cdot30^{\circ})=\sin^{2}150^{\circ}=0.25</span>. That is exactly <span class="m">P(0)=\sin^{2}30^{\circ}</span>, the probability before any iteration. Two iterations have undone the work of one</p></div></div><div class="tbox f" style=""><p class="tab" style="background:#C8102E">Common error</p><div class="tbody" style="border-color:#C8102E;background:#FCF3F4"><p style="">Running a second iteration “to be safe”. It carries the state past <span class="m">|G\rangle</span> and drops the success probability from <span class="m">1</span> to <span class="m">0.25</span>.</p></div></div>
  </div>
- <aside>Notes p. 132, Example 5.8 (check, common error). [inv 5.58]</aside>
+ <aside>Notes p. 133, Example 5.8 (check, common error). [inv 5.58]</aside>
 </section>
 <section class="slide" data-p="131">
  <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Circuits and Protocols</p><p class="eb">Grover Search</p></div><h2>Example 5.9: choosing the iteration count (1/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>

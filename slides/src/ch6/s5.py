@@ -12,7 +12,7 @@ slide(S67, 'The two components that carry the weight',
  grid('1fr 1fr',
   card('Hardware model', [r'The logical circuit is about $L^{3}$ gates.', r'Every logical qubit is a code block of many physical qubits, and every logical gate needs rounds of error correction.', r'Published estimates for a two-thousand-bit modulus run to <b>millions of physical qubits</b> and <b>hours</b> of running time.']),
   card('Baseline', [r'The general number field sieve takes about $e^{c\,L^{1/3}(\log L)^{2/3}}$ operations: <b>subexponential</b>, not exponential.', r'So the gap is superpolynomial, not exponential, and it is a gap against the best <b>known</b> classical algorithm.']), gap=40, al='stretch'),
- r'Notes p. 162, section 6.7, the subheading “The Shor speedup” (the two points “Hardware model” and “Baseline”). [inv 6.62]', 160),
+ r'Notes p. 161–162, section 6.7, the subheading “The Shor speedup” (the two points “Hardware model” and “Baseline”). [inv 6.62]', 160),
 
 slide(S67, 'What the result does say, stated fairly',
  li(r'On an ideal fault-tolerant quantum computer, factoring takes a number of operations <b>polynomial</b> in the bit length. Every known classical method takes subexponentially many.', f=False)
@@ -27,7 +27,7 @@ slide(S67, 'Hidden structure: where the speedups live',
  + grid('1fr 1fr',
      card('Instances of one statement', [r'Order finding is the case $f(x)=a^{x}\bmod N$. The discrete logarithm is another.', r'All of them are hidden structure in a commutative group: where nearly all known superpolynomial quantum speedups live.']),
      card('The exception', [r'Grover. Unstructured search has no such structure to find.', r'That is exactly why its saving is only a square root.']), gap=40, al='stretch', st='margin-top:28px'),
- r'Notes p. 161, section 6.7, the subheading “The Shor speedup” (last paragraph, “One last placing”). [inv 6.61]', 160),
+ r'Notes p. 161–162, section 6.7, the subheading “The Shor speedup” (last paragraph, “One last placing”). [inv 6.61]', 160),
 
 summary(S69, 'Summary (1/3)', 'Kickback, interference, Deutsch–Jozsa, the transform',
  li(r'Phase kickback is the one mechanism: $U_{f}|x\rangle|{-}\rangle=(-1)^{f(x)}|x\rangle|{-}\rangle$. With any unitary, a controlled $U$ acting on one of its eigenstates puts $e^{2\pi i\varphi}$ on the control.', f=False, fs=31)

@@ -5,7 +5,7 @@
 | Title | EE 5XX · Ch. 5 · Circuits and Protocols |
 | Slug | `8aa6f9ed-af9d-48d7-a75b-7ee4f35c30cf` |
 | URL | https://claude.ai/artifact/J83HxG5JR9U63PBmvuJ3Vg |
-| Version | `1797676533-c243` |
+| Version | `1797754237-ceee` |
 | Slides | 104 |
 | Type | Slides (`3e9dc3d6-8a10-4143-ac0b-5af4f2b03a61`) |
 | Cover logo | `/_blob/8668ecb3d7bd8f0badd8f6932ded17ed` (this artifact's own upload of `src/tedu-logo.png`; left 1632 px, top 72 px, 160 × 160; add to the converted cover on every republish) |

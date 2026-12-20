@@ -5,7 +5,7 @@
 | Title | EE 5XX · Ch. 1 · The Mathematics of Quantum States |
 | Slug | `7596540a-1a46-42fc-ae11-c16739cf0e44` |
 | URL | https://claude.ai/artifact/FXArePKJJw2UYnjZkam59M |
-| Version | `1797675629-004b` |
+| Version | `1797754223-398a` |
 | Slides | 90 |
 | Type | Slides (`3e9dc3d6-8a10-4143-ac0b-5af4f2b03a61`) |
 | Cover logo | `/_blob/1a837594baf71dedc6a3cc17e282d798` (this artifact's own upload of `src/tedu-logo.png`; left 1632 px, top 72 px, 160 × 160; add to the converted cover on every republish) |

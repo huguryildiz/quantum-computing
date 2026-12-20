@@ -401,7 +401,7 @@ slide(S54, 'Example 5.4: a phase from the counts (2/2)',
  + grid('1fr 1fr',
      chk(r'Check: with shot noise alone, the error of $p$ falls in step with the slope. So the phase error is about the same at any angle away from the ends of the fringe'),
      err(r'Reporting $60^{\circ}$ as the only answer when the range is not given. The fringe is symmetric, so $-60^{\circ}$ gives the same $p(0)$. One more circuit, with an $S$ before the last Hadamard, tells the two apart.'), gap=50, al='center', st='margin-top:36px'),
- r'Notes p. 121, Example 5.4 (step 3, check, common error). [inv 5.32]', 120),
+ r'Notes p. 122, Example 5.4 (step 3, check, common error). [inv 5.32]', 120),
 
 slide(S54, 'Example 5.5: one phase through the interferometer (1/2)',
  grid('560px 1fr',
@@ -451,13 +451,13 @@ slide(S55, 'Derivation 5.5: the no-cloning theorem (1/2)',
       r'U|\psi\rangle|0\rangle=|\psi\rangle|\psi\rangle,\qquad U|\phi\rangle|0\rangle=|\phi\rangle|\phi\rangle', f=False, st='', fs=46)
  + step(2, r'Take the inner product of both sides. On the left $U^{\dagger}U=I$. On the right, the inner product of two products is the product of the inner products',
       r'\begin{aligned}\left(\langle\phi|\langle0|\right)U^{\dagger}U\left(|\psi\rangle|0\rangle\right)&=\langle\phi|\psi\rangle\langle0|0\rangle=\langle\phi|\psi\rangle\\\left(\langle\phi|\langle\phi|\right)\left(|\psi\rangle|\psi\rangle\right)&=\langle\phi|\psi\rangle^{2}\end{aligned}', fs=44, st='margin-top:34px'),
- r'Notes p. 123–124, Derivation 5.5 “the no-cloning theorem” (steps 1 and 2). [inv 5.36]', 122),
+ r'Notes p. 123, Derivation 5.5 “the no-cloning theorem” (steps 1 and 2). [inv 5.36]', 122),
 
 slide(S55, 'Derivation 5.5: the no-cloning theorem (2/2)',
  step(3, r'Solve. Both lines are the inner product of the same two output states, so they are equal. Call the overlap $x$',
       r'\begin{aligned}x&=x^{2},\quad x=\langle\phi|\psi\rangle\\x(1-x)&=0\;\Longrightarrow\;x=0\text{ or }x=1\end{aligned}', f=False, st='', fs=48)
  + chk(r'Check: so the two states are orthogonal or the same. A copier cannot work on $|0\rangle$ and $|{+}\rangle$ together, whose overlap is $1/\sqrt2$', st='margin-top:40px'),
- r'Notes p. 123, Derivation 5.5 (step 3 and check). [inv 5.36]', 122),
+ r'Notes p. 124, Derivation 5.5 (step 3 and check). [inv 5.36]', 122),
 
 slide(S55, 'What no-cloning does and does not forbid',
  grid('1fr 1fr',
@@ -518,17 +518,17 @@ slide(S55, 'Example 5.7: teleporting a state (2/5)',
       r'|\Psi_{1}\rangle=\tfrac{1}{\sqrt2}\Big[0.6\left(|000\rangle+|110\rangle\right)+0.8\left(|011\rangle+|101\rangle\right)\Big]', fs=42, st='margin-top:30px')
  + step(5, r'Apply the Hadamard on $q_{0}$. Each term splits in two on its last digit. A term whose last digit was $1$ gets a minus sign on its new $1$ part',
       r'|{\cdot}{\cdot}0\rangle\to\tfrac{1}{\sqrt2}\left(|{\cdot}{\cdot}0\rangle+|{\cdot}{\cdot}1\rangle\right),\qquad|{\cdot}{\cdot}1\rangle\to\tfrac{1}{\sqrt2}\left(|{\cdot}{\cdot}0\rangle-|{\cdot}{\cdot}1\rangle\right)', fs=40, st='margin-top:30px'),
- r'Notes p. 125, Example 5.7 (steps 3–5). [inv 5.44]', 124),
+ r'Notes p. 126, Example 5.7 (steps 3–5). [inv 5.44]', 124),
 
 slide(S55, 'Example 5.7: teleporting a state (3/5)',
  step(6, r'Write the eight terms. The two factors $1/\sqrt2$ make $\tfrac12$. Every amplitude has modulus $0.3$ or $0.4$',
       r'\begin{aligned}|\Psi_{2}\rangle=\tfrac12\Big[&0.6|000\rangle+0.6|001\rangle+0.6|110\rangle+0.6|111\rangle\\&+0.8|010\rangle-0.8|011\rangle+0.8|100\rangle-0.8|101\rangle\Big]\end{aligned}', f=False, st='', fs=46),
- r'Notes p. 125, Example 5.7 (step 6). [inv 5.44]', 124),
+ r'Notes p. 126, Example 5.7 (step 6). [inv 5.44]', 124),
 
 slide(S55, 'Example 5.7: teleporting a state (4/5)',
  step(7, r'Group the terms by the readings. Collect the terms with the same last two digits $q_{1}q_{0}$; the first digit is Bob’s qubit. For $10$ these are $0.6|110\rangle$ and $0.8|010\rangle$',
       r'\begin{aligned}m_{1}m_{0}=00:&\;\tfrac12\left(0.6|0\rangle+0.8|1\rangle\right)_{2}\\01:&\;\tfrac12\left(0.6|0\rangle-0.8|1\rangle\right)_{2}\\10:&\;\tfrac12\left(0.8|0\rangle+0.6|1\rangle\right)_{2}\\11:&\;\tfrac12\left(-0.8|0\rangle+0.6|1\rangle\right)_{2}\end{aligned}', f=False, st='', fs=44),
- r'Notes p. 125, Example 5.7 (step 7). [inv 5.44]', 124),
+ r'Notes p. 126, Example 5.7 (step 7). [inv 5.44]', 124),
 
 slide(S55, 'Example 5.7: teleporting a state (5/5)',
  grid('1fr 1fr',
@@ -539,7 +539,7 @@ slide(S55, 'Example 5.7: teleporting a state (5/5)',
  + grid('1fr 1fr',
      chk(r'Check: each of the four branches ends in the input state $0.6|0\rangle+0.8|1\rangle$, as the table says'),
      err(r'Writing the input digit first, as $|q_{0}q_{1}q_{2}\rangle$. Then every later step flips the wrong digit. In this course $q_{0}$ is the <b>last</b> digit of the ket.'), gap=50, al='center', st='margin-top:30px'),
- r'Notes p. 125, Example 5.7 (steps 8 and 9, check, common error). [inv 5.44]', 125),
+ r'Notes p. 126–127, Example 5.7 (steps 8 and 9, check, common error). [inv 5.44]', 125),
 
 slide(S55, 'The two bits select a correction',
  li(r'Each of the two bits is a fair coin. They carry <b>no information</b> about $\alpha$ or $\beta$.', f=False)
@@ -688,7 +688,7 @@ slide(S56, 'Derivation 5.6: one iteration turns the state by 2θ (2/2)',
       r'\theta\;\to\;3\theta\;\to\;5\theta\;\to\;\cdots\;\to\;(2r+1)\theta', f=False, st='', fs=48)
  + step(4, r'Write the diffusion in the computational basis. Use $D=2|s\rangle\langle s|-I$, where every entry of $|s\rangle$ is $1/\sqrt N$. Each amplitude is reflected about the mean $\bar{c}$',
       r'\left(D\,c\right)_{x}=2\cdot\frac{1}{\sqrt N}\sum_{y}\frac{1}{\sqrt N}c_{y}-c_{x}=2\bar{c}-c_{x}', fs=46, st='margin-top:34px'),
- r'Notes p. 131–132, Derivation 5.6 (steps 3 and 4). [inv 5.55]', 130),
+ r'Notes p. 131, Derivation 5.6 (steps 3 and 4). [inv 5.55]', 130),
 
 slide(S56, 'The success probability, and where it peaks',
  li(r'After $r$ iterations the state is at $(2r+1)\theta$ from the $|B\rangle$ axis. The probability of reading a marked candidate is a sine squared and nothing else.', f=False)
@@ -720,7 +720,7 @@ slide(S56, 'Example 5.8: eight candidates, two marked (1/2)',
 slide(S56, 'Example 5.8: eight candidates, two marked (2/2)',
  chk(r'Check: a second iteration gives $P(2)=\sin^{2}(5\cdot30^{\circ})=\sin^{2}150^{\circ}=0.25$. That is exactly $P(0)=\sin^{2}30^{\circ}$, the probability before any iteration. Two iterations have undone the work of one')
  + err(r'Running a second iteration “to be safe”. It carries the state past $|G\rangle$ and drops the success probability from $1$ to $0.25$.'),
- r'Notes p. 132, Example 5.8 (check, common error). [inv 5.58]', 131),
+ r'Notes p. 133, Example 5.8 (check, common error). [inv 5.58]', 131),
 
 slide(S56, 'Example 5.9: choosing the iteration count (1/2)',
  grid('520px 1fr',
@@ -814,7 +814,7 @@ summary(S58, 'Summary (3/3)', 'Grover, the errors to avoid, and what comes next'
  li(r'Grover: $\sin\theta=\sqrt{M/N}$, one iteration is a rotation by $2\theta$, and $P(r)=\sin^{2}((2r+1)\theta)$ with $r_{*}=\tfrac{\pi}{4\theta}-\tfrac12$. Past the optimum the probability falls. Quadratic in queries, optimal in that model, and silent about time.', f=False, fs=30)
  + box('Four errors that cost a whole question', [r'Reporting a gate count where a depth was asked for. Reading a printed bit string in the wrong direction.', r'Saying that teleportation finished before the classical bits arrived. Running more Grover iterations than the optimum, which lowers the success probability.'], kind='red', st='margin-top:22px', fs=29)
  + box('What comes next', r'Chapter 6 keeps the oracle and the kickback and changes what is done between them: one mechanism, four algorithms, and the resource discipline of this chapter applied to each.', kind='green', st='margin-top:22px', fs=29),
- r'Notes p. 135, section 5.7, summary point 8, and the boxes “Four errors that cost a whole question” and “What comes next”. [inv 5.65, 5.66, 5.67]', 134),
+ r'Notes p. 135–136, section 5.7, summary point 8, and the boxes “Four errors that cost a whole question” and “What comes next”. [inv 5.65, 5.66, 5.67]', 134),
 
 f'''<section class="slide" data-p="">
  <div class="hd"><div class="crumb"><p>{CRUMB}</p><p class="eb">Credit</p></div><h2>About this course</h2>{RULE}</div>

@@ -49,7 +49,7 @@ slide(S63, 'Deutsch–Jozsa: n query qubits and a promise',
  + li(r'Only one amplitude has to be computed: that of the string $0^{n}$. The Hadamard layer makes it a plain <b>average of the signs</b>.', fs=31)
  + SIGNS.replace('class="tbl"', 'class="tbl f"').replace('background:#FFFFFF;', 'background:#FFFFFF;margin:22px 0;')
  + li(r'Constant: every sign is the same, the average is $\pm1$, and $0^{n}$ is read with probability one. Balanced: $2^{n-1}$ plus and $2^{n-1}$ minus signs, the average is exactly zero. Nothing is approximate.', fs=31),
- r'Notes p. 141, section 6.3 (the paragraph on $n$ query qubits) and the figure “Four promised functions on three bits”: the two balanced rows cancel, and the promise is what guarantees it. [inv 6.15, 6.18]', 140),
+ r'Notes p. 141–142, section 6.3 (the paragraph on $n$ query qubits) and the figure “Four promised functions on three bits”: the two balanced rows cancel, and the promise is what guarantees it. [inv 6.15, 6.18]', 140),
 
 slide(S63, 'Derivation 6.3: the Deutsch–Jozsa amplitudes (1/2)',
  step(1, r'Apply one Hadamard. For $x=0$ both signs are $+$. For $x=1$ only the $|1\rangle$ term is negative, and that is the case $xz=1$',
@@ -80,7 +80,7 @@ slide(S63, 'Example 6.2: Deutsch–Jozsa on three qubits (2/2)',
  + grid('1fr 1fr',
      chk(r'Check: every shot reads $101$. The amplitude of $000$ is $0$, as a balanced function requires'),
      err(r'Writing the bits left to right as $x_{0}x_{1}x_{2}$. The course writes $q_{2}q_{1}q_{0}$, so for $f=x_{0}\oplus x_{1}$ the reading is $011$, not $110$.'), gap=50, al='center', st='margin-top:40px'),
- r'Notes p. 143–144, Example 6.2 (step 3, check, common error). [inv 6.20]', 142),
+ r'Notes p. 144, Example 6.2 (step 3, check, common error). [inv 6.20]', 142),
 
 slide(S63, 'The promise is not decoration',
  li(r'Drop the promise and the algorithm is worthless.', f=False)

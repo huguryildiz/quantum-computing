@@ -52,7 +52,7 @@
  <div class="stage" style="">
   <div class="nstep" style=""><span class="n">3</span><div><p class="ann" style="margin-bottom:6px">Read the control. The sign has moved to the control as a relative phase</p><div class="M" style="font-size:48px;margin:0;">|{-}\rangle_{c}\,|{+}\rangle_{t},\qquad p(-)=\left|\langle{-}|{-}\rangle\right|^{2}=1</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:44px"><div class="nstep f" style=""><span class="n">✓</span><div><p class="ann" style="margin-bottom:6px">Check: the target is untouched, as a full turn requires. It leaves in <span class="m">|{+}\rangle</span></p></div></div><div class="tbox f" style=""><p class="tab" style="background:#C8102E">Common error</p><div class="tbody" style="border-color:#C8102E;background:#FCF3F4"><p style="">Reasoning that a <span class="m">2\pi</span> turn “does nothing”, so the controlled version does nothing too. The <span class="m">-1</span> lands on one branch only, and the control flips from <span class="m">|{+}\rangle</span> to <span class="m">|{-}\rangle</span>.</p></div></div></div>
  </div>
- <aside>Notes p. 92–93, Example 4.3 (step 3, check, common error). [inv 4.20]</aside>
+ <aside>Notes p. 93, Example 4.3 (step 3, check, common error). [inv 4.20]</aside>
 </section>
 <section class="slide dark" data-p="91">
  <div class="hd"><p class="eb" style="display:none">Single-Qubit Gates as Rotations</p></div>
@@ -87,14 +87,14 @@
  <div class="stage" style="">
   <div style="display:grid;grid-template-columns:500px 1fr;gap:50px;align-items:center;"><div class="tbox" style=""><p class="tab">Given</p><div class="tbody"><p style=""><span class="m">R_{x}(\pi/2)</span> acts on <span class="m">|0\rangle</span>.</p><p style="margin-top:16px"><b>Find:</b> the state that comes out, and its point on the sphere.</p></div></div><div><div class="nstep" style=""><span class="n">1</span><div><p class="ann" style="margin-bottom:6px">Halve the angle. The cosine and sine take <span class="m">\alpha/2=\pi/4</span>, and both equal <span class="m">1/\sqrt2</span></p><div class="M" style="font-size:40px;margin:0;">R_{x}\!\left(\tfrac{\pi}{2}\right)=\cos\tfrac{\pi}{4}\,I-i\sin\tfrac{\pi}{4}\,X=\tfrac{1}{\sqrt2}\begin{bmatrix}1&amp;-i\\-i&amp;1\end{bmatrix}</div></div></div><div class="nstep f" style="margin-top:30px"><span class="n">2</span><div><p class="ann" style="margin-bottom:6px">Act on the ground state. Acting on <span class="m">|0\rangle</span> picks out the first column</p><div class="M" style="font-size:40px;margin:0;">R_{x}\!\left(\tfrac{\pi}{2}\right)|0\rangle=\tfrac{1}{\sqrt2}\begin{bmatrix}1\\-i\end{bmatrix}=\tfrac{1}{\sqrt2}\left(|0\rangle-i|1\rangle\right)=|{-}i\rangle</div></div></div></div></div>
  </div>
- <aside>Notes p. 93–94, Example 4.4 (given, find, steps 1 and 2). Same data as site scene m4-rot-ex. [inv 4.24]</aside>
+ <aside>Notes p. 93, Example 4.4 (given, find, steps 1 and 2). Same data as site scene m4-rot-ex. [inv 4.24]</aside>
 </section>
 <section class="slide" data-p="92">
  <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 4 &nbsp;|&nbsp; The Bloch Sphere and Quantum Gates</p><p class="eb">Single-Qubit Gates as Rotations</p></div><h2>Example 4.4: a quarter turn about x (2/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="">
   <div class="nstep" style=""><span class="n">3</span><div><p class="ann" style="margin-bottom:6px">Check on the sphere. Turning about <span class="m">+\hat{x}</span> by the right-hand rule carries <span class="m">+\hat{z}</span> to <span class="m">-\hat{y}</span>, which is the point of <span class="m">|{-}i\rangle</span></p><div class="M" style="font-size:48px;margin:0;">(0,0,1)\;\xrightarrow{\;90^{\circ}\text{ about }x\;}\;(0,-1,0)</div></div></div><div class="tbox f" style="margin-top:44px"><p class="tab" style="background:#C8102E">Common error</p><div class="tbody" style="border-color:#C8102E;background:#FCF3F4"><p style="">Putting the full angle in the cosine: <span class="m">\cos\frac{\pi}{2}I-i\sin\frac{\pi}{2}X=-iX</span>. That is a half turn, and it sends <span class="m">|0\rangle</span> to <span class="m">|1\rangle</span> instead of to the equator.</p></div></div>
  </div>
- <aside>Notes p. 93, Example 4.4 (step 3, common error). [inv 4.24]</aside>
+ <aside>Notes p. 94, Example 4.4 (step 3, common error). [inv 4.24]</aside>
 </section>
 <section class="slide" data-p="92">
  <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 4 &nbsp;|&nbsp; The Bloch Sphere and Quantum Gates</p><p class="eb">Single-Qubit Gates as Rotations</p></div><h2>A rotation about a tilted axis</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
@@ -143,7 +143,7 @@
  <div class="stage" style="">
   <div class="nstep" style=""><span class="n">3</span><div><p class="ann" style="margin-bottom:6px">Name the state. <span class="m">e^{i\pi/4}</span> is a global phase</p><div class="M" style="font-size:48px;margin:0;">H|{+}i\rangle=e^{i\pi/4}\,|{-}i\rangle\;\equiv\;|{-}i\rangle</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:44px"><div class="nstep f" style=""><span class="n">✓</span><div><p class="ann" style="margin-bottom:6px">Check: on the sphere <span class="m">(0,1,0)</span> went to <span class="m">(0,-1,0)</span>, as <span class="m">HYH=-Y</span> says. The axis of <span class="m">H</span> lies in the <span class="m">x</span>–<span class="m">z</span> plane, at a right angle to <span class="m">y</span></p></div></div><div class="tbox f" style=""><p class="tab" style="background:#C8102E">Common error</p><div class="tbody" style="border-color:#C8102E;background:#FCF3F4"><p style="">Seeing <span class="m">\tfrac12(1+i,\,1-i)</span> and calling it a new state that is not on the list. Take out the phase of the first entry first; what is left is one of the six states of section 4.1.</p></div></div></div>
  </div>
- <aside>Notes p. 95, Example 4.5 (step 3, check, common error). [inv 4.29]</aside>
+ <aside>Notes p. 96, Example 4.5 (step 3, check, common error). [inv 4.29]</aside>
 </section>
 <section class="slide" data-p="94">
  <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 4 &nbsp;|&nbsp; The Bloch Sphere and Quantum Gates</p><p class="eb">Single-Qubit Gates as Rotations</p></div><h2>The Hadamard does not create superpositions</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>

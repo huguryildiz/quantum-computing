@@ -22174,7 +22174,7 @@ realGallery({ id:'m3-real-cryostat', nav:'Relaxation and Dephasing Around Us',
     {t:'fig', frame:true, grow:true, svg:()=>figSep(),
       caption:'The four amplitudes as a two-by-two array: rows for the left qubit, columns for the right. The determinant is zero for the product and one half for the Bell state.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'Mixed states are harder', html:'A mixed $\\rho_{AB}$ is separable when it is a mixture of products, $\\sum_{i}p_{i}\\,\\rho_{A}^{(i)}\\otimes\\rho_{B}^{(i)}$. No test as short as the determinant exists for it.'}]},
+      {t:'note', kind:'warn', head:'Mixed states are harder', html:'A mixed $\\rho_{AB}$ is separable when it is a mixture of products, $\\sum_{i}p_{i}\\,\\rho_{A}^{(i)}\\otimes\\rho_{B}^{(i)}$. The determinant test does not apply to it: it is a test for pure states only.'}]},
   ], right:[
     {t:'eq', key:true, label:'Product test', tex:'|\\psi\\rangle \\text{ is a product} \\iff c_{0}c_{3} - c_{1}c_{2} = 0',
       note:'A product has amplitudes $ac,\\,ad,\\,bc,\\,bd$, and exactly then the determinant of the array is zero. A state that is not a product is <b>entangled</b>.'},

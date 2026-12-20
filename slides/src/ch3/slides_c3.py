@@ -78,14 +78,14 @@ slide(S31, 'Derivation 3.1: the density matrix of a pure state (1/2)',
       r'|\psi\rangle\langle\psi|=\begin{bmatrix}c_{0}\\c_{1}\end{bmatrix}\begin{bmatrix}c_{0}^{*}&c_{1}^{*}\end{bmatrix}=\begin{bmatrix}|c_{0}|^{2}&c_{0}c_{1}^{*}\\c_{1}c_{0}^{*}&|c_{1}|^{2}\end{bmatrix}', f=False, st='', fs=42)
  + step(2, r'Put in the numbers. Take $|\psi\rangle=\tfrac{1}{\sqrt2}(|0\rangle+i|1\rangle)$. Conjugating $c_{1}=i/\sqrt2$ gives $-i/\sqrt2$; that minus sign comes from the conjugation',
       r'\begin{aligned}c_{0}&=\tfrac{1}{\sqrt2},\quad c_{1}=\tfrac{i}{\sqrt2},\quad c_{0}c_{1}^{*}=\tfrac{1}{\sqrt2}\cdot\tfrac{-i}{\sqrt2}=-\tfrac{i}{2}\\\rho&=\tfrac12\begin{bmatrix}1&-i\\i&1\end{bmatrix}\end{aligned}', fs=42, st='margin-top:34px'),
- 'Notes p. 59, Derivation 3.1 “the density matrix of a pure state” (steps 1 and 2). [inv 3.4]', 58),
+ 'Notes p. 59–60, Derivation 3.1 “the density matrix of a pure state” (steps 1 and 2). [inv 3.4]', 58),
 
 slide(S31, 'Derivation 3.1: the density matrix of a pure state (2/2)',
  grid('1fr 620px',
   step(3, r'Check that it is pure. Square the matrix, row by column. The result is $\rho$ again, and $\operatorname{Tr}\rho=\tfrac12+\tfrac12=1$',
        r'\begin{aligned}\rho^{2}&=\tfrac14\begin{bmatrix}1+(-i)(i)&-i-i\\i+i&(i)(-i)+1\end{bmatrix}\\&=\tfrac14\begin{bmatrix}2&-2i\\2i&2\end{bmatrix}=\rho\end{aligned}', f=False, st='', fs=44),
   box('For every pure state', [r'$\rho^{2}=\rho$ and $\operatorname{Tr}\rho=1$.', r'Both hold because $\langle\psi|\psi\rangle=1$:', D(r'\rho^{2}=|\psi\rangle\langle\psi|\psi\rangle\langle\psi|=\rho', 40)], kind='green'), gap=56, al='center'),
- 'Notes p. 59, Derivation 3.1 “the density matrix of a pure state” (step 3). [inv 3.4]', 58),
+ 'Notes p. 60, Derivation 3.1 “the density matrix of a pure state” (step 3). [inv 3.4]', 58),
 
 slide(S31, 'Which matrices are physical',
  grid('1fr 640px',
@@ -105,7 +105,7 @@ slide(S31, 'Derivation 3.1: positivity of a qubit matrix (1/2)',
       r'M=\begin{bmatrix}p&c\\c^{*}&1-p\end{bmatrix},\qquad\det M=p(1-p)-|c|^{2}', f=False, st='', fs=44)
  + step(2, r'Find the two eigenvalues. For a two-by-two matrix the characteristic polynomial is $\lambda^{2}-(\operatorname{Tr}M)\lambda+\det M$, and here $\operatorname{Tr}M=1$',
       r'\lambda^{2}-\lambda+\det M=0\;\Longrightarrow\;\lambda=\tfrac12\pm\sqrt{\tfrac14-\det M}', fs=44, st='margin-top:40px'),
- 'Notes p. 60, Derivation 3.1 “positivity of a qubit matrix” (steps 1 and 2). [inv 3.6]', 59),
+ 'Notes p. 60–61, Derivation 3.1 “positivity of a qubit matrix” (steps 1 and 2). [inv 3.6]', 59),
 
 slide(S31, 'Derivation 3.1: positivity of a qubit matrix (2/2)',
  step(3, r'Ask for the smaller eigenvalue to be non-negative. The larger one is never the problem, so the test is on $\lambda_{-}$',
@@ -114,7 +114,7 @@ slide(S31, 'Derivation 3.1: positivity of a qubit matrix (2/2)',
      step(4, r'Apply it to a matrix that fails. Take $p=0.5$ and $c=0.8$. Then $\det M=0.25-0.64=-0.39$, and the negative eigenvalue is the failure',
           r'\lambda=0.5\pm\sqrt{0.64}=1.3,\;-0.3', st='', fs=44),
      err(r'Stopping after Hermitian and trace one. This matrix passes both and is still not a state.', tab='The trap'), gap=50, al='center', st='margin-top:40px'),
- 'Notes p. 60, Derivation 3.1 “positivity of a qubit matrix” (steps 3 and 4). [inv 3.6]', 59),
+ 'Notes p. 61, Derivation 3.1 “positivity of a qubit matrix” (steps 3 and 4). [inv 3.6]', 59),
 
 slide(S31, 'The physical region, drawn',
  grid('660px 1fr',
@@ -153,7 +153,7 @@ slide(S31, 'Derivation 3.1: the trace formula for a mean (2/2)',
       r'\begin{aligned}\rho&=\begin{bmatrix}0.75&0.25\\0.25&0.25\end{bmatrix}\\\rho Z&=\begin{bmatrix}0.75&-0.25\\0.25&-0.25\end{bmatrix},\quad\langle Z\rangle=0.75-0.25=0.5\\\rho X&=\begin{bmatrix}0.25&0.75\\0.25&0.25\end{bmatrix},\quad\langle X\rangle=0.25+0.25=0.5\end{aligned}', f=False, st='', fs=36)
  + step(4, r'Check by branches, with no matrix multiplied: $|0\rangle$ gives $\langle Z\rangle=1$ and $|{+}\rangle$ gives $\langle Z\rangle=0$',
       r'\langle Z\rangle=\tfrac12(1)+\tfrac12(0)=0.5', fs=40, st='margin-top:26px'),
- 'Notes p. 62, Derivation 3.1 “the trace formula for a mean” (steps 3 and 4). [inv 3.10]', 61),
+ 'Notes p. 62–63, Derivation 3.1 “the trace formula for a mean” (steps 3 and 4). [inv 3.10]', 61),
 
 slide(S31, 'Example 3.1: one matrix, three preparations (1/3)',
  grid('560px 1fr',
@@ -175,7 +175,7 @@ slide(S31, 'Example 3.1: one matrix, three preparations (3/3)',
  + grid('1fr 1fr',
      step('✓', r'Check: try $X$ on device A. It emits $X$ eigenstates, but which one is a fair coin, so the $X$ reading is a coin as well, exactly as for device B', st=''),
      err([r'Adding the two kets instead of the two matrices:', D(r'\tfrac{1}{\sqrt2}\left(|{+}\rangle+|{-}\rangle\right)=|0\rangle', 38), r'That is a pure state. A mixture is not a vector at all.']), gap=50, al='center', st='margin-top:40px'),
- 'Notes p. 63, Example 3.1 (step 4, check, common error). [inv 3.11]', 62),
+ 'Notes p. 63–64, Example 3.1 (step 4, check, common error). [inv 3.11]', 62),
 
 slide(S31, 'Where this is misread',
  li(r'“The qubit really was in $|0\rangle$ or $|1\rangle$; we just do not know which” is a <b>story</b>, not a fact.', f=False)
@@ -213,7 +213,7 @@ slide(S32, 'Derivation 3.2: the entry formula and the two bounds (2/2)',
  + grid('1fr 1fr',
      card('Upper end: $\\gamma=1$', [r'One eigenvalue is $1$, the rest $0$.', r'A pure state.']),
      card('Lower end: $\\gamma=1/d$', [r'All eigenvalues equal $1/d$.', r'The maximally mixed state $I/d$; for a qubit, $\gamma=\tfrac12$.']), gap=40, al='stretch', st='margin-top:44px'),
- 'Notes p. 64, Derivation 3.2 “the entry formula and the two bounds” (step 3). [inv 3.15]', 63),
+ 'Notes p. 65, Derivation 3.2 “the entry formula and the two bounds” (step 3). [inv 3.15]', 63),
 
 slide(S32, 'A qubit state as a vector',
  grid('1fr 560px',
@@ -377,7 +377,7 @@ slide(S34, 'Derivation 3.4: the rate formula for T₂ (2/2)',
       r'\begin{aligned}\rho_{01}(t)&=e^{-t/(2T_{1})}\,e^{-t/T_{\phi}}\,\rho_{01}(0)=e^{-t/T_{2}}\,\rho_{01}(0)\\\frac{1}{T_{2}}&=\frac{1}{2T_{1}}+\frac{1}{T_{\phi}}\ge\frac{1}{2T_{1}}\;\Longrightarrow\;T_{2}\le2T_{1}\end{aligned}', f=False, st='', fs=42)
  + step(4, r'An example. Take $T_{1}=100\,\mu\text{s}$ and $T_{\phi}=200\,\mu\text{s}$. The result is half the ceiling $2T_{1}=200\,\mu\text{s}$',
       r'\frac{1}{T_{2}}=\frac{1}{200\,\mu\text{s}}+\frac{1}{200\,\mu\text{s}}=\frac{1}{100\,\mu\text{s}}\;\Longrightarrow\;T_{2}=100\,\mu\text{s}', fs=42, st='margin-top:36px'),
- 'Notes p. 70, Derivation 3.4 “the rate formula for T2” (steps 3 and 4). [inv 3.33]', 70),
+ 'Notes p. 71, Derivation 3.4 “the rate formula for T2” (steps 3 and 4). [inv 3.33]', 70),
 
 slide(S34, 'Population and coherence in time',
  fig('times', 1000, 427, 1100, 470, 'Population and coherence against time for T2 = 1.5 T1', st='margin:0 auto')
@@ -490,7 +490,7 @@ slide(S36, 'The Schmidt decomposition',
   col(li(r'The <b>Schmidt decomposition</b>: two orthonormal sets $\{|u_{k}\rangle\}$, $\{|v_{k}\rangle\}$, chosen for the state, in which only the diagonal terms survive. The numbers $\sqrt{\lambda_{k}}$ are the <b>Schmidt coefficients</b>.', f=False, fs=31),
       li(r'The number of terms $r$ is the <b>Schmidt rank</b>. The state is entangled exactly when $r>1$.', fs=31),
       li(r'Both sides have the same non-zero eigenvalues $\lambda_{k}$. So the smaller side caps the rank, and the entanglement of a pure state cannot be more on one side than on the other.', fs=31),
-      li(r'For mixed states, “separable” means a mixture of products, not one product. No test as short as the determinant exists.', fs=31)),
+      li(r'For mixed states, “separable” means a mixture of products, not one product. The determinant test is for pure states only.', fs=31)),
   col(result(r'\begin{aligned}&|\psi\rangle_{AB}=\sum_{k=1}^{r}\sqrt{\lambda_{k}}\,|u_{k}\rangle_{A}|v_{k}\rangle_{B}\\&\lambda_{k}>0,\qquad\textstyle\sum_{k}\lambda_{k}=1\\&\rho_{A}=\textstyle\sum_{k}\lambda_{k}|u_{k}\rangle\langle u_{k}|\\&\rho_{B}=\textstyle\sum_{k}\lambda_{k}|v_{k}\rangle\langle v_{k}|\end{aligned}', fs=38, st='padding:26px 30px'),
       p('the general form', fs=28, cls='ann', st='margin-top:12px')), gap=50, al='center'),
  'Notes p. 75–76, the second line of the formula box “the amplitude test, and the general form” and the text after it. [inv 3.45]', 75),
@@ -506,12 +506,12 @@ slide(S36, 'Derivation 3.6: the product test (2/2)',
  step(3, r'Factor an example. Take the amplitudes $\tfrac12(1,1,1,1)$; the determinant of their array is $\tfrac14-\tfrac14=0$. Each row $(\tfrac12,\tfrac12)$ is $\tfrac{1}{\sqrt2}$ times the unit row $\tfrac{1}{\sqrt2}(1,1)$',
       r'\tfrac12\begin{bmatrix}1&1\\1&1\end{bmatrix}:\quad(c,d)=\tfrac{1}{\sqrt2}(1,1),\;\;a=b=\tfrac{1}{\sqrt2}\;\Longrightarrow\;|{+}\rangle\otimes|{+}\rangle', f=False, st='', fs=46)
  + step('✓', r'Check one entry: $ac=\tfrac{1}{\sqrt2}\cdot\tfrac{1}{\sqrt2}=\tfrac12$, as in the array', st='margin-top:44px'),
- 'Notes p. 75, Derivation 3.6 “the product test” (step 3). [inv 3.46]', 75),
+ 'Notes p. 76, Derivation 3.6 “the product test” (step 3). [inv 3.46]', 75),
 
 slide(S36, 'Derivation 3.6: the reduced states from the Schmidt form (1/2)',
  step(1, r'Form the joint operator. Multiply the Schmidt sum by its own bra. Each term of the double sum is already split into an $A$ factor and a $B$ factor',
       r'\rho_{AB}=\sum_{k,l}\sqrt{\lambda_{k}\lambda_{l}}\;|u_{k}\rangle\langle u_{l}|\otimes|v_{k}\rangle\langle v_{l}|', f=False, st='', fs=46)
- + step(2, r'Trace out each side. Use the one-term rule of Example 3.3. The $v_{k}$ are orthonormal, so $\langle v_{l}|v_{k}\rangle$ is $1$ when $l=k$ and $0$ otherwise. The same with the $u_{k}$ gives $\rho_{B}$; both have the eigenvalues $\lambda_{k}$',
+ + step(2, r'Trace out each side. Use the one-term rule of Example 3.3. The $v_{k}$ are orthonormal, so $\langle v_{l}|v_{k}\rangle$ is $1$ when $l=k$ and $0$ otherwise. The same with the $u_{k}$ gives $\rho_{B}$; both have the same non-zero eigenvalues $\lambda_{k}$',
       r'\begin{aligned}\rho_{A}&=\sum_{k,l}\sqrt{\lambda_{k}\lambda_{l}}\,|u_{k}\rangle\langle u_{l}|\,\langle v_{l}|v_{k}\rangle=\sum_{k}\lambda_{k}|u_{k}\rangle\langle u_{k}|\\\rho_{B}&=\sum_{k}\lambda_{k}|v_{k}\rangle\langle v_{k}|\end{aligned}', fs=42, st='margin-top:36px'),
  'Notes p. 76, Derivation 3.6 “the reduced states from the Schmidt form” (steps 1 and 2). [inv 3.47]', 75),
 
@@ -529,7 +529,7 @@ slide(S36, 'Computing the decomposition: the SVD',
  + li(r'Then $C=U\Sigma V^{\dagger}$ <b>is</b> the Schmidt decomposition. The singular values are the Schmidt coefficients $\sqrt{\lambda_{k}}$; the columns of $U$ are the Schmidt basis of $A$ and the columns of $V^{*}$ that of $B$.')
  + li(r'Nothing has to be derived twice: $\rho_{A}=CC^{\dagger}$, and the singular values of $C$ are the square roots of the eigenvalues of $CC^{\dagger}$ by definition.')
  + result(r'C=U\Sigma V^{\dagger},\qquad\rho_{A}=CC^{\dagger}', fs=46, st='margin-top:30px;align-self:flex-start'),
- 'Notes p. 75, the paragraph on computing the decomposition with an SVD, before Example 3.4.', 75),
+ 'Notes p. 76, the paragraph on computing the decomposition with an SVD, before Example 3.4.', 75),
 
 slide(S36, 'Example 3.4: a Schmidt decomposition by hand (1/3)',
  grid('500px 1fr',
@@ -592,7 +592,7 @@ slide(S3E, 'Schmidt weights and entropy, drawn',
       p(r'The squared Schmidt coefficients $\lambda_{1},\lambda_{2}$ of $\cos\theta\,|00\rangle+\sin\theta\,|11\rangle$. At the ends one is zero: rank one, a product. Where they are equal, the pair is maximally entangled.', fs=27, f=False, st='margin-top:8px')),
   col(fig('entropy', 700, 470, 700, 470, 'Entanglement entropy of a two-term Schmidt spectrum'),
       p(r'The entanglement entropy of a two-term spectrum, against $\lambda_{1}$ (with $\lambda_{2}=1-\lambda_{1}$). Zero at both ends, where the state is a product; one bit in the middle.', fs=27, f=False, st='margin-top:8px')), gap=60, al='start'),
- 'Notes p. 78, the figures of the two squared Schmidt coefficients of $\\cos\\theta|00\\rangle+\\sin\\theta|11\\rangle$ and of the entanglement entropy of a two-term spectrum. [inv 3.52, 3.53]', 78),
+ 'Notes p. 79, the figures of the two squared Schmidt coefficients of $\\cos\\theta|00\\rangle+\\sin\\theta|11\\rangle$ and of the entanglement entropy of a two-term spectrum. [inv 3.52, 3.53]', 78),
 ]
 
 # ---------------------------------------------------------------- part 5: 3.8
@@ -622,7 +622,7 @@ slide(S37, 'Derivation 3.8: the three correlations of a Bell state (2/2)',
       r'\begin{aligned}Z\otimes Z\,|00\rangle&=|00\rangle,\quad Z\otimes Z\,|11\rangle=(-1)^{2}|11\rangle\;\Longrightarrow\;\langle Z\otimes Z\rangle=1\\\text{mixture: }\langle X\otimes X\rangle&=\tfrac12\langle00|11\rangle+\tfrac12\langle11|00\rangle=0\end{aligned}', f=False, st='', fs=40)
  + table(['', r'$\langle X\otimes X\rangle$', r'$\langle Y\otimes Y\rangle$', r'$\langle Z\otimes Z\rangle$'],
          [[r'$|\Phi^{+}\rangle$', '$1$', '$-1$', '$1$'], ['classical mixture', '$0$', '$0$', '$1$']], fs=34, st='margin-top:36px;width:1100px'),
- 'Notes p. 79, Derivation 3.8 “the three correlations of a Bell state” (step 3). [inv 3.56]', 79),
+ 'Notes p. 80, Derivation 3.8 “the three correlations of a Bell state” (step 3). [inv 3.56]', 79),
 
 slide(S37, 'The CHSH combination and its classical bound',
  grid('1fr 760px',
@@ -632,7 +632,7 @@ slide(S37, 'The CHSH combination and its classical bound',
       li(r'No quantum mechanics goes into the bound. The minus sign makes it bite: with four plus signs both the classical and the quantum bound would be four.', fs=30)),
   col(result(r'\begin{aligned}S&=\langle A_{0}B_{0}\rangle+\langle A_{0}B_{1}\rangle\\&\quad+\langle A_{1}B_{0}\rangle-\langle A_{1}B_{1}\rangle\\|S|&\le2\end{aligned}', fs=42, st='padding:26px 36px'),
       p(r'the CHSH combination and its classical bound: $|S|\le2$ for every local model with pre-existing values', fs=28, cls='ann', st='margin-top:12px')), gap=50, al='center'),
- 'Notes p. 79, the paragraph, the formula box “the CHSH combination and its classical bound” and the text after it. [inv 3.57]', 79),
+ 'Notes p. 79–80, the paragraph, the formula box “the CHSH combination and its classical bound” and the text after it. [inv 3.57]', 79),
 
 slide(S37, 'Derivation 3.8: the classical bound',
  step(1, r'Group one run. Take out $a_{0}$ from the first two terms and $a_{1}$ from the last two. This needs all four values in the same run, which is the assumption',
@@ -648,13 +648,13 @@ slide(S37, 'Derivation 3.8: the correlation for two directions (1/2)',
       r'\langle(\mathbf{n}\cdot\boldsymbol\sigma)\otimes(\mathbf{m}\cdot\boldsymbol\sigma)\rangle=\sum_{a,b\in\{x,y,z\}}n_{a}m_{b}\,\langle\sigma_{a}\otimes\sigma_{b}\rangle', f=False, st='', fs=44)
  + step(2, r'Find the nine Pauli correlations. The three equal pairs come from the three-correlation derivation. Every unequal pair sends $|\Phi^{+}\rangle$ to another Bell state, as $X\otimes Z$ does here, and the Bell states are orthogonal',
       r'\begin{aligned}\langle X\otimes X\rangle&=1,\quad\langle Y\otimes Y\rangle=-1,\quad\langle Z\otimes Z\rangle=1\\X\otimes Z\,|\Phi^{+}\rangle&=\tfrac{1}{\sqrt2}\left(|10\rangle-|01\rangle\right)\perp|\Phi^{+}\rangle\;\Longrightarrow\;\langle X\otimes Z\rangle=0\end{aligned}', fs=40, st='margin-top:36px'),
- 'Notes p. 80, Derivation 3.8 “the correlation for two measurement directions” (steps 1 and 2). [inv 3.59]', 80),
+ 'Notes p. 81, Derivation 3.8 “the correlation for two measurement directions” (steps 1 and 2). [inv 3.59]', 80),
 
 slide(S37, 'Derivation 3.8: the correlation for two directions (2/2)',
  step(3, r'Sum, then use angles. Only the three equal pairs survive. In the $z$–$x$ plane $n_{y}=m_{y}=0$; put in $\mathbf{n}=(\sin\alpha,0,\cos\alpha)$ and $\mathbf{m}=(\sin\beta,0,\cos\beta)$, and the angle-difference formula finishes it',
       r'\begin{aligned}\langle(\mathbf{n}\cdot\boldsymbol\sigma)\otimes(\mathbf{m}\cdot\boldsymbol\sigma)\rangle&=n_{x}m_{x}-n_{y}m_{y}+n_{z}m_{z}\\&=\sin\alpha\sin\beta+\cos\alpha\cos\beta=\cos(\alpha-\beta)\end{aligned}', f=False, st='', fs=46)
  + result(r'\langle(\mathbf{n}\cdot\boldsymbol\sigma)\otimes(\mathbf{m}\cdot\boldsymbol\sigma)\rangle_{\Phi^{+}}=\cos(\alpha-\beta)', fs=44, st='margin-top:40px;align-self:flex-start'),
- 'Notes p. 80, Derivation 3.8 “the correlation for two measurement directions” (step 3). [inv 3.59]', 80),
+ 'Notes p. 81, Derivation 3.8 “the correlation for two measurement directions” (step 3). [inv 3.59]', 80),
 
 slide(S37, 'Example 3.5: reaching 2√2 (1/2)',
  grid('520px 1fr',
@@ -663,7 +663,7 @@ slide(S37, 'Example 3.5: reaching 2√2 (1/2)',
            r'\begin{aligned}A_{0}&:\;\alpha=0^{\circ},\quad A_{1}:\;\alpha=90^{\circ}\\B_{0}&:\;\beta=45^{\circ},\quad B_{1}:\;\beta=-45^{\circ}\end{aligned}', f=False, st='', fs=42),
       step(2, r'The four correlations, from $\cos(\alpha-\beta)$, in the order $A_{0}B_{0}$, $A_{0}B_{1}$, $A_{1}B_{0}$, $A_{1}B_{1}$',
            r'\begin{aligned}&\cos(-45^{\circ})=\cos45^{\circ}=\cos45^{\circ}=\tfrac{1}{\sqrt2}\\&\cos135^{\circ}=-\tfrac{1}{\sqrt2}\end{aligned}', st='margin-top:34px', fs=40)), gap=50, al='center'),
- 'Notes p. 81, Example 3.5 (given, find, steps 1 and 2). Same data as site scene m3-violate-ex. [inv 3.60]', 80),
+ 'Notes p. 81–82, Example 3.5 (given, find, steps 1 and 2). Same data as site scene m3-violate-ex. [inv 3.60]', 80),
 
 slide(S37, 'Example 3.5: reaching 2√2 (2/2)',
  step(3, r'Add them with the CHSH signs. The minus sign in $S$ meets the minus sign of the fourth correlation. The result is above the classical bound by about $41\%$',
@@ -678,7 +678,7 @@ slide(S37, 'The CHSH value over a range of angles',
  + grid('1fr 1fr',
      li(r'$|\Phi^{+}\rangle$ with $A_{0}=Z$, $A_{1}=X$; the other party’s two settings sit symmetrically at $\pm\varphi$ in the same plane, so $S=2(\cos\varphi+\sin\varphi)$.', f=False),
      li(r'The curve is above the classical bound over a wide range of angles, not at one exact setting. That makes the experiment possible with imperfect apparatus.'), gap=50, st='margin-top:20px'),
- 'Notes p. 81, the figure “The CHSH value for $|\\Phi^{+}\\rangle$ with $A_{0}=Z$, $A_{1}=X$”. [inv 3.61]', 81),
+ 'Notes p. 82, the figure “The CHSH value for $|\\Phi^{+}\\rangle$ with $A_{0}=Z$, $A_{1}=X$”. [inv 3.61]', 81),
 
 slide(S37, 'What is refuted, exactly',
  grid('1fr 1fr',
@@ -692,7 +692,7 @@ slide(S37, 'No signalling',
       li(r'Whatever the second party measures, the first party’s state, averaged over outcomes they have not been told, is the operator it was before.'),
       li(r'Reason: the effects are complete, $\sum_{m}E_{m}=I$. The second party’s choice disappears from the expression before any number is computed.')),
   result(r'\begin{aligned}&\operatorname{Tr}\Big[\rho_{AB}\Big(A\otimes\textstyle\sum_{m}E_{m}\Big)\Big]\\&\quad=\operatorname{Tr}\left[\rho_{AB}\left(A\otimes I\right)\right]\\&\quad=\operatorname{Tr}\left(\rho_{A}A\right)\end{aligned}', fs=42, st='padding:30px 34px'), gap=50, al='center'),
- 'Notes p. 81, the paragraph before Example 3.6.', 81),
+ 'Notes p. 82, the paragraph before Example 3.6.', 81),
 
 slide(S37, 'Example 3.6: a measurement nobody hears about (1/2)',
  grid('540px 1fr',
@@ -709,7 +709,7 @@ slide(S37, 'Example 3.6: a measurement nobody hears about (2/2)',
  + grid('1fr 1fr',
      step('✓', r'Check: in both runs the first party predicts $p(0)=\tfrac12$ in $Z$, as before the measurement. The second party’s choice of basis moved nothing on the first side', st=''),
      err(r'Saying the first qubit “becomes $|0\rangle$” once the second reads $0$. That is true only for someone who knows the reading. Without it, the first party must average over the readings.'), gap=50, al='center', st='margin-top:40px'),
- 'Notes p. 82, Example 3.6 (step 3, check, common error). [inv 3.63]', 82),
+ 'Notes p. 83, Example 3.6 (step 3, check, common error). [inv 3.63]', 82),
 
 slide(S37, 'Where the correlation actually appears',
  li(r'Only when the two records are brought together and compared. That needs an ordinary classical channel, and travels no faster than one.', f=False)
@@ -725,18 +725,18 @@ summary(S38, 'Summary (1/2)', 'Density operators, purity, channels',
  li(r'A density operator is Hermitian, positive semidefinite and of unit trace, and every prediction is $\operatorname{Tr}(\rho A)$. It does not remember which preparation produced it; two ensembles with the same matrix are separated by no experiment.', f=False, fs=34)
  + li(r'Purity $\operatorname{Tr}\rho^{2}$ runs from $1/d$ to one. For a qubit, $\rho=\tfrac12(I+\mathbf{r}\cdot\boldsymbol\sigma)$ with $|\mathbf{r}|\le1$: the states form a solid ball.', fs=34)
  + li(r'A channel is $\sum_{k}K_{k}\rho K_{k}^{\dagger}$ with $\sum_{k}K_{k}^{\dagger}K_{k}=I$: a unitary on a larger system with the rest ignored. Damping moves populations, dephasing moves only coherences, and $T_{2}\le2T_{1}$.', fs=34),
- 'Notes p. 83, section 3.9, summary points 1–3. [inv 3.65]', 82),
+ 'Notes p. 83–84, section 3.9, summary points 1–3. [inv 3.65]', 82),
 
 summary(S38, 'Summary (2/2)', 'Partial trace, entanglement, Bell correlations',
  li(r'The partial trace is defined by reproducing every measurement on one system. A pure pair with mixed parts is entangled; the Schmidt rank counts, and $S(\rho_{A})$ weighs, in bits.', f=False, fs=34)
  + li(r'The Bell states share one reduced state and have different patterns of joint correlations. $|S|\le2$ for any local model with pre-existing values, and quantum mechanics reaches $2\sqrt2$.', fs=34)
  + li(r'No choice of local measurement moves the other party’s distribution, so entanglement carries no message on its own.', fs=34),
- 'Notes p. 83, section 3.9, summary points 4–6. [inv 3.65]', 82),
+ 'Notes p. 84, section 3.9, summary points 4–6. [inv 3.65]', 82),
 
 summary(S38, 'Four errors, and what comes next', 'What costs a whole question, and where Chapter 4 goes',
  box('Four errors that cost a whole question', [r'Treating a mixture as a superposition.', r'Checking Hermiticity and trace, and calling the result a state.', r'Swapping the two partial traces, so $\rho_{A}$ is computed where $\rho_{B}$ was asked for.', r'Reading a Bell violation as communication.'], kind='red', f=False, fs=32)
  + box('What comes next', r'Chapter 4 draws the ball this chapter has been computing in, names the two angles of a pure state, and turns every single-qubit gate into a rotation of it. It also builds the two-qubit gate that makes a Bell state out of a product one: the pairs used here stop being assumed and start being constructed.', kind='green', st='margin-top:28px', fs=30),
- 'Notes p. 83, the boxes “Four errors that cost a whole question” and “What comes next”. [inv 3.66, 3.67]', 83),
+ 'Notes p. 84, the boxes “Four errors that cost a whole question” and “What comes next”. [inv 3.66, 3.67]', 83),
 
 f'''<section class="slide" data-p="">
  <div class="hd"><div class="crumb"><p>{CRUMB}</p><p class="eb">Credit</p></div><h2>About this course</h2>{RULE}</div>

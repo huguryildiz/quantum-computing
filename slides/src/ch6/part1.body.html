@@ -138,7 +138,7 @@
  <div class="stage" style="">
   <div class="nstep" style=""><span class="n">1</span><div><p class="ann" style="margin-bottom:6px">Apply the oracle to each term. Write <span class="m">|{-}\rangle=(|0\rangle-|1\rangle)/\sqrt2</span> and use <span class="m">U_{f}|x\rangle|y\rangle=|x\rangle|y\oplus f(x)\rangle</span> on each of its two terms</p><div class="M" style="font-size:46px;margin:0;">U_{f}\,|x\rangle|{-}\rangle=|x\rangle\,\frac{|f(x)\rangle-|1\oplus f(x)\rangle}{\sqrt2}</div></div></div><div class="nstep f" style="margin-top:36px"><span class="n">2</span><div><p class="ann" style="margin-bottom:6px">Take the two cases. When <span class="m">f(x)=1</span> the two terms change places, and that changes the sign of the difference</p><div class="M" style="font-size:46px;margin:0;">\begin{aligned}f(x)=0:&amp;\quad\frac{|0\rangle-|1\rangle}{\sqrt2}=|{-}\rangle\\f(x)=1:&amp;\quad\frac{|1\rangle-|0\rangle}{\sqrt2}=-|{-}\rangle\end{aligned}</div></div></div>
  </div>
- <aside>Notes p. 139–140, Derivation 6.2 “phase kickback” (steps 1 and 2). [inv 6.9]</aside>
+ <aside>Notes p. 139, Derivation 6.2 “phase kickback” (steps 1 and 2). [inv 6.9]</aside>
 </section>
 <section class="slide" data-p="138">
  <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Phase Kickback</p></div><h2>Derivation 6.2: phase kickback (2/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
@@ -173,7 +173,7 @@
  <div class="stage" style="">
   <div class="nstep" style=""><span class="n">3</span><div><p class="ann" style="margin-bottom:6px">Read the phase with a Hadamard. Apply <span class="m">H</span> to the control and use <span class="m">|1+e^{i\alpha}|^{2}=2+2\cos\alpha=4\cos^{2}(\alpha/2)</span></p><div class="M" style="font-size:46px;margin:0;">\begin{aligned}H:\quad&amp;\tfrac12\big(1+e^{2\pi i\varphi}\big)|0\rangle+\tfrac12\big(1-e^{2\pi i\varphi}\big)|1\rangle\\P(0)&amp;=\tfrac14\left|1+e^{2\pi i\varphi}\right|^{2}=\cos^{2}(\pi\varphi)\end{aligned}</div></div></div><div class="nstep f" style="margin-top:44px"><span class="n">✓</span><div><p class="ann" style="margin-bottom:6px">Check: for <span class="m">\varphi=\tfrac18</span>, <span class="m">P(0)=\cos^{2}22.5^{\circ}\approx0.854</span></p></div></div>
  </div>
- <aside>Notes p. 140–141, Derivation 6.2 “phase kickback from an eigenstate” (step 3 and check). [inv 6.12]</aside>
+ <aside>Notes p. 141, Derivation 6.2 “phase kickback from an eigenstate” (step 3 and check). [inv 6.12]</aside>
 </section>
 <section class="slide" data-p="139">
  <div class="hd"><div class="crumb"><p>EE 5XX &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Quantum Algorithms</p><p class="eb">Phase Kickback</p></div><h2>A query on a superposition, measured at once, is a coin toss</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
