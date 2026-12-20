@@ -192,7 +192,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Solution — (c).</b> $64\\times6 = 384$ operations. The two solve different problems: the classical one takes $64$ explicitly stored numbers and returns $64$ numbers, while the quantum one takes a prepared state and returns one index.<br>'
      +'<b>Check.</b> $\\tfrac12 n(n+1) = 21$, which is what parts (a) adds up to. And the smallest angle halves with every extra qubit, which is what makes the approximate transform — dropping rotations below a threshold — a sensible engineering choice.',
   err:'Reporting $21$ against $384$ as a speedup. It is a comparison of two different tasks with two different input models, and it is the commonest overstatement made about this circuit.',
-  teach:'Ask what the count becomes if every rotation smaller than $R_{4}$ is dropped. The gate count falls from $21$ to about $15$ and the error is bounded; at $n=2048$ the same rule takes the count from $L^{2}$ to $O(L\\log L)$, which is why it is standard.' },
+  teach:'Ask what the count becomes if every rotation smaller than $R_{4}$ is dropped. Dropping $R_{5}$ and $R_{6}$ takes the gate count from $21$ to $18$ and the error is bounded; at $n=2048$ the same rule takes the count from $L^{2}$ to $O(L\\log L)$, which is why it is standard.' },
 
 { id:'D6-09', module:'M6', type:'fourier', src:'L10 · what the QFT does and does not return',
   stem:'The state $\\tfrac{1}{\\sqrt2}\\left(|0\\rangle+|4\\rangle\\right)$ on three qubits is sent through the Fourier transform, $Q=8$.',
@@ -235,8 +235,8 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Solution — (b).</b> For $y=1$, $\\delta = 0.1-0.125 = -0.025$ and $P = 0.8769$. For $y=0$, $\\delta = 0.1$ and $P = 0.0565$.<br>'
      +'<b>Solution — (c).</b> Together $0.9334$, comfortably above the guaranteed $8/\\pi^{2} = 0.8106$. The best estimate is $1/8 = 0.125$, in error by $0.025$.<br>'
      +'<b>Check.</b> The remaining six outcomes carry $0.0666$ between them, and $0.9334+0.0666 = 1$. The guarantee is a floor and not an equality, so a comfortable margin above it is expected rather than suspicious.',
-  err:'Taking the guarantee $8/\\pi^{2}$ for the answer. It is the worst case over all phases, reached when the phase sits exactly halfway between two readings; here the phase is close to a reading and the probability is much higher.',
-  teach:'Ask for the worst case at $t=3$. It is $\\varphi=1/16$, exactly halfway between $y=0$ and $y=1$, where each carries $0.4053 = 4/\\pi^{2}$ and the two together carry $0.8107$ — the floor, met exactly.' },
+  err:'Taking the guarantee $8/\\pi^{2}$ for the answer. It is a bound over all phases. The worst case is a phase exactly halfway between two readings, and even there the probability sits just above it; here the phase is close to a reading and the probability is much higher.',
+  teach:'Ask for the worst case at $t=3$. It is $\\varphi=1/16$, exactly halfway between $y=0$ and $y=1$, where each carries $0.4105$ and the two together carry $0.8211$. That is just above the floors $4/\\pi^{2} = 0.4053$ and $8/\\pi^{2} = 0.8106$, which are only approached as $t$ grows.' },
 
 { id:'D6-12', module:'M6', type:'qpe', src:'L10 · quantum phase estimation: interface and limitations',
   stem:'A phase is to be estimated to six correct binary digits, with a failure probability of at most $0.05$.',

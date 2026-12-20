@@ -5,7 +5,7 @@
 | Title | EE 5XX · Ch. 4 · The Bloch Sphere and Quantum Gates |
 | Slug | `fd4002df-67e4-4a15-8b2a-048bf1ba5b4d` |
 | URL | https://claude.ai/artifact/YGoLYnMNKuKxJuiYoSxWvG |
-| Version | `1797754234-bb50` |
+| Version | `1797764236-8b2c` |
 | Slides | 92 |
 | Type | Slides (`3e9dc3d6-8a10-4143-ac0b-5af4f2b03a61`) |
 | Cover logo | `/_blob/4642d48707420c64cc5f8d0d0f6c859c` (this artifact's own upload of `src/tedu-logo.png`; left 1632 px, top 72 px, 160 × 160; add to the converted cover on every republish) |

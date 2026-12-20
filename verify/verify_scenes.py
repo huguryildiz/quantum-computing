@@ -2782,9 +2782,11 @@ CHECKS += [
      "rtol": 1e-12},
     {"name": "5.2.4 prediction: an unconditional X makes the reading a coin",
      "stated": 0.5, "derive": _m5_feed_unconditional, "rtol": 1e-12},
-    {"name": "5.3.1 prediction: 25 CNOTs and 10 H become 105 instructions",
-     "stated": 105.0,
-     "derive": lambda: float(len(["h", "cz", "h"] * 25 + ["rz", "rx", "rz"] * 10)),
+    {"name": "5.3.1 prediction: 25 CNOTs and 10 H become 205 instructions",
+     "stated": 205.0,
+     # each CNOT is H CZ H on the target, and each H is three rotations
+     "derive": lambda: float(len((["rz", "rx", "rz"] + ["cz"] + ["rz", "rx", "rz"]) * 25
+                                 + ["rz", "rx", "rz"] * 10)),
      "atol": 1e-12},
     {"name": "5.3.2 prediction: CNOT 0->5 on a line of six costs 13",
      "stated": 13.0,
@@ -3057,9 +3059,9 @@ CHECKS += [
      "derive": lambda: min(qpe_two_nearest_prob(j / 997, t)
                            for t in (2, 3, 4, 6) for j in range(1, 997, 7)),
      "rtol": 2e-3},
-    {"name": "6.5.3 the worst case is a phase halfway between two readings",
-     "stated": 0.4053, "derive": lambda: qpe_best_prob(1 / 16, 3),
-     "rtol": 2e-2},
+    {"name": "6.5.3 the worst case at t = 3 is a phase halfway between two readings",
+     "stated": 0.4105, "derive": lambda: qpe_best_prob(1 / 16, 3),
+     "rtol": 2e-4},
     # And the register-size rule: t = n + ceil(log2(2 + 1/2eps)) really does
     # give n correct bits with failure probability at most eps.
     {"name": "6.5.3 six bits at five per cent needs ten counting qubits",

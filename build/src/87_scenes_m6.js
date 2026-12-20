@@ -1630,7 +1630,7 @@ const SC = [
       {t:'note', kind:'warn', head:'One run is not an answer', html:'Where the phase feeds something checkable, such as an order, a failed run is repeated. Where there is no check, quote the confidence the register bought.'}]}
   ], right:[
     {t:'eq', key:true, label:'Distribution and register size', tex:'\\begin{aligned} P(y) &= \\frac{1}{2^{2t}}\\left|\\frac{\\sin\\!\\big(\\pi\\,2^{t}\\delta\\big)}{\\sin(\\pi\\delta)}\\right|^{2}, \\qquad \\delta = \\varphi - \\frac{y}{2^{t}} \\\\ t &= n + \\left\\lceil \\log_{2}\\!\\left(2 + \\frac{1}{2\\varepsilon}\\right) \\right\\rceil \\end{aligned}',
-      note:'A general phase gives a peak at $2^{t}\\varphi$ with tails. The nearest outcome carries at least $4/\\pi^{2}\\approx0.405$, the two nearest at least $8/\\pi^{2}\\approx0.811$. For $n$ correct bits with failure at most $\\varepsilon$, take the $t$ of the second line; halving $\\varepsilon$ costs about one qubit.'},
+      note:'The formula holds for $\\delta\\ne0$; at $\\delta=0$ the reading is certain, $P(y)=1$. A general phase gives a peak at $2^{t}\\varphi$ with tails. The nearest outcome carries at least $4/\\pi^{2}\\approx0.405$, the two nearest at least $8/\\pi^{2}\\approx0.811$. For $n$ correct bits with failure at most $\\varepsilon$, take the $t$ of the second line; halving $\\varepsilon$ costs about one qubit.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\varphi = 0.3,\\ t = 3: \\quad P(2) = 0.578,\\ \\ P(3) = 0.259, \\qquad \\text{together } 0.837',
         note:'$0.837$ is above the guaranteed $0.811$. The other $0.163$ is spread over six outcomes, and a run that lands there returns a wrong phase with no warning.'}]},

@@ -1113,7 +1113,7 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
   {t:'title', text:'The Uncertainty Relation'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figUncertainty(),
-      caption:'The product $\\Delta X\\,\\Delta Z$ and the bound on $\\cos(\\theta/2)|0\\rangle+e^{i\\pi/4}\\sin(\\theta/2)|1\\rangle$. The product stays above the bound and touches it at one state.'},
+      caption:'The product $\\Delta X\\,\\Delta Z$ and the bound on $\\cos(\\theta/2)|0\\rangle+e^{i\\pi/4}\\sin(\\theta/2)|1\\rangle$. The product stays above the bound and touches it at three states: the two poles and the point on the equator.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'It is not about disturbance', html:'$\\Delta A$ and $\\Delta B$ come from two separate sets of runs on the same preparation. The relation is about two distributions, not about one apparatus spoiling another.'}]},
   ], right:[

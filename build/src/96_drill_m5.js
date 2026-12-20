@@ -304,7 +304,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
          'Give it after $75$, and say what the three answers together mean for the schedule.'],
   sol:'<b>Given.</b> $N=1024$, $M=1$, and a plan to run as long as possible.<br>'
      +'<b>Method.</b> $\\sin\\theta=1/32$ gives $\\theta$; then $P(r)=\\sin^{2}((2r+1)\\theta)$ evaluated at three counts.<br>'
-     +'<b>Solution — (a).</b> $\\theta = 1.7908^{\\circ} = 0.031255\\,\\text{rad}$, so $r_{*} = 25.1187-0.5 = 24.6187$ and the best whole number is $25$, with $P(25)=\\sin^{2}(91.34^{\\circ}) = 0.99946$.<br>'
+     +'<b>Solution — (a).</b> $\\theta = 1.7908^{\\circ} = 0.031255\\,\\text{rad}$, so $r_{*} = 25.1286-0.5 = 24.6286$ and the best whole number is $25$, with $P(25)=\\sin^{2}(91.33^{\\circ}) = 0.99946$.<br>'
      +'<b>Solution — (b).</b> $P(50) = \\sin^{2}(101\\times1.7908^{\\circ}) = \\sin^{2}(180.87^{\\circ}) = 0.00023$.<br>'
      +'<b>Solution — (c).</b> $P(75) = \\sin^{2}(151\\times1.7908^{\\circ}) = \\sin^{2}(270.4^{\\circ}) = 0.99995$. The curve is a sine squared and keeps going: the schedule must stop at $25$, because running longer is not merely wasteful but actively wrong until the count comes all the way round again at three times the cost.<br>'
      +'<b>Check.</b> $P(50)\\approx 0$ and $P(0)=1/1024=0.00098$ are both tiny, which is the statement that fifty iterations have undone everything twenty-five achieved.',

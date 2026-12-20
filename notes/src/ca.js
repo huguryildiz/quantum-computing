@@ -289,7 +289,7 @@ window.CA = [
  after:'It is a change of basis and returns one index, never a spectrum. $F_{2}$ is the Hadamard. Chapter 6, section 6.4.'},
 
 {t:'eqbox', cap:'phase estimation', tex:['\\frac{1}{\\sqrt{2^{t}}}\\sum_{k=0}^{2^{t}-1} e^{2\\pi i k\\varphi}\\,|k\\rangle \\;\\xrightarrow{\\;F^{\\dagger}\\;}\\; y, \\qquad \\hat{\\varphi} = \\frac{y}{2^{t}}', 'P(y) = \\frac{1}{2^{2t}}\\left|\\frac{\\sin\\!\\big(\\pi\\,2^{t}\\delta\\big)}{\\sin(\\pi\\delta)}\\right|^{2}, \\qquad \\delta = \\varphi - \\frac{y}{2^{t}}'],
- after:'Costs $2^{t}-1$ applications of $U$ against $\\tfrac12 t(t+1)$ gates in the inverse transform. Chapter 6, section 6.5.'},
+ after:'For $\\delta\\ne0$; at $\\delta=0$, $P(y)=1$. Costs $2^{t}-1$ applications of $U$ against $\\tfrac12 t(t+1)$ gates in the inverse transform. Chapter 6, section 6.5.'},
 
 {t:'eqbox', cap:'the two floors, and how many counting qubits to take', tex:['P(\\text{nearest}) \\ge \\frac{4}{\\pi^{2}} \\approx 0.405, \\qquad P(\\text{two nearest}) \\ge \\frac{8}{\\pi^{2}} \\approx 0.811', 't = n + \\left\\lceil \\log_{2}\\!\\left(2 + \\frac{1}{2\\varepsilon}\\right) \\right\\rceil'],
  after:'Neither floor moves as the register grows: the extra qubits buy confidence, not a higher floor. Chapter 6, section 6.5.'},

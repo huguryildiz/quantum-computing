@@ -1183,8 +1183,8 @@ realGallery({ id:'m5-real-run', nav:'Running a Circuit Around Us',
         note:'The only two-qubit gate is CZ, so each CNOT gets a Hadamard on each side of its target. The two-qubit count stays at $40$, and that is the number the error budget cares about: a one-qubit gate costs about a tenth of the error.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'A circuit of $25$ CNOTs and $10$ Hadamards runs on a machine with CZ, $R_{z}$ and $R_{x}$ only. Nothing cancels.<div class="nsep"></div>How many instructions does it run?',
-        ask:{key:'m5-iset', choices:['$105$','$75$','$35$'], answer:0,
-          why:'Each CNOT becomes three instructions and each Hadamard becomes three rotations: $75+30=105$. The two-qubit count is still $25$.'}}]}
+        ask:{key:'m5-iset', choices:['$205$','$105$','$75$'], answer:0,
+          why:'Each CNOT becomes a CZ and two Hadamards, and each Hadamard becomes three rotations, so each CNOT costs $1+6=7$ instructions: $25\\times7+10\\times3=175+30=205$. The two-qubit count is still $25$.'}}]}
   ]}
 ]},
 
@@ -2053,9 +2053,9 @@ realGallery({ id:'m5-real-grover', nav:'Grover Search Around Us',
     [{t:'note', kind:'def', head:'Shot noise', html:'$p=0.2$, $N=400$. Find the SE.',
       ask:{key:'m5-qc5', choices:['$0.02$','$0.2$','$0.002$'], answer:0,
         why:'$\\sqrt{0.16/400}$.'}}],
-    [{t:'note', kind:'def', head:'Gate set', html:'$10$ CNOTs on CZ, $R_z$, $R_x$. Instructions?',
-      ask:{key:'m5-qc6', choices:['$30$','$10$','$20$'], answer:0,
-        why:'Three per CNOT.'}}],
+    [{t:'note', kind:'def', head:'Gate set', html:'$10$ CNOTs on CZ, $R_z$, $R_x$, nothing cancels. Instructions?',
+      ask:{key:'m5-qc6', choices:['$70$','$30$','$10$'], answer:0,
+        why:'Seven per CNOT: one CZ and two Hadamards of three rotations each.'}}],
     [{t:'note', kind:'def', head:'Routing', html:'Qubits $3$ steps apart. Extra CNOTs?',
       ask:{key:'m5-qc7', choices:['$6$','$3$','$9$'], answer:0,
         why:'$3(d-1)=6$.'}}],
@@ -2151,7 +2151,7 @@ realGallery({ id:'m5-real-grover', nav:'Grover Search Around Us',
             'Apply $\\mathrm{CNOT}_{0\\to5}$ directly, with no notion of a chip, and save the resulting state.',
             'Now treat the six qubits as a line $Q_0,\\ldots,Q_5$: bring $Q_0$ next to $Q_5$ with SWAPs one step at a time, apply the CNOT, and count the two-qubit gates used.',
             'Compare the two final states, and repeat for every pair $(a,b)$ on the line, plotting the gate count against $|a-b|$.'],
-     look:'The routed state matches the direct one to rounding error every time: routing is bookkeeping, not a second computation. The gate count grows as $3(|a-b|-1)+1$, so the two ends of a line of six cost seven times what two neighbours cost for the identical logical gate.'}
+     look:'The routed state matches the direct one to rounding error every time: routing is bookkeeping, not a second computation. The gate count grows as $3(|a-b|-1)+1$, so the two ends of a line of six cost thirteen times what two neighbours cost for the identical logical gate.'}
   ])}
 ]},
 

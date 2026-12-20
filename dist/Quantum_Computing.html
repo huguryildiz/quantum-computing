@@ -10593,13 +10593,13 @@ Object.assign(LABS, (function(){
              ${T('2^{t}\\varphi = '+Math.round(phi*Q),false)} is a whole number, so the counting
              register holds exactly ${T('F|'+Math.round(phi*Q)+'\\rangle',false)} and the inverse
              transform sends it to a single basis state. Every other reading has amplitude exactly
-             zero: the ${Q-1} unit vectors in its sum are the vertices of a regular polygon and they
-             add to nothing. This is the complete cancellation, and it is the special case.</div>`
+             zero: the ${Q} unit vectors in its sum go evenly round the circle (some directions
+             repeat) and add to nothing. This is the complete cancellation, and it is the special case.</div>`
         : halfway
         ? `<div class="note err"><span class="note-h">The worst case: the phase sits halfway between two readings</span>
              Neither neighbour is right and the probability splits between them. The single nearest
-             reading now carries ${T(fmt(pn,4),false)}, which is as low as it ever goes and is the
-             floor ${T('4/\\pi^{2}=0.4053',false)}. The two together still carry
+             reading now carries ${T(fmt(pn,4),false)}. It stays above the floor ${T('4/\\pi^{2}=0.4053',false)}, which is only approached as
+             ${T('t',false)} grows. The two together still carry
              ${T(fmt(p2,4),false)}. Adding counting qubits does not raise these two numbers; it
              makes the reading they refer to more precise.</div>`
         : `<div class="note warn"><span class="note-h">A distribution, not an answer</span>
@@ -19906,7 +19906,7 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
   {t:'title', text:'The Uncertainty Relation'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figUncertainty(),
-      caption:'The product $\\Delta X\\,\\Delta Z$ and the bound on $\\cos(\\theta/2)|0\\rangle+e^{i\\pi/4}\\sin(\\theta/2)|1\\rangle$. The product stays above the bound and touches it at one state.'},
+      caption:'The product $\\Delta X\\,\\Delta Z$ and the bound on $\\cos(\\theta/2)|0\\rangle+e^{i\\pi/4}\\sin(\\theta/2)|1\\rangle$. The product stays above the bound and touches it at three states: the two poles and the point on the equator.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'It is not about disturbance', html:'$\\Delta A$ and $\\Delta B$ come from two separate sets of runs on the same preparation. The relation is about two distributions, not about one apparatus spoiling another.'}]},
   ], right:[
@@ -26090,8 +26090,8 @@ realGallery({ id:'m5-real-run', nav:'Running a Circuit Around Us',
         note:'The only two-qubit gate is CZ, so each CNOT gets a Hadamard on each side of its target. The two-qubit count stays at $40$, and that is the number the error budget cares about: a one-qubit gate costs about a tenth of the error.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'A circuit of $25$ CNOTs and $10$ Hadamards runs on a machine with CZ, $R_{z}$ and $R_{x}$ only. Nothing cancels.<div class="nsep"></div>How many instructions does it run?',
-        ask:{key:'m5-iset', choices:['$105$','$75$','$35$'], answer:0,
-          why:'Each CNOT becomes three instructions and each Hadamard becomes three rotations: $75+30=105$. The two-qubit count is still $25$.'}}]}
+        ask:{key:'m5-iset', choices:['$205$','$105$','$75$'], answer:0,
+          why:'Each CNOT becomes a CZ and two Hadamards, and each Hadamard becomes three rotations, so each CNOT costs $1+6=7$ instructions: $25\\times7+10\\times3=175+30=205$. The two-qubit count is still $25$.'}}]}
   ]}
 ]},
 
@@ -26960,9 +26960,9 @@ realGallery({ id:'m5-real-grover', nav:'Grover Search Around Us',
     [{t:'note', kind:'def', head:'Shot noise', html:'$p=0.2$, $N=400$. Find the SE.',
       ask:{key:'m5-qc5', choices:['$0.02$','$0.2$','$0.002$'], answer:0,
         why:'$\\sqrt{0.16/400}$.'}}],
-    [{t:'note', kind:'def', head:'Gate set', html:'$10$ CNOTs on CZ, $R_z$, $R_x$. Instructions?',
-      ask:{key:'m5-qc6', choices:['$30$','$10$','$20$'], answer:0,
-        why:'Three per CNOT.'}}],
+    [{t:'note', kind:'def', head:'Gate set', html:'$10$ CNOTs on CZ, $R_z$, $R_x$, nothing cancels. Instructions?',
+      ask:{key:'m5-qc6', choices:['$70$','$30$','$10$'], answer:0,
+        why:'Seven per CNOT: one CZ and two Hadamards of three rotations each.'}}],
     [{t:'note', kind:'def', head:'Routing', html:'Qubits $3$ steps apart. Extra CNOTs?',
       ask:{key:'m5-qc7', choices:['$6$','$3$','$9$'], answer:0,
         why:'$3(d-1)=6$.'}}],
@@ -27058,7 +27058,7 @@ realGallery({ id:'m5-real-grover', nav:'Grover Search Around Us',
             'Apply $\\mathrm{CNOT}_{0\\to5}$ directly, with no notion of a chip, and save the resulting state.',
             'Now treat the six qubits as a line $Q_0,\\ldots,Q_5$: bring $Q_0$ next to $Q_5$ with SWAPs one step at a time, apply the CNOT, and count the two-qubit gates used.',
             'Compare the two final states, and repeat for every pair $(a,b)$ on the line, plotting the gate count against $|a-b|$.'],
-     look:'The routed state matches the direct one to rounding error every time: routing is bookkeeping, not a second computation. The gate count grows as $3(|a-b|-1)+1$, so the two ends of a line of six cost seven times what two neighbours cost for the identical logical gate.'}
+     look:'The routed state matches the direct one to rounding error every time: routing is bookkeeping, not a second computation. The gate count grows as $3(|a-b|-1)+1$, so the two ends of a line of six cost thirteen times what two neighbours cost for the identical logical gate.'}
   ])}
 ]},
 
@@ -28720,7 +28720,7 @@ const SC = [
       {t:'note', kind:'warn', head:'One run is not an answer', html:'Where the phase feeds something checkable, such as an order, a failed run is repeated. Where there is no check, quote the confidence the register bought.'}]}
   ], right:[
     {t:'eq', key:true, label:'Distribution and register size', tex:'\\begin{aligned} P(y) &= \\frac{1}{2^{2t}}\\left|\\frac{\\sin\\!\\big(\\pi\\,2^{t}\\delta\\big)}{\\sin(\\pi\\delta)}\\right|^{2}, \\qquad \\delta = \\varphi - \\frac{y}{2^{t}} \\\\ t &= n + \\left\\lceil \\log_{2}\\!\\left(2 + \\frac{1}{2\\varepsilon}\\right) \\right\\rceil \\end{aligned}',
-      note:'A general phase gives a peak at $2^{t}\\varphi$ with tails. The nearest outcome carries at least $4/\\pi^{2}\\approx0.405$, the two nearest at least $8/\\pi^{2}\\approx0.811$. For $n$ correct bits with failure at most $\\varepsilon$, take the $t$ of the second line; halving $\\varepsilon$ costs about one qubit.'},
+      note:'The formula holds for $\\delta\\ne0$; at $\\delta=0$ the reading is certain, $P(y)=1$. A general phase gives a peak at $2^{t}\\varphi$ with tails. The nearest outcome carries at least $4/\\pi^{2}\\approx0.405$, the two nearest at least $8/\\pi^{2}\\approx0.811$. For $n$ correct bits with failure at most $\\varepsilon$, take the $t$ of the second line; halving $\\varepsilon$ costs about one qubit.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\varphi = 0.3,\\ t = 3: \\quad P(2) = 0.578,\\ \\ P(3) = 0.259, \\qquad \\text{together } 0.837',
         note:'$0.837$ is above the guaranteed $0.811$. The other $0.163$ is spread over six outcomes, and a run that lands there returns a wrong phase with no warning.'}]},
@@ -32058,7 +32058,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
          'Give it after $75$, and say what the three answers together mean for the schedule.'],
   sol:'<b>Given.</b> $N=1024$, $M=1$, and a plan to run as long as possible.<br>'
      +'<b>Method.</b> $\\sin\\theta=1/32$ gives $\\theta$; then $P(r)=\\sin^{2}((2r+1)\\theta)$ evaluated at three counts.<br>'
-     +'<b>Solution — (a).</b> $\\theta = 1.7908^{\\circ} = 0.031255\\,\\text{rad}$, so $r_{*} = 25.1187-0.5 = 24.6187$ and the best whole number is $25$, with $P(25)=\\sin^{2}(91.34^{\\circ}) = 0.99946$.<br>'
+     +'<b>Solution — (a).</b> $\\theta = 1.7908^{\\circ} = 0.031255\\,\\text{rad}$, so $r_{*} = 25.1286-0.5 = 24.6286$ and the best whole number is $25$, with $P(25)=\\sin^{2}(91.33^{\\circ}) = 0.99946$.<br>'
      +'<b>Solution — (b).</b> $P(50) = \\sin^{2}(101\\times1.7908^{\\circ}) = \\sin^{2}(180.87^{\\circ}) = 0.00023$.<br>'
      +'<b>Solution — (c).</b> $P(75) = \\sin^{2}(151\\times1.7908^{\\circ}) = \\sin^{2}(270.4^{\\circ}) = 0.99995$. The curve is a sine squared and keeps going: the schedule must stop at $25$, because running longer is not merely wasteful but actively wrong until the count comes all the way round again at three times the cost.<br>'
      +'<b>Check.</b> $P(50)\\approx 0$ and $P(0)=1/1024=0.00098$ are both tiny, which is the statement that fifty iterations have undone everything twenty-five achieved.',
@@ -32345,7 +32345,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Solution — (c).</b> $64\\times6 = 384$ operations. The two solve different problems: the classical one takes $64$ explicitly stored numbers and returns $64$ numbers, while the quantum one takes a prepared state and returns one index.<br>'
      +'<b>Check.</b> $\\tfrac12 n(n+1) = 21$, which is what parts (a) adds up to. And the smallest angle halves with every extra qubit, which is what makes the approximate transform — dropping rotations below a threshold — a sensible engineering choice.',
   err:'Reporting $21$ against $384$ as a speedup. It is a comparison of two different tasks with two different input models, and it is the commonest overstatement made about this circuit.',
-  teach:'Ask what the count becomes if every rotation smaller than $R_{4}$ is dropped. The gate count falls from $21$ to about $15$ and the error is bounded; at $n=2048$ the same rule takes the count from $L^{2}$ to $O(L\\log L)$, which is why it is standard.' },
+  teach:'Ask what the count becomes if every rotation smaller than $R_{4}$ is dropped. Dropping $R_{5}$ and $R_{6}$ takes the gate count from $21$ to $18$ and the error is bounded; at $n=2048$ the same rule takes the count from $L^{2}$ to $O(L\\log L)$, which is why it is standard.' },
 
 { id:'D6-09', module:'M6', type:'fourier', src:'L10 · what the QFT does and does not return',
   stem:'The state $\\tfrac{1}{\\sqrt2}\\left(|0\\rangle+|4\\rangle\\right)$ on three qubits is sent through the Fourier transform, $Q=8$.',
@@ -32388,8 +32388,8 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Solution — (b).</b> For $y=1$, $\\delta = 0.1-0.125 = -0.025$ and $P = 0.8769$. For $y=0$, $\\delta = 0.1$ and $P = 0.0565$.<br>'
      +'<b>Solution — (c).</b> Together $0.9334$, comfortably above the guaranteed $8/\\pi^{2} = 0.8106$. The best estimate is $1/8 = 0.125$, in error by $0.025$.<br>'
      +'<b>Check.</b> The remaining six outcomes carry $0.0666$ between them, and $0.9334+0.0666 = 1$. The guarantee is a floor and not an equality, so a comfortable margin above it is expected rather than suspicious.',
-  err:'Taking the guarantee $8/\\pi^{2}$ for the answer. It is the worst case over all phases, reached when the phase sits exactly halfway between two readings; here the phase is close to a reading and the probability is much higher.',
-  teach:'Ask for the worst case at $t=3$. It is $\\varphi=1/16$, exactly halfway between $y=0$ and $y=1$, where each carries $0.4053 = 4/\\pi^{2}$ and the two together carry $0.8107$ — the floor, met exactly.' },
+  err:'Taking the guarantee $8/\\pi^{2}$ for the answer. It is a bound over all phases. The worst case is a phase exactly halfway between two readings, and even there the probability sits just above it; here the phase is close to a reading and the probability is much higher.',
+  teach:'Ask for the worst case at $t=3$. It is $\\varphi=1/16$, exactly halfway between $y=0$ and $y=1$, where each carries $0.4105$ and the two together carry $0.8211$. That is just above the floors $4/\\pi^{2} = 0.4053$ and $8/\\pi^{2} = 0.8106$, which are only approached as $t$ grows.' },
 
 { id:'D6-12', module:'M6', type:'qpe', src:'L10 · quantum phase estimation: interface and limitations',
   stem:'A phase is to be estimated to six correct binary digits, with a failure probability of at most $0.05$.',

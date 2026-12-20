@@ -127,13 +127,13 @@ Object.assign(LABS, (function(){
              ${T('2^{t}\\varphi = '+Math.round(phi*Q),false)} is a whole number, so the counting
              register holds exactly ${T('F|'+Math.round(phi*Q)+'\\rangle',false)} and the inverse
              transform sends it to a single basis state. Every other reading has amplitude exactly
-             zero: the ${Q-1} unit vectors in its sum are the vertices of a regular polygon and they
-             add to nothing. This is the complete cancellation, and it is the special case.</div>`
+             zero: the ${Q} unit vectors in its sum go evenly round the circle (some directions
+             repeat) and add to nothing. This is the complete cancellation, and it is the special case.</div>`
         : halfway
         ? `<div class="note err"><span class="note-h">The worst case: the phase sits halfway between two readings</span>
              Neither neighbour is right and the probability splits between them. The single nearest
-             reading now carries ${T(fmt(pn,4),false)}, which is as low as it ever goes and is the
-             floor ${T('4/\\pi^{2}=0.4053',false)}. The two together still carry
+             reading now carries ${T(fmt(pn,4),false)}. It stays above the floor ${T('4/\\pi^{2}=0.4053',false)}, which is only approached as
+             ${T('t',false)} grows. The two together still carry
              ${T(fmt(p2,4),false)}. Adding counting qubits does not raise these two numbers; it
              makes the reading they refer to more precise.</div>`
         : `<div class="note warn"><span class="note-h">A distribution, not an answer</span>

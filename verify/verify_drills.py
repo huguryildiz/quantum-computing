@@ -1923,9 +1923,20 @@ CHECKS += [
                                 for y in range(2, 8))), "rtol": 1e-2},
     {"name": "D6-11 the error of the best estimate", "stated": 0.025,
      "derive": lambda: abs(1 / 8 - 0.1), "rtol": 1e-9},
-    {"name": "D6-11 the worst case at three qubits meets the floor",
-     "stated": 0.4053, "derive": lambda: qpe_best_prob(1 / 16, 3),
-     "rtol": 2e-2},
+    {"name": "D6-11 the worst case at three qubits, each of the two readings",
+     "stated": 0.4105, "derive": lambda: qpe_best_prob(1 / 16, 3),
+     "rtol": 2e-4},
+    {"name": "D6-11 the worst case at three qubits, the two readings together",
+     "stated": 0.8211, "derive": lambda: qpe_two_nearest_prob(1 / 16, 3),
+     "rtol": 2e-4},
+    {"name": "D6-08 dropping R5 and R6 at six qubits leaves 18 gates",
+     "stated": 18.0,
+     # 6 Hadamards plus the controlled R_k kept (k <= 4); qubit j carries R_2 .. R_(6-j)
+     "derive": lambda: 6.0 + sum(1 for j in range(6) for k in range(2, 6 - j + 1) if k <= 4),
+     "atol": 1e-12},
+    {"name": "D5-16 the optimum count r* = pi/(4 theta) - 1/2",
+     "stated": 24.6286,
+     "derive": lambda: math.pi / (4 * math.asin(1 / 32)) - 0.5, "rtol": 1e-5},
 
     # D6-12 the register a stated accuracy needs
     {"name": "D6-12 six bits at five per cent", "stated": 10.0,
