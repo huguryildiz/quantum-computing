@@ -180,6 +180,10 @@ original is reproduced. Nielsen and Chuang, *Quantum Computation and Quantum Inf
 textbook the scenes point to for further reading; it is never quoted or reproduced. The full
 attribution is in [`NOTICE`](NOTICE).
 
+**Reference textbook**
+
+- M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information*, 10th anniversary ed. Cambridge, UK: Cambridge University Press, 2010.
+
 ## Citing
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25146759.svg)](https://doi.org/10.5281/zenodo.25146759)
