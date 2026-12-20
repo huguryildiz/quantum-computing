@@ -5,7 +5,7 @@
 | Title | EE 5XX · Ch. 2 · States, Measurement and Dynamics |
 | Slug | `6de6b436-5bbe-4917-92b0-26490becb021` |
 | URL | https://claude.ai/artifact/Ea8544EaENn2NGtf9gmaF2 |
-| Version | `1797754226-1b12` |
+| Version | `1797771531-d835` |
 | Slides | 85 |
 | Type | Slides (`3e9dc3d6-8a10-4143-ac0b-5af4f2b03a61`) |
 | Cover logo | `/_blob/f41d869e6510a4899f38ce6b054d936a` (this artifact's own upload of `src/tedu-logo.png`; left 1632 px, top 72 px, 160 × 160; add to the converted cover on every republish) |

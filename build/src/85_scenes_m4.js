@@ -789,7 +789,7 @@ const SC = [
     {t:'fig', frame:true, svg:()=>figSphere(),
       caption:'One state on the sphere. The page is the $x$&#8211;$z$ plane, drawn undistorted, so an angle inside that plane is drawn at its real size. This state lies off it, so its $\\theta$ arc is foreshortened. The north pole is $|0\\rangle$ and the south pole is $|1\\rangle$.'},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'At a pole the azimuth means nothing', html:'At $\\theta=0$ the state is $|0\\rangle$ for every $\\varphi$, because $\\sin 0=0$ leaves nothing for the phase to multiply. Like longitude at the North Pole, $\\varphi$ is not defined there.'}]},
+      {t:'note', kind:'err', head:'At a pole the azimuth means nothing', html:'At $\\theta=0$ the state is $|0\\rangle$ for every $\\varphi$, because $\\sin 0=0$ leaves nothing for the phase to multiply. At $\\theta=\\pi$ the state is $|1\\rangle$ up to a global phase, because $\\cos\\tfrac{\\theta}{2}=0$ removes the other amplitude. At either pole one amplitude is zero, so $\\varphi$ is defined only for $0<\\theta<\\pi$, like longitude at the North Pole.'}]},
   ], right:[
     {t:'eq', key:true, label:'Two angles', tex:'\\begin{aligned} |\\psi\\rangle &= \\cos\\tfrac{\\theta}{2}\\,|0\\rangle + e^{i\\varphi}\\sin\\tfrac{\\theta}{2}\\,|1\\rangle \\\\ \\mathbf{r} &= \\left(\\sin\\theta\\cos\\varphi,\\;\\sin\\theta\\sin\\varphi,\\;\\cos\\theta\\right) \\end{aligned}',
       note:'A global phase makes the first amplitude real, so two real numbers are left: $0\\le\\theta\\le\\pi$ and $0\\le\\varphi<2\\pi$. The vector $\\mathbf{r}$ holds the three Pauli means and has length one. The angle is halved because $|\\psi\\rangle$ and $-|\\psi\\rangle$ are the same state.'},
@@ -854,12 +854,12 @@ const SC = [
 ]},
 
 /* ---------------------------------------------------------------- 4.1.2 -- */
-{ id:'m4-cardinal', module:'M4', nav:'The Six Cardinal States', title:'The Six Cardinal States',
+{ id:'m4-cardinal', module:'M4', nav:'The Six States', title:'The Six States',
   objective:'Place the six eigenstates of the Pauli operators on the sphere and read a Bloch vector back into a state.',
   keywords:'cardinal states eigenstates pauli plus minus plus i basis axes positions poles equator six points',
   src:'L7 · computational, X and Y basis states', steps:3, slide:true, blocks:[
   {t:'eyebrow', text:'Module 4 · The Bloch sphere'},
-  {t:'title', text:'The Six Cardinal States'},
+  {t:'title', text:'The Six States'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:()=>figCardinal(),
       caption:'The six states. The frame is isotropic, so the $x$ and $z$ axes really are at right angles on the page. Read whether two points are opposite from their coordinates, not from the drawing.'},
@@ -1104,7 +1104,7 @@ REAL_NMR,
 
 /* ---------------------------------------------------------------- 4.2.2 -- */
 { id:'m4-pauli', module:'M4', nav:'The Pauli Gates', title:'The Pauli Gates',
-  objective:'Give the axis and angle of each Pauli gate and its action on the six cardinal states.',
+  objective:'Give the axis and angle of each Pauli gate and its action on the six states.',
   keywords:'pauli gates X Y Z bit flip phase flip half turn axis fixed points eigenstates action',
   src:'L7 · the X, Y and Z gates', steps:3, slide:true, blocks:[
   {t:'eyebrow', text:'Module 4 · Single-qubit gates as rotations'},
@@ -1185,7 +1185,7 @@ REAL_NMR,
     {t:'fig', frame:true, svg:()=>figHad(),
       caption:'The axis of the Hadamard lies in the $x$&#8211;$z$ plane, at a right angle to $y$. A half turn about it sends $+\\hat{y}$ to $-\\hat{y}$.'},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Seeing $\\tfrac12(1+i,\\,1-i)$ and calling it a new state that is not on the list. Take out the phase of the first entry first; what is left is a cardinal state.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'Seeing $\\tfrac12(1+i,\\,1-i)$ and calling it a new state that is not on the list. Take out the phase of the first entry first; what is left is one of the six states.'}]}
   ], right:[
     {t:'note', kind:'def', head:'Given', html:'$H$ acts on $|{+}i\\rangle=\\tfrac{1}{\\sqrt2}\\left(|0\\rangle+i|1\\rangle\\right)$.<div class="nsep"></div>Which state comes out, up to a global phase?',
       ask:{key:'m4-had-ex', choices:['$|{-}i\\rangle$','$|{+}i\\rangle$','$|{+}\\rangle$'], answer:0,
@@ -1340,7 +1340,7 @@ REAL_IONTRAP,
       {t:'note', kind:'warn', head:'Keep the phase if the gate is controlled', html:'Without $e^{i\\alpha}$ the gate acts the same on one qubit. Under a control the dropped phase becomes relative between two branches, and the circuit is wrong.'}]},
   ], right:[
     {t:'eq', key:true, label:'ZYZ form', tex:'U = e^{i\\alpha}\\,R_{z}(\\phi)\\,R_{y}(\\theta)\\,R_{z}(\\lambda)',
-      note:'Spin about $z$, tilt about $y$, spin about $z$ again, and one phase. A two-by-two unitary has four real parameters and the form has four numbers, so none is spare. A compiler uses this identity to reach any gate from a few calibrated rotations.'},
+      note:'Spin about $z$, tilt about $y$, spin about $z$ again, and one phase. A two-by-two unitary has four real parameters and the form has four numbers, so none is spare. A compiler uses this identity to reach any gate from native rotations about at least two different axes.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} H &= e^{i\\pi/2}\\,R_{y}(\\tfrac{\\pi}{2})\\,R_{z}(\\pi) \\\\ &= i\\cdot\\tfrac{1}{\\sqrt2}\\begin{bmatrix}1&-1\\\\1&1\\end{bmatrix}(-iZ) = \\tfrac{1}{\\sqrt2}\\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix} \\end{aligned}',
         note:'$|H_{00}|=1/\\sqrt2=\\cos(\\theta/2)$ gives $\\theta=\\pi/2$. Matching the phases of the first column and the sign in the first row gives $\\lambda=\\pi$, $\\phi=0$ and $\\alpha=\\pi/2$.'}]},
@@ -1649,10 +1649,10 @@ REAL_IONTRAP,
       {t:'note', kind:'warn', head:'A diagonal gate is not harmless', html:'It changes no $Z$ probability, so it looks inert. But its phase is relative between branches, and one later Hadamard turns it into a difference in probability.'}]},
   ], right:[
     {t:'eq', key:true, label:'Controlled-Z', tex:'\\begin{aligned} \\mathrm{CZ} &= \\operatorname{diag}(1,\\,1,\\,1,\\,-1) \\\\ &= \\left(H\\otimes I\\right)\\,\\mathrm{CNOT}_{0\\to 1}\\,\\left(H\\otimes I\\right) \\end{aligned}',
-      note:'It multiplies $|11\\rangle$ by $-1$ and moves no probability. It is symmetric in its two qubits, so "the control" is a habit, not a fact. $HXH=Z$ turns the flip on the target $q_{1}$ into a sign, so a machine with one of the two gates has both.'},
+      note:'It multiplies $|11\\rangle$ by $-1$ and moves no computational-basis probability. It is symmetric in its two qubits, so "the control" is a habit, not a fact. $HXH=Z$ turns the flip on the target $q_{1}$ into a sign, so a machine with one of the two gates has both.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} \\mathrm{CZ}\\,|{+}\\rangle|{+}\\rangle &= \\tfrac12\\left(|00\\rangle+|01\\rangle+|10\\rangle-|11\\rangle\\right) \\\\ c_{0}c_{3}-c_{1}c_{2} &= -\\tfrac14-\\tfrac14 = -\\tfrac12 \\ne 0 \\end{aligned}',
-        note:'Only the last term changes sign. The product test of chapter 3 fails, so the state is entangled: a gate that moves no probability at all has entangled two qubits.'}]},
+        note:'Only the last term changes sign. The product test of chapter 3 fails, so the state is entangled: a gate that moves no computational-basis probability has entangled two qubits.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$\\mathrm{CZ}$ acts on $|1\\rangle\\otimes|{+}\\rangle$.<div class="nsep"></div>What comes out?',
         ask:{key:'m4-cz', choices:['$|1\\rangle\\otimes|{-}\\rangle$','$|1\\rangle\\otimes|{+}\\rangle$','an entangled state'], answer:0,
@@ -1836,12 +1836,12 @@ REAL_CHIP,
   {t:'title', text:'Universal Gate Sets'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figUniv(),
-      caption:'The two claims. The exact one needs every one-qubit gate; the approximate one uses four fixed gates and a length budget, and other finite sets also work. Both need an entangling gate.'},
+      caption:'The two claims. Both hold up to a global phase. The exact one needs every one-qubit gate; the approximate one uses four fixed gates and a length budget, and other finite sets also work. Both need an entangling gate.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Universal does not mean fast', html:'Every unitary can be approximated, but almost none by a <b>short</b> circuit: a generic $n$-qubit unitary needs a circuit exponential in $n$. Universality makes a machine programmable, not fast.'}]},
   ], right:[
-    {t:'eq', key:true, label:'Two statements', tex:'\\begin{aligned} \\left\\{\\text{one-qubit gates}\\right\\} \\cup \\left\\{\\mathrm{CNOT}\\right\\} \\;&\\Longrightarrow\\; \\text{every unitary, exactly} \\\\ \\left\\{H,\\;S,\\;T,\\;\\mathrm{CNOT}\\right\\} \\;&\\Longrightarrow\\; \\text{every unitary, to any } \\varepsilon > 0 \\end{aligned}',
-      note:'Four fixed gates make only countably many circuits, and the unitaries are not countable, so the second claim can only be approximate. The Solovay&#8211;Kitaev result says the length grows like a power of $\\log(1/\\varepsilon)$: accuracy is bought with depth.'},
+    {t:'eq', key:true, label:'Two statements', tex:'\\begin{aligned} \\left\\{\\text{one-qubit gates}\\right\\} \\cup \\left\\{\\mathrm{CNOT}\\right\\} \\;&\\Longrightarrow\\; \\text{every unitary, exactly} \\\\ \\left\\{H,\\;S,\\;T,\\;\\mathrm{CNOT}\\right\\} \\;&\\Longrightarrow\\; \\text{every unitary, to any } \\varepsilon > 0 \\\\ &\\qquad\\text{(both up to a global phase)} \\end{aligned}',
+      note:'Four fixed gates make only countably many circuits, and the unitaries are not countable, so the second claim can only be approximate. Both claims hold up to a global phase, which no measurement can see. The Solovay&#8211;Kitaev result says the length grows like a power of $\\log(1/\\varepsilon)$: accuracy is bought with depth.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} S\\,X\\,S^{\\dagger} &= Y \\\\ T\\,X\\,T^{\\dagger} &= \\tfrac{1}{\\sqrt2}\\left(X+Y\\right) \\end{aligned}',
         note:'$H$, $S$ and CNOT send Pauli operators to Pauli operators. They form the Clifford group, and Clifford circuits can be simulated classically. $T$ sends $X$ to a linear combination of two Paulis: it is the gate of the set that leaves the group, and in a fault-tolerant machine the costly one.'}]},
@@ -1907,7 +1907,7 @@ REAL_CHIP,
     [{t:'note', kind:'def', head:'Bloch vector', html:'$|\\psi\\rangle=\\tfrac{\\sqrt3}{2}|0\\rangle+\\tfrac12|1\\rangle$. Find $r_{z}$.',
       ask:{key:'m4-qc0', choices:['$0.5$','$-0.5$','$0.866$'], answer:0,
         why:'$0.75-0.25$.'}}],
-    [{t:'note', kind:'def', head:'Cardinal states', html:'$\\mathbf{r}=(0,1,0)$. Which state?',
+    [{t:'note', kind:'def', head:'The six states', html:'$\\mathbf{r}=(0,1,0)$. Which state?',
       ask:{key:'m4-qc1', choices:['$|{+}i\\rangle$','$|{-}i\\rangle$','$|{+}\\rangle$'], answer:0,
         why:'$+\\hat{y}$ is $Y$\'s $+1$ eigenstate.'}}],
     [{t:'note', kind:'def', head:'Overlap on the sphere', html:'$\\mathbf{r}=(0,0,1)$, $\\mathbf{s}=(0,0.6,0.8)$. Find the overlap.',

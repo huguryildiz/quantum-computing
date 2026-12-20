@@ -185,9 +185,9 @@ function figOrder(){
 }
 
 /* The same state prepared two ways: a chain and a tree. Same gate count, and
-   the depth is what differs. The tree starts from q1, so that its last two
-   CNOTs join neighbouring wires, q1 to q0 and q2 to q3, and can be drawn at
-   one horizontal position without either crossing the other. */
+   the depth is what differs. The tree starts from q0: CNOT 0 to 1, then
+   CNOT 0 to 2 and CNOT 1 to 3 together in one layer, drawn side by side
+   between the two faint rules. */
 function figDepth(){
   /* d opens the rows below the wires in the lecture view, where the names
      are 1.36 times larger */
@@ -207,12 +207,12 @@ function figDepth(){
      run together, and the two faint rules are what say so. */
   Y.forEach((y,i)=>{ items.push(wire(y,332,530)); items.push(name(324,i)); });
   items.push({t:'text',x:430,y:18,label:'the tree',fs:14,color:C.out});
-  items.push(gate(360,Y[1],'H',true));
-  cx(408,Y[1],Y[2]).forEach(o=>items.push(o));
+  items.push(gate(360,Y[0],'H',true));
+  cx(408,Y[0],Y[1]).forEach(o=>items.push(o));
   items.push({t:'line',d:'M438,26 V168',color:C.rule});
   items.push({t:'line',d:'M494,26 V168',color:C.rule});
-  cx(466,Y[1],Y[0]).forEach(o=>items.push(o));
-  cx(466,Y[2],Y[3]).forEach(o=>items.push(o));
+  cx(452,Y[0],Y[2]).forEach(o=>items.push(o));
+  cx(480,Y[1],Y[3]).forEach(o=>items.push(o));
   items.push({t:'text',x:466,y:184+6*d,label:'one layer',fs:13,color:C.out});
   items.push({t:'text',x:430,y:206+16*d,label:'4 gates, depth 3',fs:14});
   return growBlocks({w:560,h:216+16*d,items});
@@ -358,10 +358,9 @@ function figClaimBox(){
   const items = [];
   rows.forEach(([k,v],i)=>{
     const y = 16 + i*42;
-    /* The last two carry the error tone, and the caption beside the figure
-       names two. A caption that promises two and a figure that marks one is
-       the pairing chapter 4's Pauli figure shipped and had to fix. */
-    items.push({t:'box',x:20,y,w:150,h:34,label:k,fs:14,color:i>=3?C.err:C.h});
+    /* Only the baseline carries the error tone, and the caption beside the
+       figure names that one row. */
+    items.push({t:'box',x:20,y,w:150,h:34,label:k,fs:14,color:i>=4?C.err:C.h});
     items.push({t:'text',x:188,y:y+22,anchor:'start',label:v,fs:14});
   });
   return growBlocks({w:560,h:226,items});
@@ -918,7 +917,7 @@ const SC = [
   {t:'title', text:'Circuit Depth and Gate Count'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figDepth(),
-      caption:'The same four-qubit GHZ state, two ways, with four gates in each. The chain waits for each CNOT before the next. The tree starts from $q_{1}$ and runs its last two CNOTs together in one layer.'},
+      caption:'The same four-qubit GHZ state, two ways, with four gates in each. The chain waits for each CNOT before the next. The tree applies $H$ to $q_{0}$ and $\\mathrm{CNOT}_{0\\to1}$, then runs $\\mathrm{CNOT}_{0\\to2}$ and $\\mathrm{CNOT}_{1\\to3}$ together in one layer.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Fewer gates is not faster', html:'A rewrite that removes gates but runs in sequence what ran in parallel makes a circuit slower. Compare the two-qubit count, the depth and the duration, and say which one a claim is about.'}]},
   ], right:[
@@ -1227,7 +1226,7 @@ realGallery({ id:'m5-real-run', nav:'Running a Circuit Around Us',
       note:'Only pairs joined on the chip can share a gate; the list of joined pairs is the <b>coupling map</b>. <b>Layout</b> places each circuit qubit on the chip, <b>routing</b> adds SWAPs, <b>translation</b> rewrites into the instruction set, and <b>optimisation</b> removes what it can. A SWAP is three CNOTs.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\text{line of 4},\\ \\mathrm{CNOT}_{0\\to3}: \\quad 2\\times 3 + 1 = 7 \\text{ two-qubit gates}',
-        note:'Two SWAPs bring the state of $Q_{0}$ next to $Q_{3}$, then the CNOT runs. Swapping back doubles the overhead; relabelling the classical bits instead avoids it. A report says which was done.'}]},
+        note:'Two SWAPs bring the state of $Q_{0}$ next to $Q_{3}$, then the CNOT runs. Swapping back doubles the overhead; relabelling the qubits instead avoids it. A report says which was done.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'A line of six qubits and $\\mathrm{CNOT}_{0\\to5}$, with no swap back.<div class="nsep"></div>How many two-qubit gates does it cost?',
         ask:{key:'m5-transpile', choices:['$13$','$16$','$10$'], answer:0,
@@ -1266,7 +1265,7 @@ realGallery({ id:'m5-real-run', nav:'Running a Circuit Around Us',
   {t:'title', text:'Resource Claims'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figClaimBox(),
-      caption:'The five. The two in the error tone are the two that get left out, and they decide whether a claim survives on a machine.'},
+      caption:'The five. The last one, in the error tone, is where most claims fail: the quantum method is compared against the obvious classical method and not the best one.'},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'A query count is not a runtime', html:'Most textbook speedups count <b>queries</b> to a black box. One quantum query is a deep circuit taking microseconds; one classical query is a memory read taking nanoseconds.'}]},
   ], right:[
@@ -1296,7 +1295,7 @@ realGallery({ id:'m5-real-run', nav:'Running a Circuit Around Us',
       {t:'note', kind:'err', head:'Logical resources are not hardware resources', html:'A count of logical qubits is only the first line of an estimate. It still needs the code and distance, the physical error rate, the ancillas, the cycle time and the target failure probability.'}]},
   ], right:[
     {t:'eq', key:true, label:'Threshold', tex:'p < p_{\\mathrm{th}} \\;\\Rightarrow\\; \\text{a larger code gives a lower logical error}',
-      note:'A <b>logical qubit</b> is one qubit of information spread over a block of physical qubits. Ancillas measure checks on the block; their results, the <b>syndrome</b>, reveal the error without reading $\\alpha$ or $\\beta$, and a decoder chooses a correction. Below the threshold $p_{\\mathrm{th}}$ of a stated code and noise model, a larger code helps.'},
+      note:'A <b>logical qubit</b> is one qubit of information spread over a block of physical qubits. Ancillas measure checks on the block; their results, the <b>syndrome</b>, reveal the error without reading $\\alpha$ or $\\beta$, and a decoder chooses a correction. The <b>distance</b> of the code is the smallest number of physical errors that can change one logical state into another without being detected. The threshold $p_{\\mathrm{th}}$ belongs to a stated code, noise model and control system. A larger code helps only when the physical error rate is below it, $p<p_{\\mathrm{th}}$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\text{three copies, majority vote:} \\quad p_{L} = 3p^{2} - 2p^{3}, \\qquad p = 0.01 \\Rightarrow p_{L} = 3.0\\times10^{-4}',
         note:'The smallest case: one bit stored three times, read by majority, against bit flips only. It fails when two or three copies flip. Below $p=\\tfrac12$ it helps, and above it makes things worse. That is a threshold, in the simplest code there is.'}]},
@@ -1971,7 +1970,7 @@ realGallery({ id:'m5-real-ramsey', nav:'Interference Around Us',
   {t:'title', text:'Worked Example: Where the Speedup Starts'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figGroverClaim(),
-      caption:'Grover\u2019s claim against the five. The figure shows a separate case, $N=1024$ with one marked item. The example puts a number on one of the two that are usually left out: the hardware.'},
+      caption:'Grover\u2019s claim against the five. The figure shows a separate case, $N=1024$ with one marked item. The example puts a number on the hardware row: how long one query takes.'},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Comparing query counts and calling the quantum run faster. Below about $2.5$ million candidates these query times make the classical scan win.'}]}
   ], right:[

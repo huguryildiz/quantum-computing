@@ -220,7 +220,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Solution — (a).</b> $16\\times\\tfrac{5}{16} = 5$, a whole number, so the exact case applies: $y=5$ with probability $1$.<br>'
      +'<b>Solution — (b).</b> $5$ in four bits is $0101$, and $\\varphi = 0.0101$ in binary, which is $\\tfrac14+\\tfrac{1}{16} = 0.3125$.<br>'
      +'<b>Solution — (c).</b> $1+2+4+8 = 2^{4}-1 = 15$ applications.<br>'
-     +'<b>Check.</b> The other fifteen outcomes have amplitude exactly zero, because their sixteen phase terms are the vertices of a regular polygon. And $5/16 = 0.3125$ is the phase that was put in, so the circuit returned it exactly.',
+     +'<b>Check.</b> The other fifteen outcomes have amplitude exactly zero, because their sixteen phase terms go evenly round the circle (some directions repeat). And $5/16 = 0.3125$ is the phase that was put in, so the circuit returned it exactly.',
   err:'Assuming the exact case is the normal one. Almost every real phase is not a $t$-bit fraction, and reasoning from this question alone produces a circuit that is expected to print an answer and prints a distribution.',
   teach:'Ask what happens with $t=3$ instead. The phase $0.0101$ no longer fits, the reading spreads over all eight outcomes, and the two nearest carry about $0.81$ between them — which is the general case arriving.' },
 

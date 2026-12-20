@@ -199,16 +199,16 @@ function figDephase(){
 function figT1T2(){
   const T2 = 1.5;
   const a = P.Axes({w:560,h:250,xr:[0,4],yr:[0,1.35],
-    xlabel:'t/T_{1}', ylabel:'\\text{value}',
+    xlabel:'t/T_{1}', ylabel:'\\text{relative to }t=0',
     pad:{l:64,r:24,t:30,b:46}, xtarget:4, ytarget:4});
   a.curve(t => Math.exp(-t), {color:C.in, width:2.4});
   a.curve(t => Math.exp(-t/T2), {color:C.mid, width:2.2, dash:'5 4'});
   a.curve(t => Math.exp(-t/2), {color:C.grid, width:1.6});
   /* Three names in one row above everything drawn; all three curves are below
      0.45 past t = 1.2, so the strip is empty. */
-  a.note(1.15,1.22,'\\rho_{11}',{fs:13,color:C.in,tex:true});
-  a.note(1.95,1.22,'|\\rho_{01}|',{fs:13,color:C.mid,tex:true});
-  a.note(2.85,1.22,'T_{2}=2T_{1}',{fs:12.5,color:C.muted,tex:true});
+  a.note(0.85,1.22,'\\rho_{11}(t)/\\rho_{11}(0)',{fs:13,color:C.in,tex:true});
+  a.note(2.05,1.22,'|\\rho_{01}(t)/\\rho_{01}(0)|',{fs:13,color:C.mid,tex:true});
+  a.note(3.3,1.22,'T_{2}=2T_{1}',{fs:12.5,color:C.muted,tex:true});
   return a.svg();
 }
 
@@ -706,11 +706,11 @@ const SC = [
       note:'Hermitian makes every mean real. Positive, $\\langle v|\\rho|v\\rangle\\ge 0$, makes every probability non-negative. Unit trace makes them add to one. Together they say the eigenvalues are a probability distribution.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} M &= \\begin{bmatrix}0.5&0.8\\\\0.8&0.5\\end{bmatrix} \\\\ \\lambda &= 0.5 \\pm 0.8 = 1.3, \\ -0.3 \\end{aligned}',
-        note:'Hermitian with trace one, and one eigenvalue is negative, so not a state. For a qubit, positivity is $|\\rho_{01}|^{2}\\le p_{0}(1-p_{0})$: here $|\\rho_{01}|$ may be at most $0.5$.'}]},
+        note:'Hermitian with trace one, and one eigenvalue is negative, so not a state. For a qubit, positivity is $|\\rho_{01}|^{2}\\le\\rho_{00}\\rho_{11}=p_{0}(1-p_{0})$: here $|\\rho_{01}|$ may be at most $0.5$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$M=\\begin{bmatrix}0.9&0.4\\\\0.4&0.1\\end{bmatrix}$.<div class="nsep"></div>Is $M$ a state?',
         ask:{key:'m3-physical', choices:['Yes','No: it is not positive','No: its trace is not one'], answer:1,
-          why:'$p_{0}(1-p_{0})=0.09$, so $|\\rho_{01}|$ may be at most $0.3$, and $0.4$ is larger. One eigenvalue is negative.'}}]}
+          why:'$\\rho_{00}\\rho_{11}=p_{0}(1-p_{0})=0.09$, so $|\\rho_{01}|$ may be at most $0.3$, and $0.4$ is larger. One eigenvalue is negative.'}}]}
   ]}
 ]},
 

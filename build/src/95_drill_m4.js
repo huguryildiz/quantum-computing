@@ -82,7 +82,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   sol:'<b>Given.</b> A state already written with a real, non-negative amplitude on $|0\\rangle$, so no global phase has to be removed first.<br>'
      +'<b>Method.</b> Match against $\\cos\\frac{\\theta}{2}|0\\rangle + e^{i\\varphi}\\sin\\frac{\\theta}{2}|1\\rangle$, then use $\\mathbf{r}=(\\sin\\theta\\cos\\varphi,\\sin\\theta\\sin\\varphi,\\cos\\theta)$.<br>'
      +'<b>Solution — (a).</b> $\\cos\\frac{\\theta}{2}=\\frac{\\sqrt3}{2}$ gives $\\frac{\\theta}{2}=30^{\\circ}$, so $\\theta=60^{\\circ}$. The phase is $2\\pi/3$, so $\\varphi=120^{\\circ}$.<br>'
-     +'<b>Solution — (b).</b> $\\sin 60^{\\circ}=0.8660$, $\\cos 120^{\\circ}=-0.5$ and $\\sin 120^{\\circ}=0.8660$, so $\\mathbf{r}=(-0.4330,\\;0.7500,\\;0.5000)$.<br>'
+     +'<b>Solution — (b).</b> $\\sin 60^{\\circ}\\approx0.8660$, $\\cos 120^{\\circ}=-0.5$ and $\\sin 120^{\\circ}\\approx0.8660$, so $\\mathbf{r}\\approx(-0.4330,\\;0.7500,\\;0.5000)$.<br>'
      +'<b>Solution — (c).</b> From the amplitude: $p(0)=\\left(\\frac{\\sqrt3}{2}\\right)^{2}=0.75$. From the vector: $p(0)=\\tfrac12(1+r_z)=\\tfrac12(1.5)=0.75$.<br>'
      +'<b>Check.</b> $|\\mathbf{r}|^{2}=0.1875+0.5625+0.25=1$, so the point is on the surface, as a pure state must be.',
   err:'Reading $\\cos\\theta=\\frac{\\sqrt3}{2}$ and reporting $\\theta=30^{\\circ}$. The angle in the amplitude is half the angle on the sphere, and this slip puts the state in the wrong place by $30^{\\circ}$ while leaving every formula looking right.',
@@ -109,7 +109,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
          'Give $\\left|\\langle c|a\\rangle\\right|^{2}$.'],
   sol:'<b>Given.</b> Three points named by their angles.<br>'
      +'<b>Method.</b> Convert to vectors, then use $\\left|\\langle\\chi|\\psi\\rangle\\right|^{2}=\\tfrac12(1+\\mathbf{r}\\cdot\\mathbf{s})$.<br>'
-     +'<b>Solution — (a).</b> $\\mathbf{r}_a=(0.8660,\\,0,\\,0.5)$, $\\mathbf{r}_b=(-0.8660,\\,0,\\,-0.5)$ and $\\mathbf{r}_c=(1,\\,0,\\,0)$.<br>'
+     +'<b>Solution — (a).</b> $\\mathbf{r}_a\\approx(0.8660,\\,0,\\,0.5)$, $\\mathbf{r}_b\\approx(-0.8660,\\,0,\\,-0.5)$ and $\\mathbf{r}_c=(1,\\,0,\\,0)$.<br>'
      +'<b>Solution — (b).</b> $\\mathbf{r}_b=-\\mathbf{r}_a$, so $|a\\rangle$ and $|b\\rangle$ are at opposite points of the sphere. Opposite means orthogonal: $\\tfrac12(1-1)=0$.<br>'
      +'<b>Solution — (c).</b> $\\mathbf{r}_c\\cdot\\mathbf{r}_a=0.8660$, so $\\left|\\langle c|a\\rangle\\right|^{2}=\\tfrac12(1.8660)=0.9330$.<br>'
      +'<b>Check.</b> The angle between $\\mathbf{r}_c$ and $\\mathbf{r}_a$ is $30^{\\circ}$, and $\\cos^{2}15^{\\circ}=0.9330$. Two routes, one number, and the answer is between zero and one as a probability must be.',
@@ -126,7 +126,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   sol:'<b>Given.</b> A rotation about $\\hat{y}$ acting on the north pole.<br>'
      +'<b>Method.</b> $R_{\\mathbf{n}}(\\alpha)=\\cos\\frac{\\alpha}{2}I-i\\sin\\frac{\\alpha}{2}\\,\\mathbf{n}\\cdot\\boldsymbol\\sigma$, with $\\mathbf{n}=\\hat{y}$ so $\\mathbf{n}\\cdot\\boldsymbol\\sigma=Y$.<br>'
      +'<b>Solution — (a).</b> $-iY=\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}$, so $R_y(\\alpha)=\\begin{bmatrix}\\cos\\frac{\\alpha}{2}&-\\sin\\frac{\\alpha}{2}\\\\ \\sin\\frac{\\alpha}{2}&\\cos\\frac{\\alpha}{2}\\end{bmatrix}$ — a real rotation matrix, with the half angle in it.<br>'
-     +'<b>Solution — (b).</b> The first column is the answer: $|\\psi\\rangle=\\cos 35^{\\circ}|0\\rangle+\\sin 35^{\\circ}|1\\rangle=0.8192|0\\rangle+0.5736|1\\rangle$. On the sphere the vector has turned $70^{\\circ}$ from $\\hat{z}$ towards $\\hat{x}$, so $\\mathbf{r}=(\\sin 70^{\\circ},\\,0,\\,\\cos 70^{\\circ})=(0.9397,\\,0,\\,0.3420)$.<br>'
+     +'<b>Solution — (b).</b> The first column is the answer: $|\\psi\\rangle=\\cos 35^{\\circ}|0\\rangle+\\sin 35^{\\circ}|1\\rangle\\approx0.8192|0\\rangle+0.5736|1\\rangle$. On the sphere the vector has turned $70^{\\circ}$ from $\\hat{z}$ towards $\\hat{x}$, so $\\mathbf{r}=(\\sin 70^{\\circ},\\,0,\\,\\cos 70^{\\circ})\\approx(0.9397,\\,0,\\,0.3420)$.<br>'
      +'<b>Solution — (c).</b> From the amplitude: $\\cos^{2}35^{\\circ}=0.6710$. From the vector: $\\tfrac12(1+0.3420)=0.6710$.<br>'
      +'<b>Check.</b> $|\\mathbf{r}|^{2}=0.8830+0.1170=1$, and a rotation cannot change a length, so a value other than one would mean an arithmetic slip rather than a physical effect.',
   err:'Reporting the vector as $(\\sin 35^{\\circ},0,\\cos 35^{\\circ})$, that is, using the angle inside the matrix as the angle on the sphere. The gate turns the vector by $\\alpha$ and the amplitudes by $\\alpha/2$, and this is the error the whole chapter warns about.',
@@ -153,9 +153,9 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
          'A Hadamard is now applied as well. Give the probability of reading $0$, and say what changed.'],
   sol:'<b>Given.</b> A state on the equator and a turn about the vertical axis.<br>'
      +'<b>Method.</b> $T=P(\\pi/4)$ turns the Bloch vector about $\\hat{z}$ by $45^{\\circ}$; $H$ exchanges $x$ with $z$ and reverses $y$.<br>'
-     +'<b>Solution — (a).</b> $(1,0,0)$ turns to $(\\cos 45^{\\circ},\\,\\sin 45^{\\circ},\\,0)=(0.7071,\\,0.7071,\\,0)$.<br>'
+     +'<b>Solution — (a).</b> $(1,0,0)$ turns to $(\\cos 45^{\\circ},\\,\\sin 45^{\\circ},\\,0)\\approx(0.7071,\\,0.7071,\\,0)$.<br>'
      +'<b>Solution — (b).</b> $p(0)=\\tfrac12(1+r_z)=\\tfrac12(1+0)=0.5$. The gate did not change it at all, and could not: a turn about $\\hat{z}$ never moves $r_z$.<br>'
-     +'<b>Solution — (c).</b> $H$ sends $(0.7071,0.7071,0)$ to $(0,\\,-0.7071,\\,0.7071)$, so $p(0)=\\tfrac12(1+0.7071)=0.8536$. The phase $T$ wrote has become a population difference.<br>'
+     +'<b>Solution — (c).</b> $H$ sends $\\approx(0.7071,0.7071,0)$ to $\\approx(0,\\,-0.7071,\\,0.7071)$, so $p(0)=\\tfrac12(1+0.7071)\\approx0.8536$. The phase $T$ wrote has become a population difference.<br>'
      +'<b>Check.</b> Directly: $HT|{+}\\rangle$ has $\\left|\\langle 0|HT|{+}\\rangle\\right|^{2}=\\cos^{2}(\\pi/8)=0.8536$. Both lengths are one throughout, as two rotations require.',
   err:'Concluding from part (b) that $T$ "did nothing". It moved the state a long way — $45^{\\circ}$ round the equator — and the computational-basis reading is simply blind to that direction. Part (c) is the same state read by an instrument that is not blind to it.',
   teach:'This three-part shape is the whole mechanism of every algorithm in chapter 6: write a phase, then turn it into a population with one more gate. Set it early and refer back to it.' },
@@ -282,12 +282,12 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
   stem:'The controlled-$Z$ gate, $\\mathrm{CZ}=\\operatorname{diag}(1,1,1,-1)$, is applied to $|{+}\\rangle\\otimes|{+}\\rangle$.',
   parts:['Give the output state.',
          'Is it entangled? Give the reduced state of one qubit and the entropy.',
-         'CZ moves no probability at all. Reconcile that with the answer to (b).'],
+         'CZ moves no computational-basis probability. Reconcile that with the answer to (b).'],
   sol:'<b>Given.</b> A diagonal gate and an input with all four amplitudes equal.<br>'
      +'<b>Method.</b> A diagonal gate multiplies each amplitude by its own phase. Then use the amplitude test and the coefficient matrix.<br>'
      +'<b>Solution — (a).</b> The input is $\\tfrac12(|00\\rangle+|01\\rangle+|10\\rangle+|11\\rangle)$, and only the last term changes sign: $\\tfrac12(|00\\rangle+|01\\rangle+|10\\rangle-|11\\rangle)$.<br>'
      +'<b>Solution — (b).</b> $c_0c_3-c_1c_2=\\left(\\tfrac12\\right)\\left(-\\tfrac12\\right)-\\left(\\tfrac12\\right)\\left(\\tfrac12\\right)=-\\tfrac12\\ne0$, so yes. The coefficient matrix is $C=\\tfrac12\\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix}$, so $\\rho_A=CC^{\\dagger}=\\tfrac12 I$ and $S=1$ bit: maximally entangled.<br>'
-     +'<b>Solution — (c).</b> The four outcome probabilities are $\\tfrac14$ each before and after, so no probability moved. What moved is a relative phase, and the entanglement of a pure state lives in the amplitudes and not in their moduli.<br>'
+     +'<b>Solution — (c).</b> The four outcome probabilities are $\\tfrac14$ each before and after, so no computational-basis probability moved. What moved is a relative phase, and the entanglement of a pure state lives in the amplitudes and not in their moduli.<br>'
      +'<b>Check.</b> $\\operatorname{Tr}\\rho_A=1$ and $\\operatorname{Tr}\\rho_A^{2}=\\tfrac12$, the lowest a qubit can reach, which agrees with $S=1$ bit — and the pair itself is pure throughout.',
   err:'Concluding that a diagonal gate cannot entangle, because it changes no computational-basis probability. That is true of the probabilities and false of the state, and this input is the counterexample.',
   teach:'Ask what happens to $|0\\rangle\\otimes|0\\rangle$ under the same gate: nothing at all. One gate, one input entangled to the maximum and another untouched, which is the definition of an entangling gate stated as an experiment.' },
@@ -350,7 +350,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
          'The $T$ is replaced by $T^{\\dagger}$. What happens to $p(0)$, and why?'],
   sol:'<b>Given.</b> The smallest circuit in which a phase becomes visible, and a measurement of it.<br>'
      +'<b>Method.</b> Follow the vector: $H$ exchanges $x$ and $z$ and reverses $y$; $T$ turns the vector $45^{\\circ}$ about $\\hat{z}$.<br>'
-     +'<b>Solution — (a).</b> Start $(0,0,1)$. After $H$: $(1,0,0)$. After $T$: $(0.7071,\\,0.7071,\\,0)$. After the second $H$: $(0,\\,-0.7071,\\,0.7071)$.<br>'
+     +'<b>Solution — (a).</b> Start $(0,0,1)$. After $H$: $(1,0,0)$. After $T$: $\\approx(0.7071,\\,0.7071,\\,0)$. After the second $H$: $\\approx(0,\\,-0.7071,\\,0.7071)$.<br>'
      +'<b>Solution — (b).</b> $p(0)=\\tfrac12(1+r_z)=\\tfrac12(1+0.7071)=0.8536$, and exactly $\\cos^{2}(\\pi/8)=\\tfrac12\\left(1+\\tfrac{1}{\\sqrt2}\\right)$.<br>'
      +'<b>Solution — (c).</b> Two standard errors is $0.01$, so $\\mathrm{SE}=0.005$ and $N=p(1-p)/\\mathrm{SE}^{2}=0.8536\\times0.1464/(2.5\\times10^{-5})=5000$ shots.<br>'
      +'<b>Solution — (d).</b> It is unchanged, at $0.8536$. $T^{\\dagger}$ turns the vector the other way, to $(0.7071,-0.7071,0)$, and the second $H$ maps that to $(0,0.7071,0.7071)$ — the same $r_z$, with only the sign of $r_y$ different.<br>'

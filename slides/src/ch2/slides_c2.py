@@ -446,7 +446,7 @@ slide(S25, 'A measurement along a direction',
       li(r'A pure state has $|\mathbf{r}|=1$. Three numbers describe it, and each is measurable: run the circuit many times in each of the three bases.', fs=31)),
   col(result(r'p(\pm)=\tfrac12\left(1\pm\mathbf{n}\cdot\mathbf{r}\right)', fs=52, st='padding:32px 40px'),
       p('a measurement along a direction', fs=30, cls='ann', st='margin-top:12px')), gap=50, al='center')
- + box('Twice the angle', r'With $\mathbf{n}\cdot\mathbf{r}=\cos\alpha$, $p(+)=\cos^{2}(\alpha/2)$. $\alpha$ is the angle between two <b>vectors</b>, twice the angle between the states: orthogonal states sit at opposite ends of the sphere. This is the double cover of Chapter 1, seen as geometry.', st='margin-top:22px', fs=28),
+ + box('Twice the angle', r'With $\mathbf{n}\cdot\mathbf{r}=\cos\alpha$, $p(+)=\cos^{2}(\alpha/2)$. $\alpha$ is the angle between two <b>vectors</b>, twice the angle between the states: orthogonal states sit at opposite ends of the sphere. This is the double cover of Chapter 4, seen here first as geometry.', st='margin-top:22px', fs=28),
  'Notes p. 50, the paragraph on $\\mathbf{n}\\cdot\\boldsymbol\\sigma$ and the formula box “a measurement along a direction”. [inv 2.40]', 48),
 
 slide(S25, 'Derivation 2.5: a measurement along a direction',

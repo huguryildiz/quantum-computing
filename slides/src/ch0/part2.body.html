@@ -25,7 +25,7 @@
     <div class="M f" style="font-size:52px;margin:14px 0 0">M_{\mathrm{bytes}}=16\times2^{n}</div>
     <p class="ann f" style="margin-top:24px">That is the state vector only. A simulator also needs temporaries, operators and buffers, and a dense <span class="m">2^n\times2^n</span> operator holds <span class="m">4^n</span> complex entries. At <span class="m">30</span> qubits that operator is beyond any machine; the state vector is still <span class="m">16</span> GiB.</p>
    </div>
-   <div class="f"><svg data-fig="memory" style="flex:none;display:block" width="820" height="520" viewBox="0 0 820 520" aria-label="Plot of log base 10 of bytes against n from 0 to 60: a straight rising line; dashed marks at 16 GB, a laptop, and 1 PB, a large machine; points at n = 30 and n = 46"></svg>
+   <div class="f"><svg data-fig="memory" style="flex:none;display:block" width="820" height="520" viewBox="0 0 820 520" aria-label="Plot of log base 10 of bytes against n from 0 to 60: a straight rising line; dashed marks at 16 GiB, a laptop, and 1 PB, a large machine; points at n = 30 and n = 46"></svg>
     <p class="ann" style="margin-top:10px">Drawn as its logarithm: each further qubit doubles the memory. It passes a laptop near <span class="m">n=30</span> and a large machine near <span class="m">n=46</span>.</p></div>
   </div>
  </div>
@@ -48,7 +48,7 @@
   <div style="display:grid;grid-template-columns:600px 1fr;gap:56px;align-items:center">
    <div class="tbox"><p class="tab">Given</p><div class="tbody"><p>Each amplitude takes <span class="m">16</span> bytes. A machine has <span class="m">10^{15}</span> bytes of memory, one petabyte.</p><p style="margin-top:16px"><b>Find:</b> The largest number of qubits whose dense state vector fits.</p></div></div>
    <div>
-    <div class="nstep f"><span class="n">1</span><div><p class="ann" style="margin-bottom:6px">Thirty qubits: one amplitude for each of the <span class="m">2^{30}</span> strings, <span class="m">16</span> bytes each</p><div class="M" style="font-size:44px;margin:0">\begin{aligned}M&amp;=16\times2^{30}\ \text{bytes}=16\ \text{GiB}\\&amp;\approx1.72\times10^{10}\ \text{bytes}\end{aligned}</div><p class="ann" style="margin-top:6px">This is the memory of a laptop.</p></div></div>
+    <div class="nstep f"><span class="n">1</span><div><p class="ann" style="margin-bottom:6px">Thirty qubits: one amplitude for each of the <span class="m">2^{30}</span> strings, <span class="m">16</span> bytes each</p><div class="M" style="font-size:44px;margin:0">\begin{aligned}M&amp;=16\times2^{30}\ \text{bytes}=16\ \text{GiB}\\&amp;\approx1.72\times10^{10}\ \text{bytes}\end{aligned}</div><p class="ann" style="margin-top:6px">That is 16 GiB, more than a typical laptop leaves free.</p></div></div>
     <div class="nstep f" style="margin-top:34px"><span class="n">2</span><div><p class="ann" style="margin-bottom:6px">Solve for <span class="m">n</span>: divide by <span class="m">16</span>, then take <span class="m">\log_2</span> of both sides</p><div class="M" style="font-size:44px;margin:0">\begin{aligned}16\times2^{n}&amp;\le10^{15}\\n&amp;\le\log_{2}\tfrac{10^{15}}{16}=\log_{2}\big(6.25\times10^{13}\big)\approx45.8\end{aligned}</div></div></div>
    </div>
   </div>
@@ -92,7 +92,7 @@
   <p class="lead" style="font-size:38px">A phase cannot be read directly. A probability can be estimated from counts. This circuit is the smallest machine that turns a relative phase into a probability.</p>
   <svg data-fig="interf" style="flex:none;display:block;margin:20px auto 0" width="1200" height="225" viewBox="0 0 960 180" aria-label="One wire from the state ket 0 through a Hadamard gate H, giving ket plus, then a rotation R z of phi, then a second Hadamard H, then a measurement"></svg>
   <div class="nstep f" style="margin-top:24px"><span class="n">1</span><div><p class="ann" style="margin-bottom:4px">The first Hadamard makes two coherent alternatives of equal size</p><div class="M" style="font-size:46px;margin:0">|0\rangle\;\xrightarrow{\;H\;}\;|+\rangle=\tfrac{1}{\sqrt2}\big(|0\rangle+|1\rangle\big)</div></div></div>
-  <div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><p class="ann" style="margin-bottom:4px">The rotation about the <span class="m">z</span> axis by <span class="m">\varphi</span> keeps both sizes and puts an angle between them. Only the difference of the two phases matters, so write it on the second term</p><div class="M" style="font-size:46px;margin:0">|+\rangle\;\xrightarrow{\;R_z(\varphi)\;}\;\tfrac{1}{\sqrt2}\big(|0\rangle+e^{i\varphi}|1\rangle\big)</div></div></div>
+  <div class="nstep f" style="margin-top:22px"><span class="n">2</span><div><p class="ann" style="margin-bottom:4px">The rotation about the <span class="m">z</span> axis by <span class="m">\varphi</span> keeps both sizes and puts an angle between them. Drop the global phase <span class="m">e^{-i\varphi/2}</span>: only the difference of the two phases matters, so write it on the second term</p><div class="M" style="font-size:46px;margin:0">|+\rangle\;\xrightarrow{\;R_z(\varphi)\;}\;\tfrac{1}{\sqrt2}\big(|0\rangle+e^{i\varphi}|1\rangle\big)</div></div></div>
  </div>
  <aside>Site Module 0 · From Phase to Probability (figure, steps 1 and 2).</aside>
 </section>

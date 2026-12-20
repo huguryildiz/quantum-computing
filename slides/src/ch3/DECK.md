@@ -5,7 +5,7 @@
 | Title | EE 5XX · Ch. 3 · Mixed States and Entanglement |
 | Slug | `5c17fd25-3495-4cae-a5e8-f30288aaa354` |
 | URL | https://claude.ai/artifact/CNapkxpgPVQjJRDNNtzVz3 |
-| Version | `1797764220-d263` |
+| Version | `1797771532-c061` |
 | Slides | 93 |
 | Type | Slides (`3e9dc3d6-8a10-4143-ac0b-5af4f2b03a61`) |
 | Cover logo | `/_blob/27c01cd5e7410429f818f0da45af9b77` (this artifact's own upload of `src/tedu-logo.png`; left 1632 px, top 72 px, 160 × 160; add to the converted cover on every republish) |

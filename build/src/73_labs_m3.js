@@ -612,11 +612,11 @@ Object.assign(LABS, (function(){
 
       root.querySelector('.verdict').innerHTML = rank===1
         ? `<div class="note warn"><span class="note-h">Rank one is a product</span>
-             The determinant is zero to the precision shown and one Schmidt coefficient is zero: this
+             The determinant is zero to the precision shown and one Schmidt weight is zero: this
              state factors as one vector on the left qubit times one on the right, and the array of
              four points has the shape of an outer product — one row is a multiple of the other.</div>`
         : `<div class="note ok"><span class="note-h">Two terms, genuinely entangled</span>
-             Neither Schmidt coefficient is zero, so no single product state reproduces these four
+             Neither Schmidt weight is zero, so no single product state reproduces these four
              amplitudes. The determinant and the smaller of the two ${T('\\lambda',false)} vanish
              together and nowhere else — that agreement, not a resemblance between the pictures, is
              the actual claim of the product test.</div>`;
@@ -703,7 +703,7 @@ Object.assign(LABS, (function(){
       const atMid = Math.abs(st.theta-45)<1e-9;
       root.querySelector('.verdict').innerHTML = atEnd
         ? `<div class="note err"><span class="note-h">A product, zero entropy</span>
-             One Schmidt coefficient is ${T('0',false)} and the other is ${T('1',false)}: the state is
+             One Schmidt weight is ${T('0',false)} and the other is ${T('1',false)}: the state is
              one computational basis state and the reduced state is pure, so ${T('S=0',false)}. Purity
              is ${T('1',false)} here too — the two quantities agree at being extreme together, not by
              coincidence: both are functions of the same single number, ${T('\\lambda_{1}',false)}.</div>`

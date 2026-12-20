@@ -838,7 +838,7 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
       {t:'note', kind:'err', head:'Divide by the length', html:'$P_{a}|\\psi\\rangle$ alone has length $\\sqrt{p(a)}$, not $1$. Forget the division and every later probability comes out too small.'}]},
   ], right:[
     {t:'eq', key:true, label:'State after the reading', tex:'|\\psi_{a}\\rangle = \\frac{P_{a}|\\psi\\rangle}{\\sqrt{p(a)}}',
-      note:'Project, then put the state back to length one. The length the projector removes is the probability of the other outcomes.'},
+      note:'Project, then put the state back to length one. The squared length the projector removes is the probability of the other outcomes.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} P_{1}|\\psi\\rangle &= \\tfrac{2}{\\sqrt5}\\,|1\\rangle, \\quad p(1) = \\tfrac45 \\\\ |\\psi_{1}\\rangle &= \\tfrac{2}{\\sqrt5}\\,|1\\rangle \\Big/ \\tfrac{2}{\\sqrt5} = |1\\rangle \\end{aligned}',
         note:'For the state in the figure and the reading $1$. A repeat gives $\\langle\\psi_{1}|P_{1}|\\psi_{1}\\rangle=1$: that is what <b>projective</b> means.'}]},
@@ -890,8 +890,8 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Correcting costs precision', html:'Inverting the line recovers $q$ from the reported frequency. Dividing by $1-2\\epsilon$ also multiplies the sampling error by $1/(1-2\\epsilon)$, so report the wider error bar with the corrected number.'}]},
   ], right:[
-    {t:'eq', key:true, label:'Effects', tex:'E_{m}\\succeq 0, \\qquad \\sum_{m} E_{m} = I, \\qquad p(m) = \\langle\\psi|E_{m}|\\psi\\rangle',
-      note:'Positive operators that add to the identity: a <b>POVM</b>. Projectors are the special case. Effects fix only the probabilities: the state afterwards needs operators $M_{m}$ with $E_{m}=M_{m}^{\\dagger}M_{m}$, and two devices with the same effects can disturb it differently.'},
+    {t:'eq', key:true, label:'Effects', tex:'E_{m}\\succeq 0, \\qquad \\sum_{m} E_{m} = I, \\qquad p(m) = \\operatorname{Tr}(\\rho E_{m})',
+      note:'Positive operators that add to the identity: a <b>POVM</b>. The trace form holds for every state; for a pure state $\\rho=|\\psi\\rangle\\langle\\psi|$ it reduces to the bracket (the density operator $\\rho$ comes in Chapter 3). Projectors are the special case. Effects fix only the probabilities: the state afterwards needs the instrument, operators $M_{m\\alpha}$ with $E_{m}=\\sum_{\\alpha}M_{m\\alpha}^{\\dagger}M_{m\\alpha}$, and two devices with the same effects can disturb it differently.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} E_{0} &= (1-\\epsilon)\\,|0\\rangle\\langle 0| + \\epsilon\\,|1\\rangle\\langle 1| \\\\ p_{\\text{rep}}(0) &= (1-\\epsilon)\\,q + \\epsilon\\,(1-q) = \\epsilon + (1-2\\epsilon)\\,q \\end{aligned}',
         note:'A readout that flips the bit with probability $\\epsilon$, on a state with true $p(0)=q$. $E_{0}^{2}\\ne E_{0}$, so $E_{0}$ is not a projector.'}]},
@@ -1131,7 +1131,7 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
 
 /* Derivation: the Robertson relation from Cauchy-Schwarz on the two shifted states. */
 { id:'m2-uncert-b', module:'M2', nav:'The Uncertainty Relation (Derivation)', title:'The Uncertainty Relation (Derivation)',
-  objective:'Derive the Robertson relation from the Cauchy-Schwarz inequality applied to the two shifted states.',
+  objective:'Derive the Robertson relation from the Cauchy-Schwarz inequality applied to the two shifted vectors.',
   keywords:'derivation robertson uncertainty relation cauchy schwarz shifted state variance imaginary part commutator',
   src:'L5 · Robertson uncertainty relation', steps:3, slide:true, blocks:[
   {t:'eyebrow', text:'Module 2 · Compatibility and uncertainty'},
@@ -1140,7 +1140,7 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
     {t:'fig', frame:true, grow:true, svg:()=>figUncertainty(),
       caption:'The product of the two spreads never falls below the bound. The steps beside it prove this for every state.'}
   ], right:[
-    {t:'eq', label:'Step 1 · Two shifted states', tex:'|f\\rangle=(A-\\langle A\\rangle)|\\psi\\rangle,\\quad|g\\rangle=(B-\\langle B\\rangle)|\\psi\\rangle,\\qquad\\langle f|f\\rangle=\\operatorname{Var}(A),\\quad\\langle g|g\\rangle=\\operatorname{Var}(B)',
+    {t:'eq', label:'Step 1 · Two shifted vectors', tex:'|f\\rangle=(A-\\langle A\\rangle)|\\psi\\rangle,\\quad|g\\rangle=(B-\\langle B\\rangle)|\\psi\\rangle,\\qquad\\langle f|f\\rangle=\\operatorname{Var}(A),\\quad\\langle g|g\\rangle=\\operatorname{Var}(B)',
       note:'$A-\\langle A\\rangle$ is Hermitian, so $\\langle f|f\\rangle=\\langle(A-\\langle A\\rangle)^{2}\\rangle=\\langle A^{2}\\rangle-\\langle A\\rangle^{2}$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Cauchy-Schwarz, then keep the imaginary part', tex:'\\operatorname{Var}(A)\\operatorname{Var}(B)\\ge\\left|\\langle f|g\\rangle\\right|^{2}\\ge\\left(\\operatorname{Im}\\langle f|g\\rangle\\right)^{2}=\\tfrac14\\left|\\langle f|g\\rangle-\\langle g|f\\rangle\\right|^{2}',
@@ -1299,7 +1299,7 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
         note:'A number moves freely past an operator, and every Pauli squares to $I$.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 3 · The square of a sum', tex:'\\begin{aligned}H^{2}&=\\tfrac12\\left(X^{2}+XZ+ZX+Z^{2}\\right)\\\\&=\\tfrac12\\left(I-iY+iY+I\\right)=I\\end{aligned}',
-        note:'Expand without changing the order of any product. The two cross terms anticommute and cancel, so the Hadamard gate is its own inverse.'}]}
+        note:'Expand without changing the order of any product. $X$ and $Z$ anticommute: $XZ=-iY$ and $ZX=+iY$, so the two cross terms cancel and the Hadamard gate is its own inverse.'}]}
   ]}
 ]},
 
@@ -1320,7 +1320,7 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
       note:'For a unit vector $\\mathbf{n}$, $(\\mathbf{n}\\cdot\\boldsymbol\\sigma)^{2}=I$, so the readings are again $\\pm1$ and $P_{\\pm}^{2}=P_{\\pm}$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', key:true, label:'Probability', tex:'p(\\pm) = \\tfrac12\\left(1 \\pm \\mathbf{n}\\cdot\\mathbf{r}\\right), \\qquad r_{a} = \\langle\\sigma_{a}\\rangle',
-        note:'Three measurable means answer every one-qubit measurement. For $|0\\rangle$, $\\mathbf{r}=(0,0,1)$, and an instrument $60^{\\circ}$ from $z$ gives $p(+)=\\tfrac12(1+\\tfrac12)=\\tfrac34$.'}]},
+        note:'Three measurable means answer every one-qubit projective measurement. For $|0\\rangle$, $\\mathbf{r}=(0,0,1)$, and an instrument $60^{\\circ}$ from $z$ gives $p(+)=\\tfrac12(1+\\tfrac12)=\\tfrac34$.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'The instrument points along $x$, $\\mathbf{n}=(1,0,0)$, and the state is $|0\\rangle$.<div class="nsep"></div>What is $p(+)$?',
         ask:{key:'m2-ndotsigma', choices:['$1$','$\\tfrac12$','$0$'], answer:1,
@@ -1489,7 +1489,7 @@ realGallery({ id:'m2-real-detector', nav:'The Born Rule Around Us',
         note:'The adjoint conjugates $-i$ and takes $H^{\\dagger}=H$. Both exponents are multiples of the same $H$, so they add like numbers.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · The length is kept', tex:'\\langle\\psi(t)|\\psi(t)\\rangle=\\langle\\psi(0)|U^{\\dagger}U|\\psi(0)\\rangle=\\langle\\psi(0)|\\psi(0)\\rangle=1',
-        note:'For $H=\\tfrac{\\omega}{2}Z$, $U=\\operatorname{diag}(e^{-i\\omega t/2},e^{i\\omega t/2})$, and each entry has modulus one.'}]}
+        note:'For $H=\\tfrac{\\omega}{2}Z$, $U=\\operatorname{diag}(e^{-i\\omega t/2},e^{i\\omega t/2})$, and each diagonal entry has modulus one.'}]}
   ]}
 ]},
 

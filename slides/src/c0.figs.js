@@ -55,10 +55,10 @@ FIG.memory = () => {
   for(let x=0;x<=60;x+=10){ s+=L(`M${f1(F.X(x))},${F.Y(0)} V${F.Y(20)}`,{c:C.grid,sw:1.5}); s+=T(F.X(x),F.Y(0)+38,x,{fs:26}); }
   for(let y=0;y<=20;y+=5){ s+=L(`M${F.X(0)},${f1(F.Y(y))} H${F.X(60)}`,{c:C.grid,sw:1.5}); s+=T(F.X(0)-14,F.Y(y)+9,y,{fs:26,a:'end'}); }
   s+=L(`M${F.X(0)},${F.Y(0)} H${F.X(60)} M${F.X(0)},${F.Y(0)} V${F.Y(20)}`,{c:C.ink,sw:2.5});   // axes
-  const yl=Math.log10(16e9), yp=15;                                                        // 16 GB and 1 PB
+  const yl=Math.log10(16*2**30), yp=15;                                                    // 16 GiB and 1 PB
   s+=L(`M${F.X(0)},${f1(F.Y(yl))} H${F.X(60)}`,{c:C.mute,sw:2,dash:'8 8'});
   s+=L(`M${F.X(0)},${f1(F.Y(yp))} H${F.X(60)}`,{c:C.mute,sw:2,dash:'8 8'});
-  s+=T(F.X(1.5),F.Y(yl)-12,'16 GB — a laptop',{fs:24,c:C.mute,a:'start'});
+  s+=T(F.X(1.5),F.Y(yl)-12,'16 GiB — a laptop',{fs:24,c:C.mute,a:'start'});
   s+=T(F.X(1.5),F.Y(yp)-12,'1 PB — a large machine',{fs:24,c:C.mute,a:'start'});
   const m = n => Math.log10(16)+n*Math.log10(2);                                           // the curve
   const pts=[]; for(let n=0;n<=60;n+=0.5) pts.push([n,m(n)]);

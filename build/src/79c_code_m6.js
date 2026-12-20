@@ -817,7 +817,7 @@ for N_mod, a in cases:
 
 'fraction-of-good-bases': {
   title:'Most bases coprime to 15 give a useful order',
-  what:'Sweeps every $a$ coprime to $N=15$, finds its order, and counts what fraction give an even order with $a^{r/2}\\not\\equiv-1$, the condition that hands back a real factor.',
+  what:'Sweeps every $a$ from 2 to 14 that is coprime to $N=15$ (seven bases; counting $a=1$ as well, two of the eight coprime bases are useless, $a=1$ and $a=14$), finds its order, and counts what fraction give an even order with $a^{r/2}\\not\\equiv-1$, the condition that hands back a real factor.',
   try:'Run the same sweep for $N=21$. Predict whether the fraction rises or falls.',
   out:'N = 15: 6 of 7 coprime bases give useful factors\nfraction = 0.8571',
   qk:`from math import gcd
@@ -831,7 +831,7 @@ def order_of(a, N):
 
 N_mod = 15
 good, total = 0, 0
-for a in range(2, N_mod):
+for a in range(2, N_mod):             # a = 1 is skipped: its order is 1, which is odd
     if gcd(a, N_mod) != 1: continue
     total += 1
     r = order_of(a, N_mod)
@@ -850,7 +850,7 @@ def order_of(a, N):
 
 N_mod = 15
 good, total = 0, 0
-for a in range(2, N_mod):
+for a in range(2, N_mod):             # a = 1 is skipped: its order is 1, which is odd
     if gcd(a, N_mod) != 1: continue
     total += 1
     r = order_of(a, N_mod)

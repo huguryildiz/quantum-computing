@@ -134,14 +134,16 @@ Object.assign(LABS, (function(){
              Neither neighbour is right and the probability splits between them. The single nearest
              reading now carries ${T(fmt(pn,4),false)}. It stays above the floor ${T('4/\\pi^{2}=0.4053',false)}, which is only approached as
              ${T('t',false)} grows. The two together still carry
-             ${T(fmt(p2,4),false)}. Adding counting qubits does not raise these two numbers; it
+             ${T(fmt(p2,4),false)}. The floors are the same for every register size; adding counting qubits
              makes the reading they refer to more precise.</div>`
         : `<div class="note warn"><span class="note-h">A distribution, not an answer</span>
              The reading is ${T('y='+yn,false)} with probability ${T(fmt(pn,4),false)}, and it is
              wrong by ${T(fmt(err,5),false)}. One run is a sample from the left panel. Watch the
              right panel as the register grows: the two curves wander but neither ever crosses its
-             dashed floor, so extra qubits buy accuracy and never confidence. Confidence comes from
-             repeating the run, or from a check on the answer.</div>`;
+             dashed floor, so the floor on the single nearest reading does not rise with the register. Extra qubits beyond ${T('n',false)}
+             do buy confidence in the ${T('n',false)}-bit answer: ${T('t=n+\\lceil\\log_{2}(2+\\tfrac{1}{2\\varepsilon})\\rceil',false)}
+             makes it right with probability at least ${T('1-\\varepsilon',false)}. One run is still one sample, so repeating
+             it or checking the answer adds to that.</div>`;
       root.querySelector('.verdict').innerHTML = verdict;
 
       root.querySelectorAll('[data-out="t"]').forEach(function(o){ o.textContent = String(st.t); });

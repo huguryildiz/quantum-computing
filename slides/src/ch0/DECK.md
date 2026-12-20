@@ -5,7 +5,7 @@
 | Title | EE 5XX · Ch. 0 · The Frame of the Course |
 | Slug | `8896c2f2-b9f3-4332-8795-d8f80fcc684d` |
 | URL | https://claude.ai/artifact/HsGBPWiQmmB4DoryUWxvvG |
-| Version | `1797671664-6241` |
+| Version | `1797771529-ce0c` |
 | Slides | 34 |
 | Type | Slides (`3e9dc3d6-8a10-4143-ac0b-5af4f2b03a61`), the type of the EE 304 Ch. 1–2 deck |
 | Cover logo | `/_blob/8b94f2209e8e2f5e86971d0b50af2f13` (left 1632 px, top 72 px, 160 × 160; add to the converted cover on every republish) |

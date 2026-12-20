@@ -904,7 +904,7 @@ const SC = [
       {t:'note', kind:'err', head:'Where the phase gets lost', html:'$\\arctan(y/x)=\\arctan(-1)=-\\pi/4$ points at $1-i$, not at $-1+i$. Use $\\operatorname{atan2}(y,x)$, which is <code>np.arctan2(y, x)</code> in NumPy, or <code>np.angle(z)</code> for a complex <code>z</code>.'}]},
   ], right:[
     {t:'eq', key:true, label:'Polar form', tex:'z = x + iy = r\\,e^{i\\varphi}, \\qquad r=|z|=\\sqrt{x^{2}+y^{2}}',
-      note:'$zz^{*}=|z|^{2}$. The modulus becomes a probability; the phase acts only against another phase.'},
+      note:'$zz^{*}=|z|^{2}$. The squared modulus becomes a probability; the phase acts only against another phase.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'\\begin{aligned} z &= -1+i \\\\ r &= \\sqrt{1+1} = \\sqrt2 \\\\ \\varphi &= \\operatorname{atan2}(1,-1) = \\tfrac{3\\pi}{4} \\end{aligned}',
         note:'The point is up and to the left, so the phase is in the second quadrant: $z=\\sqrt2\\,e^{i3\\pi/4}$.'}]},
@@ -1177,7 +1177,7 @@ realGallery({ id:'m1-real-projector', nav:'Projectors Around Us', title:'Project
   {t:'eyebrow', text:'Module 1 · Outer products and projectors'},
   {t:'title', text:'Laboratory B1 — A Projector, Split and Put Back Together'},
   {t:'body', html:'<p>The state $|v\\rangle=\\cos(\\beta/2)|0\\rangle+\\sin(\\beta/2)|1\\rangle$ and the direction $|u\\rangle=\\cos(\\alpha/2)|0\\rangle+\\sin(\\alpha/2)|1\\rangle$ are both real states of one qubit. The projector $P=|u\\rangle\\langle u|$ keeps the part of $|v\\rangle$ along $|u\\rangle$; $I-P$ keeps the rest. The left figure draws both pieces; the right one bars their lengths against the length of $|v\\rangle$ itself.</p>'},
-  {t:'small', html:'Set $\\alpha=\\beta$ and the kept piece is everything. Pull them apart and watch how much length $P|v\\rangle$ loses — that missing length is a probability, not a rounding error.'},
+  {t:'small', html:'Set $\\alpha=\\beta$ and the kept piece is everything. Pull them apart and watch how much length $P|v\\rangle$ loses. The lost <b>squared</b> length, not the lost length itself, is the probability of the other outcome.'},
   {t:'lab', id:'B1'}
 ]},
 

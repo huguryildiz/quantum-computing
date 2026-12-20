@@ -100,11 +100,11 @@ function figMemory(){
     xlabel:'n\\;(\\text{qubits})', ylabel:'\\log_{10}(\\text{bytes})',
     pad:{l:66,r:24,t:26,b:46}, xtarget:6, ytarget:5});
   a.curve(n => Math.log10(16) + n*Math.log10(2), {color:C.in, width:2.4});
-  /* 16 GB and 1 PB, as decimal powers so the line and the curve are in the
-     same units. */
-  a.hline(Math.log10(16e9), {color:C.muted, width:1.3, dash:'4 4'});
+  /* 16 GiB (16 x 2^30 bytes) and 1 PB, as powers of ten so the line and the
+     curve are in the same units. */
+  a.hline(Math.log10(16*2**30), {color:C.muted, width:1.3, dash:'4 4'});
   a.hline(Math.log10(1e15), {color:C.muted, width:1.3, dash:'4 4'});
-  a.note(2.0, Math.log10(16e9) + 0.7, '16 GB — a laptop', {fs:12.5, color:C.muted});
+  a.note(2.0, Math.log10(16*2**30) + 0.7, '16 GiB — a laptop', {fs:12.5, color:C.muted});
   a.note(2.0, Math.log10(1e15) + 0.7, '1 PB — a large machine', {fs:12.5, color:C.muted});
   a.point(30, Math.log10(16) + 30*Math.log10(2), {color:C.h, r:6});
   a.point(46, Math.log10(16) + 46*Math.log10(2), {color:C.h, r:6});

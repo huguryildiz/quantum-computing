@@ -241,7 +241,7 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
      +'<b>Method.</b> The Bloch vector first; every other quantity follows from it.<br>'
      +'<b>Solution — (a).</b> $\\mathbf{r}=(0,1,0)$, so $\\langle X\\rangle=0$, $\\langle Y\\rangle=1$, $\\langle Z\\rangle=0$.<br>'
      +'<b>Solution — (b).</b> $\\operatorname{Var}(A)=1-\\langle A\\rangle^{2}$ for a Pauli, so $\\Delta X=\\Delta Z=1$.<br>'
-     +'<b>Solution — (c).</b> The product is $1$. Since $[X,Z]=-2iY$, the bound is $\\left|\\langle Y\\rangle\\right|=1$. The two are equal: the relation is saturated, and no state does better for this pair.<br>'
+     +'<b>Solution — (c).</b> The product is $1$. Since $[X,Z]=-2iY$, the bound is $\\left|\\langle Y\\rangle\\right|=1$. The product equals the bound: the relation is saturated.<br>'
      +'<b>Check.</b> $|\\mathbf{r}|=1$ as a pure state requires. And the saturation is not luck: the bound is largest when $\\left|\\langle Y\\rangle\\right|=1$, which forces the other two means to zero, which makes both spreads as large as they can be. Both sides are at their extremes at once.',
   err:'Taking the bound to be $\\tfrac12|{-}2i|=1$ without the expectation value, and getting the right answer here for the wrong reason. The bound is $\\tfrac12|\\langle[X,Z]\\rangle|$ and depends on the state; on $|0\\rangle$ the same expression is zero.',
   teach:'Set this immediately after D2-08, which is the same calculation on a state where the bound is empty. The pair is worth more than either question alone.' },

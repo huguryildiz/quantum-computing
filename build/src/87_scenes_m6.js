@@ -1583,7 +1583,7 @@ const SC = [
       {t:'note', kind:'err', head:'Exactness is a property of the number, not of the machine', html:'Almost no real phase is a $t$-bit fraction. A circuit designed from the exact case is expected to print the answer and prints a distribution instead.'}]}
   ], right:[
     {t:'eq', key:true, label:'The exact case', tex:'\\begin{aligned} \\varphi = \\frac{m}{2^{t}} &\\;\\Longrightarrow\\; P(y = m) = 1 \\\\ a_{y} &= \\frac{1}{2^{t}}\\sum_{k=0}^{2^{t}-1} e^{2\\pi i k\\left(\\varphi - y/2^{t}\\right)} \\end{aligned}',
-      note:'When the phase is a $t$-bit fraction the register holds exactly $F|m\\rangle$, and the inverse transform returns $|m\\rangle$. For every other $y$ the $2^{t}$ terms are the vertices of a regular polygon and add to zero. The cancellation is complete.'},
+      note:'When the phase is a $t$-bit fraction the register holds exactly $F|m\\rangle$, and the inverse transform returns $|m\\rangle$. For every other $y$ the $2^{t}$ terms go evenly round the circle (some directions repeat) and add to zero. The cancellation is complete.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'U = T,\\ \\varphi = \\tfrac18,\\ t = 3: \\quad 2^{t}\\varphi = 1, \\qquad y = 001 \\text{ every shot}',
         note:'$0.125$ is $0.001$ in binary, three bits, so the register was just big enough. With two counting qubits the phase would not fit, and the reading would spread over all four outcomes.'}]},
@@ -1807,7 +1807,7 @@ const SC = [
       {t:'note', kind:'err', head:'Why this is hard classically', html:'Walking the cycle takes $r$ steps, and $r$ can be close to $N$, which is exponential in its bit length. The examples look easy because their numbers are small; the numbers in use have six hundred digits.'}]}
   ], right:[
     {t:'eq', key:true, label:'The order', tex:'\\begin{aligned} a^{r} &\\equiv 1 \\pmod N, \\qquad r \\text{ the smallest such} \\\\ U_{a}\\,|y\\rangle &= |\\,a\\,y \\bmod N\\,\\rangle \\end{aligned}',
-      note:'When $a$ and $N$ share no factor, multiplying by $a$ permutes $0,1,\\ldots,N-1$: nothing is lost and nothing collides. A permutation is a unitary, so it is a legal gate. On the unused basis states from $N$ to $2^{m}-1$ it is completed as the identity.'},
+      note:'When $a$ and $N$ share no factor, multiplying by $a$ permutes $0,1,\\ldots,N-1$: nothing is lost and nothing collides. A permutation is a unitary, so it is a legal gate. On the unused basis states from $N$ to $2^{m}-1$ it is completed as any permutation, usually the identity.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'N = 21,\\ a = 2: \\quad 1,\\,2,\\,4,\\,8,\\,16,\\,11,\\,1 \\;\\Longrightarrow\\; r = 6',
         note:'$2^{6} = 64 = 3\\times21+1$, and no smaller power reached one. Checking that is what confirms a candidate order.'}]},
@@ -1915,7 +1915,7 @@ const SC = [
       {t:'note', kind:'warn', head:'The register is twice as long as the number', html:'$Q > N^{2}$ means about $2L$ counting qubits for an $L$-bit $N$, and so twice as many controlled multiplications.'}]}
   ], right:[
     {t:'eq', key:true, label:'Continued fractions', tex:'\\left| \\frac{y}{Q} - \\frac{s}{r} \\right| \\le \\frac{1}{2Q}, \\quad Q > N^{2} \\;\\Longrightarrow\\; \\frac{s}{r} \\text{ is a convergent of } \\frac{y}{Q}',
-      note:'The reading $y/Q$ is close to $s/r$ and in general not equal to it, because $r$ is usually not a power of two. Take the whole part, invert the remainder, repeat: the convergents are the best approximations with small denominators. Keep the last denominator below $N$, and accept it only if $a^{r}\\equiv1$.'},
+      note:'The reading $y/Q$ is close to $s/r$ and in general not equal to it, because $r$ is usually not a power of two. Take the whole part, invert the remainder, repeat: the convergents are the best approximations with small denominators. Keep the last denominator below $N$: $s/r$ is the only fraction with a denominator below $N$ that close to $y/Q$, and it is a convergent, so this algorithm finds it. Accept it only if $a^{r}\\equiv1$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'N = 21,\\ Q = 512,\\ y = 85: \\quad [0;6,42,2] \\;\\to\\; \\tfrac01,\\ \\tfrac16,\\ \\tfrac{42}{253} \\;\\to\\; r = 6',
         note:'$2^{6} = 64 \\equiv 1 \\pmod{21}$ confirms it. The reading $0.16602$ was never exactly $1/6 = 0.16667$ and did not need to be.'}]},
@@ -2103,7 +2103,7 @@ const SC = [
       {t:'note', kind:'def', head:'What "post-quantum" means', html:'A <b>classical</b> algorithm resting on a problem with no known efficient quantum attack; lattice schemes are the main family. It is not quantum cryptography, which distributes keys over physical channels.'}]}
   ], right:[
     {t:'eq', key:true, label:'When it matters', tex:'\\text{secret lifetime} + \\text{migration time} \\; > \\; \\text{time to a large machine}',
-      note:'RSA rests on factoring; Diffie\u2013Hellman and elliptic curves rest on the discrete logarithm, which the same machinery solves. Symmetric ciphers and hashes face only Grover\u2019s square root, and a doubled key restores the margin. None of this was ever a proof of security, and recorded traffic is at risk whenever the inequality holds.'},
+      note:'RSA rests on factoring; Diffie\u2013Hellman and elliptic curves rest on the discrete logarithm, which the same machinery solves. Symmetric ciphers and hashes face only Grover\u2019s square root. A doubled key restores the margin; for a hash, it is the output length that is doubled. None of this was ever a proof of security, and recorded traffic is at risk whenever the inequality holds.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Example', tex:'20 \\text{ years of secrecy, recorded today} \\;\\Longrightarrow\\; \\text{the data sets the deadline}',
         note:'Recording costs almost nothing, and the recording can be opened whenever a machine exists within those twenty years. Data that stops mattering next week is not at risk.'}]},
@@ -2294,7 +2294,7 @@ const SC = [
             'Pick a $\\varphi$ that is not a $t$-bit fraction for any small $t$, for example $\\varphi=1/3$, and plot $P(y)$ for $t=3,\\,4,\\,5,\\,6$.',
             'At each $t$, record the probability of the single nearest outcome and of the two nearest together, and confirm both stay above $4/\\pi^{2}$ and $8/\\pi^{2}$.',
             'Find, by trying values of $t$, the smallest register that reads three correct bits of $1/3$ with failure below $1\\%$, and compare it with the formula in the scene.'],
-     look:'The peak sharpens as $t$ grows, but the two floors never move: they hold at every $t$, for every $\\varphi$. Extra qubits buy a finer answer, never a more certain one \u2014 that distinction is the whole content of this chapter\u2019s "not an answer" warning.'},
+     look:'The peak sharpens as $t$ grows, but the two floors never move: they hold at every $t$, for every $\\varphi$. Extra qubits buy a finer answer, and the qubits beyond $n$ buy confidence in the $n$-bit answer, but the floor on the single nearest reading never rises \u2014 that distinction is the whole content of this chapter\u2019s "not an answer" warning.'},
     {title:'Factor fifteen with your own arithmetic', glyph:G6.factor,
      aim:'Run Shor\u2019s classical shell around a simulated order-finding step, end to end, on the one number small enough to check by hand.',
      learn:['The order of $a$ modulo $N$, found here classically, standing in for the quantum step.',
